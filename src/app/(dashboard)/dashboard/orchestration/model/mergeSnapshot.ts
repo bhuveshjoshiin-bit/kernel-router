@@ -165,7 +165,7 @@ function buildRootAndSourceEdges(
   edges: OrchEdge[],
   sources: SourceStatus[]
 ): NodesAndEdges {
-  const root: OrchNode = { id: "orchestrator", kind: "orchestrator", label: "KernelRouter" };
+  const root: OrchNode = { id: "orchestrator", kind: "orchestrator", label: "KernelRoute" };
   const nextNodes = [...nodes];
   const nextEdges = [...edges];
   const sourceIds = new Set(nextNodes.filter((n) => n.kind === "source").map((n) => n.id));

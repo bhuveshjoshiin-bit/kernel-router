@@ -208,7 +208,7 @@ function buildCliBody(skill: AgentSkill, sources: BuildSources): string {
 
   lines.push("## Quick install\n");
   lines.push("```bash");
-  lines.push("npm install -g omniroute   # or: npx omniroute");
+  lines.push("npm install -g kernelroute   # or: npx omniroute");
   lines.push("omniroute --version");
   lines.push("```");
   lines.push("");

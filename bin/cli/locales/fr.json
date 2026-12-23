@@ -1,8 +1,8 @@
 {
   "common": {
     "error": "Erreur : {message}",
-    "serverOffline": "Le serveur OmniRoute est hors ligne. Démarrez avec : omniroute serve",
-    "authRequired": "Authentification requise. Définissez OMNIROUTE_API_KEY ou exécutez : omniroute setup",
+    "serverOffline": "Le serveur KernelRoute est hors ligne. Démarrez avec : kernelroute serve",
+    "authRequired": "Authentification requise. Définissez OMNIROUTE_API_KEY ou exécutez : kernelroute setup",
     "rateLimited": "Limite de requêtes atteinte. Réessayez dans {seconds}s.",
     "timeout": "La requête a expiré après {ms}ms.",
     "success": "Terminé.",
@@ -14,10 +14,10 @@
     "jsonOpt": "Sortie au format JSON",
     "yesOpt": "Ignorer la confirmation",
     "positiveIntegerRequired": "La limite doit être un entier positif.",
-    "starHint": "★ OmniRoute est gratuit. Si cela a aidé, une étoile aide les autres à le trouver : {url}"
+    "starHint": "★ KernelRoute est gratuit. Si cela a aidé, une étoile aide les autres à le trouver : {url}"
   },
   "setup": {
-    "title": "Configuration d’OmniRoute",
+    "title": "Configuration d’KernelRoute",
     "passwordPrompt": "Mot de passe administrateur",
     "providerPrompt": "Fournisseur par défaut (laisser vide pour ignorer)",
     "done": "Configuration terminée",
@@ -32,19 +32,19 @@
     "opencode": "Installer et configurer le module @omniroute/opencode-plugin inclus pour OpenCode"
   },
   "doctor": {
-    "title": "Diagnostic OmniRoute",
+    "title": "Diagnostic KernelRoute",
     "dbOk": "Base de données : OK ({path})",
-    "dbMissing": "Base de données : non initialisée — exécutez `omniroute setup`",
+    "dbMissing": "Base de données : non initialisée — exécutez `kernelroute setup`",
     "portOk": "Port {port} : disponible",
     "portConflict": "Port {port} : utilisé par un autre processus",
     "encryptionOk": "Clé de chiffrement : configurée",
-    "encryptionMissing": "Clé de chiffrement manquante — exécutez `omniroute setup`",
+    "encryptionMissing": "Clé de chiffrement manquante — exécutez `kernelroute setup`",
     "allGood": "Toutes les vérifications ont réussi.",
     "warnings": "{count} avertissement(s) — voir ci-dessus."
   },
   "providers": {
     "title": "Fournisseurs",
-    "noProviders": "Aucun fournisseur configuré. Exécutez : omniroute setup",
+    "noProviders": "Aucun fournisseur configuré. Exécutez : kernelroute setup",
     "testing": "Test de {name}...",
     "available": "{count} fournisseur(s) disponible(s)",
     "connected": "Connecté",
@@ -73,7 +73,7 @@
       "dryRunOpt": "Afficher les modifications qui seraient apportées sans les enregistrer",
       "confirmPrompt": "Remplacer la clé API de la connexion « {name} » ({id}) ? [o/N]",
       "dryRunResult": "[dry-run] La clé de « {name} » ({id}) serait remplacée. Aucune modification effectuée.",
-      "oauthHint": "Connexion OAuth — exécutez : omniroute oauth {provider}",
+      "oauthHint": "Connexion OAuth — exécutez : kernelroute oauth {provider}",
       "envVarEmpty": "La variable d’environnement {var} n’est pas définie ou est vide.",
       "success": "Clé remplacée pour « {name} ». Exécutez `providers test {id}` pour vérifier.",
       "testPassed": "Le test après rotation a réussi.",
@@ -84,7 +84,7 @@
       "providerOpt": "Filtrer par nom de fournisseur",
       "header": "ID         Fournisseur    Nom                      Expiration État  État du test  Récupération jusqu’au",
       "noData": "Aucune donnée de connexion aux fournisseurs disponible.",
-      "requiresServer": "providers status nécessite que le serveur OmniRoute soit en cours d’exécution."
+      "requiresServer": "providers status nécessite que le serveur KernelRoute soit en cours d’exécution."
     }
   },
   "keys": {
@@ -92,8 +92,8 @@
     "addDescription": "Ajouter ou mettre à jour une clé API pour un fournisseur",
     "listDescription": "Répertorier toutes les clés API configurées",
     "removeDescription": "Supprimer la clé API d’un fournisseur",
-    "regenerateDescription": "Régénérer une clé API OmniRoute",
-    "revokeDescription": "Révoquer une clé API OmniRoute",
+    "regenerateDescription": "Régénérer une clé API KernelRoute",
+    "revokeDescription": "Révoquer une clé API KernelRoute",
     "revealDescription": "Révéler la valeur non masquée de la clé API",
     "usageDescription": "Afficher l’utilisation récente d’une clé API",
     "usageLimitOpt": "Nombre de requêtes récentes",
@@ -146,7 +146,7 @@
     "warning": "⚠ Cette opération affiche/écrit des clés API et des jetons OAuth DÉCHIFFRÉS en texte brut. Veillez à préserver la confidentialité de votre écran, de l’historique de votre shell et de tout fichier de sortie.",
     "confirmHeading": "⚠ AVERTISSEMENT : cette opération exporte les identifiants de fournisseur DÉCHIFFRÉS en texte brut",
     "confirmBody": "Cette commande déchiffre et affiche/écrit apiKey, accessToken, refreshToken et\nidToken pour la ou les connexions sélectionnées. Traitez la sortie comme un secret.",
-    "confirmFooter": "Pour confirmer, exécutez :\n  omniroute auth export --force",
+    "confirmFooter": "Pour confirmer, exécutez :\n  kernelroute auth export --force",
     "missingKey": "STORAGE_ENCRYPTION_KEY est requis pour exporter les identifiants.",
     "notFound": "Connexion introuvable : {id}",
     "invalidFormat": "Format non valide : {format}. Utilisez json ou env."
@@ -238,10 +238,10 @@
     "reasoning": "Niveau d’effort de raisonnement (low|medium|high)",
     "thinking": "Budget de jetons pour le raisonnement étendu",
     "explain": "Afficher l’arbre de repli et la plage de coûts dans stderr",
-    "noCombo": "Aucune combinaison correspondante trouvée. Configurez-en une avec : omniroute combo create"
+    "noCombo": "Aucune combinaison correspondante trouvée. Configurez-en une avec : kernelroute combo create"
   },
   "chat": {
-    "description": "Envoyer une invite de chat unique à OmniRoute",
+    "description": "Envoyer une invite de chat unique à KernelRoute",
     "file": "Lire l’invite depuis un fichier",
     "stdin": "Lire l’invite depuis stdin",
     "system": "Invite système",
@@ -260,8 +260,8 @@
     }
   },
   "serve": {
-    "description": "Démarrer le serveur OmniRoute (action par défaut)",
-    "starting": "Démarrage du serveur OmniRoute sur le port {port}...",
+    "description": "Démarrer le serveur KernelRoute (action par défaut)",
+    "starting": "Démarrage du serveur KernelRoute sur le port {port}...",
     "ready": "Disponible à l’adresse http://localhost:{port}",
     "stopping": "Arrêt du serveur (PID {pid})...",
     "stopped": "Serveur arrêté.",
@@ -281,7 +281,7 @@
   },
   "backup": {
     "title": "Sauvegarde",
-    "description": "Créer une sauvegarde des données d’OmniRoute",
+    "description": "Créer une sauvegarde des données d’KernelRoute",
     "creating": "Création de la sauvegarde...",
     "done": "Sauvegarde enregistrée dans {path}",
     "noFiles": "Aucun fichier à sauvegarder (base de données non initialisée)",
@@ -293,7 +293,7 @@
     "noBackups": "Aucune sauvegarde trouvée.",
     "notFound": "Sauvegarde introuvable : {name}",
     "confirmRestore": "Écraser les données actuelles avec la sauvegarde du {ts} ?",
-    "createDescription": "Créer une sauvegarde des données d’OmniRoute",
+    "createDescription": "Créer une sauvegarde des données d’KernelRoute",
     "nameOpt": "Nom personnalisé de la sauvegarde",
     "cloudOpt": "Téléverser la sauvegarde vers un stockage cloud",
     "encryptOpt": "Chiffrer la sauvegarde avec AES-256-GCM",
@@ -312,14 +312,14 @@
       "statusDescription": "Afficher l’état actuel de la planification des sauvegardes",
       "cronOpt": "Expression cron de la planification (par défaut : tous les jours à 3 h)",
       "enabled": "Sauvegarde automatique activée (cron : {cron}).",
-      "hint": "La planification est lue par omniroute serve au démarrage.",
+      "hint": "La planification est lue par kernelroute serve au démarrage.",
       "disabled": "Sauvegarde automatique désactivée.",
       "notConfigured": "Aucune planification de sauvegarde configurée."
     }
   },
   "health": {
     "description": "Vérifier l’état du serveur et des composants",
-    "noServer": "Le serveur n’est pas en cours d’exécution. Démarrez-le avec : omniroute serve",
+    "noServer": "Le serveur n’est pas en cours d’exécution. Démarrez-le avec : kernelroute serve",
     "title": "État de santé",
     "status": "État : {status}",
     "uptime": "Durée de fonctionnement : {uptime}",
@@ -328,21 +328,21 @@
   },
   "quota": {
     "description": "Afficher l’utilisation des quotas des fournisseurs",
-    "noServer": "Le serveur n’est pas en cours d’exécution. Démarrez-le avec : omniroute serve",
+    "noServer": "Le serveur n’est pas en cours d’exécution. Démarrez-le avec : kernelroute serve",
     "noData": "Aucune information sur les quotas n’est disponible."
   },
   "cache": {
     "description": "Gérer le cache des réponses",
-    "noServer": "Le serveur n’est pas en cours d’exécution. Démarrez-le avec : omniroute serve",
+    "noServer": "Le serveur n’est pas en cours d’exécution. Démarrez-le avec : kernelroute serve",
     "cleared": "Cache vidé.",
     "clearFailed": "Échec du vidage du cache."
   },
   "redis": {
-    "description": "Lancer un conteneur Redis local en un clic (Podman ou Docker) pour la mise en cache et le suivi des quotas OmniRoute"
+    "description": "Lancer un conteneur Redis local en un clic (Podman ou Docker) pour la mise en cache et le suivi des quotas KernelRoute"
   },
   "test": {
     "description": "Tester la connexion à un fournisseur",
-    "noServer": "Serveur non démarré. Démarrez-le avec : omniroute serve",
+    "noServer": "Serveur non démarré. Démarrez-le avec : kernelroute serve",
     "testing": "Test de {provider} / {model}...",
     "passed": "Connexion réussie !",
     "failed": "Échec de la connexion : {error}",
@@ -354,7 +354,7 @@
     "saved": "Résultats enregistrés dans {path}",
     "compareTitle": "Comparaison des modèles",
     "compareMinTwo": "Au moins deux modèles sont requis pour --compare (séparés par des virgules)",
-    "noProviders": "Aucun fournisseur configuré. Ajoutez-en un avec : omniroute keys add"
+    "noProviders": "Aucun fournisseur configuré. Ajoutez-en un avec : kernelroute keys add"
   },
   "update": {
     "checking": "Recherche de mises à jour...",
@@ -368,7 +368,7 @@
     "running": "Serveur MCP en cours d’exécution ({transport})",
     "stopped": "Serveur MCP arrêté.",
     "restarted": "Serveur MCP redémarré.",
-    "stoppedHint": "Exécutez `omniroute mcp enable` pour l’activer.",
+    "stoppedHint": "Exécutez `kernelroute mcp enable` pour l’activer.",
     "enabled": "Serveur MCP activé.",
     "disabled": "Serveur MCP désactivé.",
     "enable": {
@@ -436,7 +436,7 @@
     }
   },
   "policy": {
-    "description": "Gérer les politiques d’autorisation d’OmniRoute",
+    "description": "Gérer les politiques d’autorisation d’KernelRoute",
     "list": {
       "description": "Répertorier les politiques",
       "kind": "Filtrer par type (allow|deny|rate-limit|cost-cap)",
@@ -473,7 +473,7 @@
     }
   },
   "compression": {
-    "description": "Configurer et inspecter le pipeline de compression d’OmniRoute",
+    "description": "Configurer et inspecter le pipeline de compression d’KernelRoute",
     "status": {
       "description": "Afficher l’état et les paramètres actuels de la compression"
     },
@@ -527,18 +527,18 @@
     "confirmRotate": "Renouveler l’URL du tunnel {type} ? (une nouvelle URL sera générée)"
   },
   "stop": {
-    "description": "Arrêter le serveur OmniRoute",
+    "description": "Arrêter le serveur KernelRoute",
     "stopping": "Arrêt du serveur (PID {pid})...",
     "stopped": "Serveur arrêté.",
     "notRunning": "Aucun serveur n’est en cours d’exécution.",
     "portFallback": "Aucun fichier PID trouvé, tentative d’arrêt via le port..."
   },
   "restart": {
-    "description": "Redémarrer le serveur OmniRoute",
-    "restarting": "Redémarrage du serveur OmniRoute..."
+    "description": "Redémarrer le serveur KernelRoute",
+    "restarting": "Redémarrage du serveur KernelRoute..."
   },
   "dashboard": {
-    "description": "Ouvrir le tableau de bord OmniRoute dans un navigateur",
+    "description": "Ouvrir le tableau de bord KernelRoute dans un navigateur",
     "opening": "Ouverture du tableau de bord à l’adresse {url}",
     "urlOnly": "Afficher l’URL du tableau de bord sans ouvrir le navigateur",
     "tui": "Ouvrir le tableau de bord TUI interactif (interface de terminal, 7 onglets)"
@@ -546,7 +546,7 @@
   "models": {
     "description": "Répertorier les modèles disponibles (serveur requis)",
     "search": "Filtrer les modèles par identifiant, nom, fournisseur ou description",
-    "noServer": "Serveur non démarré. Démarrez-le avec : omniroute serve",
+    "noServer": "Serveur non démarré. Démarrez-le avec : kernelroute serve",
     "noModels": "Aucun modèle trouvé."
   },
   "audit": {
@@ -578,7 +578,7 @@
     }
   },
   "skills": {
-    "description": "Gérer les compétences OmniRoute (sandbox, builtin, custom, hybrid, skillssh)",
+    "description": "Gérer les compétences KernelRoute (sandbox, builtin, custom, hybrid, skillssh)",
     "list": {
       "description": "Répertorier les compétences installées",
       "type": "Filtrer par type (sandbox|custom|builtin|hybrid|skillssh)",
@@ -651,7 +651,7 @@
     }
   },
   "memory": {
-    "description": "Gérer la mémoire conversationnelle d’OmniRoute (FTS5 + vector)",
+    "description": "Gérer la mémoire conversationnelle d’KernelRoute (FTS5 + vector)",
     "search": {
       "description": "Rechercher des entrées de mémoire par requête sémantique",
       "type": "Filtrer par type de mémoire (user|feedback|project|reference)",
@@ -809,7 +809,7 @@
     }
   },
   "webhooks": {
-    "description": "Gérer les webhooks OmniRoute",
+    "description": "Gérer les webhooks KernelRoute",
     "events": {
       "description": "Lister tous les types d’événements de webhook disponibles"
     },
@@ -841,14 +841,14 @@
     }
   },
   "program": {
-    "description": "OmniRoute — Routeur IA intelligent avec basculement automatique",
+    "description": "KernelRoute — Routeur IA intelligent avec basculement automatique",
     "version": "Afficher la version et quitter",
     "output": "Format de sortie (table, json, jsonl, csv)",
     "quiet": "Supprimer les sorties non essentielles",
     "no_color": "Désactiver la sortie en couleur",
     "timeout": "Délai d'expiration des requêtes HTTP en millisecondes",
-    "api_key": "Clé API pour le serveur OmniRoute",
-    "base_url": "URL de base du serveur OmniRoute",
+    "api_key": "Clé API pour le serveur KernelRoute",
+    "base_url": "URL de base du serveur KernelRoute",
     "context": "Contexte/profil du serveur pour cette commande",
     "lang": "Définir la langue d'affichage du CLI (remplace OMNIROUTE_LANG)"
   },
@@ -970,7 +970,7 @@
       "notRequired": "Le radar ne nécessite actuellement pas d'étoile GitHub.",
       "forgotten": "Autorisation d'étoile radar autorisée.",
       "not_starred": "Nous n'avons pas encore trouvé votre étoile. Lancez le référentiel, puis vérifiez à nouveau.",
-      "recheckHint": "Visitez https://github.com/cheaper-inference/OmniRoute, puis exécutez omniroute radar star --recheck.",
+      "recheckHint": "Visitez https://github.com/cheaper-inference/OmniRoute, puis exécutez kernelroute radar star --recheck.",
       "expired": "L'autorisation GitHub a expiré. Exécutez à nouveau la commande.",
       "denied": "l'autorisation GitHub a été refusée.",
       "tryLater": "La vérification des étoiles radar est temporairement indisponible. Réessayez plus tard.",
@@ -1124,7 +1124,7 @@
     }
   },
   "openapi": {
-    "description": "Accéder à la spécification OpenAPI d’OmniRoute et la tester",
+    "description": "Accéder à la spécification OpenAPI d’KernelRoute et la tester",
     "dump": {
       "description": "Afficher la spécification OpenAPI dans stdout ou l’enregistrer dans un fichier",
       "format": "Format de sortie : yaml|json (par défaut : yaml)",
@@ -1194,7 +1194,7 @@
     }
   },
   "open": {
-    "description": "Ouvrir une page spécifique du tableau de bord OmniRoute dans le navigateur",
+    "description": "Ouvrir une page spécifique du tableau de bord KernelRoute dans le navigateur",
     "url": "Afficher uniquement l’URL, sans ouvrir le navigateur"
   },
   "telemetry": {
@@ -1211,7 +1211,7 @@
     }
   },
   "sync": {
-    "description": "Synchroniser la configuration entre les instances OmniRoute",
+    "description": "Synchroniser la configuration entre les instances KernelRoute",
     "push": {
       "description": "Envoyer la configuration vers le cloud ou une instance distante"
     },
@@ -1240,7 +1240,7 @@
   },
   "config": {
     "connection": {
-      "allowContainerWriteOpt": "Écrivez la configuration même lorsque OmniRoute s'exécute dans un conteneur et que la cible n'est pas montée depuis l'hôte",
+      "allowContainerWriteOpt": "Écrivez la configuration même lorsque KernelRoute s'exécute dans un conteneur et que la cible n'est pas montée depuis l'hôte",
       "unknownTool": "Outil inconnu : {tool}. Pris en charge : {tools}.",
       "unreadable": "Impossible de lire {path}: {reason}. Rien n'a été changé. Corrigez le fichier ou modifiez-le à la main.",
       "failed": "Impossible de mettre à jour la configuration du client : {reason}"
@@ -1249,12 +1249,12 @@
       "description": "Gérer les contextes/profils de serveur (ajouter, utiliser, répertorier, afficher, supprimer, renommer, exporter, importer)"
     },
     "disconnect": {
-      "description": "Rediriger un client vers son propre fournisseur sans que OmniRoute ne soit exécuté (Claude Code, Codex)",
-      "alreadyDisconnected": "{tool} n'est pas connecté à OmniRoute. Rien à changer.",
-      "done": "{tool} déconnecté de OmniRoute. Mise à jour : {files}",
-      "noBaseline": "Aucune sauvegarde antérieure OmniRoute n'a été trouvée, les paramètres OmniRoute ont donc été supprimés plutôt que restaurés.",
-      "direct": "{tool} utilise désormais directement votre propre clé de connexion ou de fournisseur. Ses requêtes ignorent les budgets, les politiques clés et les journaux de requêtes de OmniRoute, et sont facturées sur votre compte fournisseur.",
-      "reconnectHint": "Pour revenir en arrière, exécutez : omniroute config reconnect {tool}"
+      "description": "Rediriger un client vers son propre fournisseur sans que KernelRoute ne soit exécuté (Claude Code, Codex)",
+      "alreadyDisconnected": "{tool} n'est pas connecté à KernelRoute. Rien à changer.",
+      "done": "{tool} déconnecté de KernelRoute. Mise à jour : {files}",
+      "noBaseline": "Aucune sauvegarde antérieure KernelRoute n'a été trouvée, les paramètres KernelRoute ont donc été supprimés plutôt que restaurés.",
+      "direct": "{tool} utilise désormais directement votre propre clé de connexion ou de fournisseur. Ses requêtes ignorent les budgets, les politiques clés et les journaux de requêtes de KernelRoute, et sont facturées sur votre compte fournisseur.",
+      "reconnectHint": "Pour revenir en arrière, exécutez : kernelroute config reconnect {tool}"
     },
     "lang": {
       "description": "Gérer la langue d’affichage de la CLI",
@@ -1264,18 +1264,18 @@
       "listTitle": "Langues disponibles",
       "current": "Langue : {code} ({name})",
       "saved": "Langue définie sur {code} ({name}).",
-      "noCode": "Code de langue requis. Exécutez « omniroute config lang list » pour afficher les codes disponibles.",
-      "unknown": "Code de langue inconnu : {code}. Exécutez « omniroute config lang list » pour afficher les codes disponibles.",
+      "noCode": "Code de langue requis. Exécutez « kernelroute config lang list » pour afficher les codes disponibles.",
+      "unknown": "Code de langue inconnu : {code}. Exécutez « kernelroute config lang list » pour afficher les codes disponibles.",
       "alreadySet": "La langue est déjà définie sur {code}.",
       "envHint": "Conseil : vous pouvez également définir OMNIROUTE_LANG={code} dans votre environnement."
     },
     "reconnect": {
-      "description": "Redirigez un client vers OmniRoute avec les paramètres enregistrés alors qu'il était connecté (fonctionne avec OmniRoute arrêté)",
-      "alreadyConnected": "{tool} est déjà connecté à OmniRoute. Rien à changer.",
-      "noSnapshot": "Aucune sauvegarde de {tool} connecté à OmniRoute n'a été trouvée. Connectez-le à nouveau depuis le tableau de bord (code CLI ) ou avec : omniroute config set {toolId}",
-      "done": "{tool} reconnecté à OmniRoute avec les paramètres enregistrés sur {createdAt}. Mise à jour : {files}",
-      "missingKey": "Aucune clé OmniRoute enregistrée n'a été trouvée pour {tool}. Définissez OPENAI_API_KEY sur votre clé OmniRoute API avant de l'utiliser.",
-      "startHint": "Démarrez OmniRoute avant d'utiliser le client : ses requêtes échouent jusqu'à ce que la passerelle soit accessible."
+      "description": "Redirigez un client vers KernelRoute avec les paramètres enregistrés alors qu'il était connecté (fonctionne avec KernelRoute arrêté)",
+      "alreadyConnected": "{tool} est déjà connecté à KernelRoute. Rien à changer.",
+      "noSnapshot": "Aucune sauvegarde de {tool} connecté à KernelRoute n'a été trouvée. Connectez-le à nouveau depuis le tableau de bord (code CLI ) ou avec : kernelroute config set {toolId}",
+      "done": "{tool} reconnecté à KernelRoute avec les paramètres enregistrés sur {createdAt}. Mise à jour : {files}",
+      "missingKey": "Aucune clé KernelRoute enregistrée n'a été trouvée pour {tool}. Définissez OPENAI_API_KEY sur votre clé KernelRoute API avant de l'utiliser.",
+      "startHint": "Démarrez KernelRoute avant d'utiliser le client : ses requêtes échouent jusqu'à ce que la passerelle soit accessible."
     }
   },
   "completion": {
@@ -1292,7 +1292,7 @@
     "filter": "Filtrer par niveau (error,warn,info) — valeurs séparées par des virgules",
     "lines": "Nombre de lignes à récupérer",
     "timeout": "Délai d’expiration de la connexion en ms",
-    "baseUrl": "URL de base de l’API OmniRoute",
+    "baseUrl": "URL de base de l’API KernelRoute",
     "requestId": "Filtrer par ID de requête",
     "apiKey": "Filtrer par clé API",
     "combo": "Filtrer par nom de combinaison",
@@ -1308,10 +1308,10 @@
     "description": "Contrôler l’icône de la zone de notification",
     "show": "Afficher l’icône de la zone de notification (si le serveur s’exécute avec --tray)",
     "hide": "Masquer l’icône de la zone de notification",
-    "quit": "Quitter OmniRoute depuis la zone de notification"
+    "quit": "Quitter KernelRoute depuis la zone de notification"
   },
   "autostart": {
-    "description": "Gérer le démarrage automatique d’OmniRoute au démarrage du système (Linux : service utilisateur systemd)",
+    "description": "Gérer le démarrage automatique d’KernelRoute au démarrage du système (Linux : service utilisateur systemd)",
     "enable": "Activer le démarrage automatique au démarrage du système",
     "disable": "Désactiver le démarrage automatique au démarrage du système",
     "toggle": "Activer ou désactiver le démarrage automatique au démarrage du système",
@@ -1351,21 +1351,21 @@
     "scaffold": "Générer la structure de base d’un nouveau plugin"
   },
   "launch": {
-    "description": "Lancez un outil de programmation IA configuré pour OmniRoute : omniroute launch <tool> (Claude Code lorsqu’aucun outil n’est indiqué)",
+    "description": "Lancez un outil de programmation IA configuré pour KernelRoute : kernelroute launch <tool> (Claude Code lorsqu’aucun outil n’est indiqué)",
     "token": "Jeton que le client Claude doit envoyer (ANTHROPIC_AUTH_TOKEN)",
-    "notRunning": "OmniRoute n’est pas accessible sur {port}. Démarrez-le avec 'omniroute serve'.",
+    "notRunning": "KernelRoute n’est pas accessible sur {port}. Démarrez-le avec 'kernelroute serve'.",
     "notFound": "La CLI 'claude' est introuvable dans PATH.",
-    "toolsHelp": "Lancez un outil de codage (démarrage automatique de la passerelle, liste des modèles de vos fournisseurs connectés) : omniroute launch <tool> [options] [-- toolArgs...] omniroute launch --list list launchable tools omniroute launch <tool> --help options pour un lancement d'outil (--model, --all-models, ...) Sans nom d'outil, launch démarre Claude Code avec les options ci-dessus (obsolète).",
+    "toolsHelp": "Lancez un outil de codage (démarrage automatique de la passerelle, liste des modèles de vos fournisseurs connectés) : kernelroute launch <tool> [options] [-- toolArgs...] kernelroute launch --list list launchable tools kernelroute launch <tool> --help options pour un lancement d'outil (--model, --all-models, ...) Sans nom d'outil, launch démarre Claude Code avec les options ci-dessus (obsolète).",
     "gatewayDescription": "Inspecter ou contrôler la passerelle démarrée par le lancement d'Omniroute"
   },
   "run": {
-    "description": "Lancer une cible CLI prise en charge via OmniRoute"
+    "description": "Lancer une cible CLI prise en charge via KernelRoute"
   },
   "setupClaude": {
-    "description": "Générer des profils Claude Code dans ~/.claude/profiles à partir du catalogue de modèles OmniRoute"
+    "description": "Générer des profils Claude Code dans ~/.claude/profiles à partir du catalogue de modèles KernelRoute"
   },
   "connect": {
-    "description": "Se connecter à un serveur OmniRoute distant et passer en mode distant"
+    "description": "Se connecter à un serveur KernelRoute distant et passer en mode distant"
   },
   "tokens": {
     "description": "Gérer les jetons d’accès CLI à portée limitée (mode distant)"
@@ -1374,10 +1374,10 @@
     "description": "Choisir un fournisseur et un modèle sur le serveur actif, puis configurer une CLI locale prise en charge"
   },
   "launchCodex": {
-    "description": "Lancer Codex CLI en le connectant à OmniRoute (VPS local ou distant)"
+    "description": "Lancer Codex CLI en le connectant à KernelRoute (VPS local ou distant)"
   },
   "setupCodex": {
-    "description": "Générer des fichiers de profil dans ~/.codex à partir du catalogue de modèles OmniRoute en direct"
+    "description": "Générer des fichiers de profil dans ~/.codex à partir du catalogue de modèles KernelRoute en direct"
   },
   "packs": {
     "description": "Gérer les packs d’exécution facultatifs (ML / automatisation du navigateur)",
@@ -1390,7 +1390,7 @@
     "errUnknown": "pack inconnu : {name}",
     "errNoIndex": "index des packs introuvable ; utilisez --source <dir> en indiquant le répertoire contenant la charge utile du pack (les bundles de bureau le placent à côté de l’application)",
     "installed": "pack « {name} » installé et vérifié dans {dir}",
-    "restartHint": "redémarrez le serveur OmniRoute (ou l’application de bureau) afin que l’environnement d’exécution prenne en compte le pack",
+    "restartHint": "redémarrez le serveur KernelRoute (ou l’application de bureau) afin que l’environnement d’exécution prenne en compte le pack",
     "removed": "pack « {name} » supprimé",
     "notInstalled": "le pack « {name} » n’était pas installé",
     "verifyOk": "tous les packs installés ont été vérifiés",
@@ -1398,7 +1398,7 @@
     "noneInstalled": "aucun pack facultatif installé"
   },
   "uninstall": {
-    "description": "Désinstaller OmniRoute: arrêtez le processus PM2 et supprimez le package global npm",
+    "description": "Désinstaller KernelRoute: arrêtez le processus PM2 et supprimez le package global npm",
     "full": "Effacez également le répertoire de données, après en avoir copié les sauvegardes de configuration client.",
     "yes": "Effacer le répertoire de données avec --full sans demander",
     "needsYes": "--full efface {dataDir}. Exécutez à nouveau la commande avec --yes pour confirmer.",

@@ -1,5 +1,5 @@
 /**
- * Structured Logger — Pino-based logger for OmniRoute
+ * Structured Logger — Pino-based logger for KernelRoute
  *
  * Usage:
  *   import { logger } from "@/shared/utils/logger";

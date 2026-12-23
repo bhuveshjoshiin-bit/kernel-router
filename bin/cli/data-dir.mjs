@@ -77,7 +77,7 @@ function pathForms(value) {
 }
 
 /**
- * Why `omniroute uninstall --full` must not erase `dir`, or null when it may. The data
+ * Why `kernelroute uninstall --full` must not erase `dir`, or null when it may. The data
  * directory is erased recursively, so a DATA_DIR set to the root of a filesystem, the home
  * directory or a directory that contains it would take everything under it.
  */

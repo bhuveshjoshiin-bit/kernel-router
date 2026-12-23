@@ -1,5 +1,5 @@
 /**
- * Typed provider availability (OmniRoute deep review, 2026-09-29, Section 2).
+ * Typed provider availability (KernelRoute deep review, 2026-09-29, Section 2).
  *
  * A pure CLASSIFIER that maps a provider connection's stored fields to an explicit,
  * discriminated availability state. It never mutates and never clears a terminal

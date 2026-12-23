@@ -23,7 +23,7 @@ const PASSTHROUGH = [
     aliases: ["-m"],
     action: "reject",
     message:
-      "kimi -m switches away from the OmniRoute overlay; use omniroute launch kimi --model <id>",
+      "kimi -m switches away from the KernelRoute overlay; use kernelroute launch kimi --model <id>",
   },
 ];
 
@@ -46,7 +46,7 @@ const ALWAYS_UNSET = [
   "KIMI_CODE_PROVIDER_NAME",
 ];
 
-const MODEL_HINT = "use omniroute launch kimi --model <id>";
+const MODEL_HINT = "use kernelroute launch kimi --model <id>";
 
 function preflightSpec(ctx) {
   const version = ctx.tool.version;
@@ -57,7 +57,7 @@ function preflightSpec(ctx) {
     tooOld: `kimi ${version} is older than ${VERSION_GATE.min}; it looks like the legacy Python kimi-cli, which is not supported.`,
     tooOldHint: `${NPM_INSTALL} (or: ${INSTALL_SH})`,
     behind: `kimi ${version} is older than the recommended ${VERSION_GATE.recommended}; upgrade with: ${NPM_INSTALL}`,
-    noRows: "No OmniRoute model matches the kimi view.",
+    noRows: "No KernelRoute model matches the kimi view.",
     noRowsHint: "Connect a provider with tool-calling chat models, then retry.",
     noModel: "kimi needs a model.",
     noModelHint: MODEL_HINT,
@@ -148,7 +148,7 @@ export default defineAdapter({
       KIMI_MODEL_BASE_URL: ensureV1(ctx.gateway.rootUrl),
       KIMI_MODEL_MAX_CONTEXT_SIZE: String(maxContext),
       KIMI_MODEL_CAPABILITIES: capabilityList(model),
-      KIMI_MODEL_DISPLAY_NAME: `OmniRoute ${id}`,
+      KIMI_MODEL_DISPLAY_NAME: `KernelRoute ${id}`,
       KIMI_DISABLE_TELEMETRY: "1",
       KIMI_CODE_NO_AUTO_UPDATE: "1",
     };

@@ -24,7 +24,7 @@ import { getRuntimePorts } from "@/lib/runtime/ports";
 
 const { apiPort } = getRuntimePorts();
 
-/** True when `url` is this OmniRoute: a loopback host on the API port. */
+/** True when `url` is this KernelRoute: a loopback host on the API port. */
 function pointsAtThisOmniRoute(url: unknown): boolean {
   if (typeof url !== "string") return false;
   try {
@@ -38,7 +38,7 @@ function pointsAtThisOmniRoute(url: unknown): boolean {
   }
 }
 
-/** The kilo settings route keeps the OmniRoute provider in kilo.jsonc, not in auth.json. */
+/** The kilo settings route keeps the KernelRoute provider in kilo.jsonc, not in auth.json. */
 const kiloConfigPath = () => path.join(getCliConfigHome(), ".config", "kilo", "kilo.jsonc");
 
 /** The base URL of the omniroute provider in a kilo.jsonc (JSONC). */
@@ -81,11 +81,11 @@ async function kiloConfigStatus(
   return pointsAtThisOmniRoute(legacyBaseUrl) ? "configured" : "not_configured";
 }
 
-/** An OmniRoute-owned entry: "configured" when it points here, "other" when it points elsewhere. */
+/** A KernelRoute-owned entry: "configured" when it points here, "other" when it points elsewhere. */
 const entryStatus = (baseUrl: unknown) => (pointsAtThisOmniRoute(baseUrl) ? "configured" : "other");
 
 /**
- * Check if a tool has OmniRoute configured by reading its config file directly.
+ * Check if a tool has KernelRoute configured by reading its config file directly.
  * This replaces the expensive self-referential HTTP calls to /api/cli-tools/*-settings.
  *
  * @param toolId - CLI tool identifier (e.g. "claude", "codex", "cline")
@@ -162,7 +162,7 @@ export async function checkToolConfigStatus(
       return hasOmniRoute ? "configured" : "not_configured";
     }
 
-    // Pi keeps providers in models.json; both an OmniRoute-written entry and a
+    // Pi keeps providers in models.json; both a KernelRoute-written entry and a
     // hand-edited one that points at this instance count as configured.
     if (toolId === "pi") {
       const { config } = await readPiModelsJson();
@@ -186,11 +186,11 @@ export async function checkToolConfigStatus(
 
     const config = JSON.parse(content) as Record<string, unknown>;
 
-    // Each tool stores OmniRoute config differently
+    // Each tool stores KernelRoute config differently
     switch (toolId) {
       case "claude": {
-        // Same test as the claude-settings route and `omniroute config disconnect claude`:
-        // a remote, tunnel or cloud URL OmniRoute wrote counts too (#22815).
+        // Same test as the claude-settings route and `kernelroute config disconnect claude`:
+        // a remote, tunnel or cloud URL KernelRoute wrote counts too (#22815).
         const baseUrl = (config?.env as Record<string, unknown> | undefined)?.ANTHROPIC_BASE_URL;
         if (!baseUrl) return "not_configured";
         return isOmniRouteClaudeBaseUrl(baseUrl) ? "configured" : "other";
@@ -210,7 +210,7 @@ export async function checkToolConfigStatus(
         return provider ? entryStatus(provider.baseUrl) : "not_configured";
       }
       case "cline":
-        // Same rule as the cline settings route: the openai provider on this OmniRoute.
+        // Same rule as the cline settings route: the openai provider on this KernelRoute.
         return (config.actModeApiProvider === "openai" ||
           config.planModeApiProvider === "openai") &&
           pointsAtThisOmniRoute(config.openAiBaseUrl)

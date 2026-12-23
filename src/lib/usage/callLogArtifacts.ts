@@ -42,7 +42,7 @@ function ensurePrivateArtifactDir(rootDir: string, dir: string) {
   fs.mkdirSync(dir, { recursive: true, mode: PRIVATE_DIR_MODE });
   if (callLogsRootTightened) return;
   try {
-    // Tighten a root created before this hardening; only the subtree OmniRoute owns,
+    // Tighten a root created before this hardening; only the subtree KernelRoute owns,
     // never the operator-configured DATA_DIR itself.
     fs.chmodSync(rootDir, PRIVATE_DIR_MODE);
   } catch {

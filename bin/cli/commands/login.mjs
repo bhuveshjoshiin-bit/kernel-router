@@ -2,7 +2,7 @@ import { createServer } from "node:http";
 import { randomUUID } from "node:crypto";
 
 /**
- * `omniroute login antigravity` — local OAuth helper for remote installs.
+ * `kernelroute login antigravity` — local OAuth helper for remote installs.
  *
  * Why this exists: Google's `firstparty/nativeapp` consent for the embedded
  * Antigravity desktop client only releases the authorization code when the
@@ -17,10 +17,10 @@ import { randomUUID } from "node:crypto";
  * dashboard (Antigravity → "Paste credentials"), which decodes it, finalizes the
  * onboarding server-side, and persists the connection.
  *
- * It talks ONLY to Google (no OmniRoute server needed locally), so it works even
+ * It talks ONLY to Google (no KernelRoute server needed locally), so it works even
  * if the remote VPS is firewalled from the user's machine.
  *
- * Push mode: when an active remote context exists (`omniroute connect <host>`), the
+ * Push mode: when an active remote context exists (`kernelroute connect <host>`), the
  * blob is POSTed straight to that install instead of being printed for a manual
  * copy-paste — every piece was already in place:
  *
@@ -66,7 +66,7 @@ function defaultStartServer(preferredPort) {
       const params = Object.fromEntries(url.searchParams.entries());
       res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
       res.end(
-        "<!doctype html><meta charset=utf-8><title>OmniRoute</title>" +
+        "<!doctype html><meta charset=utf-8><title>KernelRoute</title>" +
           '<body style="font-family:system-ui;padding:2rem">' +
           "<h2>✅ Authorization received</h2>" +
           "<p>Return to your terminal — you can close this tab.</p></body>"
@@ -125,7 +125,7 @@ export async function pushCredentialBlob(provider, blob, deps = {}) {
   }
 }
 
-/** Read the active CLI context (baseUrl + scoped token) written by `omniroute connect`. */
+/** Read the active CLI context (baseUrl + scoped token) written by `kernelroute connect`. */
 async function defaultResolveContext(overrideName) {
   const { resolveActiveContext } = await import("../contexts.mjs");
   return resolveActiveContext(overrideName);
@@ -245,7 +245,7 @@ export async function runAntigravityLogin(opts = {}, deps = {}) {
   print(
     "\n" +
       "Antigravity authorized. Copy the line below and paste it into your remote\n" +
-      'OmniRoute dashboard: Providers → Antigravity → Connect → "Paste credentials".\n' +
+      'KernelRoute dashboard: Providers → Antigravity → Connect → "Paste credentials".\n' +
       "(This contains a refresh token — treat it like a password.)\n\n" +
       blob +
       "\n\n"
@@ -271,7 +271,7 @@ async function runLoginAntigravity(opts) {
 export function registerLogin(program) {
   const login = program
     .command("login")
-    .description("Local OAuth helpers for remote OmniRoute installs (run on your own machine)");
+    .description("Local OAuth helpers for remote KernelRoute installs (run on your own machine)");
 
   login
     .command("antigravity")

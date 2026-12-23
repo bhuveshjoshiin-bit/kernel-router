@@ -7,9 +7,9 @@
  *
  * The snippets must never disable certificate verification process-wide
  * (Node's reject-unauthorized kill switch, `verify=False`, `curl -k`, ...).
- * When a client is pointed at a decrypting OmniRoute MITM listener instead, the
+ * When a client is pointed at a decrypting KernelRoute MITM listener instead, the
  * only acceptable advice is
- * scoped trust in the OmniRoute root CA (`<DATA_DIR>/mitm/ca.crt`, written by
+ * scoped trust in the KernelRoute root CA (`<DATA_DIR>/mitm/ca.crt`, written by
  * `src/mitm/cert/rootCa.ts`), shown as commented-out lines.
  *
  * Explanations live as comments inside the snippet text on purpose: they are
@@ -20,7 +20,7 @@ export const HTTP_PROXY_SNIPPET_LANGS = ["bash", "python", "node"] as const;
 
 export type HttpProxySnippetLang = (typeof HTTP_PROXY_SNIPPET_LANGS)[number];
 
-/** Default location of the OmniRoute MITM root CA (DATA_DIR defaults to ~/.omniroute). */
+/** Default location of the KernelRoute MITM root CA (DATA_DIR defaults to ~/.omniroute). */
 const CA_PATH_SHELL = '"${DATA_DIR:-$HOME/.omniroute}/mitm/ca.crt"';
 const CA_PATH_PY = 'os.path.expanduser("~/.omniroute/mitm/ca.crt")';
 
@@ -32,8 +32,8 @@ export function buildHttpProxySnippets(port: number): Record<HttpProxySnippetLan
     `export HTTPS_PROXY=${proxyUrl}`,
     "# TLS verification stays ON: this listener tunnels HTTPS (CONNECT) without",
     "# decrypting it, so no certificate override is needed.",
-    "# Only if a client talks to a KernelRouter MITM listener that decrypts TLS,",
-    "# trust just the KernelRouter CA (never disable verification globally):",
+    "# Only if a client talks to a KernelRoute MITM listener that decrypts TLS,",
+    "# trust just the KernelRoute CA (never disable verification globally):",
     `#   curl --cacert ${CA_PATH_SHELL} https://...`,
     `#   export NODE_EXTRA_CA_CERTS=${CA_PATH_SHELL}   # Node-based CLIs`,
     "# then run your command:",
@@ -45,7 +45,7 @@ export function buildHttpProxySnippets(port: number): Record<HttpProxySnippetLan
     `os.environ["HTTP_PROXY"] = "${proxyUrl}"`,
     `os.environ["HTTPS_PROXY"] = "${proxyUrl}"`,
     "# TLS verification stays ON: HTTPS is tunneled (CONNECT), not decrypted.",
-    "# Only for a KernelRouter MITM listener that decrypts TLS, trust just its CA",
+    "# Only for a KernelRoute MITM listener that decrypts TLS, trust just its CA",
     "# (default path shown; adjust if DATA_DIR is set):",
     `# os.environ["REQUESTS_CA_BUNDLE"] = ${CA_PATH_PY}  # requests`,
     `# os.environ["SSL_CERT_FILE"] = ${CA_PATH_PY}  # httpx / ssl`,
@@ -56,7 +56,7 @@ export function buildHttpProxySnippets(port: number): Record<HttpProxySnippetLan
     `process.env.HTTP_PROXY = "${proxyUrl}";`,
     `process.env.HTTPS_PROXY = "${proxyUrl}";`,
     "// TLS verification stays ON: HTTPS is tunneled (CONNECT), not decrypted.",
-    "// Only for a KernelRouter MITM listener that decrypts TLS, trust just its CA.",
+    "// Only for a KernelRoute MITM listener that decrypts TLS, trust just its CA.",
     "// NODE_EXTRA_CA_CERTS is read at startup, so set it when launching node:",
     `//   NODE_EXTRA_CA_CERTS=${CA_PATH_SHELL} node app.js`,
     "// then use fetch / axios / undici as usual",

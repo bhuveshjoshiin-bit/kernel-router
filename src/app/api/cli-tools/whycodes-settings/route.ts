@@ -139,7 +139,7 @@ export async function POST(request: Request) {
 
   const refusal = guardCliConfigWrite(configPath, {
     toolLabel: "WhyCodes",
-    hostCommand: "omniroute setup-whycodes",
+    hostCommand: "kernelroute setup-whycodes",
   });
   if (refusal) return refusal;
 

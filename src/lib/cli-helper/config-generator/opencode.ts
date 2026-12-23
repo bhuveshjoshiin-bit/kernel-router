@@ -12,7 +12,7 @@ const JSON_FORMATTING_OPTIONS = { insertSpaces: true, tabSize: 2 } as const;
 
 /**
  * SSRF guard for the catalog fetch (CodeQL js/request-forgery #326). The catalog
- * source is the user's OWN OmniRoute instance, so loopback/private hosts are the
+ * source is the user's OWN KernelRoute instance, so loopback/private hosts are the
  * legitimate default and must stay allowed — we cannot use the public-only guard
  * here. What has NO legitimate use as a catalog source is the cloud-metadata /
  * link-local pivot (169.254.169.254, metadata.google.internal, …): that is the
@@ -102,7 +102,7 @@ export interface CatalogFetchResult {
 }
 
 /**
- * Fetch the live `/v1/models` catalog from OmniRoute. The catalog is the
+ * Fetch the live `/v1/models` catalog from KernelRoute. The catalog is the
  * single source of truth for context windows — opencode.json must NOT
  * hardcode values, otherwise we drift from the provider's actual limits.
  */
@@ -134,7 +134,7 @@ export async function fetchOmniRouteCatalog(
       signal: controller.signal,
     });
     if (!response.ok) {
-      throw new Error(`OmniRoute /v1/models returned ${response.status} ${response.statusText}`);
+      throw new Error(`KernelRoute /v1/models returned ${response.status} ${response.statusText}`);
     }
     const body = (await response.json()) as unknown;
     const list: unknown[] = Array.isArray(body)
@@ -438,7 +438,7 @@ export interface GenerateOpencodeOptions {
 }
 
 /**
- * Generate a full `opencode.json` document for OmniRoute. The catalog is the
+ * Generate a full `opencode.json` document for KernelRoute. The catalog is the
  * primary source of truth for context windows, with a 128K fallback when unknown.
  *
  * Behavior:
@@ -494,7 +494,7 @@ export async function generateOpencodeConfig(options: GenerateOpencodeOptions): 
   }
 
   const provider: Record<string, unknown> = {
-    name: existingProvider?.name ?? "OmniRoute",
+    name: existingProvider?.name ?? "KernelRoute",
     npm: existingProvider?.npm ?? "@ai-sdk/openai-compatible",
     // The router this run targets wins over a stale entry; the user's other options
     // (headers, timeout, ...) are kept. An empty apiKey keeps the existing one.

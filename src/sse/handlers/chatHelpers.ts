@@ -1007,7 +1007,7 @@ function asShadowedCompatibleNode(
   return { id, name: trimmedString(record.name) || null, prefix };
 }
 
-// The status-table defaults read as "your OmniRoute API key is invalid" (401) or
+// The status-table defaults read as "your KernelRoute API key is invalid" (401) or
 // "unknown model" (404); the actual fix is connecting an account in the dashboard.
 // Only the code is overridden so the status/type pairing SDKs rely on is kept.
 const PROVIDER_NOT_CONFIGURED = { code: "provider_not_configured" } as const;
@@ -1042,7 +1042,7 @@ export function handleNoCredentials(
       ...(correlationId ? { correlationId } : {}),
     });
     // Keep the upstream's own code (e.g. gemini_web_signed_out); without it the status
-    // table's default (401 → invalid_api_key) reads as "your OmniRoute key is invalid".
+    // table's default (401 → invalid_api_key) reads as "your KernelRoute key is invalid".
     return errorResponse(
       lastStatus,
       lastError,

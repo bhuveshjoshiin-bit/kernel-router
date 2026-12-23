@@ -1,7 +1,7 @@
 /**
  * Agent Card Endpoint — /.well-known/agent.json
  *
- * Serves the OmniRoute A2A Agent Card for discovery by other agents.
+ * Serves the KernelRoute A2A Agent Card for discovery by other agents.
  * Conforms to A2A Protocol v0.3.
  *
  * The Agent Card is dynamically generated to include the current version
@@ -18,7 +18,7 @@ import { getBaseUrl } from "@/lib/wellKnown";
 /**
  * GET /.well-known/agent.json
  *
- * Returns the OmniRoute Agent Card that describes this gateway's
+ * Returns the KernelRoute Agent Card that describes this gateway's
  * capabilities as an A2A agent.
  */
 export async function GET(request?: NextRequest) {

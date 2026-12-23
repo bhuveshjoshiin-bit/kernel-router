@@ -521,7 +521,7 @@ export function normalizeWorkbuddyModelsResponse(
 
 /**
  * CodeBuddy CN's authenticated `GET /v3/config` response includes the official
- * CLI model metadata used to populate OmniRoute's synced catalog.
+ * CLI model metadata used to populate KernelRoute's synced catalog.
  */
 export function normalizeCodeBuddyCnModelsResponse(data: unknown): Array<Record<string, unknown>> {
   return getTencentConfigModels(data).flatMap((item) => {

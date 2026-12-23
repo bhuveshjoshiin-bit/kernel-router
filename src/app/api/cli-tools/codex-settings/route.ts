@@ -76,7 +76,7 @@ async function registerDesktopProvider(baseUrl: string) {
     return NextResponse.json(
       buildErrorBody(
         409,
-        "Codex's model_catalog_json overrides provider-specific catalogs. Remove the setting before adding KernelRouter to Codex Desktop."
+        "Codex's model_catalog_json overrides provider-specific catalogs. Remove the setting before adding KernelRoute to Codex Desktop."
       ),
       { status: 409 }
     );
@@ -99,7 +99,7 @@ async function registerDesktopProvider(baseUrl: string) {
   doc.model_providers = {
     ...asRecord(doc.model_providers),
     omniroute: {
-      name: "OmniRoute",
+      name: "KernelRoute",
       base_url: normalizedBaseUrl,
       wire_api: "responses",
       env_key: CODEX_DESKTOP_KEY,
@@ -118,7 +118,7 @@ const migrateFeatureFlags = (doc: TomlDoc) =>
     _sections: doc as Record<string, Record<string, unknown>>,
   });
 
-// A root openai_base_url is OmniRoute's only when it equals the base_url OmniRoute wrote into
+// A root openai_base_url is KernelRoute's only when it equals the base_url KernelRoute wrote into
 // [model_providers.omniroute] (or is about to write). Any other value is the user's own route.
 const trimUrl = (url: unknown) => (typeof url === "string" ? url.trim().replace(/\/+$/, "") : null);
 const deleteOwnedRootUrl = (doc: TomlDoc, ...ownedUrls: string[]) => {
@@ -186,7 +186,7 @@ function mergeModelSettings(doc: TomlDoc, settings: CodexCliSettings) {
   doc.model_providers = {
     ...asRecord(doc.model_providers),
     omniroute: {
-      name: "OmniRoute",
+      name: "KernelRoute",
       base_url: normalizedBaseUrl,
       wire_api: wireApi,
       env_key: "OPENAI_API_KEY",
@@ -233,7 +233,7 @@ const readConfig = async () => {
   }
 };
 
-// Check if config has OmniRoute settings
+// Check if config has KernelRoute settings
 const hasOmniRouteConfig = (config: string | null) => {
   if (!config) return false;
   return (
@@ -287,7 +287,7 @@ export async function GET(request: Request) {
   }
 }
 
-// POST - Update OmniRoute settings (merge with existing config)
+// POST - Update KernelRoute settings (merge with existing config)
 export async function POST(request: Request) {
   const authError = await requireCliToolsAuth(request);
   if (authError) return authError;
@@ -430,7 +430,7 @@ function removeOmniRouteConfig(doc: TomlDoc, codexDir: string) {
   return { legacyAuth, removedContext };
 }
 
-// DELETE - Remove OmniRoute settings only (keep other settings)
+// DELETE - Remove KernelRoute settings only (keep other settings)
 export async function DELETE(request: Request) {
   const authError = await requireCliToolsAuth(request);
   if (authError) return authError;
@@ -487,7 +487,7 @@ async function resetSettings() {
 
     return NextResponse.json({
       success: true,
-      message: "KernelRouter settings removed successfully",
+      message: "KernelRoute settings removed successfully",
       ...daemonReload,
     });
   } catch (error) {

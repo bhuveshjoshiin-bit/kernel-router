@@ -13,7 +13,7 @@ import { requireLaunchModel } from "./_shared/gemini-preflight.mjs";
 const VERSION_GATE = { args: ["--version"], min: "0.25.0", recommended: "0.68.0" };
 const UPGRADE_HINT = "npm install -g @google/gemini-cli@latest";
 const PLATFORMS = ["darwin", "linux", "win32"];
-const MODEL_HINT = "use omniroute launch gemini --model <id>";
+const MODEL_HINT = "use kernelroute launch gemini --model <id>";
 
 // Auxiliary model aliases the CLI hard-codes to gemini-* ids.
 // UNVERIFIED: the exact alias keys were not confirmed by a live run of every one.
@@ -96,7 +96,7 @@ function preflightSpec(ctx) {
     tooOld: `Gemini CLI ${version} is older than ${VERSION_GATE.min} (needs GEMINI_CLI_HOME support)`,
     tooOldHint: UPGRADE_HINT,
     behind: `Gemini CLI ${version} is older than the tested ${VERSION_GATE.recommended}; upgrade with: ${UPGRADE_HINT}`,
-    noRows: "No OmniRoute model matches the gemini view",
+    noRows: "No KernelRoute model matches the gemini view",
     noRowsHint: "Connect a provider with tool-calling chat models, then retry",
     noModel: "Gemini CLI needs a model",
     noModelHint: MODEL_HINT,

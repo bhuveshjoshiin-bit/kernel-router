@@ -53,7 +53,7 @@ export function createChatGptAttempt(
   const url = new URL(`${CHATGPT_ISSUER}/api/accounts/authorize`);
   url.search = new URLSearchParams({
     client_id: registration?.clientId || resolvePublicCred("chatgpt_id"),
-    ...(registration ? {} : { agent_name_hint: "OmniRoute" }),
+    ...(registration ? {} : { agent_name_hint: "KernelRoute" }),
     ext_agent_host_id: hostId,
     response_type: "code",
     redirect_uri: attempt.redirectUri,

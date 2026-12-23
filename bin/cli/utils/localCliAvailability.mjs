@@ -3,7 +3,7 @@
  *
  * Providers flagged `isLocalCli` in the registry (zcode, auggie,
  * devin-cli-agentic, codex-app-server) only serve a request when something
- * outside OmniRoute exists on the machine running the server. Profile
+ * outside KernelRoute exists on the machine running the server. Profile
  * generators use this to avoid writing profiles that fail on first use with
  * `spawn ... ENOENT` / 5xx.
  *

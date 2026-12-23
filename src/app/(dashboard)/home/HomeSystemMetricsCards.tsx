@@ -119,7 +119,7 @@ function MetricCard({
 
       <UsageBar percent={percent} label={title} />
 
-      {/* Breakdown for OmniRoute process */}
+      {/* Breakdown for KernelRoute process */}
       <div className="flex items-center justify-between text-2xs text-text-muted pt-1 border-t border-border/30">
         <span>{breakdownLabel}</span>
         <span className="font-medium text-text-main tabular-nums">{breakdownValue}</span>

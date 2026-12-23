@@ -117,7 +117,7 @@ export function createSessionClient(options) {
       });
       if (!data || typeof data.sessionId !== "string" || typeof data.token !== "string") {
         throw new LaunchError("GatewayTooOld", "launch session mint returned no session token", {
-          hint: "upgrade the OmniRoute gateway",
+          hint: "upgrade the KernelRoute gateway",
         });
       }
       return { sessionId: data.sessionId, token: data.token, expiresAt: data.expiresAt };

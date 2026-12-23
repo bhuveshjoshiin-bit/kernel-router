@@ -10,11 +10,26 @@ export { loadCliPlugins } from "./plugins.mjs";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const pkg = JSON.parse(readFileSync(join(__dirname, "..", "..", "package.json"), "utf8"));
 
+const KERNELROUTE_ENV_ALIASES = [
+  ["KERNELROUTE_API_KEY", "OMNIROUTE_API_KEY"],
+  ["KERNELROUTE_BASE_URL", "OMNIROUTE_BASE_URL"],
+  ["KERNELROUTE_CONTEXT", "OMNIROUTE_CONTEXT"],
+  ["KERNELROUTE_LANG", "OMNIROUTE_LANG"],
+];
+
+/** Let the KernelRoute CLI use its own env names while honoring legacy OmniRoute ones. */
+function applyKernelRouteEnvAliases(env = process.env) {
+  for (const [modernName, legacyName] of KERNELROUTE_ENV_ALIASES) {
+    if (!env[legacyName] && env[modernName]) env[legacyName] = env[modernName];
+  }
+}
+
 export function createProgram({ operatorAgyEnv } = {}) {
+  applyKernelRouteEnvAliases();
   const program = new Command();
 
   program
-    .name("omniroute")
+    .name("kernelroute")
     .description(t("program.description"))
     .version(pkg.version, "-v, --version", t("program.version"))
     .addOption(

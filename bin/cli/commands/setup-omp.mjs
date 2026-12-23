@@ -1,5 +1,5 @@
 /**
- * omniroute setup-omp — Oh My Pi (omp) provider + role generator.
+ * kernelroute setup-omp — Oh My Pi (omp) provider + role generator.
  *
  * Writes the `omniroute` provider into ~/.omp/agent/models.yml (openai-completions
  * on the /v1 surface, openai-models-list discovery, API key referenced by the
@@ -261,12 +261,12 @@ export async function runSetupOmpCommand(opts = {}) {
   const settingsPath =
     opts.settingsPath ?? opts["settings-path"] ?? join(ompAgentDir, "config.yml");
 
-  printHeading("OmniRoute → Oh My Pi (omp) provider (openai-completions)");
+  printHeading("KernelRoute → Oh My Pi (omp) provider (openai-completions)");
   printInfo(`Connecting to ${baseUrl} …`);
 
   const guard = await guardHostConfigTarget(modelsPath, {
     toolLabel: "Oh My Pi",
-    hostCommand: "omniroute setup-omp",
+    hostCommand: "kernelroute setup-omp",
     allowContainerWrite: Boolean(opts.allowContainerWrite ?? opts["allow-container-write"]),
     dryRun,
   });
@@ -283,7 +283,7 @@ export async function runSetupOmpCommand(opts = {}) {
     generated = await generateOmpConfig({ baseUrl, apiKey, model: opts.model });
   } catch (err) {
     printError(`Failed to generate OMP config: ${err?.message || err}`);
-    printInfo("Make sure OmniRoute is running and --remote/--api-key are correct.");
+    printInfo("Make sure KernelRoute is running and --remote/--api-key are correct.");
     return 1;
   }
 
@@ -402,12 +402,12 @@ export function registerSetupOmp(program, { run = runSetupOmpCommand } = {}) {
   program
     .command("setup-omp")
     .description(
-      "Generate the OmniRoute provider in Oh My Pi's ~/.omp/agent/models.yml " +
-        "and merge model roles into config.yml (local or remote OmniRoute)"
+      "Generate the KernelRoute provider in Oh My Pi's ~/.omp/agent/models.yml " +
+        "and merge model roles into config.yml (local or remote KernelRoute)"
     )
-    .option("--port <port>", "Local OmniRoute port (ignored when --remote is set)", "20128")
-    .option("--remote <url>", "Remote OmniRoute URL, e.g. http://192.168.0.15:20128")
-    .option("--api-key <key>", "OmniRoute API key (defaults to OMNIROUTE_API_KEY env var)")
+    .option("--port <port>", "Local KernelRoute port (ignored when --remote is set)", "20128")
+    .option("--remote <url>", "Remote KernelRoute URL, e.g. http://192.168.0.15:20128")
+    .option("--api-key <key>", "KernelRoute API key (defaults to OMNIROUTE_API_KEY env var)")
     .option("--model <id>", "Set the default model role (omniroute/<id>)")
     .option(
       "--role <selection>",

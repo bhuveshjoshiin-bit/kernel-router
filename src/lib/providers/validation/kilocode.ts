@@ -48,7 +48,7 @@ export async function validateKilocodeProvider({
   const effectiveApiKey = apiKey || kiloEntry?.anonymousApiKey || "";
   const headers = buildBearerHeaders(effectiveApiKey, providerSpecificData);
   headers["Content-Type"] = "application/json";
-  headers["X-KILOCODE-EDITORNAME"] = "OmniRoute";
+  headers["X-KILOCODE-EDITORNAME"] = "KernelRoute";
 
   // The probe model must be one every account can serve. Selecting the registry's
   // FIRST model happened to be the free router for Kilo, but the rule was catalog

@@ -16,7 +16,7 @@ export async function acquireRemote({ rootUrl, probe = probeHealth }) {
   const baseUrl = normalizeRootUrl(rootUrl);
   if (!baseUrl) throw new LaunchError("UsageError", "Remote target has no URL");
   if (!(await probe(baseUrl, { timeoutMs: 3000 }))) {
-    throw new LaunchError("GatewayUnreachable", `OmniRoute is not reachable at ${baseUrl}`, {
+    throw new LaunchError("GatewayUnreachable", `KernelRoute is not reachable at ${baseUrl}`, {
       hint: "Check the --remote URL or the active context",
     });
   }

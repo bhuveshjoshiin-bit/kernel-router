@@ -3,7 +3,7 @@
  * GET /v1/me/sessions/{id}/messages never serves text the live traffic masked.
  *
  * - User text: the request PII masker (PII_REDACTION_ENABLED, processPII) and credential
- *   redaction, which the pre-call guardrails apply before the request leaves OmniRoute.
+ *   redaction, which the pre-call guardrails apply before the request leaves KernelRoute.
  * - Assistant text: response PII sanitization (PII_RESPONSE_SANITIZATION and its mode, the
  *   sanitizePII pass used by the post-call masker and the streaming transform) and credential
  *   redaction.

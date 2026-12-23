@@ -60,7 +60,7 @@ function notFoundHint(query, ids) {
   const close = suggestIds(query, ids);
   return close.length > 0
     ? `did you mean: ${close.join(", ")}`
-    : "list models with `omniroute models`";
+    : "list models with `kernelroute models`";
 }
 
 function pickFlag(input, rows, byId) {

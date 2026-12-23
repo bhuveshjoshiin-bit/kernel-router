@@ -1,10 +1,10 @@
 /**
- * responsesContinuationStore.ts — OmniRoute-native `previous_response_id`
+ * responsesContinuationStore.ts — KernelRoute-native `previous_response_id`
  * virtualization for the OpenAI Responses API.
  *
  * Exposes `previous_response_id` continuation to clients unconditionally,
  * regardless of whether the actual upstream provider for a connection
- * supports Responses-API state at all: OmniRoute resolves the response id
+ * supports Responses-API state at all: KernelRoute resolves the response id
  * back to the full input/output it produced and reconstructs the full
  * request server-side before forwarding upstream (full history, exactly as
  * today) -- the client only ever has to resend the new delta.
@@ -23,7 +23,7 @@
  * already been streamed to the client. A client that fires its next turn
  * immediately -- normal in a tight tool-calling loop -- can reach this
  * module before that write lands, and would otherwise see a false "not
- * found" for a response id OmniRoute itself minted moments earlier.
+ * found" for a response id KernelRoute itself minted moments earlier.
  * `seedPendingContinuationState` / `clearPendingContinuationState` (called
  * from callLogs.ts, synchronously around that same write) bridge exactly
  * that window, applying the identical extraction/fail-closed rules via
@@ -155,7 +155,7 @@ function extractContinuationState(
   // A reasoning-heavy reply can pass the cap and still reach
   // `response.completed`, whose summary carries the whole output, so that turn
   // is safe to continue from. Rejecting it sent a false "not found" for a
-  // response OmniRoute had just served and cost the client a full resend.
+  // response KernelRoute had just served and cost the client a full resend.
   const status = clientResponse?.summary?.status ?? clientResponse?.status;
   if (clientResponse?._truncated === true && status !== "completed") return null;
   const replayableOutput = withoutOmittedEncryptedReasoning(output);

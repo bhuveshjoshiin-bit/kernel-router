@@ -1,17 +1,17 @@
 /**
- * omniroute fcc-claude - FCC (Free-Claude-Code) style launcher, ported from the
+ * kernelroute fcc-claude - FCC (Free-Claude-Code) style launcher, ported from the
  * "plan one" PoC.
  *
  * Features:
- *   1. Launch the claude binary pointed at a local or remote OmniRoute instance
+ *   1. Launch the claude binary pointed at a local or remote KernelRoute instance
  *      (supports e.g. omni.paibao.ai)
  *   2. Anthropic Messages API streaming client with a built-in fallback chain
- *   3. Dual-upstream version tracking (OmniRoute + FCC GitHub)
+ *   3. Dual-upstream version tracking (KernelRoute + FCC GitHub)
  *
  * Usage:
- *   omniroute fcc-claude [options] [claude args...]
- *   omniroute fcc-claude --remote https://omni.paibao.ai
- *   omniroute fcc-claude --fallback models.json "help me fix a bug"
+ *   kernelroute fcc-claude [options] [claude args...]
+ *   kernelroute fcc-claude --remote https://omni.paibao.ai
+ *   kernelroute fcc-claude --fallback models.json "help me fix a bug"
  */
 
 import { spawn as nodeSpawn } from "node:child_process";
@@ -30,7 +30,7 @@ import {
   routedModel,
 } from "./launch.mjs";
 
-// Own subdirectory under the shared OmniRoute data dir (honours the DATA_DIR env
+// Own subdirectory under the shared KernelRoute data dir (honours the DATA_DIR env
 // override, same as every other CLI command - see bin/cli/data-dir.mjs) rather
 // than a standalone ~/.omni-fcc-poc directory.
 function getFccDataDir() {
@@ -74,7 +74,7 @@ export function insecureRemoteRefusal(baseUrl, authToken, env = process.env) {
   if (/^(1|true)$/i.test(String(env[ALLOW_INSECURE_REMOTE_ENV] ?? "").trim())) return null;
   const origin = `${url.protocol}//${url.host}`;
   return (
-    `[fcc-claude] Refusing to send your OmniRoute API key in plaintext to ${origin}: ` +
+    `[fcc-claude] Refusing to send your KernelRoute API key in plaintext to ${origin}: ` +
     `it is plain http:// and not a loopback address. Use an https:// URL, or, on a ` +
     `network you trust, set ${ALLOW_INSECURE_REMOTE_ENV}=1 in your shell to allow it.`
   );
@@ -108,7 +108,7 @@ export function loadFallbackChain(opts = {}) {
  *
  * @param {Array} messages  Anthropic messages array
  * @param {string} model    primary model ID
- * @param {string} baseUrl  OmniRoute base URL (without /v1)
+ * @param {string} baseUrl  KernelRoute base URL (without /v1)
  * @param {string|undefined} authToken  Bearer token
  * @param {string[]} fallbackModels  fallback model chain
  * @param {object} options  extra body params (max_tokens, temperature, reasoning_effort, etc.)
@@ -195,7 +195,7 @@ export async function* streamMessages(
 /**
  * Direct streaming smoke test (CLI mode): like fcc-claude itself but for
  * non-interactive testing.
- * Usage: omniroute fcc-claude --test "hello"
+ * Usage: kernelroute fcc-claude --test "hello"
  */
 export async function runTestCommand(opts = {}) {
   const { baseUrl, authToken } = resolveLaunchTarget(opts);
@@ -249,7 +249,7 @@ export async function fetchUpstreamVersions() {
     /* fresh start */
   }
 
-  // Upstream 1: local/remote OmniRoute version
+  // Upstream 1: local/remote KernelRoute version
   let omniVersion = null;
   try {
     const res = await fetch("http://localhost:20128/api/monitoring/health", {
@@ -308,8 +308,8 @@ export async function fetchUpstreamVersions() {
 
 export async function runVersionStatusCommand() {
   const cache = await fetchUpstreamVersions();
-  console.log("\n=== OmniRoute × FCC dual-upstream version status ===\n");
-  console.log(`OmniRoute running: ${cache.omniRoute.running || "unreachable"}`);
+  console.log("\n=== KernelRoute × FCC dual-upstream version status ===\n");
+  console.log(`KernelRoute running: ${cache.omniRoute.running || "unreachable"}`);
   console.log(`FCC latest: ${cache.fcc.latestRelease || "unreachable"}`);
   console.log();
 }
@@ -317,9 +317,9 @@ export async function runVersionStatusCommand() {
 // ─── Main launcher (reuses launch.mjs's buildClaudeEnv + resolveLaunchTarget) ─
 
 /**
- * `omniroute fcc-claude [options] [claude args...]`
+ * `kernelroute fcc-claude [options] [claude args...]`
  *
- * Differs from `omniroute launch` by:
+ * Differs from `kernelroute launch` by:
  *   - a built-in fallback chain (automatic model switch on failure)
  *   - a --test mode (non-interactive streaming smoke test)
  *   - a --check-updates mode (dual-upstream version check)
@@ -354,7 +354,7 @@ export async function runFccClaude(opts = {}, claudeArgs = []) {
     if (!res.ok) throw new Error(`status ${res.status}`);
   } catch {
     console.error(
-      (t("launch.notRunning") || "OmniRoute is not reachable at {url}.").replace("{url}", baseUrl)
+      (t("launch.notRunning") || "KernelRoute is not reachable at {url}.").replace("{url}", baseUrl)
     );
     return 1;
   }
@@ -378,7 +378,7 @@ export async function runFccClaude(opts = {}, claudeArgs = []) {
 
   // Spawn + signal forwarding through the launch core executor (executeLegacyLaunch). The
   // legacy exit contract is kept: process.exit with the child's code, 127 when claude is
-  // missing and, unlike `omniroute launch`, also 127 for any other spawn failure.
+  // missing and, unlike `kernelroute launch`, also 127 for any other spawn failure.
   let spawnFailed = false;
   const trackingSpawn = (cmd, args, spawnOptions) => {
     const child = nodeSpawn(cmd, args, spawnOptions);
@@ -405,8 +405,8 @@ export function registerFccClaude(program) {
     .description(
       "FCC-style launcher: Claude Code with built-in fallback chain and dual-upstream version tracking"
     )
-    .option("--port <port>", "OmniRoute port (default: 20128)", "20128")
-    .option("--remote <url>", "Remote OmniRoute URL (e.g. https://omni.paibao.ai)")
+    .option("--port <port>", "KernelRoute port (default: 20128)", "20128")
+    .option("--remote <url>", "Remote KernelRoute URL (e.g. https://omni.paibao.ai)")
     .option("--token <token>", "Auth token (ANTHROPIC_AUTH_TOKEN)")
     .option("--api-key <key>", "Alias for --token")
     .option(

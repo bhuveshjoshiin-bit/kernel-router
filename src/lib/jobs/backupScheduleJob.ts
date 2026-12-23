@@ -2,7 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { matchesCron } from "@/lib/jobs/cronMatch";
 // Reuses the CLI's own backup implementation rather than duplicating it — the
-// `omniroute backup auto enable` schedule this job executes is written by
+// `kernelroute backup auto enable` schedule this job executes is written by
 // exactly that CLI, with the exact same cloud/encrypt/retention semantics.
 // `runBackupCommand`/`resolveDataDir` are plain functions with no Commander
 // or process.exit() coupling (verified), and `resolveDataDir()` here is
@@ -104,7 +104,7 @@ export async function runBackupScheduleTick(now: Date = new Date()): Promise<boo
   if (schedule.encrypt && !schedule.keyFile) {
     console.error(
       "[BackupSchedule] Schedule has encrypt:true but no keyFile — re-run " +
-        "`omniroute backup auto enable --encrypt --key-file <path>`; skipping this run."
+        "`kernelroute backup auto enable --encrypt --key-file <path>`; skipping this run."
     );
     return false;
   }

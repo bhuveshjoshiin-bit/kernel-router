@@ -83,7 +83,7 @@ function normalizeModel(raw: unknown): MistralVibeModelConfig | null {
   };
 }
 
-/** Parse the Mistral Vibe `config.toml` fields that OmniRoute manages. */
+/** Parse the Mistral Vibe `config.toml` fields that KernelRoute manages. */
 export function parseMistralVibeConfig(toml: string): MistralVibeSettings {
   const doc = toml.trim() ? asRecord(parseToml(toml)) : {};
   const activeModel = asString(doc.active_model);
@@ -108,7 +108,7 @@ export function parseMistralVibeConfig(toml: string): MistralVibeSettings {
   return { activeModel, provider, model, hasOmniRoute };
 }
 
-/** Add or update OmniRoute's `[[providers]]`, `[[models]]`, and `active_model` in `config.toml`. */
+/** Add or update KernelRoute's `[[providers]]`, `[[models]]`, and `active_model` in `config.toml`. */
 export function applyMistralVibeConfig(toml: string, options: MistralVibeApplyOptions): string {
   const doc = toml.trim() ? { ...asRecord(parseToml(toml)) } : {};
   const existingProviders = Array.isArray(doc.providers) ? [...doc.providers] : [];
@@ -164,7 +164,7 @@ export function applyMistralVibeConfig(toml: string, options: MistralVibeApplyOp
   return `${stringifyToml(doc).trimEnd()}\n`;
 }
 
-/** Remove OmniRoute's `[[providers]]` and `[[models]]` entries from `config.toml`. */
+/** Remove KernelRoute's `[[providers]]` and `[[models]]` entries from `config.toml`. */
 export function resetMistralVibeConfig(toml: string): string {
   if (!toml.trim()) return "";
   const doc = { ...asRecord(parseToml(toml)) };

@@ -7,7 +7,7 @@
  * behaviour is unit-testable without a cluster.
  *
  * The single-writer invariants from deploy/kubernetes are enforced here rather
- * than left to the caller: OmniRoute is one Node process writing one SQLite
+ * than left to the caller: KernelRoute is one Node process writing one SQLite
  * file, and a spec that would run two of them corrupts the database.
  */
 

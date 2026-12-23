@@ -5,7 +5,7 @@ import { isRequireApiKeyValueEnabled } from "../../../src/shared/utils/requireAp
  *
  * The CLI also reads `<cwd>/.env`, so running any `omniroute` command inside a
  * directory someone else controls (a cloned repo, an extracted archive) lets
- * that file write into the CLI's environment, and `omniroute serve` passes that
+ * that file write into the CLI's environment, and `kernelroute serve` passes that
  * environment on to the server and every process the server spawns. Hundreds
  * of variables decide which code runs, which files are read, which hosts get a
  * stored credential, which TLS roots are trusted or which policy applies, and

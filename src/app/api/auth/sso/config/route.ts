@@ -2,7 +2,7 @@
  * GET /api/auth/sso/config
  *
  * Public, non-secret Entra discovery so a CLI sign-in helper needs only the
- * OmniRoute base URL. Everything returned is already public — tenant id, public
+ * KernelRoute base URL. Everything returned is already public — tenant id, public
  * client id and audience all appear in the authorization URL the user's browser
  * visits. The Graph client secret is never included.
  */

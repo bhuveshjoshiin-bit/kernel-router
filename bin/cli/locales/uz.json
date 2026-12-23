@@ -1,8 +1,8 @@
 {
   "common": {
     "error": "Xato: {message}",
-    "serverOffline": "OmniRoute serveri oflayn. Uni quyidagi buyruq bilan ishga tushiring: omniroute serve",
-    "authRequired": "Autentifikatsiya talab qilinadi. OMNIROUTE_API_KEY ni sozlang yoki quyidagi buyruqni bajaring: omniroute setup",
+    "serverOffline": "KernelRoute serveri oflayn. Uni quyidagi buyruq bilan ishga tushiring: kernelroute serve",
+    "authRequired": "Autentifikatsiya talab qilinadi. OMNIROUTE_API_KEY ni sozlang yoki quyidagi buyruqni bajaring: kernelroute setup",
     "rateLimited": "So‘rovlar tezligi chegarasidan oshib ketildi. {seconds}s dan keyin qayta urinib ko‘ring.",
     "timeout": "So‘rov {ms}ms dan so‘ng vaqt tugashi sababli bekor qilindi.",
     "success": "Tayyor.",
@@ -14,10 +14,10 @@
     "jsonOpt": "JSON formatida chiqarish",
     "yesOpt": "Tasdiqlash so‘rovini o‘tkazib yuborish",
     "positiveIntegerRequired": "Limit musbat butun son boʻlishi kerak.",
-    "starHint": "★ OmniRoute bepul. Agar u yordam bergan bo'lsa, yulduz boshqalarga uni topishga yordam beradi: {url}"
+    "starHint": "★ KernelRoute bepul. Agar u yordam bergan bo'lsa, yulduz boshqalarga uni topishga yordam beradi: {url}"
   },
   "setup": {
-    "title": "OmniRoute sozlamalari",
+    "title": "KernelRoute sozlamalari",
     "passwordPrompt": "Administrator paroli",
     "providerPrompt": "Standart provayder (o‘tkazib yuborish uchun bo‘sh qoldiring)",
     "done": "Sozlash yakunlandi",
@@ -32,19 +32,19 @@
     "opencode": "OpenCode uchun birga taqdim etilgan @omniroute/opencode-plugin ni o‘rnatish va sozlash"
   },
   "doctor": {
-    "title": "OmniRoute diagnostikasi",
+    "title": "KernelRoute diagnostikasi",
     "dbOk": "Ma’lumotlar bazasi: OK ({path})",
-    "dbMissing": "Ma’lumotlar bazasi ishga tushirilmagan — `omniroute setup` buyrug‘ini bajaring",
+    "dbMissing": "Ma’lumotlar bazasi ishga tushirilmagan — `kernelroute setup` buyrug‘ini bajaring",
     "portOk": "{port}-port: mavjud",
     "portConflict": "{port}-port: boshqa jarayon tomonidan ishlatilmoqda",
     "encryptionOk": "Shifrlash kaliti: sozlangan",
-    "encryptionMissing": "Shifrlash kaliti yo‘q — `omniroute setup` buyrug‘ini bajaring",
+    "encryptionMissing": "Shifrlash kaliti yo‘q — `kernelroute setup` buyrug‘ini bajaring",
     "allGood": "Barcha tekshiruvlardan muvaffaqiyatli o‘tildi.",
     "warnings": "{count} ta ogohlantirish — yuqoriga qarang."
   },
   "providers": {
     "title": "Provayderlar",
-    "noProviders": "Hech qanday provayder sozlanmagan. Quyidagi buyruqni bajaring: omniroute setup",
+    "noProviders": "Hech qanday provayder sozlanmagan. Quyidagi buyruqni bajaring: kernelroute setup",
     "testing": "{name} sinovdan o‘tkazilmoqda...",
     "available": "{count} ta provayder mavjud",
     "connected": "Ulangan",
@@ -73,7 +73,7 @@
       "dryRunOpt": "Yozmasdan, qanday o‘zgarishlar bo‘lishini chiqarish",
       "confirmPrompt": "\"{name}\" ({id}) ulanishi uchun API kaliti almashtirilsinmi? [y/N]",
       "dryRunResult": "[dry-run] \"{name}\" ({id}) uchun kalit almashtirilgan bo‘lardi. Hech qanday o‘zgartirish kiritilmadi.",
-      "oauthHint": "OAuth ulanishi — bajaring: omniroute oauth {provider}",
+      "oauthHint": "OAuth ulanishi — bajaring: kernelroute oauth {provider}",
       "envVarEmpty": "{var} muhit o‘zgaruvchisi o‘rnatilmagan yoki bo‘sh.",
       "success": "\"{name}\" uchun kalit almashtirildi. Tekshirish uchun `providers test {id}` buyrug‘ini bajaring.",
       "testPassed": "Almashtirishdan keyingi sinov muvaffaqiyatli o‘tdi.",
@@ -84,7 +84,7 @@
       "providerOpt": "Provayder nomi bo‘yicha filtrlash",
       "header": "ID         Provayder      Nomi                     Muddat Holati  Sinov holati  Kutish muddati",
       "noData": "Provayder ulanishlari haqidagi ma’lumotlar mavjud emas.",
-      "requiresServer": "providers status buyrug‘i OmniRoute serveri ishlab turishini talab qiladi."
+      "requiresServer": "providers status buyrug‘i KernelRoute serveri ishlab turishini talab qiladi."
     }
   },
   "keys": {
@@ -92,8 +92,8 @@
     "addDescription": "Provayder uchun API kalitini qo‘shish yoki yangilash",
     "listDescription": "Barcha sozlangan API kalitlarini ro‘yxatlash",
     "removeDescription": "Provayder uchun API kalitini olib tashlash",
-    "regenerateDescription": "OmniRoute API kalitini qayta yaratish",
-    "revokeDescription": "OmniRoute API kalitini bekor qilish",
+    "regenerateDescription": "KernelRoute API kalitini qayta yaratish",
+    "revokeDescription": "KernelRoute API kalitini bekor qilish",
     "revealDescription": "Niqoblanmagan API kaliti qiymatini ko‘rsatish",
     "usageDescription": "API kalitidan yaqindagi foydalanish ma’lumotlarini ko‘rsatish",
     "usageLimitOpt": "Yaqindagi so‘rovlar soni",
@@ -146,7 +146,7 @@
     "warning": "⚠ Bu SHIFRI YECHILGAN API kalitlari va OAuth tokenlarini oddiy matn ko‘rinishida chiqaradi yoki yozadi. Ekraningiz, qobiq tarixi va har qanday chiqish fayli maxfiy saqlanishiga ishonch hosil qiling.",
     "confirmHeading": "⚠ OGOHLANTIRISH: bu amal SHIFRI YECHILGAN provayder hisob ma’lumotlarini oddiy matn ko‘rinishida eksport qiladi",
     "confirmBody": "Bu buyruq tanlangan ulanish(lar) uchun apiKey, accessToken, refreshToken va\nidToken qiymatlarini shifrdan chiqarib, ekranga chiqaradi yoki faylga yozadi. Chiqishni maxfiy ma’lumot sifatida saqlang.",
-    "confirmFooter": "Tasdiqlash uchun quyidagini ishga tushiring:\n  omniroute auth export --force",
+    "confirmFooter": "Tasdiqlash uchun quyidagini ishga tushiring:\n  kernelroute auth export --force",
     "missingKey": "Hisob maʼlumotlarini eksport qilish uchun STORAGE_ENCRYPTION_KEY talab qilinadi.",
     "notFound": "Ulanish topilmadi: {id}",
     "invalidFormat": "Notoʻgʻri format: {format}. json yoki env dan foydalaning."
@@ -238,10 +238,10 @@
     "reasoning": "Mulohaza yuritish darajasi (low|medium|high)",
     "thinking": "Kengaytirilgan fikrlash tokenlari limiti",
     "explain": "Zaxira variantlar daraxti va narx oralig‘ini stderr oqimiga chiqarish",
-    "noCombo": "Mos kombinatsiya topilmadi. Uni quyidagi buyruq bilan sozlang: omniroute combo create"
+    "noCombo": "Mos kombinatsiya topilmadi. Uni quyidagi buyruq bilan sozlang: kernelroute combo create"
   },
   "chat": {
-    "description": "OmniRoute’ga bir martalik chat so‘rovini yuborish",
+    "description": "KernelRoute’ga bir martalik chat so‘rovini yuborish",
     "file": "So‘rov matnini fayldan o‘qish",
     "stdin": "So‘rov matnini stdin oqimidan o‘qish",
     "system": "Tizim so‘rovi",
@@ -260,8 +260,8 @@
     }
   },
   "serve": {
-    "description": "OmniRoute serverini ishga tushirish (standart amal)",
-    "starting": "OmniRoute serveri {port}-portda ishga tushirilmoqda...",
+    "description": "KernelRoute serverini ishga tushirish (standart amal)",
+    "starting": "KernelRoute serveri {port}-portda ishga tushirilmoqda...",
     "ready": "http://localhost:{port} manzilida tayyor",
     "stopping": "Server to‘xtatilmoqda (PID {pid})...",
     "stopped": "Server to‘xtatildi.",
@@ -281,7 +281,7 @@
   },
   "backup": {
     "title": "Zaxira nusxasi",
-    "description": "OmniRoute ma’lumotlarining zaxira nusxasini yaratish",
+    "description": "KernelRoute ma’lumotlarining zaxira nusxasini yaratish",
     "creating": "Zaxira nusxasi yaratilmoqda...",
     "done": "Zaxira nusxasi {path} manziliga saqlandi",
     "noFiles": "Zaxiralash uchun fayllar yo‘q (ma’lumotlar bazasi ishga tayyorlanmagan)",
@@ -293,7 +293,7 @@
     "noBackups": "Zaxira nusxalari topilmadi.",
     "notFound": "Zaxira nusxasi topilmadi: {name}",
     "confirmRestore": "Joriy ma’lumotlar {ts} sanasidagi zaxira nusxasi bilan almashtirilsinmi?",
-    "createDescription": "OmniRoute ma’lumotlarining zaxira nusxasini yaratish",
+    "createDescription": "KernelRoute ma’lumotlarining zaxira nusxasini yaratish",
     "nameOpt": "Zaxira nusxasi uchun maxsus nom",
     "cloudOpt": "Zaxira nusxasini bulutli xotiraga yuklash",
     "encryptOpt": "Zaxira nusxasini AES-256-GCM bilan shifrlash",
@@ -312,14 +312,14 @@
       "statusDescription": "Joriy zaxiralash jadvali holatini ko‘rsatish",
       "cronOpt": "Jadval uchun Cron ifodasi (standart: har kuni soat 03:00 da)",
       "enabled": "Avtomatik zaxiralash yoqildi (cron: {cron}).",
-      "hint": "Jadval omniroute serve ishga tushganda o‘qiladi.",
+      "hint": "Jadval kernelroute serve ishga tushganda o‘qiladi.",
       "disabled": "Avtomatik zaxiralash o‘chirildi.",
       "notConfigured": "Zaxiralash jadvali sozlanmagan."
     }
   },
   "health": {
     "description": "Server ishlashi va komponentlar holatini tekshirish",
-    "noServer": "Server ishlamayapti. Quyidagi buyruq bilan ishga tushiring: omniroute serve",
+    "noServer": "Server ishlamayapti. Quyidagi buyruq bilan ishga tushiring: kernelroute serve",
     "title": "Holat",
     "status": "Holat: {status}",
     "uptime": "Ishlash vaqti: {uptime}",
@@ -328,21 +328,21 @@
   },
   "quota": {
     "description": "Provayder kvotasidan foydalanishni koʻrsatish",
-    "noServer": "Server ishlamayapti. Quyidagi buyruq bilan ishga tushiring: omniroute serve",
+    "noServer": "Server ishlamayapti. Quyidagi buyruq bilan ishga tushiring: kernelroute serve",
     "noData": "Kvota haqida maʼlumot mavjud emas."
   },
   "cache": {
     "description": "Javoblar keshini boshqarish",
-    "noServer": "Server ishlamayapti. Quyidagi buyruq bilan ishga tushiring: omniroute serve",
+    "noServer": "Server ishlamayapti. Quyidagi buyruq bilan ishga tushiring: kernelroute serve",
     "cleared": "Kesh tozalandi.",
     "clearFailed": "Keshni tozalab boʻlmadi."
   },
   "redis": {
-    "description": "OmniRoute keshlashi va kvota kuzatuvi uchun bir bosishda mahalliy Redis konteynerini (Podman yoki Docker) ishga tushirish"
+    "description": "KernelRoute keshlashi va kvota kuzatuvi uchun bir bosishda mahalliy Redis konteynerini (Podman yoki Docker) ishga tushirish"
   },
   "test": {
     "description": "Provayderga ulanishni sinash",
-    "noServer": "Server ishlamayapti. Quyidagi buyruq bilan ishga tushiring: omniroute serve",
+    "noServer": "Server ishlamayapti. Quyidagi buyruq bilan ishga tushiring: kernelroute serve",
     "testing": "{provider} / {model} sinalmoqda...",
     "passed": "Ulanish muvaffaqiyatli!",
     "failed": "Ulanish amalga oshmadi: {error}",
@@ -354,7 +354,7 @@
     "saved": "Natijalar {path} manziliga saqlandi",
     "compareTitle": "Modellarni taqqoslash",
     "compareMinTwo": "--compare uchun kamida ikkita model talab qilinadi (vergul bilan ajratilgan)",
-    "noProviders": "Hech qanday provayder sozlanmagan. Quyidagi buyruq bilan qoʻshing: omniroute keys add"
+    "noProviders": "Hech qanday provayder sozlanmagan. Quyidagi buyruq bilan qoʻshing: kernelroute keys add"
   },
   "update": {
     "checking": "Yangilanishlar tekshirilmoqda...",
@@ -368,7 +368,7 @@
     "running": "MCP serveri ishlamoqda ({transport})",
     "stopped": "MCP serveri toʻxtatildi.",
     "restarted": "MCP serveri qayta ishga tushirildi.",
-    "stoppedHint": "Uni yoqish uchun `omniroute mcp enable` buyrugʻini ishga tushiring.",
+    "stoppedHint": "Uni yoqish uchun `kernelroute mcp enable` buyrugʻini ishga tushiring.",
     "enabled": "MCP serveri yoqildi.",
     "disabled": "MCP serveri oʻchirildi.",
     "enable": {
@@ -436,7 +436,7 @@
     }
   },
   "policy": {
-    "description": "OmniRoute avtorizatsiya siyosatlarini boshqarish",
+    "description": "KernelRoute avtorizatsiya siyosatlarini boshqarish",
     "list": {
       "description": "Siyosatlarni roʻyxatlash",
       "kind": "Tur boʻyicha filtrlash (allow|deny|rate-limit|cost-cap)",
@@ -473,7 +473,7 @@
     }
   },
   "compression": {
-    "description": "OmniRoute siqish konveyerini sozlash va tekshirish",
+    "description": "KernelRoute siqish konveyerini sozlash va tekshirish",
     "status": {
       "description": "Joriy siqish holati va sozlamalarini ko‘rsatish"
     },
@@ -527,18 +527,18 @@
     "confirmRotate": "{type} tunneli yangilansinmi? (yangi URL yaratiladi)"
   },
   "stop": {
-    "description": "OmniRoute serverini to‘xtatish",
+    "description": "KernelRoute serverini to‘xtatish",
     "stopping": "Server to‘xtatilmoqda (PID {pid})...",
     "stopped": "Server to‘xtatildi.",
     "notRunning": "Hech qanday server ishlamayapti.",
     "portFallback": "PID fayli topilmadi, port asosida to‘xtatishga urinilmoqda..."
   },
   "restart": {
-    "description": "OmniRoute serverini qayta ishga tushirish",
-    "restarting": "OmniRoute serveri qayta ishga tushirilmoqda..."
+    "description": "KernelRoute serverini qayta ishga tushirish",
+    "restarting": "KernelRoute serveri qayta ishga tushirilmoqda..."
   },
   "dashboard": {
-    "description": "OmniRoute boshqaruv panelini brauzerda ochish",
+    "description": "KernelRoute boshqaruv panelini brauzerda ochish",
     "opening": "Boshqaruv paneli {url} manzilida ochilmoqda",
     "urlOnly": "Brauzerni ochmasdan boshqaruv paneli URL manzilini chiqarish",
     "tui": "Interaktiv TUI boshqaruv panelini ochish (terminal interfeysi, 7 ta ichki oyna)"
@@ -546,7 +546,7 @@
   "models": {
     "description": "Mavjud modellarni roʻyxatlash (server talab qilinadi)",
     "search": "Modellarni identifikator, nom, provayder yoki tavsif boʻyicha filtrlash",
-    "noServer": "Server ishlamayapti. Quyidagi buyruq bilan ishga tushiring: omniroute serve",
+    "noServer": "Server ishlamayapti. Quyidagi buyruq bilan ishga tushiring: kernelroute serve",
     "noModels": "Hech qanday model topilmadi."
   },
   "audit": {
@@ -578,7 +578,7 @@
     }
   },
   "skills": {
-    "description": "OmniRoute koʻnikmalarini boshqarish (sandbox, builtin, custom, hybrid, skillssh)",
+    "description": "KernelRoute koʻnikmalarini boshqarish (sandbox, builtin, custom, hybrid, skillssh)",
     "list": {
       "description": "Oʻrnatilgan koʻnikmalarni roʻyxatlash",
       "type": "Tur boʻyicha filtrlash (sandbox|custom|builtin|hybrid|skillssh)",
@@ -651,7 +651,7 @@
     }
   },
   "memory": {
-    "description": "OmniRoute suhbat xotirasini boshqarish (FTS5 + vector)",
+    "description": "KernelRoute suhbat xotirasini boshqarish (FTS5 + vector)",
     "search": {
       "description": "Semantik so‘rov orqali xotira yozuvlarini qidirish",
       "type": "Xotira turi bo‘yicha filtrlash (user|feedback|project|reference)",
@@ -809,7 +809,7 @@
     }
   },
   "webhooks": {
-    "description": "OmniRoute vebhuklarini boshqarish",
+    "description": "KernelRoute vebhuklarini boshqarish",
     "events": {
       "description": "Barcha mavjud vebhuk hodisasi turlarini ro‘yxatlash"
     },
@@ -841,14 +841,14 @@
     }
   },
   "program": {
-    "description": "OmniRoute — avtomatik zaxira yo‘naltirishga ega aqlli AI routeri",
+    "description": "KernelRoute — avtomatik zaxira yo‘naltirishga ega aqlli AI routeri",
     "version": "Versiyani ko‘rsatish va chiqish",
     "output": "Chiqish formati (table, json, jsonl, csv)",
     "quiet": "Muhim bo‘lmagan chiqishni yashirish",
     "no_color": "Rangli chiqishni o‘chirish",
     "timeout": "HTTP so‘rovi uchun kutish vaqti, millisekundlarda",
-    "api_key": "OmniRoute serveri uchun API kaliti",
-    "base_url": "OmniRoute serverining asosiy URL manzili",
+    "api_key": "KernelRoute serveri uchun API kaliti",
+    "base_url": "KernelRoute serverining asosiy URL manzili",
     "context": "Ushbu buyruq uchun ishlatiladigan server konteksti/profili",
     "lang": "CLI interfeysi tilini belgilash (OMNIROUTE_LANG qiymatini bekor qiladi)"
   },
@@ -970,13 +970,13 @@
       "notRequired": "Radar hozirda GitHub yulduzini talab qilmaydi.",
       "forgotten": "Radar yulduzi ruxsati tozalandi.",
       "not_starred": "Yulduzingizni hali topa olmadik. Repozitoriyni yulduzcha bilan belgilang, keyin yana tekshiring.",
-      "recheckHint": "https://github.com/cheaper-inference/OmniRoute, tashrif buyuring, keyin omniroute radar star --recheck ishga tushiring.",
+      "recheckHint": "https://github.com/cheaper-inference/OmniRoute, tashrif buyuring, keyin kernelroute radar star --recheck ishga tushiring.",
       "expired": "GitHub avtorizatsiya muddati tugadi. Buyruqni qayta ishga tushiring.",
       "denied": "GitHub ruxsati rad etildi.",
       "tryLater": "Radar yulduzini tekshirish vaqtincha ishlamayapti. Keyinroq qayta urinib ko‘ring.",
       "tokenInvalid": "Omniroute radar yulduzi bilan yana GitHub ruxsat bering.",
       "notConfigured": "GitHub login mahalliy serverda sozlanmagan.",
-      "loginRequired": "GitHub ruxsat berish uchun omniroute radar yulduzini ishga tushiring.",
+      "loginRequired": "GitHub ruxsat berish uchun kernelroute radar yulduzini ishga tushiring.",
       "conflictingOptions": "--status, --forget yoki --recheck dan faqat bittasini tanlang.",
       "error": "Radar yulduzcha qulfini ochish tugallanmadi."
     }
@@ -1124,7 +1124,7 @@
     }
   },
   "openapi": {
-    "description": "OmniRoute OpenAPI spetsifikatsiyasiga kirish va uni sinash",
+    "description": "KernelRoute OpenAPI spetsifikatsiyasiga kirish va uni sinash",
     "dump": {
       "description": "OpenAPI spetsifikatsiyasini stdout yoki faylga chiqarish",
       "format": "Chiqish formati: yaml|json (standart: yaml)",
@@ -1194,7 +1194,7 @@
     }
   },
   "open": {
-    "description": "Brauzerda muayyan OmniRoute boshqaruv paneli sahifasini ochish",
+    "description": "Brauzerda muayyan KernelRoute boshqaruv paneli sahifasini ochish",
     "url": "Faqat URL ni chiqarish, brauzerni ochmaslik"
   },
   "telemetry": {
@@ -1211,7 +1211,7 @@
     }
   },
   "sync": {
-    "description": "OmniRoute nusxalari oʻrtasida konfiguratsiyani sinxronlash",
+    "description": "KernelRoute nusxalari oʻrtasida konfiguratsiyani sinxronlash",
     "push": {
       "description": "Konfiguratsiyani bulutga yoki masofaviy nusxaga yuborish"
     },
@@ -1240,7 +1240,7 @@
   },
   "config": {
     "connection": {
-      "allowContainerWriteOpt": "OmniRoute konteynerda ishlayotgan va maqsad hostdan o'rnatilmagan bo'lsa ham konfiguratsiyani yozing",
+      "allowContainerWriteOpt": "KernelRoute konteynerda ishlayotgan va maqsad hostdan o'rnatilmagan bo'lsa ham konfiguratsiyani yozing",
       "unknownTool": "Noma'lum vosita: {tool}. Qo'llab-quvvatlanadi: {tools}.",
       "unreadable": "{path} ni o'qib bo'lmadi: {reason}. Hech narsa o'zgarmadi. Faylni tuzating yoki qo'lda tahrirlang.",
       "failed": "Mijoz konfiguratsiyasini yangilab bo'lmadi: {reason}"
@@ -1249,12 +1249,12 @@
       "description": "Server kontekstlari/profillarini boshqarish (qo‘shish, foydalanish, ro‘yxatni ko‘rish, ko‘rsatish, olib tashlash, nomini o‘zgartirish, eksport qilish, import qilish)"
     },
     "disconnect": {
-      "description": "Mijozni OmniRoute ishlamasdan o'z provayderiga qaytaring (Klod kodi, Codex)",
-      "alreadyDisconnected": "{tool} OmniRoute ga ulanmagan. Hech narsa o'zgartirilmaydi.",
-      "done": "{tool} OmniRoute dan uzildi. Yangilangan: {files}",
-      "noBaseline": "OmniRoute dan oldingi zaxira nusxasi topilmadi, shuning uchun OmniRoute sozlamalari qayta tiklanmasdan o'chirildi.",
-      "direct": "{tool} endi shaxsiy kirish yoki provayder kalitingizdan bevosita foydalanadi. Uning soʻrovlari OmniRoute byudjetlari, asosiy siyosatlari va soʻrovlar jurnallarini oʻtkazib yuboradi va sizning provayder hisobingizga toʻlanadi.",
-      "reconnectHint": "Orqaga oʻtish uchun ishga tushiring: omniroute config reconnect {tool}"
+      "description": "Mijozni KernelRoute ishlamasdan o'z provayderiga qaytaring (Klod kodi, Codex)",
+      "alreadyDisconnected": "{tool} KernelRoute ga ulanmagan. Hech narsa o'zgartirilmaydi.",
+      "done": "{tool} KernelRoute dan uzildi. Yangilangan: {files}",
+      "noBaseline": "KernelRoute dan oldingi zaxira nusxasi topilmadi, shuning uchun KernelRoute sozlamalari qayta tiklanmasdan o'chirildi.",
+      "direct": "{tool} endi shaxsiy kirish yoki provayder kalitingizdan bevosita foydalanadi. Uning soʻrovlari KernelRoute byudjetlari, asosiy siyosatlari va soʻrovlar jurnallarini oʻtkazib yuboradi va sizning provayder hisobingizga toʻlanadi.",
+      "reconnectHint": "Orqaga oʻtish uchun ishga tushiring: kernelroute config reconnect {tool}"
     },
     "lang": {
       "description": "CLI interfeys tilini boshqarish",
@@ -1264,18 +1264,18 @@
       "listTitle": "Mavjud tillar",
       "current": "Til: {code} ({name})",
       "saved": "Til {code} ({name}) etib o‘rnatildi.",
-      "noCode": "Til kodi talab qilinadi. Mavjud kodlarni ko‘rish uchun 'omniroute config lang list' buyrug‘ini bajaring.",
-      "unknown": "Noma’lum til kodi: {code}. Mavjud kodlarni ko‘rish uchun 'omniroute config lang list' buyrug‘ini bajaring.",
+      "noCode": "Til kodi talab qilinadi. Mavjud kodlarni ko‘rish uchun 'kernelroute config lang list' buyrug‘ini bajaring.",
+      "unknown": "Noma’lum til kodi: {code}. Mavjud kodlarni ko‘rish uchun 'kernelroute config lang list' buyrug‘ini bajaring.",
       "alreadySet": "Til allaqachon {code} etib o‘rnatilgan.",
       "envHint": "Maslahat: muhitda OMNIROUTE_LANG={code} qiymatini ham o‘rnatishingiz mumkin."
     },
     "reconnect": {
-      "description": "Mijozni ulanganda saqlangan sozlamalar bilan OmniRoute ga yo'naltiring ( OmniRoute to'xtatilganda ishlaydi)",
-      "alreadyConnected": "{tool} allaqachon OmniRoute ga ulangan. Hech narsa o'zgartirilmaydi.",
-      "noSnapshot": "OmniRoute ga ulangan {tool} ning zaxira nusxasi topilmadi. Uni asboblar panelidan (CLI kodi) qayta ulang yoki: omniroute config set {toolId}",
-      "done": "{createdAt} da saqlangan sozlamalar bilan {tool} OmniRoute ga qayta ulandi. Yangilangan: {files}",
-      "missingKey": "{tool} uchun saqlangan OmniRoute kaliti topilmadi. Foydalanishdan oldin OPENAI_API_KEY OmniRoute API kalitiga sozlang.",
-      "startHint": "Mijozdan foydalanishdan oldin OmniRoute ishga tushiring: shlyuzga kirish imkoni bo'lmaguncha uning so'rovlari bajarilmaydi."
+      "description": "Mijozni ulanganda saqlangan sozlamalar bilan KernelRoute ga yo'naltiring ( KernelRoute to'xtatilganda ishlaydi)",
+      "alreadyConnected": "{tool} allaqachon KernelRoute ga ulangan. Hech narsa o'zgartirilmaydi.",
+      "noSnapshot": "KernelRoute ga ulangan {tool} ning zaxira nusxasi topilmadi. Uni asboblar panelidan (CLI kodi) qayta ulang yoki: kernelroute config set {toolId}",
+      "done": "{createdAt} da saqlangan sozlamalar bilan {tool} KernelRoute ga qayta ulandi. Yangilangan: {files}",
+      "missingKey": "{tool} uchun saqlangan KernelRoute kaliti topilmadi. Foydalanishdan oldin OPENAI_API_KEY KernelRoute API kalitiga sozlang.",
+      "startHint": "Mijozdan foydalanishdan oldin KernelRoute ishga tushiring: shlyuzga kirish imkoni bo'lmaguncha uning so'rovlari bajarilmaydi."
     }
   },
   "completion": {
@@ -1292,7 +1292,7 @@
     "filter": "Daraja bo‘yicha filtrlash (error,warn,info) — vergul bilan ajratilgan",
     "lines": "Olinadigan qatorlar soni",
     "timeout": "Ulanishning kutish vaqti, ms da",
-    "baseUrl": "OmniRoute API asosiy URL manzili",
+    "baseUrl": "KernelRoute API asosiy URL manzili",
     "requestId": "So‘rov IDsi bo‘yicha filtrlash",
     "apiKey": "API kaliti bo‘yicha filtrlash",
     "combo": "Kombo nomi bo‘yicha filtrlash",
@@ -1308,10 +1308,10 @@
     "description": "Tizim treyi belgisini boshqarish",
     "show": "Trey belgisini ko‘rsatish (agar server --tray bilan ishlayotgan bo‘lsa)",
     "hide": "Trey belgisini yashirish",
-    "quit": "OmniRoute’dan trey orqali chiqish"
+    "quit": "KernelRoute’dan trey orqali chiqish"
   },
   "autostart": {
-    "description": "OmniRoute’ning tizim yuklanishidagi avtomatik ishga tushishini boshqarish (Linux: systemd foydalanuvchi xizmati)",
+    "description": "KernelRoute’ning tizim yuklanishidagi avtomatik ishga tushishini boshqarish (Linux: systemd foydalanuvchi xizmati)",
     "enable": "Tizim yuklanishida avtomatik ishga tushishni yoqish",
     "disable": "Tizim yuklanishida avtomatik ishga tushishni o‘chirish",
     "toggle": "Tizim yuklanishida avtomatik ishga tushishni almashtirish",
@@ -1351,21 +1351,21 @@
     "scaffold": "Yangi plagin uchun boshlang‘ich shablon yaratish"
   },
   "launch": {
-    "description": "OmniRoute’ga yoʻnaltirilgan AI kodlash vositasini ishga tushiring: omniroute launch <tool> (vosita nomi koʻrsatilmasa, Claude Code)",
+    "description": "KernelRoute’ga yoʻnaltirilgan AI kodlash vositasini ishga tushiring: kernelroute launch <tool> (vosita nomi koʻrsatilmasa, Claude Code)",
     "token": "Claude mijozi yuborishi kerak bo‘lgan token (ANTHROPIC_AUTH_TOKEN)",
-    "notRunning": "OmniRoute’ga {port} portida ulanib bo‘lmadi. Uni 'omniroute serve' bilan ishga tushiring.",
+    "notRunning": "KernelRoute’ga {port} portida ulanib bo‘lmadi. Uni 'kernelroute serve' bilan ishga tushiring.",
     "notFound": "'claude' CLI PATH ichidan topilmadi.",
-    "toolsHelp": "Kodlash vositasini ishga tushiring (shlyuzni avtomatik ishga tushiradi, bog'langan provayderlaringizdan modellar ro'yxati):\n  omniroute launch <tool> [variantlar] [-- toolArgs...]\n  omniroute launch --list ro'yxati ishga tushiriladigan asboblar\n  asbobni ishga tushirish uchun omniroute launch <tool> --help opsiyalari (--model, --all-models, ...)\n\nAsbob nomisiz ishga tushirish yuqoridagi variantlar bilan Klod kodini ishga tushiradi (eskirgan).",
+    "toolsHelp": "Kodlash vositasini ishga tushiring (shlyuzni avtomatik ishga tushiradi, bog'langan provayderlaringizdan modellar ro'yxati):\n  kernelroute launch <tool> [variantlar] [-- toolArgs...]\n  kernelroute launch --list ro'yxati ishga tushiriladigan asboblar\n  asbobni ishga tushirish uchun kernelroute launch <tool> --help opsiyalari (--model, --all-models, ...)\n\nAsbob nomisiz ishga tushirish yuqoridagi variantlar bilan Klod kodini ishga tushiradi (eskirgan).",
     "gatewayDescription": "Omniroute ishga tushirilgan shlyuzni tekshiring yoki boshqaring"
   },
   "run": {
-    "description": "OmniRoute orqali qoʻllab-quvvatlanadigan CLI nishonini ishga tushirish"
+    "description": "KernelRoute orqali qoʻllab-quvvatlanadigan CLI nishonini ishga tushirish"
   },
   "setupClaude": {
-    "description": "OmniRoute modellar katalogidan ~/.claude/profiles uchun Claude Code profillarini yaratish"
+    "description": "KernelRoute modellar katalogidan ~/.claude/profiles uchun Claude Code profillarini yaratish"
   },
   "connect": {
-    "description": "Masofaviy OmniRoute serveriga ulanish va masofaviy rejimga oʻtish"
+    "description": "Masofaviy KernelRoute serveriga ulanish va masofaviy rejimga oʻtish"
   },
   "tokens": {
     "description": "Muayyan doiradagi CLI kirish tokenlarini boshqarish (masofaviy rejim)"
@@ -1374,10 +1374,10 @@
     "description": "Faol serverdan provayder va modelni tanlash hamda qoʻllab-quvvatlanadigan mahalliy CLI vositasini sozlash"
   },
   "launchCodex": {
-    "description": "OmniRoute manziliga yoʻnaltirilgan Codex CLI vositasini ishga tushirish (mahalliy yoki masofaviy VPS)"
+    "description": "KernelRoute manziliga yoʻnaltirilgan Codex CLI vositasini ishga tushirish (mahalliy yoki masofaviy VPS)"
   },
   "setupCodex": {
-    "description": "OmniRoute jonli modellar katalogidan ~/.codex profil fayllarini yaratish"
+    "description": "KernelRoute jonli modellar katalogidan ~/.codex profil fayllarini yaratish"
   },
   "packs": {
     "description": "Ixtiyoriy bajarilish paketlarini boshqarish (ML / brauzerni avtomatlashtirish)",
@@ -1390,7 +1390,7 @@
     "errUnknown": "nomaʼlum paket: {name}",
     "errNoIndex": "paket indeksi topilmadi; paket tarkibi saqlanadigan katalogni --source <dir> orqali koʻrsating (u ish stoli toʻplamlarida ilova yonida joylashadi)",
     "installed": "\"{name}\" paketi oʻrnatildi va {dir} manzilida tekshirildi",
-    "restartHint": "bajarilish muhiti paketni aniqlashi uchun OmniRoute serverini (yoki ish stoli ilovasini) qayta ishga tushiring",
+    "restartHint": "bajarilish muhiti paketni aniqlashi uchun KernelRoute serverini (yoki ish stoli ilovasini) qayta ishga tushiring",
     "removed": "\"{name}\" paketi olib tashlandi",
     "notInstalled": "\"{name}\" paketi oʻrnatilmagan",
     "verifyOk": "barcha oʻrnatilgan paketlar tekshiruvdan oʻtdi",
@@ -1398,7 +1398,7 @@
     "noneInstalled": "hech qanday ixtiyoriy paket oʻrnatilmagan"
   },
   "uninstall": {
-    "description": "OmniRoute o'chirish: PM2 jarayonini to'xtating va global npm paketini olib tashlang",
+    "description": "KernelRoute o'chirish: PM2 jarayonini to'xtating va global npm paketini olib tashlang",
     "full": "Bundan tashqari, mijoz konfiguratsiyasining zaxira nusxalarini nusxalashdan so'ng, ma'lumotlar katalogini o'chirib tashlang",
     "yes": "So'ramasdan --full bilan ma'lumotlar katalogini o'chirib tashlang",
     "needsYes": "--full {dataDir} ni o'chiradi. Tasdiqlash uchun buyruqni --yes bilan yana ishga tushiring.",

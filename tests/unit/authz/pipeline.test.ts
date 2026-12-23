@@ -644,7 +644,7 @@ test("runAuthzPipeline rejects dashboard mutations from invalid browser origin",
   assert.equal(response.status, 403);
   assert.equal(body.error.code, "INVALID_ORIGIN");
   assert.match(body.error.message, /^Invalid request origin\./);
-  assert.match(body.error.message, /OMNIROUTE_PUBLIC_BASE_URL/);
+  assert.match(body.error.message, /KERNELROUTE_PUBLIC_BASE_URL/);
 });
 
 test("runAuthzPipeline answers OPTIONS /v1/models preflight with Allow-Origin (#5242)", async () => {

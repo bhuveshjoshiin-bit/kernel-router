@@ -5,7 +5,7 @@ import { Alert } from "@omniroute/ui-kit/alert";
 import Icon from "./Icon";
 
 /**
- * The one message for a feature that only works on the machine OmniRoute runs on, shown
+ * The one message for a feature that only works on the machine KernelRoute runs on, shown
  * where a remote dashboard would otherwise get the route guard's 403 (see
  * `useLocalOnlyBlocked`). No retry and no dismiss: neither changes anything from a remote
  * session.

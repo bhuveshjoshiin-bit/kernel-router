@@ -686,9 +686,9 @@ export async function runSingleModelTest(
   const defaultTestBody = isRerank
     ? {
         model: fullModelStr,
-        query: "What is KernelRouter?",
+        query: "What is KernelRoute?",
         documents: [
-          "KernelRouter routes AI requests across configured providers.",
+          "KernelRoute routes AI requests across configured providers.",
           "This document is unrelated to the test query.",
         ],
         top_n: 1,

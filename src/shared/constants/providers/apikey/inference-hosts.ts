@@ -267,7 +267,7 @@ export const APIKEY_PROVIDERS_INFERENCE = {
     textIcon: "PI",
     website: "https://paretoinference.com",
     authHint:
-      "Create an API key at https://paretoinference.com/dashboard and buy prepaid credits. OpenAI-compatible base URL: https://api.paretoinference.com/v1. The API is streaming-only; KernelRouter streams upstream and returns JSON to non-streaming clients.",
+      "Create an API key at https://paretoinference.com/dashboard and buy prepaid credits. OpenAI-compatible base URL: https://api.paretoinference.com/v1. The API is streaming-only; KernelRoute streams upstream and returns JSON to non-streaming clients.",
   },
   sambanova: {
     id: "sambanova",

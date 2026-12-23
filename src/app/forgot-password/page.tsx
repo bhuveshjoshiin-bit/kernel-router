@@ -134,7 +134,7 @@ export default function ForgotPasswordPage() {
                   <h2 className="text-lg mb-1">{t("methodCliTitle")}</h2>
                   <p className="text-sm text-text-muted mb-3">{t("methodCliDescription")}</p>
                   <div className="bg-bg-subtle rounded-lg p-3 mb-3 font-mono text-sm text-text-main border border-border">
-                    <code>npx omniroute reset-password</code>
+                    <code>npx kernelroute reset-password</code>
                   </div>
                   <p className="text-xs text-text-muted">{t("methodCliHint")}</p>
                 </div>

@@ -194,7 +194,7 @@ function configOverlay(tempFiles) {
 
 /**
  * The `--dry-run --json` document: the redacted LaunchPlan plus `{gateway, auth, command, view}`
- * and the `omniroute run --dry-run --json` compatibility keys.
+ * and the `kernelroute run --dry-run --json` compatibility keys.
  * @param {import("../contract.d.ts").LaunchPlan} plan already redacted
  * @param {object} meta { gateway:{rootUrl,origin,status}, auth:{source,sessionId?}, command,
  *   shell, model, view:{name,hash,size}, baseEnv, appliedMiddleware }

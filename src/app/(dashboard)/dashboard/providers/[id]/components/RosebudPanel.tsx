@@ -50,7 +50,7 @@ export default function RosebudPanel({
       const response = await fetch("/api/rosebud/" + action, {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-omniroute-csrf": csrf.token },
-        body: JSON.stringify(connectionId ? { connectionId } : { name: "KernelRouter Rosebud" }),
+        body: JSON.stringify(connectionId ? { connectionId } : { name: "KernelRoute Rosebud" }),
       });
       const result = await response.json();
       if (!response.ok) throw new Error("Rosebud request failed; check the server connection.");

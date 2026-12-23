@@ -27,7 +27,7 @@ export async function generateContinueConfig(options: {
   base = end < base.length ? base.slice(0, end) : base;
   if (base.endsWith("/v1")) base = base.slice(0, -3);
 
-  // Keep the user's other keys and models; replace only the OmniRoute entry.
+  // Keep the user's other keys and models; replace only the KernelRoute entry.
   let config: Record<string, unknown> = {};
   if (options.configPath && fs.existsSync(options.configPath)) {
     // Read errors (e.g. the symlink guard) propagate as they are; a file that does not parse
@@ -49,9 +49,9 @@ export async function generateContinueConfig(options: {
     }
     config = loaded as Record<string, unknown>;
   }
-  const entry = { title: "OmniRoute", apiKey: options.apiKey, apiBase: `${base}/v1` };
+  const entry = { title: "KernelRoute", apiKey: options.apiKey, apiBase: `${base}/v1` };
   const models = Array.isArray(config.models) ? (config.models as Array<{ title?: unknown }>) : [];
-  const at = models.findIndex((m) => m?.title === "OmniRoute");
+  const at = models.findIndex((m) => m?.title === "KernelRoute");
   config.models =
     at >= 0 ? models.map((m, i) => (i === at ? { ...m, ...entry } : m)) : [...models, entry];
 

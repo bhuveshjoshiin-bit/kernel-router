@@ -31,7 +31,7 @@ export const WEB_COOKIE_PROVIDERS = {
     textIcon: "CC",
     website: "https://chatgpt.com",
     authHint:
-      "Paste the full ChatGPT Cookie header. KernelRouter verifies it in an isolated headless browser profile.",
+      "Paste the full ChatGPT Cookie header. KernelRoute verifies it in an isolated headless browser profile.",
     subscriptionRisk: true,
     riskNoticeVariant: "webCookie",
     toolCalling: "native",
@@ -243,7 +243,7 @@ export const WEB_COOKIE_PROVIDERS = {
     freeNote:
       "Free model comparison platform (formerly LMArena) at arena.ai — Direct-chat catalog of chat models (GPT, Claude, Gemini, Llama, …). No subscription required.",
     authHint:
-      "Paste the full Cookie header from arena.ai (DevTools → Network → request → Cookie). Include arena-auth-prod-v1.0/.1… and cf_clearance/__cf_bm when present. KernelRouter uses Chrome TLS impersonation; if Arena still 403s, set providerSpecificData.recaptchaV3Token from a live browser session.",
+      "Paste the full Cookie header from arena.ai (DevTools → Network → request → Cookie). Include arena-auth-prod-v1.0/.1… and cf_clearance/__cf_bm when present. KernelRoute uses Chrome TLS impersonation; if Arena still 403s, set providerSpecificData.recaptchaV3Token from a live browser session.",
     riskNoticeVariant: "webCookie",
   },
   "yuanbao-web": {
@@ -383,7 +383,7 @@ export const WEB_COOKIE_PROVIDERS = {
     subscriptionRisk: true,
     riskNoticeVariant: "webCookie",
     authHint:
-      'Copy the "token" value from chat.z.ai → DevTools → Application → Local Storage. Do not copy cookies; KernelRouter handles the per-request CAPTCHA through its browser transport.',
+      'Copy the "token" value from chat.z.ai → DevTools → Application → Local Storage. Do not copy cookies; KernelRoute handles the per-request CAPTCHA through its browser transport.',
   },
   promptql: {
     id: "promptql",
@@ -502,7 +502,7 @@ export const WEB_COOKIE_PROVIDERS = {
     textIcon: "MX",
     website: "https://www.maxai.co",
     // No subscriptionRisk / riskNoticeVariant / notice: MaxAI is TOKEN-authenticated
-    // (a bearer access token + a long-lived refresh token that KernelRouter refreshes
+    // (a bearer access token + a long-lived refresh token that KernelRoute refreshes
     // browserlessly), NOT a fragile browser-cookie session, so the "webCookie"
     // caveat ("may invalidate at any time, log in again, not for unattended use")
     // and the "oauth" caveat ("official session not authorized for proxy use") are
@@ -511,7 +511,7 @@ export const WEB_COOKIE_PROVIDERS = {
     // authHint carries the only guidance a connecting operator needs.
     toolCalling: "emulated",
     authHint:
-      "Sign in once (email code or browser) to mint a MaxAI access token. KernelRouter signs each request, routes it through residential egress, and refreshes the token browserlessly, so a connection stays valid for about a year without re-login.",
+      "Sign in once (email code or browser) to mint a MaxAI access token. KernelRoute signs each request, routes it through residential egress, and refreshes the token browserlessly, so a connection stays valid for about a year without re-login.",
   },
   uc: {
     id: "uc",
@@ -523,14 +523,14 @@ export const WEB_COOKIE_PROVIDERS = {
     textIcon: "UC",
     website: "https://uncensored.com",
     // No subscriptionRisk / riskNoticeVariant / notice: UC is TOKEN-authenticated
-    // — a durable Clerk credential from which KernelRouter mints a fresh short-lived
+    // — a durable Clerk credential from which KernelRoute mints a fresh short-lived
     // session token per request, browserlessly. It is not a fragile browser-cookie
     // session, so the "webCookie" caveat is inaccurate. The un-metered subscription
     // session renews automatically within its window; only the periodic re-login
     // (email code) needs an operator, and the authHint covers that.
     toolCalling: "emulated",
     authHint:
-      "Sign in once with an email code to bootstrap a UC (uncensored.com) subscription session. KernelRouter mints a fresh short-lived token per request browserlessly, so the connection renews on its own; you only re-run the email login about once a month when the subscription session rolls over.",
+      "Sign in once with an email code to bootstrap a UC (uncensored.com) subscription session. KernelRoute mints a fresh short-lived token per request browserlessly, so the connection renews on its own; you only re-run the email login about once a month when the subscription session rolls over.",
   },
   ...CHATPLAYGROUND_WEB_COOKIE_ENTRY,
 };

@@ -460,7 +460,7 @@ export function findKiroConnectionByProfileArn(
   return findKiroConnectionByIdentity(connections, { profileArn, ...accountIdentity });
 }
 
-// ── Save to OmniRoute DB ──────────────────────────────────────────────────────
+// ── Save to KernelRoute DB ──────────────────────────────────────────────────────
 
 type SaveAndRespondResult = Omit<Awaited<ReturnType<typeof tryKiroCliSqlite>>, "authMethod"> & {
   // Fields added by tryAwsSsoCache for IDC tokens (#2059)

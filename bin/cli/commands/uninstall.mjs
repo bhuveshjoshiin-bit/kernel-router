@@ -6,7 +6,7 @@ import { printError, printInfo } from "../io.mjs";
 import { t } from "../i18n.mjs";
 
 /**
- * `omniroute uninstall [--full]` runs scripts/build/uninstall.mjs, the uninstaller behind
+ * `kernelroute uninstall [--full]` runs scripts/build/uninstall.mjs, the uninstaller behind
  * `npm run uninstall` and `npm run uninstall:full`, so a global npm install has it too. It stops
  * the PM2 process and removes the global npm package. With --full it also erases the data
  * directory, after copying the client configuration backups out of it.

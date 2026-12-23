@@ -189,7 +189,7 @@ async function testComboTarget(
         // targets apiPort, which differs when the API has its own port.
         [SELF_HOP_HEADER]: ownListenerSelfHopToken(),
         // Force a fresh execution path so combo tests cannot be satisfied by
-        // OmniRoute's semantic cache or other request reuse layers.
+        // KernelRoute's semantic cache or other request reuse layers.
         "X-OmniRoute-No-Cache": "true",
         "X-OmniRoute-Compression": "off",
         ...(target.connectionId ? { "X-OmniRoute-Connection": target.connectionId } : {}),

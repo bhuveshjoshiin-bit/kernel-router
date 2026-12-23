@@ -3,7 +3,7 @@ import fs from "node:fs";
 /**
  * Container awareness for CLI-tool config writes.
  *
- * OmniRoute frequently runs as a container while the AI CLIs it configures
+ * KernelRoute frequently runs as a container while the AI CLIs it configures
  * (Codex, Claude Code, Cursor, ...) live on the operator's host. Writing
  * `~/.codex/...` inside the container "succeeds" and then silently disappears
  * with the container, so every auto-config write path consults this module

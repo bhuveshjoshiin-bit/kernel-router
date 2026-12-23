@@ -55,7 +55,7 @@ export default function ProviderPageHeader({
     ? providerText(
         t,
         "kimiPartnerLinkNote",
-        "Partner link — supports OmniRoute at no extra cost to you"
+        "Partner link — supports the upstream OmniRoute project at no extra cost to you"
       )
     : undefined;
 

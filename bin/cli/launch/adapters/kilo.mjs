@@ -27,7 +27,7 @@ const MIN_CONTEXT_TOKENS = 32000;
 export const CONFIG_BYTE_BUDGET = 100_000;
 const INJECT_LIMIT = 300;
 const MIN_VERSION = "7.8.27";
-const ATTACH_WARNING = "--attach points at another server that ignores the OmniRoute config";
+const ATTACH_WARNING = "--attach points at another server that ignores the KernelRoute config";
 
 const INSTALL = {
   commands: {
@@ -59,7 +59,7 @@ function buildConfig(model, rows, options, dropEnabledProviders) {
   return JSON.stringify(config);
 }
 
-/** Warnings from the passthrough args; true when the user's --model is not an OmniRoute one. */
+/** Warnings from the passthrough args; true when the user's --model is not a KernelRoute one. */
 function checkPassthrough(args, warnings) {
   // User's own --model / -m to kilo itself.
   const warning = foreignModelWarning(findFlag(args, ["--model", "-m"]));

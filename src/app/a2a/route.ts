@@ -30,7 +30,7 @@ import { extractApiKey } from "@/sse/services/auth";
 // A2A 1.0 renamed the JSON-RPC methods (message/send → SendMessage,
 // message/stream → SendStreamingMessage) and changed the synchronous
 // response shape: a 1.0 client reads the reply from
-// `task.status.message.parts[].text` (and `task.artifacts`), whereas OmniRoute's
+// `task.status.message.parts[].text` (and `task.artifacts`), whereas KernelRoute's
 // v0.3 server returns top-level `artifacts`/`metadata`. This layer aliases the
 // 1.0 method names and reshapes the synchronous response so 1.0 clients
 // (a2a-sdk 1.x, Hermes, …) can call the endpoint unchanged. v0.3 clients are
@@ -205,7 +205,7 @@ export async function POST(req: NextRequest) {
   // GHSA-jcm5-6wpp-wjj8: scope every task read/mutation below to the caller's
   // owner id (hashed API key; undefined under the keyless local-first posture).
   const callerOwner = await resolveA2AOwner(req);
-  // Skills that call back into OmniRoute send this caller's API key. Only a
+  // Skills that call back into KernelRoute send this caller's API key. Only a
   // caller without one (a dashboard session) gets OMNIROUTE_API_KEY instead.
   const caller: A2ACallerContext = { apiKey: extractApiKey(req, { allowUrl: false }) };
 

@@ -46,12 +46,12 @@ export function shouldTripProviderBreakerForResult(
     !isChatGptWebBridgeFailure(provider, result.error) &&
     !isLocalExecutionError(result.error) &&
     // Network-layer errors (ECONNREFUSED, ETIMEDOUT) never reached the provider —
-    // the provider may be healthy, only the network path is broken. OmniRoute's own
+    // the provider may be healthy, only the network path is broken. KernelRoute's own
     // rate-limit queue timeouts are backpressure we applied, not a provider failure.
     result.errorCode !== "proxy_unreachable" &&
     result.errorCode !== "RATE_LIMIT_QUEUE_TIMEOUT" &&
     result.errorCode !== "RATE_LIMIT_QUEUE_WEDGED" &&
-    // #14815: a request that failed translation never left OmniRoute.
+    // #14815: a request that failed translation never left KernelRoute.
     result.errorCode !== TRANSLATION_FAILURE_CODE &&
     !isModelCapacityOverloadError(result.error) &&
     !isModelCapacityOverloadError(result.status) &&

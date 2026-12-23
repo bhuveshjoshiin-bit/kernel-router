@@ -53,7 +53,7 @@ export function previewCodexJson(json: unknown): { valid: boolean; email: string
       (doc.auth_mode !== undefined && doc.auth_mode !== null && doc.auth_mode !== "chatgpt")
     )
       return { valid: false, email: null };
-    // The OAuth fields live under `tokens` in the Codex CLI / OmniRoute export shape, but
+    // The OAuth fields live under `tokens` in the Codex CLI / KernelRoute export shape, but
     // other Codex-compatible clients write them at the top level. `/api/oauth/codex/import`
     // accepts both, so accept both here as well — mirroring parseAndValidateCodexAuth()
     // on the server, which reads the same two places.
@@ -393,7 +393,7 @@ export function ImportCodexAuthModal({ onClose, onSuccess }: ImportCodexAuthModa
                 />
                 <p className="text-xs text-text-muted">
                   {t("codexImportFileHint") ||
-                    "Select the auth.json file exported from Codex or KernelRouter."}
+                    "Select the auth.json file exported from Codex or KernelRoute."}
                 </p>
               </SegmentedPanel>
 

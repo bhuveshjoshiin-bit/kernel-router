@@ -335,7 +335,7 @@ const CLI_TOOLS: Record<string, any> = {
     },
   },
   // Config path reconciled with bin/cli/commands/setup-crush.mjs::resolveCrushTarget's
-  // default (~/.config/crush/crush.json) so the dashboard and `omniroute setup-crush`
+  // default (~/.config/crush/crush.json) so the dashboard and `kernelroute setup-crush`
   // agree on one canonical config location.
   crush: {
     defaultCommand: "crush",
@@ -366,7 +366,7 @@ const CLI_TOOLS: Record<string, any> = {
 
 /**
  * 5dive's state dir. 5dive itself reads `STATE_DIR` (default /var/lib/5dive);
- * that name is too generic to consume from OmniRoute's environment, so we take
+ * that name is too generic to consume from KernelRoute's environment, so we take
  * an explicit override and otherwise use the same default.
  */
 export const getFivediveStateDir = (): string =>

@@ -47,7 +47,7 @@ export function resetEntraJwksCache(): void {
 /**
  * Cheap structural pre-filter — this is what keeps static API keys free.
  * `sk-{machineId}-{keyId}-{crc}` can never be three base64url segments, and
- * requiring RS*+kid additionally excludes OmniRoute's own HS256 tokens (the
+ * requiring RS*+kid additionally excludes KernelRoute's own HS256 tokens (the
  * dashboard session cookie, the cursor-cli passthrough).
  */
 export function looksLikeEntraJwt(token: string): boolean {

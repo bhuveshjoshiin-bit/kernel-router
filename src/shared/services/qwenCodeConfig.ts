@@ -18,7 +18,7 @@ export const normalizeQwenCodeBaseUrl = (value: unknown): string => {
 };
 
 /**
- * Identifies only entries owned by OmniRoute. Generic custom endpoints are not
+ * Identifies only entries owned by KernelRoute. Generic custom endpoints are not
  * considered managed: users can keep any other OpenAI-compatible provider.
  */
 export const isManagedQwenCodeModel = (value: unknown): boolean => {
@@ -27,7 +27,7 @@ export const isManagedQwenCodeModel = (value: unknown): boolean => {
 
   return (
     typeof value.name === "string" &&
-    value.name.endsWith(" (OmniRoute)") &&
+    value.name.endsWith(" (KernelRoute)") &&
     typeof value.envKey === "string" &&
     LEGACY_ENV_KEYS.has(value.envKey)
   );
@@ -93,7 +93,7 @@ export const buildQwenCodeModel = ({
 
   return {
     id: normalizedModel,
-    name: `${String(modelName || normalizedModel).trim()} (OmniRoute)`,
+    name: `${String(modelName || normalizedModel).trim()} (KernelRoute)`,
     envKey: QWEN_CODE_ENV_KEY,
     baseUrl: normalizedBaseUrl,
     ...(Number.isInteger(contextWindow) && Number(contextWindow) > 0
@@ -103,7 +103,7 @@ export const buildQwenCodeModel = ({
 };
 
 /**
- * Merge one OmniRoute model into Qwen Code's current V4 settings contract.
+ * Merge one KernelRoute model into Qwen Code's current V4 settings contract.
  * `modelProviders.openai` is a bare ModelConfig[] array. Other settings and
  * user-owned provider entries are preserved.
  */
@@ -171,7 +171,7 @@ export const findOmniRouteQwenCodeModel = (settings: unknown): JsonRecord | unde
 export const hasOmniRouteQwenCodeConfig = (settings: unknown): boolean =>
   findOmniRouteQwenCodeModel(settings) !== undefined;
 
-/** Remove only OmniRoute-owned Qwen Code entries and selection state. */
+/** Remove only KernelRoute-owned Qwen Code entries and selection state. */
 export const removeQwenCodeSettings = (existing: unknown): JsonRecord => {
   const next = cloneRecord(existing);
   const originalProviders = next.modelProviders;

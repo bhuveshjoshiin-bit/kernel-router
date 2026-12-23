@@ -28,7 +28,7 @@ function toHex(bytes: Uint8Array): string {
 }
 
 /**
- * Rename a Node process title so OmniRoute is identifiable in `ps`/`htop`
+ * Rename a Node process title so KernelRoute is identifiable in `ps`/`htop`
  * instead of the generic Next.js standalone server name.
  *
  * Only rewrites titles that start with "next-server", preserving any
@@ -561,7 +561,7 @@ async function startAntigravityGoTls(): Promise<void> {
 export async function registerNodejs(): Promise<void> {
   markServerStarting();
 
-  // Rename the process title so OmniRoute is identifiable in ps/htop instead
+  // Rename the process title so KernelRoute is identifiable in ps/htop instead
   // of the generic "next-server" standalone server name.
   process.title = renameProcessTitle(process.title);
 
@@ -1053,7 +1053,7 @@ export async function registerNodejs(): Promise<void> {
         }),
 
       // Backup schedule (#8513): execute `backup-schedule.json` cron server-side.
-      // Reads the schedule written by `omniroute backup auto enable` and fires
+      // Reads the schedule written by `kernelroute backup auto enable` and fires
       // `runBackupCommand` when the cron expression matches. Self-gated: no-op
       // when no schedule file exists or the schedule is disabled. Never fatal.
       import("@/lib/jobs/backupScheduleJob")

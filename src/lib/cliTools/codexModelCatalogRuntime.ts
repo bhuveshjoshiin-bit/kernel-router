@@ -14,7 +14,7 @@ const execFileAsync = promisify(execFile);
 
 // Codex validates `model_catalog_json` entries strictly, and every bundled entry
 // carries a version-specific system prompt (base_instructions / model_messages).
-// OmniRoute entries are therefore cloned from the installed Codex's own bundled
+// KernelRoute entries are therefore cloned from the installed Codex's own bundled
 // catalog, never synthesized.
 const BUNDLED_CATALOG_ARGS = ["debug", "models", "--bundled"];
 const BUNDLED_CATALOG_TIMEOUT_MS = 15_000;
@@ -47,7 +47,7 @@ async function runCodex(codexHome: string, args: string[], timeout: number): Pro
  * (`codex debug models --bundled`). Throws when Codex is not runnable, is too old to
  * have the subcommand, or prints something that is not a catalog.
  *
- * `codexHome` pins `CODEX_HOME` for the child so it reads the same directory OmniRoute
+ * `codexHome` pins `CODEX_HOME` for the child so it reads the same directory KernelRoute
  * writes the config into.
  */
 export async function loadBundledCodexCatalog(codexHome: string): Promise<CodexModelCatalog> {

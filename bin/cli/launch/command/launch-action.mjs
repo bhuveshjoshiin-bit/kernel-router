@@ -47,7 +47,7 @@ async function listStep({ toolId, json, registry, deps, out }) {
 function assertToolGiven({ toolId, flags, registry }) {
   if (toolId || flags.preset) return;
   throw new LaunchError("UsageError", "missing tool", {
-    hint: `launchable tools: ${registryIds(registry).join(", ")} (or omniroute launch --list)`,
+    hint: `launchable tools: ${registryIds(registry).join(", ")} (or kernelroute launch --list)`,
   });
 }
 

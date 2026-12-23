@@ -109,7 +109,7 @@ async function fetchFromAPI(): Promise<CatalogEntry[]> {
 async function fetchList(url: string): Promise<CatalogEntry[]> {
   const res = await fetch(url, {
     headers: {
-      "User-Agent": "OmniRoute/2.0",
+      "User-Agent": "KernelRoute/2.0",
       Accept: "application/json",
     },
     signal: AbortSignal.timeout(15_000),

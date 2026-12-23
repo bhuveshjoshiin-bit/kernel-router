@@ -1,5 +1,5 @@
 // Managed update with automatic recovery for a global npm install on Linux, under the
-// CLI-managed service (`omniroute serve --daemon`, pid file in DATA_DIR).
+// CLI-managed service (`kernelroute serve --daemon`, pid file in DATA_DIR).
 //
 // SELF-CONTAINED ON PURPOSE: this file is copied out of the package tree before it runs as the
 // coordinator, because the tree it lives in is replaced by `npm install -g` while it works. It
@@ -138,15 +138,15 @@ function validatePlan(plan) {
 
 function recoverySteps({ previousVersion, snapshot, port }) {
   const steps = [
-    "Stop OmniRoute: `omniroute stop`.",
+    "Stop KernelRoute: `kernelroute stop`.",
     snapshot?.path
       ? `Your data from before the update is preserved at ${snapshot.path}. Move the current DATA_DIR contents aside (do not delete them), then copy that snapshot back into DATA_DIR.`
       : "No data snapshot was taken, so the data was not changed by this update.",
     snapshot?.packagePath
       ? `A copy of the previous package is preserved at ${snapshot.packagePath}.`
       : null,
-    `Reinstall the previous version if needed: \`npm install -g omniroute@${previousVersion}\`.`,
-    `Start OmniRoute again: \`omniroute serve --daemon${port ? ` --port ${port}` : ""}\`.`,
+    `Reinstall the previous version if needed: \`npm install -g kernelroute@${previousVersion}\`.`,
+    `Start KernelRoute again: \`kernelroute serve --daemon${port ? ` --port ${port}` : ""}\`.`,
   ];
   return { steps: steps.filter(Boolean) };
 }
@@ -1081,7 +1081,7 @@ async function waitForExit(pids, timeoutMs, isAlive) {
 }
 
 /**
- * Stops OmniRoute processes by pid. A pid whose command line does not name this install is
+ * Stops KernelRoute processes by pid. A pid whose command line does not name this install is
  * never signalled (the pid may have been reused), and counts as "not stopped".
  */
 async function stopProcesses(pids, packageRoot, { graceMs = 20_000, killMs = 5_000 } = {}) {

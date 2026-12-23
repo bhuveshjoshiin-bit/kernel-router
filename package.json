@@ -1,11 +1,11 @@
 {
-  "name": "omniroute",
+  "name": "kernelroute",
   "version": "3.8.56",
-  "description": "KernelRouter by Y#U. Based on OmniRoute by Cheaper Inference. Unified AI router, MIT, self-hosted.",
+  "description": "KernelRoute by Y#U. Based on OmniRoute by Cheaper Inference. Unified AI router, MIT, self-hosted.",
   "type": "module",
   "bin": {
-    "omniroute": "bin/omniroute.mjs",
-    "omniroute-reset-password": "bin/reset-password.mjs"
+    "kernelroute": "bin/omniroute.mjs",
+    "kernelroute-reset-password": "bin/reset-password.mjs"
   },
   "files": [
     "config/cli-tools-manifest.json",

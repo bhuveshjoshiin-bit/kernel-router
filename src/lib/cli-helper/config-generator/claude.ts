@@ -22,7 +22,7 @@ export function generateClaudeConfig(options: {
     (typeof existingModel === "string" && existingModel) ||
     "claude-3-5-sonnet-20241022";
 
-  // Only these keys are OmniRoute's; permissions, hooks, statusLine and other env stay.
+  // Only these keys are KernelRoute's; permissions, hooks, statusLine and other env stay.
   return mergeJsonConfig(options.configPath, [
     [["model"], model],
     [["env", "ANTHROPIC_BASE_URL"], base],

@@ -1,6 +1,6 @@
-// bin/cli/launch/adapters/codex.mjs: `omniroute launch codex` (OpenAI Codex CLI).
+// bin/cli/launch/adapters/codex.mjs: `kernelroute launch codex` (OpenAI Codex CLI).
 //
-// Fully ephemeral: every OmniRoute setting rides on `-c key=value` runtime overrides (the
+// Fully ephemeral: every KernelRoute setting rides on `-c key=value` runtime overrides (the
 // highest Codex config layer), the model catalog lives in ${STATE}, the key only in the child
 // env. Nothing is written in the user's HOME or CODEX_HOME by the launcher.
 //
@@ -59,13 +59,13 @@ const PASSTHROUGH = [
     flag: "-m",
     aliases: ["--model"],
     action: "owned",
-    message: "the launcher sets the Codex model; use `omniroute launch codex --model <id>`",
+    message: "the launcher sets the Codex model; use `kernelroute launch codex --model <id>`",
   },
   {
     flag: "--profile",
     aliases: ["-p"],
     action: "owned",
-    message: "use `omniroute launch codex --profile <name>` for a Codex profile",
+    message: "use `kernelroute launch codex --profile <name>` for a Codex profile",
   },
   {
     flag: "-c",
@@ -80,18 +80,18 @@ const PASSTHROUGH = [
     action: "owned",
     message:
       "the launcher owns the Codex provider, model, catalog and profile settings; " +
-      "use `omniroute launch codex --model <id>` / `--profile <name>`",
+      "use `kernelroute launch codex --model <id>` / `--profile <name>`",
   },
   {
     flag: "--oss",
     takesValue: false,
     action: "owned",
-    message: "--oss selects a local provider and would bypass OmniRoute",
+    message: "--oss selects a local provider and would bypass KernelRoute",
   },
   {
     flag: "--local-provider",
     action: "owned",
-    message: "--local-provider selects a local provider and would bypass OmniRoute",
+    message: "--local-provider selects a local provider and would bypass KernelRoute",
   },
 ];
 
@@ -199,8 +199,8 @@ function catalogEntry(row, index, baseInstructionsToken) {
     slug: row.id,
     display_name: rowLabel(row),
     description: context
-      ? `${row.id} via OmniRoute, ${Math.round(context / 1000)}k context`
-      : `${row.id} via OmniRoute`,
+      ? `${row.id} via KernelRoute, ${Math.round(context / 1000)}k context`
+      : `${row.id} via KernelRoute`,
     supported_reasoning_levels: reasoning ? REASONING_LEVELS : [],
     shell_type: "default",
     visibility: "list",
@@ -253,7 +253,7 @@ function versionChecks(ctx) {
   if (status === "too-old") {
     throw new LaunchError(
       "ToolVersionTooOld",
-      `Codex ${ctx.tool.version} is too old; omniroute launch needs ${VERSION_GATE.min} or newer`,
+      `Codex ${ctx.tool.version} is too old; kernelroute launch needs ${VERSION_GATE.min} or newer`,
       { hint: "Upgrade with `codex update` or `npm install -g @openai/codex`" }
     );
   }
@@ -269,14 +269,14 @@ function versionChecks(ctx) {
 /** The chosen model and its known context; throws on an empty view, no model or a short context. */
 function requireModel(ctx) {
   if (ctx.view.rows.length === 0) {
-    throw new LaunchError("ModelNotFound", "No OmniRoute model fits Codex (the view is empty)", {
-      hint: "Codex needs a Responses-capable model with tool calling; run `omniroute setup`",
+    throw new LaunchError("ModelNotFound", "No KernelRoute model fits Codex (the view is empty)", {
+      hint: "Codex needs a Responses-capable model with tool calling; run `kernelroute setup`",
     });
   }
   const model = ctx.model;
   if (!model) {
     throw new LaunchError("ModelRequired", "Codex needs a model", {
-      hint: "Pass `--model <id>` (see `omniroute models`)",
+      hint: "Pass `--model <id>` (see `kernelroute models`)",
     });
   }
   const context = knownContext(model);
@@ -342,7 +342,7 @@ function rootOverrides(ctx, modelId, images) {
   const t = ctx.util.toml;
   return [
     t("model_provider", PROVIDER_ID),
-    t(`${PROVIDER_KEY}.name`, "OmniRoute"),
+    t(`${PROVIDER_KEY}.name`, "KernelRoute"),
     t(`${PROVIDER_KEY}.base_url`, ctx.util.ensureV1(ctx.gateway.rootUrl)),
     t(`${PROVIDER_KEY}.wire_api`, "responses"),
     t(`${PROVIDER_KEY}.env_key`, KEY_ENV),
@@ -404,7 +404,7 @@ function postExitChecks(ctx) {
       path: codexConfigPath(ctx),
       message:
         "Codex changed its config.toml during the session (project trust or a /model " +
-        "choice); OmniRoute did not edit it. Check that its model setting still suits " +
+        "choice); KernelRoute did not edit it. Check that its model setting still suits " +
         "plain `codex`",
     },
   ];
@@ -476,7 +476,7 @@ export default defineAdapter({
     const rows = injectRows(ctx, VIEW_LIMIT);
     const images = nativeImagesRequested(ctx);
     const notes = [
-      `Codex model catalog: ${rows.length} OmniRoute model(s) in ${ctx.util.statePath(CATALOG_FILE)}`,
+      `Codex model catalog: ${rows.length} KernelRoute model(s) in ${ctx.util.statePath(CATALOG_FILE)}`,
     ];
     if (images) notes.push("Image subprocesses get OPENAI_BASE_URL and OPENAI_API_KEY");
     warnings.push(...modelWarnings(model, context, rows));

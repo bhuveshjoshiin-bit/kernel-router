@@ -873,7 +873,7 @@ async function isKnownProviderSegment(segment: string): Promise<boolean> {
 
 /**
  * Last-resort combo lookup for client-namespaced names (`<namespace>/<comboName>`):
- * clients such as OpenCode register an OmniRoute combo under their own provider key
+ * clients such as OpenCode register a KernelRoute combo under their own provider key
  * and send `<thatKey>/<comboName>`. The bare name (after the last `/`) is tried only
  * when NO namespace segment is a known provider and the full string is not a
  * catalogued model id — an explicit `provider/model` pin always reaches the provider,

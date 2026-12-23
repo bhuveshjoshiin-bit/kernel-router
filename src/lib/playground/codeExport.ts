@@ -2,7 +2,7 @@
 import { z } from "zod";
 
 /**
- * Endpoint supported by Playground Studio. Reflects the 13 OmniRoute API endpoints
+ * Endpoint supported by Playground Studio. Reflects the 13 KernelRoute API endpoints
  * consumable by the Chat/Compare/Build/Search/Scrape tabs via Export Code.
  *
  * D4-rev2 (2026-05-28): contract expanded from 10 → 13 to include `responses`, `video`,

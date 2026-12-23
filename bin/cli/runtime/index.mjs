@@ -9,7 +9,7 @@ let warmed = false;
  * Tray runtime (systray2) is warmed lazily by initTray() in bin/cli/tray/.
  *
  * #21001: this is also the postinstall warm-up entry point (scripts/postinstall.mjs),
- * so it must NEVER install: allowInstall:false keeps `npm install` of OmniRoute
+ * so it must NEVER install: allowInstall:false keeps `npm install` of KernelRoute
  * off the network and on the locked, already-installed drivers only.
  */
 export async function warmUpRuntimes() {

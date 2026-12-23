@@ -2,8 +2,8 @@ import { t } from "../i18n.mjs";
 import { registerGatewayCommand } from "../launch/command/gateway.mjs";
 
 /**
- * Register `omniroute gateway status|keep|stop`: inspect or control the gateway that
- * `omniroute launch <tool>` started. The subcommands live with the launch core
+ * Register `kernelroute gateway status|keep|stop`: inspect or control the gateway that
+ * `kernelroute launch <tool>` started. The subcommands live with the launch core
  * (bin/cli/launch/command/gateway.mjs); this module only puts them on the omniroute program.
  *
  * @param {import("commander").Command} program  the root program

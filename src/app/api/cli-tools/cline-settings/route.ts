@@ -32,7 +32,7 @@ const readGlobalState = async () => readJsoncConfig<Record<string, unknown>>(GLO
 // Read secrets.json (same JSONC-tolerant behaviour; defaults to {} for compat).
 const readSecrets = async () => readJsoncConfig<Record<string, unknown>>(SECRETS_PATH, {});
 
-// Check if OmniRoute is configured as OpenAI-compatible provider
+// Check if KernelRoute is configured as OpenAI-compatible provider
 const hasOmniRouteConfig = (globalState: any) => {
   if (!globalState) return false;
   const isOpenAi =
@@ -97,7 +97,7 @@ export async function GET(request: Request) {
   }
 }
 
-// POST - Configure Cline to use OmniRoute as OpenAI-compatible provider
+// POST - Configure Cline to use KernelRoute as OpenAI-compatible provider
 export async function POST(request: Request) {
   const authError = await requireCliToolsAuth(request);
   if (authError) return authError;
@@ -185,7 +185,7 @@ export async function POST(request: Request) {
   }
 }
 
-// DELETE - Remove OmniRoute OpenAI-compatible provider config
+// DELETE - Remove KernelRoute OpenAI-compatible provider config
 export async function DELETE(request: Request) {
   const authError = await requireCliToolsAuth(request);
   if (authError) return authError;
@@ -242,7 +242,7 @@ export async function DELETE(request: Request) {
 
     return NextResponse.json({
       success: true,
-      message: "KernelRouter settings removed from Cline",
+      message: "KernelRoute settings removed from Cline",
     });
   } catch (error) {
     const refusal = configClobberRefusalResponse(error);

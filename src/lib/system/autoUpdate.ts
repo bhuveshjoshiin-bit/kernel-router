@@ -168,7 +168,7 @@ const OMNIROUTE_PACKAGE_SEGMENT = /(^|[/\\])node_modules[/\\]omniroute([/\\]|$)/
  *
  * - `compiledDir` is used when it exists on disk (unbundled/dev runs keep the previous behavior).
  * - Otherwise the first entry script that lives inside an installed `omniroute` package wins:
- *   `process.argv[1]` for `omniroute serve` / `node .../dist/server-ws.mjs`, and
+ *   `process.argv[1]` for `kernelroute serve` / `node .../dist/server-ws.mjs`, and
  *   `process.env.pm_exec_path` because under pm2 `argv[1]` is pm2's own ProcessContainerFork.js.
  *   A source checkout started via `node_modules/.bin/next` does not match, so it stays "source".
  * - Anything else returns `compiledDir`, or `""` when there is none; neither sits under
@@ -382,7 +382,7 @@ export async function validateAutoUpdateRuntime(
     if (!(await isTriggerDirWritable(config.dataDir, triggerFile))) {
       return {
         supported: false,
-        reason: "The DOCKER_UPDATE_TRIGGER_FILE directory is not writable by KernelRouter.",
+        reason: "The DOCKER_UPDATE_TRIGGER_FILE directory is not writable by KernelRoute.",
         composeCommand: null,
       };
     }
@@ -412,7 +412,7 @@ export async function validateAutoUpdateRuntime(
   if (!(await existsImpl("/var/run/docker.sock"))) {
     return {
       supported: false,
-      reason: "Docker socket is not mounted into the KernelRouter container.",
+      reason: "Docker socket is not mounted into the KernelRoute container.",
       composeCommand: null,
     };
   }
@@ -422,7 +422,7 @@ export async function validateAutoUpdateRuntime(
   } catch {
     return {
       supported: false,
-      reason: "git is not available inside the KernelRouter container.",
+      reason: "git is not available inside the KernelRoute container.",
       composeCommand: null,
     };
   }
@@ -432,7 +432,7 @@ export async function validateAutoUpdateRuntime(
     return {
       supported: false,
       reason:
-        "Neither docker compose nor docker-compose is available inside the KernelRouter container.",
+        "Neither docker compose nor docker-compose is available inside the KernelRoute container.",
       composeCommand: null,
     };
   }
@@ -461,7 +461,7 @@ export function buildNpmUpdateScript(latest: string): string {
     // --include=optional keeps the optionalDependencies (better-sqlite3, keytar,
     // tls-client, and the llmlingua SLM stack) installed on every update so an
     // `omit=optional` config / .npmrc cannot silently drop them.
-    `npm install -g omniroute@${latest} --include=optional --ignore-scripts --legacy-peer-deps`,
+    `npm install -g kernelroute@${latest} --include=optional --ignore-scripts --legacy-peer-deps`,
     "if command -v pm2 >/dev/null 2>&1; then",
     "  pm2 restart omniroute || true",
     "fi",
@@ -570,7 +570,7 @@ export async function launchAutoUpdate({
   }
 
   if (config.mode === "docker-trigger" && config.dockerTriggerFile) {
-    // The host watcher does the pull/recreate; OmniRoute only drops a request file (no shell).
+    // The host watcher does the pull/recreate; KernelRoute only drops a request file (no shell).
     const written = await writeDockerUpdateRequest(
       config.dataDir,
       config.dockerTriggerFile,

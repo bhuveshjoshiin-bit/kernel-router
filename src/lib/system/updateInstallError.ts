@@ -1,7 +1,7 @@
 /**
  * Error reporting for the npm-mode dashboard "Update" flow.
  *
- * The flow runs `npm install -g omniroute@X` and `npm rebuild better-sqlite3`
+ * The flow runs `npm install -g kernelroute@X` and `npm rebuild better-sqlite3`
  * inside the running server. On Windows the server keeps its own package files
  * open (the native `better_sqlite3.node` is loaded), so npm cannot rename or
  * rewrite them and fails with EBUSY / EPERM. The dashboard used to surface only
@@ -56,10 +56,10 @@ export function formatUpdateInstallError(
   if (!isWindowsFileLockError(err, platform)) return rawErrorMessage(err);
 
   return [
-    "Windows is holding files of the running KernelRouter server, so npm cannot replace the installed package (EBUSY/EPERM).",
-    "Stop KernelRouter completely (quit the tray app or terminal, or `pm2 stop omniroute`), then open a new terminal and run:",
-    `  npm install -g omniroute@${latest}`,
-    "(or `omniroute update --apply`) and start KernelRouter again.",
+    "Windows is holding files of the running KernelRoute server, so npm cannot replace the installed package (EBUSY/EPERM).",
+    "Stop KernelRoute completely (quit the tray app or terminal, or `pm2 stop kernelroute`), then open a new terminal and run:",
+    `  npm install -g kernelroute@${latest}`,
+    "(or `kernelroute update --apply`) and start KernelRoute again.",
     `npm said: ${firstLockLine(err)}`,
   ].join("\n");
 }

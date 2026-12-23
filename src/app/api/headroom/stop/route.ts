@@ -21,7 +21,7 @@ export async function POST(): Promise<Response> {
     if (!isLoopbackHeadroomUrl(url)) {
       return createErrorResponse({
         status: 400,
-        message: "External Headroom proxies must be stopped outside KernelRouter",
+        message: "External Headroom proxies must be stopped outside KernelRoute",
         type: "invalid_request",
         details: { code: "EXTERNAL_PROXY" },
       });

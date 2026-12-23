@@ -1,8 +1,8 @@
 {
   "common": {
     "error": "ਗਲਤੀ: {message}",
-    "serverOffline": "OmniRoute ਸਰਵਰ ਆਫ਼ਲਾਈਨ ਹੈ। ਇਸਨੂੰ ਇਸ ਕਮਾਂਡ ਨਾਲ ਚਾਲੂ ਕਰੋ: omniroute serve",
-    "authRequired": "ਪ੍ਰਮਾਣੀਕਰਨ ਲੋੜੀਂਦਾ ਹੈ। OMNIROUTE_API_KEY ਸੈੱਟ ਕਰੋ ਜਾਂ ਇਹ ਚਲਾਓ: omniroute setup",
+    "serverOffline": "KernelRoute ਸਰਵਰ ਆਫ਼ਲਾਈਨ ਹੈ। ਇਸਨੂੰ ਇਸ ਕਮਾਂਡ ਨਾਲ ਚਾਲੂ ਕਰੋ: kernelroute serve",
+    "authRequired": "ਪ੍ਰਮਾਣੀਕਰਨ ਲੋੜੀਂਦਾ ਹੈ। OMNIROUTE_API_KEY ਸੈੱਟ ਕਰੋ ਜਾਂ ਇਹ ਚਲਾਓ: kernelroute setup",
     "rateLimited": "ਦਰ ਸੀਮਾ ਪਾਰ ਹੋ ਗਈ ਹੈ। {seconds}s ਬਾਅਦ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
     "timeout": "ਬੇਨਤੀ ਦਾ ਸਮਾਂ {ms}ms ਬਾਅਦ ਸਮਾਪਤ ਹੋ ਗਿਆ।",
     "success": "ਮੁਕੰਮਲ।",
@@ -14,10 +14,10 @@
     "jsonOpt": "ਆਉਟਪੁੱਟ JSON ਵਜੋਂ ਦਿਓ",
     "yesOpt": "ਪੁਸ਼ਟੀਕਰਨ ਪ੍ਰੌਂਪਟ ਛੱਡੋ",
     "positiveIntegerRequired": "ਸੀਮਾ ਇੱਕ ਸਕਾਰਾਤਮਕ ਪੂਰਨ ਅੰਕ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।",
-    "starHint": "★ OmniRoute ਮੁਫ਼ਤ ਹੈ। ਜੇਕਰ ਇਹ ਮਦਦ ਕਰਦਾ ਹੈ, ਤਾਂ ਇੱਕ ਤਾਰਾ ਇਸਨੂੰ ਲੱਭਣ ਵਿੱਚ ਦੂਜਿਆਂ ਦੀ ਮਦਦ ਕਰਦਾ ਹੈ: {url}"
+    "starHint": "★ KernelRoute ਮੁਫ਼ਤ ਹੈ। ਜੇਕਰ ਇਹ ਮਦਦ ਕਰਦਾ ਹੈ, ਤਾਂ ਇੱਕ ਤਾਰਾ ਇਸਨੂੰ ਲੱਭਣ ਵਿੱਚ ਦੂਜਿਆਂ ਦੀ ਮਦਦ ਕਰਦਾ ਹੈ: {url}"
   },
   "setup": {
-    "title": "OmniRoute ਸੈੱਟਅੱਪ",
+    "title": "KernelRoute ਸੈੱਟਅੱਪ",
     "passwordPrompt": "ਐਡਮਿਨ ਪਾਸਵਰਡ",
     "providerPrompt": "ਡਿਫਾਲਟ ਪ੍ਰਦਾਤਾ (ਛੱਡਣ ਲਈ ਖਾਲੀ ਰਹਿਣ ਦਿਓ)",
     "done": "ਸੈੱਟਅੱਪ ਮੁਕੰਮਲ",
@@ -32,19 +32,19 @@
     "opencode": "OpenCode ਲਈ ਨਾਲ ਦਿੱਤਾ @omniroute/opencode-plugin ਇੰਸਟਾਲ ਅਤੇ ਕੌਂਫਿਗਰ ਕਰੋ"
   },
   "doctor": {
-    "title": "OmniRoute ਡਾਕਟਰ",
+    "title": "KernelRoute ਡਾਕਟਰ",
     "dbOk": "ਡਾਟਾਬੇਸ: ਠੀਕ ਹੈ ({path})",
-    "dbMissing": "ਡਾਟਾਬੇਸ: ਸ਼ੁਰੂ ਨਹੀਂ ਕੀਤਾ ਗਿਆ — `omniroute setup` ਚਲਾਓ",
+    "dbMissing": "ਡਾਟਾਬੇਸ: ਸ਼ੁਰੂ ਨਹੀਂ ਕੀਤਾ ਗਿਆ — `kernelroute setup` ਚਲਾਓ",
     "portOk": "ਪੋਰਟ {port}: ਉਪਲਬਧ",
     "portConflict": "ਪੋਰਟ {port}: ਕਿਸੇ ਹੋਰ ਪ੍ਰਕਿਰਿਆ ਵੱਲੋਂ ਵਰਤੋਂ ਵਿੱਚ ਹੈ",
     "encryptionOk": "ਇਨਕ੍ਰਿਪਸ਼ਨ ਕੁੰਜੀ: ਕੌਂਫਿਗਰ ਕੀਤੀ ਗਈ",
-    "encryptionMissing": "ਇਨਕ੍ਰਿਪਸ਼ਨ ਕੁੰਜੀ ਮੌਜੂਦ ਨਹੀਂ — `omniroute setup` ਚਲਾਓ",
+    "encryptionMissing": "ਇਨਕ੍ਰਿਪਸ਼ਨ ਕੁੰਜੀ ਮੌਜੂਦ ਨਹੀਂ — `kernelroute setup` ਚਲਾਓ",
     "allGood": "ਸਾਰੀਆਂ ਜਾਂਚਾਂ ਸਫਲ ਰਹੀਆਂ।",
     "warnings": "{count} ਚੇਤਾਵਨੀ(ਆਂ) — ਉੱਪਰ ਵੇਖੋ।"
   },
   "providers": {
     "title": "ਪ੍ਰਦਾਤਾ",
-    "noProviders": "ਕੋਈ ਪ੍ਰਦਾਤਾ ਕੌਂਫਿਗਰ ਨਹੀਂ ਕੀਤਾ ਗਿਆ। ਚਲਾਓ: omniroute setup",
+    "noProviders": "ਕੋਈ ਪ੍ਰਦਾਤਾ ਕੌਂਫਿਗਰ ਨਹੀਂ ਕੀਤਾ ਗਿਆ। ਚਲਾਓ: kernelroute setup",
     "testing": "{name} ਦੀ ਜਾਂਚ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ...",
     "available": "{count} ਪ੍ਰਦਾਤਾ ਉਪਲਬਧ",
     "connected": "ਕਨੈਕਟ ਕੀਤਾ ਗਿਆ",
@@ -73,7 +73,7 @@
       "dryRunOpt": "ਲਿਖੇ ਬਿਨਾਂ ਦਿਖਾਓ ਕਿ ਕੀ ਬਦਲੇਗਾ",
       "confirmPrompt": "ਕੀ ਕਨੈਕਸ਼ਨ \"{name}\" ({id}) ਲਈ API ਕੁੰਜੀ ਬਦਲਣੀ ਹੈ? [y/N]",
       "dryRunResult": "[dry-run] \"{name}\" ({id}) ਲਈ ਕੁੰਜੀ ਬਦਲੀ ਜਾਣੀ ਸੀ। ਕੋਈ ਤਬਦੀਲੀ ਨਹੀਂ ਕੀਤੀ ਗਈ।",
-      "oauthHint": "OAuth ਕਨੈਕਸ਼ਨ — ਚਲਾਓ: omniroute oauth {provider}",
+      "oauthHint": "OAuth ਕਨੈਕਸ਼ਨ — ਚਲਾਓ: kernelroute oauth {provider}",
       "envVarEmpty": "ਵਾਤਾਵਰਣ ਵੇਰੀਏਬਲ {var} ਸੈੱਟ ਨਹੀਂ ਹੈ ਜਾਂ ਖਾਲੀ ਹੈ।",
       "success": "\"{name}\" ਲਈ ਕੁੰਜੀ ਬਦਲ ਦਿੱਤੀ ਗਈ ਹੈ। ਪੁਸ਼ਟੀ ਕਰਨ ਲਈ `providers test {id}` ਚਲਾਓ।",
       "testPassed": "ਕੁੰਜੀ ਬਦਲਣ ਤੋਂ ਬਾਅਦ ਦਾ ਟੈਸਟ ਸਫਲ ਰਿਹਾ।",
@@ -84,7 +84,7 @@
       "providerOpt": "ਪ੍ਰਦਾਤਾ ਦੇ ਨਾਮ ਅਨੁਸਾਰ ਫਿਲਟਰ ਕਰੋ",
       "header": "ID         ਪ੍ਰਦਾਤਾ       ਨਾਮ                     ਮਿਆਦ ਸਥਿਤੀ  ਟੈਸਟ ਸਥਿਤੀ  ਕੂਲਡਾਊਨ ਤੱਕ",
       "noData": "ਕੋਈ ਪ੍ਰਦਾਤਾ ਕਨੈਕਸ਼ਨ ਡਾਟਾ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।",
-      "requiresServer": "providers status ਲਈ OmniRoute ਸਰਵਰ ਦਾ ਚੱਲਣਾ ਲਾਜ਼ਮੀ ਹੈ।"
+      "requiresServer": "providers status ਲਈ KernelRoute ਸਰਵਰ ਦਾ ਚੱਲਣਾ ਲਾਜ਼ਮੀ ਹੈ।"
     }
   },
   "keys": {
@@ -92,8 +92,8 @@
     "addDescription": "ਕਿਸੇ ਪ੍ਰਦਾਤਾ ਲਈ API ਕੁੰਜੀ ਸ਼ਾਮਲ ਜਾਂ ਅੱਪਡੇਟ ਕਰੋ",
     "listDescription": "ਸਾਰੀਆਂ ਸੰਰਚਿਤ API ਕੁੰਜੀਆਂ ਦੀ ਸੂਚੀ ਦਿਖਾਓ",
     "removeDescription": "ਕਿਸੇ ਪ੍ਰਦਾਤਾ ਲਈ API ਕੁੰਜੀ ਹਟਾਓ",
-    "regenerateDescription": "OmniRoute API ਕੁੰਜੀ ਮੁੜ ਤਿਆਰ ਕਰੋ",
-    "revokeDescription": "OmniRoute API ਕੁੰਜੀ ਰੱਦ ਕਰੋ",
+    "regenerateDescription": "KernelRoute API ਕੁੰਜੀ ਮੁੜ ਤਿਆਰ ਕਰੋ",
+    "revokeDescription": "KernelRoute API ਕੁੰਜੀ ਰੱਦ ਕਰੋ",
     "revealDescription": "ਬਿਨਾਂ ਮਾਸਕ ਕੀਤਾ API ਕੁੰਜੀ ਮੁੱਲ ਦਿਖਾਓ",
     "usageDescription": "ਕਿਸੇ API ਕੁੰਜੀ ਦੀ ਹਾਲੀਆ ਵਰਤੋਂ ਦਿਖਾਓ",
     "usageLimitOpt": "ਹਾਲੀਆ ਬੇਨਤੀਆਂ ਦੀ ਗਿਣਤੀ",
@@ -146,7 +146,7 @@
     "warning": "⚠ ਇਹ ਡਿਕ੍ਰਿਪਟ ਕੀਤੀਆਂ ਪਲੇਨਟੈਕਸਟ API ਕੁੰਜੀਆਂ ਅਤੇ OAuth ਟੋਕਨ ਪ੍ਰਿੰਟ/ਲਿਖਦਾ ਹੈ। ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਤੁਹਾਡੀ ਸਕ੍ਰੀਨ, ਸ਼ੈੱਲ ਇਤਿਹਾਸ ਅਤੇ ਕੋਈ ਵੀ ਆਉਟਪੁੱਟ ਫ਼ਾਈਲ ਨਿੱਜੀ ਰਹੇ।",
     "confirmHeading": "⚠ ਚੇਤਾਵਨੀ: ਇਹ ਡਿਕ੍ਰਿਪਟ ਕੀਤੇ ਪ੍ਰਦਾਤਾ ਪ੍ਰਮਾਣ-ਪੱਤਰ ਪਲੇਨਟੈਕਸਟ ਵਿੱਚ ਨਿਰਯਾਤ ਕਰਦਾ ਹੈ",
     "confirmBody": "ਇਹ ਕਮਾਂਡ ਚੁਣੇ ਗਏ ਕਨੈਕਸ਼ਨ(ਨਾਂ) ਲਈ apiKey, accessToken, refreshToken, ਅਤੇ\nidToken ਨੂੰ ਡਿਕ੍ਰਿਪਟ ਕਰਕੇ ਪ੍ਰਿੰਟ/ਲਿਖਦੀ ਹੈ। ਆਉਟਪੁੱਟ ਨੂੰ ਇੱਕ ਰਾਜ਼ ਵਜੋਂ ਸੰਭਾਲੋ।",
-    "confirmFooter": "ਪੁਸ਼ਟੀ ਕਰਨ ਲਈ, ਇਹ ਚਲਾਓ:\n  omniroute auth export --force",
+    "confirmFooter": "ਪੁਸ਼ਟੀ ਕਰਨ ਲਈ, ਇਹ ਚਲਾਓ:\n  kernelroute auth export --force",
     "missingKey": "ਕ੍ਰੈਡੈਂਸ਼ਲ ਐਕਸਪੋਰਟ ਕਰਨ ਲਈ STORAGE_ENCRYPTION_KEY ਲੋੜੀਂਦੀ ਹੈ।",
     "notFound": "ਕਨੈਕਸ਼ਨ ਨਹੀਂ ਮਿਲਿਆ: {id}",
     "invalidFormat": "ਅਵੈਧ ਫਾਰਮੈਟ: {format}। json ਜਾਂ env ਵਰਤੋ।"
@@ -238,10 +238,10 @@
     "reasoning": "ਤਰਕ-ਵਿਤਰਕ ਯਤਨ ਦਾ ਪੱਧਰ (low|medium|high)",
     "thinking": "ਵਿਸਤ੍ਰਿਤ ਸੋਚ ਲਈ ਟੋਕਨ ਬਜਟ",
     "explain": "ਫਾਲਬੈਕ ਟ੍ਰੀ ਅਤੇ ਲਾਗਤ ਦੀ ਰੇਂਜ stderr ਉੱਤੇ ਪ੍ਰਿੰਟ ਕਰੋ",
-    "noCombo": "ਕੋਈ ਮੇਲ ਖਾਂਦਾ ਕੰਬੋ ਨਹੀਂ ਮਿਲਿਆ। ਇਸ ਕਮਾਂਡ ਨਾਲ ਇੱਕ ਸੰਰਚਿਤ ਕਰੋ: omniroute combo create"
+    "noCombo": "ਕੋਈ ਮੇਲ ਖਾਂਦਾ ਕੰਬੋ ਨਹੀਂ ਮਿਲਿਆ। ਇਸ ਕਮਾਂਡ ਨਾਲ ਇੱਕ ਸੰਰਚਿਤ ਕਰੋ: kernelroute combo create"
   },
   "chat": {
-    "description": "OmniRoute ਨੂੰ ਇੱਕ-ਵਾਰ ਚੈਟ ਪ੍ਰਾਂਪਟ ਭੇਜੋ",
+    "description": "KernelRoute ਨੂੰ ਇੱਕ-ਵਾਰ ਚੈਟ ਪ੍ਰਾਂਪਟ ਭੇਜੋ",
     "file": "ਫਾਈਲ ਤੋਂ ਪ੍ਰਾਂਪਟ ਪੜ੍ਹੋ",
     "stdin": "stdin ਤੋਂ ਪ੍ਰਾਂਪਟ ਪੜ੍ਹੋ",
     "system": "ਸਿਸਟਮ ਪ੍ਰਾਂਪਟ",
@@ -260,8 +260,8 @@
     }
   },
   "serve": {
-    "description": "OmniRoute ਸਰਵਰ ਸ਼ੁਰੂ ਕਰੋ (ਡਿਫਾਲਟ ਕਾਰਵਾਈ)",
-    "starting": "ਪੋਰਟ {port} ਉੱਤੇ OmniRoute ਸਰਵਰ ਸ਼ੁਰੂ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ...",
+    "description": "KernelRoute ਸਰਵਰ ਸ਼ੁਰੂ ਕਰੋ (ਡਿਫਾਲਟ ਕਾਰਵਾਈ)",
+    "starting": "ਪੋਰਟ {port} ਉੱਤੇ KernelRoute ਸਰਵਰ ਸ਼ੁਰੂ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ...",
     "ready": "http://localhost:{port} ਉੱਤੇ ਤਿਆਰ ਹੈ",
     "stopping": "ਸਰਵਰ (PID {pid}) ਰੋਕਿਆ ਜਾ ਰਿਹਾ ਹੈ...",
     "stopped": "ਸਰਵਰ ਰੋਕ ਦਿੱਤਾ ਗਿਆ ਹੈ।",
@@ -281,7 +281,7 @@
   },
   "backup": {
     "title": "ਬੈਕਅੱਪ",
-    "description": "OmniRoute ਡਾਟੇ ਦਾ ਬੈਕਅੱਪ ਬਣਾਓ",
+    "description": "KernelRoute ਡਾਟੇ ਦਾ ਬੈਕਅੱਪ ਬਣਾਓ",
     "creating": "ਬੈਕਅੱਪ ਬਣਾਇਆ ਜਾ ਰਿਹਾ ਹੈ...",
     "done": "ਬੈਕਅੱਪ {path} ਵਿੱਚ ਸੰਭਾਲਿਆ ਗਿਆ",
     "noFiles": "ਬੈਕਅੱਪ ਲਈ ਕੋਈ ਫ਼ਾਈਲ ਨਹੀਂ ਹੈ (ਡਾਟਾਬੇਸ ਸ਼ੁਰੂ ਨਹੀਂ ਕੀਤਾ ਗਿਆ)",
@@ -293,7 +293,7 @@
     "noBackups": "ਕੋਈ ਬੈਕਅੱਪ ਨਹੀਂ ਮਿਲਿਆ।",
     "notFound": "ਬੈਕਅੱਪ ਨਹੀਂ ਮਿਲਿਆ: {name}",
     "confirmRestore": "ਕੀ {ts} ਦੇ ਬੈਕਅੱਪ ਨਾਲ ਮੌਜੂਦਾ ਡਾਟੇ ਨੂੰ ਓਵਰਰਾਈਟ ਕਰਨਾ ਹੈ?",
-    "createDescription": "OmniRoute ਡਾਟੇ ਦਾ ਬੈਕਅੱਪ ਬਣਾਓ",
+    "createDescription": "KernelRoute ਡਾਟੇ ਦਾ ਬੈਕਅੱਪ ਬਣਾਓ",
     "nameOpt": "ਕਸਟਮ ਬੈਕਅੱਪ ਨਾਮ",
     "cloudOpt": "ਬੈਕਅੱਪ ਨੂੰ ਕਲਾਉਡ ਸਟੋਰੇਜ ਉੱਤੇ ਅੱਪਲੋਡ ਕਰੋ",
     "encryptOpt": "ਬੈਕਅੱਪ ਨੂੰ AES-256-GCM ਨਾਲ ਇਨਕ੍ਰਿਪਟ ਕਰੋ",
@@ -312,14 +312,14 @@
       "statusDescription": "ਮੌਜੂਦਾ ਬੈਕਅੱਪ ਸਮਾਂ-ਸਾਰਣੀ ਦੀ ਸਥਿਤੀ ਦਿਖਾਓ",
       "cronOpt": "ਸਮਾਂ-ਸਾਰਣੀ ਲਈ Cron ਸਮੀਕਰਨ (ਡਿਫੌਲਟ: ਹਰ ਰੋਜ਼ ਸਵੇਰੇ 3 ਵਜੇ)",
       "enabled": "ਸਵੈਚਾਲਿਤ ਬੈਕਅੱਪ ਸਮਰੱਥ ਹੈ (cron: {cron})।",
-      "hint": "ਸ਼ੁਰੂ ਹੋਣ ਵੇਲੇ omniroute serve ਦੁਆਰਾ ਸਮਾਂ-ਸਾਰਣੀ ਪੜ੍ਹੀ ਜਾਂਦੀ ਹੈ।",
+      "hint": "ਸ਼ੁਰੂ ਹੋਣ ਵੇਲੇ kernelroute serve ਦੁਆਰਾ ਸਮਾਂ-ਸਾਰਣੀ ਪੜ੍ਹੀ ਜਾਂਦੀ ਹੈ।",
       "disabled": "ਸਵੈਚਾਲਿਤ ਬੈਕਅੱਪ ਅਸਮਰੱਥ ਹੈ।",
       "notConfigured": "ਕੋਈ ਬੈਕਅੱਪ ਸਮਾਂ-ਸਾਰਣੀ ਸੰਰਚਿਤ ਨਹੀਂ ਹੈ।"
     }
   },
   "health": {
     "description": "ਸਰਵਰ ਦੀ ਸਿਹਤ ਅਤੇ ਭਾਗਾਂ ਦੀ ਸਥਿਤੀ ਜਾਂਚੋ",
-    "noServer": "ਸਰਵਰ ਚੱਲ ਨਹੀਂ ਰਿਹਾ। ਇਸ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ: omniroute serve",
+    "noServer": "ਸਰਵਰ ਚੱਲ ਨਹੀਂ ਰਿਹਾ। ਇਸ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ: kernelroute serve",
     "title": "ਸਿਹਤ",
     "status": "ਸਥਿਤੀ: {status}",
     "uptime": "ਚਾਲੂ ਸਮਾਂ: {uptime}",
@@ -328,21 +328,21 @@
   },
   "quota": {
     "description": "ਪ੍ਰਦਾਤਾ ਕੋਟੇ ਦੀ ਵਰਤੋਂ ਦਿਖਾਓ",
-    "noServer": "ਸਰਵਰ ਚੱਲ ਨਹੀਂ ਰਿਹਾ। ਇਸ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ: omniroute serve",
+    "noServer": "ਸਰਵਰ ਚੱਲ ਨਹੀਂ ਰਿਹਾ। ਇਸ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ: kernelroute serve",
     "noData": "ਕੋਟੇ ਬਾਰੇ ਕੋਈ ਜਾਣਕਾਰੀ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।"
   },
   "cache": {
     "description": "ਜਵਾਬ ਕੈਸ਼ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ",
-    "noServer": "ਸਰਵਰ ਚੱਲ ਨਹੀਂ ਰਿਹਾ। ਇਸ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ: omniroute serve",
+    "noServer": "ਸਰਵਰ ਚੱਲ ਨਹੀਂ ਰਿਹਾ। ਇਸ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ: kernelroute serve",
     "cleared": "ਕੈਸ਼ ਸਾਫ਼ ਕੀਤਾ ਗਿਆ।",
     "clearFailed": "ਕੈਸ਼ ਸਾਫ਼ ਕਰਨ ਵਿੱਚ ਅਸਫਲ।"
   },
   "redis": {
-    "description": "OmniRoute ਕੈਸ਼ਿੰਗ ਅਤੇ ਕੋਟਾ ਟਰੈਕਿੰਗ ਲਈ 1-ਕਲਿੱਕ ਸਥਾਨਕ Redis ਕੰਟੇਨਰ (Podman ਜਾਂ Docker) ਚਲਾਓ"
+    "description": "KernelRoute ਕੈਸ਼ਿੰਗ ਅਤੇ ਕੋਟਾ ਟਰੈਕਿੰਗ ਲਈ 1-ਕਲਿੱਕ ਸਥਾਨਕ Redis ਕੰਟੇਨਰ (Podman ਜਾਂ Docker) ਚਲਾਓ"
   },
   "test": {
     "description": "ਪ੍ਰਦਾਤਾ ਕਨੈਕਸ਼ਨ ਦੀ ਜਾਂਚ ਕਰੋ",
-    "noServer": "ਸਰਵਰ ਚੱਲ ਨਹੀਂ ਰਿਹਾ। ਇਸ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ: omniroute serve",
+    "noServer": "ਸਰਵਰ ਚੱਲ ਨਹੀਂ ਰਿਹਾ। ਇਸ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ: kernelroute serve",
     "testing": "{provider} / {model} ਦੀ ਜਾਂਚ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ...",
     "passed": "ਕਨੈਕਸ਼ਨ ਸਫਲ ਰਿਹਾ!",
     "failed": "ਕਨੈਕਸ਼ਨ ਅਸਫਲ ਰਿਹਾ: {error}",
@@ -354,7 +354,7 @@
     "saved": "ਨਤੀਜੇ {path} ਵਿੱਚ ਸੰਭਾਲੇ ਗਏ",
     "compareTitle": "ਮਾਡਲ ਤੁਲਨਾ",
     "compareMinTwo": "--compare ਲਈ ਘੱਟੋ-ਘੱਟ ਦੋ ਮਾਡਲ ਲੋੜੀਂਦੇ ਹਨ (ਕੌਮਿਆਂ ਨਾਲ ਵੱਖ ਕੀਤੇ)",
-    "noProviders": "ਕੋਈ ਪ੍ਰਦਾਤਾ ਸੰਰਚਿਤ ਨਹੀਂ ਹੈ। ਇਸ ਨਾਲ ਇੱਕ ਸ਼ਾਮਲ ਕਰੋ: omniroute keys add"
+    "noProviders": "ਕੋਈ ਪ੍ਰਦਾਤਾ ਸੰਰਚਿਤ ਨਹੀਂ ਹੈ। ਇਸ ਨਾਲ ਇੱਕ ਸ਼ਾਮਲ ਕਰੋ: kernelroute keys add"
   },
   "update": {
     "checking": "ਅੱਪਡੇਟਾਂ ਦੀ ਜਾਂਚ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ...",
@@ -368,7 +368,7 @@
     "running": "MCP ਸਰਵਰ ਚੱਲ ਰਿਹਾ ਹੈ ({transport})",
     "stopped": "MCP ਸਰਵਰ ਰੋਕਿਆ ਗਿਆ।",
     "restarted": "MCP ਸਰਵਰ ਮੁੜ ਚਾਲੂ ਕੀਤਾ ਗਿਆ।",
-    "stoppedHint": "ਇਸਨੂੰ ਚਾਲੂ ਕਰਨ ਲਈ `omniroute mcp enable` ਚਲਾਓ।",
+    "stoppedHint": "ਇਸਨੂੰ ਚਾਲੂ ਕਰਨ ਲਈ `kernelroute mcp enable` ਚਲਾਓ।",
     "enabled": "MCP ਸਰਵਰ ਚਾਲੂ ਹੈ।",
     "disabled": "MCP ਸਰਵਰ ਬੰਦ ਹੈ।",
     "enable": {
@@ -436,7 +436,7 @@
     }
   },
   "policy": {
-    "description": "OmniRoute ਪ੍ਰਮਾਣੀਕਰਨ ਨੀਤੀਆਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ",
+    "description": "KernelRoute ਪ੍ਰਮਾਣੀਕਰਨ ਨੀਤੀਆਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ",
     "list": {
       "description": "ਨੀਤੀਆਂ ਦੀ ਸੂਚੀ ਦਿਓ",
       "kind": "ਕਿਸਮ ਮੁਤਾਬਕ ਫਿਲਟਰ ਕਰੋ (allow|deny|rate-limit|cost-cap)",
@@ -473,7 +473,7 @@
     }
   },
   "compression": {
-    "description": "OmniRoute ਕੰਪ੍ਰੈਸ਼ਨ ਪਾਈਪਲਾਈਨ ਨੂੰ ਕੌਂਫਿਗਰ ਕਰੋ ਅਤੇ ਜਾਂਚੋ",
+    "description": "KernelRoute ਕੰਪ੍ਰੈਸ਼ਨ ਪਾਈਪਲਾਈਨ ਨੂੰ ਕੌਂਫਿਗਰ ਕਰੋ ਅਤੇ ਜਾਂਚੋ",
     "status": {
       "description": "ਮੌਜੂਦਾ ਕੰਪ੍ਰੈਸ਼ਨ ਸਥਿਤੀ ਅਤੇ ਸੈਟਿੰਗਾਂ ਦਿਖਾਓ"
     },
@@ -527,18 +527,18 @@
     "confirmRotate": "ਟਨਲ {type} ਦਾ URL ਬਦਲਣਾ ਹੈ? (ਇੱਕ ਨਵਾਂ URL ਬਣਾਇਆ ਜਾਵੇਗਾ)"
   },
   "stop": {
-    "description": "OmniRoute ਸਰਵਰ ਨੂੰ ਰੋਕੋ",
+    "description": "KernelRoute ਸਰਵਰ ਨੂੰ ਰੋਕੋ",
     "stopping": "ਸਰਵਰ ਰੋਕਿਆ ਜਾ ਰਿਹਾ ਹੈ (PID {pid})...",
     "stopped": "ਸਰਵਰ ਰੋਕ ਦਿੱਤਾ ਗਿਆ।",
     "notRunning": "ਕੋਈ ਸਰਵਰ ਨਹੀਂ ਚੱਲ ਰਿਹਾ।",
     "portFallback": "ਕੋਈ PID ਫਾਈਲ ਨਹੀਂ ਮਿਲੀ, ਪੋਰਟ-ਅਧਾਰਿਤ ਢੰਗ ਨਾਲ ਰੋਕਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ..."
   },
   "restart": {
-    "description": "OmniRoute ਸਰਵਰ ਨੂੰ ਮੁੜ ਚਾਲੂ ਕਰੋ",
-    "restarting": "OmniRoute ਸਰਵਰ ਮੁੜ ਚਾਲੂ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ..."
+    "description": "KernelRoute ਸਰਵਰ ਨੂੰ ਮੁੜ ਚਾਲੂ ਕਰੋ",
+    "restarting": "KernelRoute ਸਰਵਰ ਮੁੜ ਚਾਲੂ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ..."
   },
   "dashboard": {
-    "description": "OmniRoute ਡੈਸ਼ਬੋਰਡ ਨੂੰ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਖੋਲ੍ਹੋ",
+    "description": "KernelRoute ਡੈਸ਼ਬੋਰਡ ਨੂੰ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਖੋਲ੍ਹੋ",
     "opening": "ਡੈਸ਼ਬੋਰਡ {url} 'ਤੇ ਖੋਲ੍ਹਿਆ ਜਾ ਰਿਹਾ ਹੈ",
     "urlOnly": "ਬ੍ਰਾਊਜ਼ਰ ਖੋਲ੍ਹੇ ਬਿਨਾਂ ਡੈਸ਼ਬੋਰਡ URL ਪ੍ਰਿੰਟ ਕਰੋ",
     "tui": "ਇੰਟਰਐਕਟਿਵ TUI ਡੈਸ਼ਬੋਰਡ ਖੋਲ੍ਹੋ (ਟਰਮੀਨਲ UI, 7 ਟੈਬਾਂ)"
@@ -546,7 +546,7 @@
   "models": {
     "description": "ਉਪਲਬਧ ਮਾਡਲਾਂ ਦੀ ਸੂਚੀ ਦਿਖਾਓ (ਸਰਵਰ ਲੋੜੀਂਦਾ ਹੈ)",
     "search": "ਮਾਡਲਾਂ ਨੂੰ id, ਨਾਮ, ਪ੍ਰਦਾਤਾ ਜਾਂ ਵੇਰਵੇ ਮੁਤਾਬਕ ਫਿਲਟਰ ਕਰੋ",
-    "noServer": "ਸਰਵਰ ਚੱਲ ਨਹੀਂ ਰਿਹਾ। ਇਸ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ: omniroute serve",
+    "noServer": "ਸਰਵਰ ਚੱਲ ਨਹੀਂ ਰਿਹਾ। ਇਸ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ: kernelroute serve",
     "noModels": "ਕੋਈ ਮਾਡਲ ਨਹੀਂ ਮਿਲਿਆ।"
   },
   "audit": {
@@ -578,7 +578,7 @@
     }
   },
   "skills": {
-    "description": "OmniRoute ਸਕਿੱਲਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ (sandbox, builtin, custom, hybrid, skillssh)",
+    "description": "KernelRoute ਸਕਿੱਲਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ (sandbox, builtin, custom, hybrid, skillssh)",
     "list": {
       "description": "ਇੰਸਟਾਲ ਕੀਤੀਆਂ ਸਕਿੱਲਾਂ ਦੀ ਸੂਚੀ ਦਿਖਾਓ",
       "type": "ਕਿਸਮ ਮੁਤਾਬਕ ਫਿਲਟਰ ਕਰੋ (sandbox|custom|builtin|hybrid|skillssh)",
@@ -651,7 +651,7 @@
     }
   },
   "memory": {
-    "description": "OmniRoute ਗੱਲਬਾਤੀ ਮੈਮੋਰੀ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ (FTS5 + vector)",
+    "description": "KernelRoute ਗੱਲਬਾਤੀ ਮੈਮੋਰੀ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ (FTS5 + vector)",
     "search": {
       "description": "ਅਰਥ-ਆਧਾਰਿਤ ਕਵੇਰੀ ਰਾਹੀਂ ਮੈਮੋਰੀ ਐਂਟਰੀਆਂ ਖੋਜੋ",
       "type": "ਮੈਮੋਰੀ ਕਿਸਮ ਮੁਤਾਬਕ ਫ਼ਿਲਟਰ ਕਰੋ (user|feedback|project|reference)",
@@ -809,7 +809,7 @@
     }
   },
   "webhooks": {
-    "description": "OmniRoute ਵੈੱਬਹੁੱਕਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ",
+    "description": "KernelRoute ਵੈੱਬਹੁੱਕਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ",
     "events": {
       "description": "ਸਾਰੀਆਂ ਉਪਲਬਧ ਵੈੱਬਹੁੱਕ ਇਵੈਂਟ ਕਿਸਮਾਂ ਦੀ ਸੂਚੀ ਦਿਖਾਓ"
     },
@@ -841,14 +841,14 @@
     }
   },
   "program": {
-    "description": "OmniRoute — ਆਟੋ ਫਾਲਬੈਕ ਵਾਲਾ ਸਮਾਰਟ AI ਰਾਊਟਰ",
+    "description": "KernelRoute — ਆਟੋ ਫਾਲਬੈਕ ਵਾਲਾ ਸਮਾਰਟ AI ਰਾਊਟਰ",
     "version": "ਵਰਜਨ ਪ੍ਰਿੰਟ ਕਰੋ ਅਤੇ ਬਾਹਰ ਨਿਕਲੋ",
     "output": "ਆਉਟਪੁੱਟ ਫਾਰਮੈਟ (table, json, jsonl, csv)",
     "quiet": "ਗੈਰ-ਜ਼ਰੂਰੀ ਆਉਟਪੁੱਟ ਨੂੰ ਰੋਕੋ",
     "no_color": "ਰੰਗੀਨ ਆਉਟਪੁੱਟ ਅਯੋਗ ਕਰੋ",
     "timeout": "ਮਿਲੀਸਕਿੰਟਾਂ ਵਿੱਚ HTTP ਬੇਨਤੀ ਦੀ ਸਮਾਂ-ਸੀਮਾ",
-    "api_key": "OmniRoute ਸਰਵਰ ਲਈ API ਕੁੰਜੀ",
-    "base_url": "OmniRoute ਸਰਵਰ ਦਾ ਮੂਲ URL",
+    "api_key": "KernelRoute ਸਰਵਰ ਲਈ API ਕੁੰਜੀ",
+    "base_url": "KernelRoute ਸਰਵਰ ਦਾ ਮੂਲ URL",
     "context": "ਇਸ ਕਮਾਂਡ ਲਈ ਵਰਤਣ ਵਾਸਤੇ ਸਰਵਰ ਸੰਦਰਭ/ਪ੍ਰੋਫ਼ਾਈਲ",
     "lang": "CLI ਡਿਸਪਲੇ ਭਾਸ਼ਾ ਸੈੱਟ ਕਰੋ (OMNIROUTE_LANG ਨੂੰ ਓਵਰਰਾਈਡ ਕਰਦਾ ਹੈ)"
   },
@@ -1124,7 +1124,7 @@
     }
   },
   "openapi": {
-    "description": "OmniRoute OpenAPI ਸਪੈੱਕ ਤੱਕ ਪਹੁੰਚ ਕਰੋ ਅਤੇ ਇਸਦੀ ਜਾਂਚ ਕਰੋ",
+    "description": "KernelRoute OpenAPI ਸਪੈੱਕ ਤੱਕ ਪਹੁੰਚ ਕਰੋ ਅਤੇ ਇਸਦੀ ਜਾਂਚ ਕਰੋ",
     "dump": {
       "description": "OpenAPI ਸਪੈੱਕ ਨੂੰ stdout ਜਾਂ ਫਾਈਲ ਵਿੱਚ ਡੰਪ ਕਰੋ",
       "format": "ਆਉਟਪੁੱਟ ਫਾਰਮੈਟ: yaml|json (ਡਿਫੌਲਟ: yaml)",
@@ -1194,7 +1194,7 @@
     }
   },
   "open": {
-    "description": "ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਕੋਈ ਖਾਸ OmniRoute ਡੈਸ਼ਬੋਰਡ ਪੰਨਾ ਖੋਲ੍ਹੋ",
+    "description": "ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਕੋਈ ਖਾਸ KernelRoute ਡੈਸ਼ਬੋਰਡ ਪੰਨਾ ਖੋਲ੍ਹੋ",
     "url": "ਸਿਰਫ਼ URL ਪ੍ਰਿੰਟ ਕਰੋ, ਬ੍ਰਾਊਜ਼ਰ ਨਾ ਖੋਲ੍ਹੋ"
   },
   "telemetry": {
@@ -1211,7 +1211,7 @@
     }
   },
   "sync": {
-    "description": "OmniRoute ਇੰਸਟੈਂਸਾਂ ਵਿਚਕਾਰ ਕੌਂਫਿਗਰੇਸ਼ਨ ਸਿੰਕ ਕਰੋ",
+    "description": "KernelRoute ਇੰਸਟੈਂਸਾਂ ਵਿਚਕਾਰ ਕੌਂਫਿਗਰੇਸ਼ਨ ਸਿੰਕ ਕਰੋ",
     "push": {
       "description": "ਕੌਂਫਿਗ ਨੂੰ ਕਲਾਉਡ ਜਾਂ ਰਿਮੋਟ ਇੰਸਟੈਂਸ 'ਤੇ ਪੁਸ਼ ਕਰੋ"
     },
@@ -1240,7 +1240,7 @@
   },
   "config": {
     "connection": {
-      "allowContainerWriteOpt": "ਸੰਰਚਨਾ ਉਦੋਂ ਵੀ ਲਿਖੋ ਜਦੋਂ OmniRoute ਕੰਟੇਨਰ ਵਿੱਚ ਚੱਲਦਾ ਹੈ ਅਤੇ ਟੀਚਾ ਮੇਜ਼ਬਾਨ ਤੋਂ ਮਾਊਂਟ ਨਹੀਂ ਕੀਤਾ ਜਾਂਦਾ ਹੈ",
+      "allowContainerWriteOpt": "ਸੰਰਚਨਾ ਉਦੋਂ ਵੀ ਲਿਖੋ ਜਦੋਂ KernelRoute ਕੰਟੇਨਰ ਵਿੱਚ ਚੱਲਦਾ ਹੈ ਅਤੇ ਟੀਚਾ ਮੇਜ਼ਬਾਨ ਤੋਂ ਮਾਊਂਟ ਨਹੀਂ ਕੀਤਾ ਜਾਂਦਾ ਹੈ",
       "unknownTool": "ਅਗਿਆਤ ਟੂਲ: {tool}. ਸਮਰਥਿਤ: {tools}.",
       "unreadable": "{path}: {reason} ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਕੁਝ ਵੀ ਨਹੀਂ ਬਦਲਿਆ ਗਿਆ। ਫਾਈਲ ਨੂੰ ਠੀਕ ਕਰੋ ਜਾਂ ਇਸਨੂੰ ਹੱਥ ਨਾਲ ਸੰਪਾਦਿਤ ਕਰੋ।",
       "failed": "ਕਲਾਇੰਟ ਸੰਰਚਨਾ ਨੂੰ ਅੱਪਡੇਟ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ: {reason}"
@@ -1249,12 +1249,12 @@
       "description": "ਸਰਵਰ ਸੰਦਰਭਾਂ/ਪ੍ਰੋਫ਼ਾਈਲਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ (ਸ਼ਾਮਲ ਕਰੋ, ਵਰਤੋ, ਸੂਚੀ ਦਿਖਾਓ, ਵੇਰਵਾ ਦਿਖਾਓ, ਹਟਾਓ, ਨਾਮ ਬਦਲੋ, ਐਕਸਪੋਰਟ ਕਰੋ, ਇੰਪੋਰਟ ਕਰੋ)"
     },
     "disconnect": {
-      "description": "ਕਿਸੇ ਕਲਾਇੰਟ ਨੂੰ OmniRoute ਚਲਾਏ ਬਿਨਾਂ ਇਸਦੇ ਆਪਣੇ ਪ੍ਰਦਾਤਾ ਵੱਲ ਵਾਪਸ ਪੁਆਇੰਟ ਕਰੋ (ਕਲਾਡ ਕੋਡ, Codex)",
-      "alreadyDisconnected": "{tool} OmniRoute ਨਾਲ ਜੁੜਿਆ ਨਹੀਂ ਹੈ। ਬਦਲਣ ਲਈ ਕੁਝ ਨਹੀਂ।",
-      "done": "OmniRoute ਤੋਂ {tool} ਡਿਸਕਨੈਕਟ ਕੀਤਾ ਗਿਆ। ਅੱਪਡੇਟ ਕੀਤਾ: {files}",
-      "noBaseline": "OmniRoute ਤੋਂ ਪਹਿਲਾਂ ਕੋਈ ਬੈਕਅੱਪ ਨਹੀਂ ਮਿਲਿਆ, ਇਸਲਈ OmniRoute ਸੈਟਿੰਗਾਂ ਨੂੰ ਰੀਸਟੋਰ ਕਰਨ ਦੀ ਬਜਾਏ ਹਟਾ ਦਿੱਤਾ ਗਿਆ ਸੀ।",
-      "direct": "{tool} ਹੁਣ ਤੁਹਾਡੀ ਆਪਣੀ ਸਾਈਨ-ਇਨ ਜਾਂ ਪ੍ਰਦਾਤਾ ਕੁੰਜੀ ਨੂੰ ਸਿੱਧਾ ਵਰਤਦਾ ਹੈ। ਇਸ ਦੀਆਂ ਬੇਨਤੀਆਂ OmniRoute ਦੇ ਬਜਟ, ਮੁੱਖ ਨੀਤੀਆਂ ਅਤੇ ਬੇਨਤੀ ਲੌਗਸ ਨੂੰ ਛੱਡ ਦਿੰਦੀਆਂ ਹਨ, ਅਤੇ ਤੁਹਾਡੇ ਪ੍ਰਦਾਤਾ ਖਾਤੇ ਵਿੱਚ ਬਿਲ ਕੀਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।",
-      "reconnectHint": "ਵਾਪਸ ਜਾਣ ਲਈ, ਚਲਾਓ: omniroute config reconnect {tool}"
+      "description": "ਕਿਸੇ ਕਲਾਇੰਟ ਨੂੰ KernelRoute ਚਲਾਏ ਬਿਨਾਂ ਇਸਦੇ ਆਪਣੇ ਪ੍ਰਦਾਤਾ ਵੱਲ ਵਾਪਸ ਪੁਆਇੰਟ ਕਰੋ (ਕਲਾਡ ਕੋਡ, Codex)",
+      "alreadyDisconnected": "{tool} KernelRoute ਨਾਲ ਜੁੜਿਆ ਨਹੀਂ ਹੈ। ਬਦਲਣ ਲਈ ਕੁਝ ਨਹੀਂ।",
+      "done": "KernelRoute ਤੋਂ {tool} ਡਿਸਕਨੈਕਟ ਕੀਤਾ ਗਿਆ। ਅੱਪਡੇਟ ਕੀਤਾ: {files}",
+      "noBaseline": "KernelRoute ਤੋਂ ਪਹਿਲਾਂ ਕੋਈ ਬੈਕਅੱਪ ਨਹੀਂ ਮਿਲਿਆ, ਇਸਲਈ KernelRoute ਸੈਟਿੰਗਾਂ ਨੂੰ ਰੀਸਟੋਰ ਕਰਨ ਦੀ ਬਜਾਏ ਹਟਾ ਦਿੱਤਾ ਗਿਆ ਸੀ।",
+      "direct": "{tool} ਹੁਣ ਤੁਹਾਡੀ ਆਪਣੀ ਸਾਈਨ-ਇਨ ਜਾਂ ਪ੍ਰਦਾਤਾ ਕੁੰਜੀ ਨੂੰ ਸਿੱਧਾ ਵਰਤਦਾ ਹੈ। ਇਸ ਦੀਆਂ ਬੇਨਤੀਆਂ KernelRoute ਦੇ ਬਜਟ, ਮੁੱਖ ਨੀਤੀਆਂ ਅਤੇ ਬੇਨਤੀ ਲੌਗਸ ਨੂੰ ਛੱਡ ਦਿੰਦੀਆਂ ਹਨ, ਅਤੇ ਤੁਹਾਡੇ ਪ੍ਰਦਾਤਾ ਖਾਤੇ ਵਿੱਚ ਬਿਲ ਕੀਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।",
+      "reconnectHint": "ਵਾਪਸ ਜਾਣ ਲਈ, ਚਲਾਓ: kernelroute config reconnect {tool}"
     },
     "lang": {
       "description": "CLI ਡਿਸਪਲੇ ਭਾਸ਼ਾ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ",
@@ -1264,18 +1264,18 @@
       "listTitle": "ਉਪਲਬਧ ਭਾਸ਼ਾਵਾਂ",
       "current": "ਭਾਸ਼ਾ: {code} ({name})",
       "saved": "ਭਾਸ਼ਾ {code} ({name}) 'ਤੇ ਸੈੱਟ ਕੀਤੀ ਗਈ।",
-      "noCode": "ਭਾਸ਼ਾ ਕੋਡ ਲੋੜੀਂਦਾ ਹੈ। ਉਪਲਬਧ ਕੋਡ ਵੇਖਣ ਲਈ 'omniroute config lang list' ਚਲਾਓ।",
-      "unknown": "ਅਣਜਾਣ ਭਾਸ਼ਾ ਕੋਡ: {code}। ਉਪਲਬਧ ਕੋਡ ਵੇਖਣ ਲਈ 'omniroute config lang list' ਚਲਾਓ।",
+      "noCode": "ਭਾਸ਼ਾ ਕੋਡ ਲੋੜੀਂਦਾ ਹੈ। ਉਪਲਬਧ ਕੋਡ ਵੇਖਣ ਲਈ 'kernelroute config lang list' ਚਲਾਓ।",
+      "unknown": "ਅਣਜਾਣ ਭਾਸ਼ਾ ਕੋਡ: {code}। ਉਪਲਬਧ ਕੋਡ ਵੇਖਣ ਲਈ 'kernelroute config lang list' ਚਲਾਓ।",
       "alreadySet": "ਭਾਸ਼ਾ ਪਹਿਲਾਂ ਹੀ {code} 'ਤੇ ਸੈੱਟ ਹੈ।",
       "envHint": "ਸੁਝਾਅ: ਤੁਸੀਂ ਆਪਣੇ ਇਨਵਾਇਰਨਮੈਂਟ ਵਿੱਚ OMNIROUTE_LANG={code} ਵੀ ਸੈੱਟ ਕਰ ਸਕਦੇ ਹੋ।"
     },
     "reconnect": {
-      "description": "ਇੱਕ ਕਲਾਇੰਟ ਨੂੰ ਵਾਪਸ OmniRoute ਵੱਲ ਪੁਆਇੰਟ ਕਰੋ ਜਦੋਂ ਇਹ ਕਨੈਕਟ ਕੀਤਾ ਗਿਆ ਸੀ ( OmniRoute ਨਾਲ ਕੰਮ ਕਰਨਾ ਬੰਦ ਹੋ ਗਿਆ)",
-      "alreadyConnected": "{tool} ਪਹਿਲਾਂ ਹੀ OmniRoute ਨਾਲ ਜੁੜਿਆ ਹੋਇਆ ਹੈ। ਬਦਲਣ ਲਈ ਕੁਝ ਨਹੀਂ।",
-      "noSnapshot": "OmniRoute ਨਾਲ ਜੁੜੇ {tool} ਦਾ ਕੋਈ ਬੈਕਅੱਪ ਨਹੀਂ ਮਿਲਿਆ। ਇਸਨੂੰ ਦੁਬਾਰਾ ਡੈਸ਼ਬੋਰਡ (CLI ਕੋਡ) ਤੋਂ ਜਾਂ ਇਸ ਨਾਲ ਕਨੈਕਟ ਕਰੋ: omniroute config set {toolId}",
-      "done": "{createdAt} ਤੇ ਸੇਵ ਕੀਤੀਆਂ ਸੈਟਿੰਗਾਂ ਨਾਲ {tool} ਨੂੰ OmniRoute ਨਾਲ ਦੁਬਾਰਾ ਕਨੈਕਟ ਕੀਤਾ ਗਿਆ। ਅੱਪਡੇਟ ਕੀਤਾ: {files}",
-      "missingKey": "{tool} ਲਈ ਕੋਈ ਸੁਰੱਖਿਅਤ ਕੀਤੀ OmniRoute ਕੁੰਜੀ ਨਹੀਂ ਲੱਭੀ। OPENAI_API_KEY ਨੂੰ ਵਰਤਣ ਤੋਂ ਪਹਿਲਾਂ ਆਪਣੀ OmniRoute API ਕੁੰਜੀ 'ਤੇ ਸੈੱਟ ਕਰੋ।",
-      "startHint": "ਕਲਾਇੰਟ ਦੀ ਵਰਤੋਂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ OmniRoute ਸ਼ੁਰੂ ਕਰੋ: ਇਸ ਦੀਆਂ ਬੇਨਤੀਆਂ ਉਦੋਂ ਤੱਕ ਅਸਫਲ ਹੁੰਦੀਆਂ ਹਨ ਜਦੋਂ ਤੱਕ ਗੇਟਵੇ ਪਹੁੰਚਯੋਗ ਨਹੀਂ ਹੁੰਦਾ।"
+      "description": "ਇੱਕ ਕਲਾਇੰਟ ਨੂੰ ਵਾਪਸ KernelRoute ਵੱਲ ਪੁਆਇੰਟ ਕਰੋ ਜਦੋਂ ਇਹ ਕਨੈਕਟ ਕੀਤਾ ਗਿਆ ਸੀ ( KernelRoute ਨਾਲ ਕੰਮ ਕਰਨਾ ਬੰਦ ਹੋ ਗਿਆ)",
+      "alreadyConnected": "{tool} ਪਹਿਲਾਂ ਹੀ KernelRoute ਨਾਲ ਜੁੜਿਆ ਹੋਇਆ ਹੈ। ਬਦਲਣ ਲਈ ਕੁਝ ਨਹੀਂ।",
+      "noSnapshot": "KernelRoute ਨਾਲ ਜੁੜੇ {tool} ਦਾ ਕੋਈ ਬੈਕਅੱਪ ਨਹੀਂ ਮਿਲਿਆ। ਇਸਨੂੰ ਦੁਬਾਰਾ ਡੈਸ਼ਬੋਰਡ (CLI ਕੋਡ) ਤੋਂ ਜਾਂ ਇਸ ਨਾਲ ਕਨੈਕਟ ਕਰੋ: kernelroute config set {toolId}",
+      "done": "{createdAt} ਤੇ ਸੇਵ ਕੀਤੀਆਂ ਸੈਟਿੰਗਾਂ ਨਾਲ {tool} ਨੂੰ KernelRoute ਨਾਲ ਦੁਬਾਰਾ ਕਨੈਕਟ ਕੀਤਾ ਗਿਆ। ਅੱਪਡੇਟ ਕੀਤਾ: {files}",
+      "missingKey": "{tool} ਲਈ ਕੋਈ ਸੁਰੱਖਿਅਤ ਕੀਤੀ KernelRoute ਕੁੰਜੀ ਨਹੀਂ ਲੱਭੀ। OPENAI_API_KEY ਨੂੰ ਵਰਤਣ ਤੋਂ ਪਹਿਲਾਂ ਆਪਣੀ KernelRoute API ਕੁੰਜੀ 'ਤੇ ਸੈੱਟ ਕਰੋ।",
+      "startHint": "ਕਲਾਇੰਟ ਦੀ ਵਰਤੋਂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ KernelRoute ਸ਼ੁਰੂ ਕਰੋ: ਇਸ ਦੀਆਂ ਬੇਨਤੀਆਂ ਉਦੋਂ ਤੱਕ ਅਸਫਲ ਹੁੰਦੀਆਂ ਹਨ ਜਦੋਂ ਤੱਕ ਗੇਟਵੇ ਪਹੁੰਚਯੋਗ ਨਹੀਂ ਹੁੰਦਾ।"
     }
   },
   "completion": {
@@ -1292,7 +1292,7 @@
     "filter": "ਪੱਧਰ ਅਨੁਸਾਰ ਫ਼ਿਲਟਰ ਕਰੋ (error,warn,info) — ਕੌਮਾ ਨਾਲ ਵੱਖ ਕੀਤੇ",
     "lines": "ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ ਲਾਈਨਾਂ ਦੀ ਗਿਣਤੀ",
     "timeout": "ਕਨੈਕਸ਼ਨ ਟਾਈਮਆਉਟ ms ਵਿੱਚ",
-    "baseUrl": "OmniRoute API ਬੇਸ URL",
+    "baseUrl": "KernelRoute API ਬੇਸ URL",
     "requestId": "ਬੇਨਤੀ ID ਅਨੁਸਾਰ ਫ਼ਿਲਟਰ ਕਰੋ",
     "apiKey": "API ਕੁੰਜੀ ਅਨੁਸਾਰ ਫ਼ਿਲਟਰ ਕਰੋ",
     "combo": "ਕੰਬੋ ਨਾਮ ਮੁਤਾਬਕ ਫਿਲਟਰ ਕਰੋ",
@@ -1308,10 +1308,10 @@
     "description": "ਸਿਸਟਮ ਟਰੇ ਆਈਕਨ ਨੂੰ ਕੰਟਰੋਲ ਕਰੋ",
     "show": "ਟਰੇ ਆਈਕਨ ਦਿਖਾਓ (ਜੇ ਸਰਵਰ --tray ਨਾਲ ਚੱਲ ਰਿਹਾ ਹੈ)",
     "hide": "ਟਰੇ ਆਈਕਨ ਲੁਕਾਓ",
-    "quit": "ਟਰੇ ਰਾਹੀਂ OmniRoute ਬੰਦ ਕਰੋ"
+    "quit": "ਟਰੇ ਰਾਹੀਂ KernelRoute ਬੰਦ ਕਰੋ"
   },
   "autostart": {
-    "description": "ਬੂਟ ਸਮੇਂ OmniRoute ਦੀ ਆਟੋਸਟਾਰਟ ਵਿਵਸਥਾ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ (Linux: systemd ਯੂਜ਼ਰ ਸੇਵਾ)",
+    "description": "ਬੂਟ ਸਮੇਂ KernelRoute ਦੀ ਆਟੋਸਟਾਰਟ ਵਿਵਸਥਾ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ (Linux: systemd ਯੂਜ਼ਰ ਸੇਵਾ)",
     "enable": "ਬੂਟ ਸਮੇਂ ਆਟੋਸਟਾਰਟ ਸਮਰੱਥ ਕਰੋ",
     "disable": "ਬੂਟ ਸਮੇਂ ਆਟੋਸਟਾਰਟ ਅਸਮਰੱਥ ਕਰੋ",
     "toggle": "ਬੂਟ ਸਮੇਂ ਆਟੋਸਟਾਰਟ ਨੂੰ ਚਾਲੂ ਜਾਂ ਬੰਦ ਕਰੋ",
@@ -1351,21 +1351,21 @@
     "scaffold": "ਨਵੇਂ ਪਲੱਗਇਨ ਲਈ ਬੌਇਲਰਪਲੇਟ ਢਾਂਚਾ ਬਣਾਓ"
   },
   "launch": {
-    "description": "OmniRoute ਵੱਲ ਨਿਰਦੇਸ਼ਿਤ AI ਕੋਡਿੰਗ ਟੂਲ ਲਾਂਚ ਕਰੋ: omniroute launch <tool> (ਜੇ ਕੋਈ ਟੂਲ ਨਾ ਦਿੱਤਾ ਗਿਆ ਹੋਵੇ ਤਾਂ Claude Code)",
+    "description": "KernelRoute ਵੱਲ ਨਿਰਦੇਸ਼ਿਤ AI ਕੋਡਿੰਗ ਟੂਲ ਲਾਂਚ ਕਰੋ: kernelroute launch <tool> (ਜੇ ਕੋਈ ਟੂਲ ਨਾ ਦਿੱਤਾ ਗਿਆ ਹੋਵੇ ਤਾਂ Claude Code)",
     "token": "ਉਹ ਟੋਕਨ ਜੋ Claude ਕਲਾਇੰਟ ਨੂੰ ਭੇਜਣਾ ਚਾਹੀਦਾ ਹੈ (ANTHROPIC_AUTH_TOKEN)",
-    "notRunning": "OmniRoute {port} 'ਤੇ ਪਹੁੰਚਯੋਗ ਨਹੀਂ ਹੈ। ਇਸਨੂੰ 'omniroute serve' ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ।",
+    "notRunning": "KernelRoute {port} 'ਤੇ ਪਹੁੰਚਯੋਗ ਨਹੀਂ ਹੈ। ਇਸਨੂੰ 'kernelroute serve' ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ।",
     "notFound": "'claude' CLI PATH ਵਿੱਚ ਨਹੀਂ ਮਿਲਿਆ।",
     "toolsHelp": "ਇੱਕ ਕੋਡਿੰਗ ਟੂਲ ਲਾਂਚ ਕਰੋ (ਤੁਹਾਡੇ ਕਨੈਕਟ ਕੀਤੇ ਪ੍ਰਦਾਤਾਵਾਂ ਤੋਂ ਗੇਟਵੇ, ਮਾਡਲ ਸੂਚੀ ਨੂੰ ਆਟੋ-ਸਟਾਰਟ ਕਰੋ): omniroute ਲਾਂਚ <tool> [options] [-- toolArgs...] omniroute ਲਾਂਚ --list ਸੂਚੀ ਲਾਂਚ ਕਰਨ ਯੋਗ ਟੂਲ ਇੱਕ ਟੂਲ ਲਾਂਚ ਲਈ omniroute ਲਾਂਚ <tool> --help ਵਿਕਲਪ (--model, ... ਟੂਲ ਸ਼ੁਰੂ ਕਰੋ , --all-models, ...) ਟੂਲ ਸ਼ੁਰੂ ਕਰੋ ਉੱਪਰ ਦਿੱਤੇ ਵਿਕਲਪ (ਨਾਪਸੰਦ)।",
     "gatewayDescription": "ਉਸ ਗੇਟਵੇ ਦਾ ਮੁਆਇਨਾ ਕਰੋ ਜਾਂ ਨਿਯੰਤਰਿਤ ਕਰੋ ਜੋ ਓਮਰਾਈਟ ਲਾਂਚ ਸ਼ੁਰੂ ਹੋਇਆ ਸੀ"
   },
   "run": {
-    "description": "OmniRoute ਰਾਹੀਂ ਇੱਕ ਸਮਰਥਿਤ CLI ਟਾਰਗੇਟ ਲਾਂਚ ਕਰੋ"
+    "description": "KernelRoute ਰਾਹੀਂ ਇੱਕ ਸਮਰਥਿਤ CLI ਟਾਰਗੇਟ ਲਾਂਚ ਕਰੋ"
   },
   "setupClaude": {
-    "description": "OmniRoute ਮਾਡਲ ਕੈਟਾਲਾਗ ਤੋਂ ~/.claude/profiles ਵਿੱਚ Claude Code ਪ੍ਰੋਫ਼ਾਈਲਾਂ ਬਣਾਓ"
+    "description": "KernelRoute ਮਾਡਲ ਕੈਟਾਲਾਗ ਤੋਂ ~/.claude/profiles ਵਿੱਚ Claude Code ਪ੍ਰੋਫ਼ਾਈਲਾਂ ਬਣਾਓ"
   },
   "connect": {
-    "description": "ਰਿਮੋਟ OmniRoute ਸਰਵਰ ਨਾਲ ਕਨੈਕਟ ਕਰੋ ਅਤੇ ਰਿਮੋਟ ਮੋਡ ਵਿੱਚ ਜਾਓ"
+    "description": "ਰਿਮੋਟ KernelRoute ਸਰਵਰ ਨਾਲ ਕਨੈਕਟ ਕਰੋ ਅਤੇ ਰਿਮੋਟ ਮੋਡ ਵਿੱਚ ਜਾਓ"
   },
   "tokens": {
     "description": "ਸਕੋਪ ਕੀਤੇ CLI ਐਕਸੈੱਸ ਟੋਕਨਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ (ਰਿਮੋਟ ਮੋਡ)"
@@ -1374,10 +1374,10 @@
     "description": "ਸਰਗਰਮ ਸਰਵਰ ਤੋਂ ਇੱਕ ਪ੍ਰਦਾਤਾ+ਮਾਡਲ ਚੁਣੋ ਅਤੇ ਸਮਰਥਿਤ ਲੋਕਲ CLI ਨੂੰ ਕੌਂਫਿਗਰ ਕਰੋ"
   },
   "launchCodex": {
-    "description": "OmniRoute ਵੱਲ ਨਿਰਦੇਸ਼ਿਤ Codex CLI ਲਾਂਚ ਕਰੋ (ਲੋਕਲ ਜਾਂ ਰਿਮੋਟ VPS)"
+    "description": "KernelRoute ਵੱਲ ਨਿਰਦੇਸ਼ਿਤ Codex CLI ਲਾਂਚ ਕਰੋ (ਲੋਕਲ ਜਾਂ ਰਿਮੋਟ VPS)"
   },
   "setupCodex": {
-    "description": "OmniRoute ਦੇ ਲਾਈਵ ਮਾਡਲ ਕੈਟਾਲਾਗ ਤੋਂ ~/.codex ਪ੍ਰੋਫ਼ਾਈਲ ਫ਼ਾਈਲਾਂ ਬਣਾਓ"
+    "description": "KernelRoute ਦੇ ਲਾਈਵ ਮਾਡਲ ਕੈਟਾਲਾਗ ਤੋਂ ~/.codex ਪ੍ਰੋਫ਼ਾਈਲ ਫ਼ਾਈਲਾਂ ਬਣਾਓ"
   },
   "packs": {
     "description": "ਵਿਕਲਪਿਕ ਰਨਟਾਈਮ ਪੈਕਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ (ML / ਬ੍ਰਾਊਜ਼ਰ ਆਟੋਮੇਸ਼ਨ)",
@@ -1390,7 +1390,7 @@
     "errUnknown": "ਅਣਜਾਣ ਪੈਕ: {name}",
     "errNoIndex": "ਪੈਕ ਇੰਡੈਕਸ ਨਹੀਂ ਮਿਲਿਆ; ਪੈਕ ਪੇਲੋਡ ਵਾਲੀ ਡਾਇਰੈਕਟਰੀ ਲਈ --source <dir> ਦਿਓ (ਡੈਸਕਟਾਪ ਬੰਡਲਾਂ ਵਿੱਚ ਇਹ ਐਪ ਦੇ ਨਾਲ ਸ਼ਾਮਲ ਹੁੰਦਾ ਹੈ)",
     "installed": "ਪੈਕ \"{name}\" ਨੂੰ {dir} ਵਿੱਚ ਇੰਸਟਾਲ ਕਰਕੇ ਪੁਸ਼ਟੀ ਕੀਤੀ ਗਈ",
-    "restartHint": "ਰਨਟਾਈਮ ਵੱਲੋਂ ਪੈਕ ਲੋਡ ਕਰਨ ਲਈ OmniRoute ਸਰਵਰ (ਜਾਂ ਡੈਸਕਟਾਪ ਐਪ) ਨੂੰ ਮੁੜ ਚਾਲੂ ਕਰੋ",
+    "restartHint": "ਰਨਟਾਈਮ ਵੱਲੋਂ ਪੈਕ ਲੋਡ ਕਰਨ ਲਈ KernelRoute ਸਰਵਰ (ਜਾਂ ਡੈਸਕਟਾਪ ਐਪ) ਨੂੰ ਮੁੜ ਚਾਲੂ ਕਰੋ",
     "removed": "ਪੈਕ \"{name}\" ਹਟਾ ਦਿੱਤਾ ਗਿਆ",
     "notInstalled": "ਪੈਕ \"{name}\" ਇੰਸਟਾਲ ਨਹੀਂ ਸੀ",
     "verifyOk": "ਸਾਰੇ ਇੰਸਟਾਲ ਕੀਤੇ ਪੈਕਾਂ ਦੀ ਪੁਸ਼ਟੀ ਹੋ ਗਈ",
@@ -1398,7 +1398,7 @@
     "noneInstalled": "ਕੋਈ ਵਿਕਲਪਿਕ ਪੈਕ ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ"
   },
   "uninstall": {
-    "description": "OmniRoute ਨੂੰ ਅਣਇੰਸਟੌਲ ਕਰੋ: PM2 ਪ੍ਰਕਿਰਿਆ ਨੂੰ ਰੋਕੋ ਅਤੇ ਗਲੋਬਲ npm ਪੈਕੇਜ ਨੂੰ ਹਟਾਓ",
+    "description": "KernelRoute ਨੂੰ ਅਣਇੰਸਟੌਲ ਕਰੋ: PM2 ਪ੍ਰਕਿਰਿਆ ਨੂੰ ਰੋਕੋ ਅਤੇ ਗਲੋਬਲ npm ਪੈਕੇਜ ਨੂੰ ਹਟਾਓ",
     "full": "ਇਸ ਤੋਂ ਕਲਾਇੰਟ ਕੌਂਫਿਗਰੇਸ਼ਨ ਬੈਕਅੱਪ ਦੀ ਨਕਲ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਡੇਟਾ ਡਾਇਰੈਕਟਰੀ ਨੂੰ ਵੀ ਮਿਟਾਓ",
     "yes": "ਬਿਨਾਂ ਪੁੱਛੇ --full ਨਾਲ ਡਾਟਾ ਡਾਇਰੈਕਟਰੀ ਨੂੰ ਮਿਟਾਓ",
     "needsYes": "--full {dataDir} ਨੂੰ ਮਿਟਾ ਦਿੰਦਾ ਹੈ। ਪੁਸ਼ਟੀ ਕਰਨ ਲਈ --yes ਨਾਲ ਕਮਾਂਡ ਨੂੰ ਦੁਬਾਰਾ ਚਲਾਓ।",

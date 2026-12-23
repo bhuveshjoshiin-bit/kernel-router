@@ -1,5 +1,5 @@
 /**
- * Dashboard features that only work from the machine (or private network) OmniRoute runs on.
+ * Dashboard features that only work from the machine (or private network) KernelRoute runs on.
  *
  * Each entry is the API path a dashboard surface asks first. The server layout checks every
  * one against the real route guard (`resolveDashboardLocalAccess`) and tells the client which

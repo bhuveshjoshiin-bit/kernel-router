@@ -8,7 +8,7 @@
  * nothing for the user to paste back. (The same flow works locally and over an SSH
  * tunnel because then the loopback IS reachable.)
  *
- * The workaround: a local helper (`omniroute login antigravity`) runs the OAuth on
+ * The workaround: a local helper (`kernelroute login antigravity`) runs the OAuth on
  * the user's own machine (loopback reachable → consent completes → tokens), then
  * encodes the raw token response into a single-line blob with this codec. The user
  * pastes the blob into the remote dashboard, which decodes it and persists the

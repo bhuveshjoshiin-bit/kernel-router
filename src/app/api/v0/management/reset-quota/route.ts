@@ -6,7 +6,7 @@ import { isValidationFailure, validateBody } from "@/shared/validation/helpers";
 import { buildErrorBody } from "@omniroute/open-sse/utils/error.ts";
 
 /**
- * CLIProxyAPI-compatible `POST /v0/management/reset-quota`. Lifts OmniRoute's local
+ * CLIProxyAPI-compatible `POST /v0/management/reset-quota`. Lifts KernelRoute's local
  * cooldown / model lockouts for one Claude or Codex OAuth account so routing resumes.
  */
 export async function POST(request: Request) {

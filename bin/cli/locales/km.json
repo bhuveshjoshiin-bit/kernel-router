@@ -1,8 +1,8 @@
 {
   "common": {
     "error": "កំហុស៖ {message}",
-    "serverOffline": "ម៉ាស៊ីនមេ OmniRoute មិនដំណើរការ។ ចាប់ផ្ដើមវាដោយ៖ omniroute serve",
-    "authRequired": "ទាមទារការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ។ កំណត់ OMNIROUTE_API_KEY ឬដំណើរការ៖ omniroute setup",
+    "serverOffline": "ម៉ាស៊ីនមេ KernelRoute មិនដំណើរការ។ ចាប់ផ្ដើមវាដោយ៖ kernelroute serve",
+    "authRequired": "ទាមទារការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ។ កំណត់ OMNIROUTE_API_KEY ឬដំណើរការ៖ kernelroute setup",
     "rateLimited": "បានលើសដែនកំណត់អត្រា។ សាកល្បងម្ដងទៀតក្រោយ {seconds}s។",
     "timeout": "សំណើបានអស់ពេលក្រោយ {ms}ms។",
     "success": "រួចរាល់។",
@@ -14,10 +14,10 @@
     "jsonOpt": "បញ្ចេញលទ្ធផលជា JSON",
     "yesOpt": "រំលងសារស្នើឱ្យបញ្ជាក់",
     "positiveIntegerRequired": "ដែនកំណត់ត្រូវតែជាចំនួនគត់វិជ្ជមាន។",
-    "starHint": "★ OmniRoute គឺឥតគិតថ្លៃ។ ប្រសិនបើវាជួយ ផ្កាយជួយអ្នកផ្សេងរកវា៖ {url}"
+    "starHint": "★ KernelRoute គឺឥតគិតថ្លៃ។ ប្រសិនបើវាជួយ ផ្កាយជួយអ្នកផ្សេងរកវា៖ {url}"
   },
   "setup": {
-    "title": "ការដំឡើង OmniRoute",
+    "title": "ការដំឡើង KernelRoute",
     "passwordPrompt": "ពាក្យសម្ងាត់អ្នកគ្រប់គ្រង",
     "providerPrompt": "អ្នកផ្ដល់សេវាលំនាំដើម (ទុកទទេដើម្បីរំលង)",
     "done": "ការដំឡើងបានបញ្ចប់",
@@ -32,19 +32,19 @@
     "opencode": "ដំឡើង និងកំណត់រចនាសម្ព័ន្ធ @omniroute/opencode-plugin ដែលបានភ្ជាប់មកជាមួយ សម្រាប់ OpenCode"
   },
   "doctor": {
-    "title": "ការវិនិច្ឆ័យ OmniRoute",
+    "title": "ការវិនិច្ឆ័យ KernelRoute",
     "dbOk": "មូលដ្ឋានទិន្នន័យ៖ ដំណើរការល្អ ({path})",
-    "dbMissing": "មូលដ្ឋានទិន្នន័យ៖ មិនទាន់បានចាប់ផ្ដើម — ដំណើរការ `omniroute setup`",
+    "dbMissing": "មូលដ្ឋានទិន្នន័យ៖ មិនទាន់បានចាប់ផ្ដើម — ដំណើរការ `kernelroute setup`",
     "portOk": "ច្រក {port}៖ អាចប្រើបាន",
     "portConflict": "ច្រក {port}៖ កំពុងត្រូវបានប្រើដោយដំណើរការផ្សេង",
     "encryptionOk": "សោអ៊ិនគ្រីប៖ បានកំណត់រចនាសម្ព័ន្ធ",
-    "encryptionMissing": "បាត់សោអ៊ិនគ្រីប — ដំណើរការ `omniroute setup`",
+    "encryptionMissing": "បាត់សោអ៊ិនគ្រីប — ដំណើរការ `kernelroute setup`",
     "allGood": "ការត្រួតពិនិត្យទាំងអស់បានជោគជ័យ។",
     "warnings": "មានការព្រមានចំនួន {count} — សូមមើលខាងលើ។"
   },
   "providers": {
     "title": "អ្នកផ្ដល់សេវា",
-    "noProviders": "មិនមានអ្នកផ្ដល់សេវាដែលបានកំណត់រចនាសម្ព័ន្ធទេ។ ដំណើរការ៖ omniroute setup",
+    "noProviders": "មិនមានអ្នកផ្ដល់សេវាដែលបានកំណត់រចនាសម្ព័ន្ធទេ។ ដំណើរការ៖ kernelroute setup",
     "testing": "កំពុងសាកល្បង {name}...",
     "available": "មានអ្នកផ្ដល់សេវាចំនួន {count} អាចប្រើបាន",
     "connected": "បានតភ្ជាប់",
@@ -73,7 +73,7 @@
       "dryRunOpt": "បង្ហាញអ្វីដែលនឹងផ្លាស់ប្តូរដោយមិនរក្សាទុក",
       "confirmPrompt": "ជំនួស API key សម្រាប់ការតភ្ជាប់ \"{name}\" ({id}) មែនទេ? [y/N]",
       "dryRunResult": "[dry-run] នឹងប្តូរ key សម្រាប់ \"{name}\" ({id})។ មិនមានការផ្លាស់ប្តូរណាមួយត្រូវបានធ្វើឡើយ។",
-      "oauthHint": "ការតភ្ជាប់ OAuth — ដំណើរការ៖ omniroute oauth {provider}",
+      "oauthHint": "ការតភ្ជាប់ OAuth — ដំណើរការ៖ kernelroute oauth {provider}",
       "envVarEmpty": "អថេរបរិស្ថាន {var} មិនទាន់បានកំណត់ ឬទទេ។",
       "success": "បានប្តូរ key សម្រាប់ \"{name}\"។ ដំណើរការ `providers test {id}` ដើម្បីផ្ទៀងផ្ទាត់។",
       "testPassed": "ការធ្វើតេស្តបន្ទាប់ពីប្តូរបានជោគជ័យ។",
@@ -84,7 +84,7 @@
       "providerOpt": "ត្រងតាមឈ្មោះអ្នកផ្តល់សេវា",
       "header": "ID         អ្នកផ្តល់សេវា       ឈ្មោះ                     ស្ថានភាពផុតកំណត់  ស្ថានភាពតេស្ត  រយៈពេលរង់ចាំដល់",
       "noData": "មិនមានទិន្នន័យការតភ្ជាប់របស់អ្នកផ្តល់សេវាទេ។",
-      "requiresServer": "providers status តម្រូវឱ្យម៉ាស៊ីនមេ OmniRoute កំពុងដំណើរការ។"
+      "requiresServer": "providers status តម្រូវឱ្យម៉ាស៊ីនមេ KernelRoute កំពុងដំណើរការ។"
     }
   },
   "keys": {
@@ -92,8 +92,8 @@
     "addDescription": "បន្ថែម ឬធ្វើបច្ចុប្បន្នភាព API key សម្រាប់អ្នកផ្តល់សេវា",
     "listDescription": "រាយ API keys ដែលបានកំណត់រចនាសម្ព័ន្ធទាំងអស់",
     "removeDescription": "លុប API key សម្រាប់អ្នកផ្តល់សេវា",
-    "regenerateDescription": "បង្កើត OmniRoute API key ឡើងវិញ",
-    "revokeDescription": "ដកហូត OmniRoute API key",
+    "regenerateDescription": "បង្កើត KernelRoute API key ឡើងវិញ",
+    "revokeDescription": "ដកហូត KernelRoute API key",
     "revealDescription": "បង្ហាញតម្លៃ API key ដែលមិនបានបិទបាំង",
     "usageDescription": "បង្ហាញការប្រើប្រាស់ថ្មីៗសម្រាប់ API key",
     "usageLimitOpt": "ចំនួនសំណើថ្មីៗ",
@@ -146,7 +146,7 @@
     "warning": "⚠ វានឹងបោះពុម្ព/សរសេរសោ API និងថូខឹន OAuth ដែលបានឌិគ្រីបជាអត្ថបទធម្មតា។ សូមប្រាកដថាអេក្រង់ ប្រវត្តិ shell និងឯកសារលទ្ធផលណាមួយរបស់អ្នកនៅតែមានភាពឯកជន។",
     "confirmHeading": "⚠ ការព្រមាន៖ វានាំចេញព័ត៌មានសម្ងាត់របស់អ្នកផ្តល់សេវាដែលបានឌិគ្រីបជាអត្ថបទធម្មតា",
     "confirmBody": "ពាក្យបញ្ជានេះឌិគ្រីប និងបោះពុម្ព/សរសេរ apiKey, accessToken, refreshToken និង\nidToken សម្រាប់ការតភ្ជាប់ដែលបានជ្រើសរើស។ ចាត់ទុកលទ្ធផលនេះជាព័ត៌មានសម្ងាត់។",
-    "confirmFooter": "ដើម្បីបញ្ជាក់ សូមដំណើរការ៖\n  omniroute auth export --force",
+    "confirmFooter": "ដើម្បីបញ្ជាក់ សូមដំណើរការ៖\n  kernelroute auth export --force",
     "missingKey": "ត្រូវការ STORAGE_ENCRYPTION_KEY ដើម្បីនាំចេញព័ត៌មានសម្ងាត់។",
     "notFound": "រកមិនឃើញការតភ្ជាប់៖ {id}",
     "invalidFormat": "ទម្រង់មិនត្រឹមត្រូវ៖ {format}។ សូមប្រើ json ឬ env។"
@@ -238,10 +238,10 @@
     "reasoning": "កម្រិតនៃការវែកញែក (low|medium|high)",
     "thinking": "ថវិកា token សម្រាប់ការគិតបន្ថែម",
     "explain": "បោះពុម្ពមែកធាង fallback និងចន្លោះតម្លៃទៅ stderr",
-    "noCombo": "រកមិនឃើញ combo ដែលត្រូវគ្នា។ កំណត់រចនាសម្ព័ន្ធមួយដោយប្រើ៖ omniroute combo create"
+    "noCombo": "រកមិនឃើញ combo ដែលត្រូវគ្នា។ កំណត់រចនាសម្ព័ន្ធមួយដោយប្រើ៖ kernelroute combo create"
   },
   "chat": {
-    "description": "ផ្ញើ chat prompt មួយលើកទៅ OmniRoute",
+    "description": "ផ្ញើ chat prompt មួយលើកទៅ KernelRoute",
     "file": "អាន prompt ពីឯកសារ",
     "stdin": "អាន prompt ពី stdin",
     "system": "ប្រូមប្រព័ន្ធ",
@@ -260,8 +260,8 @@
     }
   },
   "serve": {
-    "description": "ចាប់ផ្តើមម៉ាស៊ីនមេ OmniRoute (សកម្មភាពលំនាំដើម)",
-    "starting": "កំពុងចាប់ផ្តើមម៉ាស៊ីនមេ OmniRoute នៅលើ port {port}...",
+    "description": "ចាប់ផ្តើមម៉ាស៊ីនមេ KernelRoute (សកម្មភាពលំនាំដើម)",
+    "starting": "កំពុងចាប់ផ្តើមម៉ាស៊ីនមេ KernelRoute នៅលើ port {port}...",
     "ready": "រួចរាល់នៅ http://localhost:{port}",
     "stopping": "កំពុងបញ្ឈប់ម៉ាស៊ីនមេ (PID {pid})...",
     "stopped": "ម៉ាស៊ីនមេបានឈប់ហើយ។",
@@ -281,7 +281,7 @@
   },
   "backup": {
     "title": "ការបម្រុងទុក",
-    "description": "បង្កើតច្បាប់ចម្លងបម្រុងទុកនៃទិន្នន័យ OmniRoute",
+    "description": "បង្កើតច្បាប់ចម្លងបម្រុងទុកនៃទិន្នន័យ KernelRoute",
     "creating": "កំពុងបង្កើតច្បាប់ចម្លងបម្រុងទុក...",
     "done": "បានរក្សាទុកច្បាប់ចម្លងបម្រុងទុកទៅ {path}",
     "noFiles": "គ្មានឯកសារសម្រាប់បម្រុងទុកទេ (មូលដ្ឋានទិន្នន័យមិនទាន់ត្រូវបានចាប់ផ្ដើម)",
@@ -293,7 +293,7 @@
     "noBackups": "រកមិនឃើញច្បាប់ចម្លងបម្រុងទុកទេ។",
     "notFound": "រកមិនឃើញច្បាប់ចម្លងបម្រុងទុក៖ {name}",
     "confirmRestore": "សរសេរជាន់លើទិន្នន័យបច្ចុប្បន្នដោយប្រើច្បាប់ចម្លងបម្រុងទុកពី {ts} មែនទេ?",
-    "createDescription": "បង្កើតច្បាប់ចម្លងបម្រុងទុកនៃទិន្នន័យ OmniRoute",
+    "createDescription": "បង្កើតច្បាប់ចម្លងបម្រុងទុកនៃទិន្នន័យ KernelRoute",
     "nameOpt": "ឈ្មោះច្បាប់ចម្លងបម្រុងទុកផ្ទាល់ខ្លួន",
     "cloudOpt": "ផ្ទុកច្បាប់ចម្លងបម្រុងទុកឡើងទៅកន្លែងផ្ទុកលើពពក",
     "encryptOpt": "អ៊ិនគ្រីបច្បាប់ចម្លងបម្រុងទុកដោយប្រើ AES-256-GCM",
@@ -312,14 +312,14 @@
       "statusDescription": "បង្ហាញស្ថានភាពកាលវិភាគបម្រុងទុកបច្ចុប្បន្ន",
       "cronOpt": "កន្សោម Cron សម្រាប់កាលវិភាគ (លំនាំដើម៖ រៀងរាល់ថ្ងៃនៅម៉ោង 3 ព្រឹក)",
       "enabled": "បានបើកការបម្រុងទុកដោយស្វ័យប្រវត្តិ (cron: {cron})។",
-      "hint": "កាលវិភាគនេះត្រូវបានអានដោយ omniroute serve នៅពេលចាប់ផ្ដើម។",
+      "hint": "កាលវិភាគនេះត្រូវបានអានដោយ kernelroute serve នៅពេលចាប់ផ្ដើម។",
       "disabled": "បានបិទការបម្រុងទុកដោយស្វ័យប្រវត្តិ។",
       "notConfigured": "មិនមានកាលវិភាគបម្រុងទុកដែលបានកំណត់ទេ។"
     }
   },
   "health": {
     "description": "ពិនិត្យសុខភាពម៉ាស៊ីនមេ និងស្ថានភាពសមាសភាគ",
-    "noServer": "ម៉ាស៊ីនមេមិនកំពុងដំណើរការទេ។ ចាប់ផ្ដើមដោយ៖ omniroute serve",
+    "noServer": "ម៉ាស៊ីនមេមិនកំពុងដំណើរការទេ។ ចាប់ផ្ដើមដោយ៖ kernelroute serve",
     "title": "សុខភាព",
     "status": "ស្ថានភាព៖ {status}",
     "uptime": "រយៈពេលដំណើរការ៖ {uptime}",
@@ -328,21 +328,21 @@
   },
   "quota": {
     "description": "បង្ហាញការប្រើប្រាស់កូតារបស់អ្នកផ្តល់សេវា",
-    "noServer": "ម៉ាស៊ីនមេមិនកំពុងដំណើរការទេ។ ចាប់ផ្តើមដោយ៖ omniroute serve",
+    "noServer": "ម៉ាស៊ីនមេមិនកំពុងដំណើរការទេ។ ចាប់ផ្តើមដោយ៖ kernelroute serve",
     "noData": "មិនមានព័ត៌មានអំពីកូតាទេ។"
   },
   "cache": {
     "description": "គ្រប់គ្រងឃ្លាំងសម្ងាត់នៃការឆ្លើយតប",
-    "noServer": "ម៉ាស៊ីនមេមិនកំពុងដំណើរការទេ។ ចាប់ផ្តើមដោយ៖ omniroute serve",
+    "noServer": "ម៉ាស៊ីនមេមិនកំពុងដំណើរការទេ។ ចាប់ផ្តើមដោយ៖ kernelroute serve",
     "cleared": "បានសម្អាតឃ្លាំងសម្ងាត់។",
     "clearFailed": "មិនអាចសម្អាតឃ្លាំងសម្ងាត់បានទេ។"
   },
   "redis": {
-    "description": "បើកដំណើរការកុងតឺន័រ Redis មូលដ្ឋានដោយចុចតែម្តង (Podman ឬ Docker) សម្រាប់ឃ្លាំងសម្ងាត់ និងការតាមដានកូតារបស់ OmniRoute"
+    "description": "បើកដំណើរការកុងតឺន័រ Redis មូលដ្ឋានដោយចុចតែម្តង (Podman ឬ Docker) សម្រាប់ឃ្លាំងសម្ងាត់ និងការតាមដានកូតារបស់ KernelRoute"
   },
   "test": {
     "description": "សាកល្បងការតភ្ជាប់ទៅអ្នកផ្តល់សេវា",
-    "noServer": "ម៉ាស៊ីនមេមិនកំពុងដំណើរការទេ។ ចាប់ផ្តើមដោយ៖ omniroute serve",
+    "noServer": "ម៉ាស៊ីនមេមិនកំពុងដំណើរការទេ។ ចាប់ផ្តើមដោយ៖ kernelroute serve",
     "testing": "កំពុងសាកល្បង {provider} / {model}...",
     "passed": "ការតភ្ជាប់បានជោគជ័យ!",
     "failed": "ការតភ្ជាប់បានបរាជ័យ៖ {error}",
@@ -354,7 +354,7 @@
     "saved": "បានរក្សាទុកលទ្ធផលទៅ {path}",
     "compareTitle": "ការប្រៀបធៀបម៉ូដែល",
     "compareMinTwo": "ត្រូវការយ៉ាងហោចណាស់ពីរម៉ូដែលសម្រាប់ --compare (បំបែកដោយសញ្ញាក្បៀស)",
-    "noProviders": "មិនមានអ្នកផ្តល់សេវាដែលបានកំណត់រចនាសម្ព័ន្ធទេ។ បន្ថែមមួយដោយ៖ omniroute keys add"
+    "noProviders": "មិនមានអ្នកផ្តល់សេវាដែលបានកំណត់រចនាសម្ព័ន្ធទេ។ បន្ថែមមួយដោយ៖ kernelroute keys add"
   },
   "update": {
     "checking": "កំពុងពិនិត្យរកបច្ចុប្បន្នភាព...",
@@ -368,7 +368,7 @@
     "running": "ម៉ាស៊ីនមេ MCP កំពុងដំណើរការ ({transport})",
     "stopped": "ម៉ាស៊ីនមេ MCP បានឈប់ដំណើរការ។",
     "restarted": "ម៉ាស៊ីនមេ MCP បានចាប់ផ្តើមឡើងវិញ។",
-    "stoppedHint": "ដំណើរការ `omniroute mcp enable` ដើម្បីបើកវា។",
+    "stoppedHint": "ដំណើរការ `kernelroute mcp enable` ដើម្បីបើកវា។",
     "enabled": "ម៉ាស៊ីនមេ MCP ត្រូវបានបើក។",
     "disabled": "ម៉ាស៊ីនមេ MCP ត្រូវបានបិទ។",
     "enable": {
@@ -436,7 +436,7 @@
     }
   },
   "policy": {
-    "description": "គ្រប់គ្រងគោលការណ៍ផ្តល់សិទ្ធិរបស់ OmniRoute",
+    "description": "គ្រប់គ្រងគោលការណ៍ផ្តល់សិទ្ធិរបស់ KernelRoute",
     "list": {
       "description": "រាយបញ្ជីគោលការណ៍",
       "kind": "ត្រងតាមប្រភេទ (allow|deny|rate-limit|cost-cap)",
@@ -473,7 +473,7 @@
     }
   },
   "compression": {
-    "description": "កំណត់រចនាសម្ព័ន្ធ និងពិនិត្យបំពង់ដំណើរការបង្ហាប់របស់ OmniRoute",
+    "description": "កំណត់រចនាសម្ព័ន្ធ និងពិនិត្យបំពង់ដំណើរការបង្ហាប់របស់ KernelRoute",
     "status": {
       "description": "បង្ហាញស្ថានភាព និងការកំណត់បង្ហាប់បច្ចុប្បន្ន"
     },
@@ -527,18 +527,18 @@
     "confirmRotate": "ប្ដូរផ្លូវរូងក្រោមដី {type}? (URL ថ្មីនឹងត្រូវបានបង្កើត)"
   },
   "stop": {
-    "description": "បញ្ឈប់ម៉ាស៊ីនមេ OmniRoute",
+    "description": "បញ្ឈប់ម៉ាស៊ីនមេ KernelRoute",
     "stopping": "កំពុងបញ្ឈប់ម៉ាស៊ីនមេ (PID {pid})...",
     "stopped": "បានបញ្ឈប់ម៉ាស៊ីនមេ។",
     "notRunning": "មិនមានម៉ាស៊ីនមេកំពុងដំណើរការទេ។",
     "portFallback": "រកមិនឃើញឯកសារ PID ទេ កំពុងព្យាយាមបញ្ឈប់តាមរយៈច្រក..."
   },
   "restart": {
-    "description": "ចាប់ផ្ដើមម៉ាស៊ីនមេ OmniRoute ឡើងវិញ",
-    "restarting": "កំពុងចាប់ផ្តើមម៉ាស៊ីនមេ OmniRoute ឡើងវិញ..."
+    "description": "ចាប់ផ្ដើមម៉ាស៊ីនមេ KernelRoute ឡើងវិញ",
+    "restarting": "កំពុងចាប់ផ្តើមម៉ាស៊ីនមេ KernelRoute ឡើងវិញ..."
   },
   "dashboard": {
-    "description": "បើកផ្ទាំងគ្រប់គ្រង OmniRoute ក្នុងកម្មវិធីរុករក",
+    "description": "បើកផ្ទាំងគ្រប់គ្រង KernelRoute ក្នុងកម្មវិធីរុករក",
     "opening": "កំពុងបើកផ្ទាំងគ្រប់គ្រងនៅ {url}",
     "urlOnly": "បង្ហាញតែ URL របស់ផ្ទាំងគ្រប់គ្រង ដោយមិនបើកកម្មវិធីរុករក",
     "tui": "បើកផ្ទាំងគ្រប់គ្រង TUI អន្តរកម្ម (ចំណុចប្រទាក់ស្ថានីយ មាន 7 ផ្ទាំង)"
@@ -546,7 +546,7 @@
   "models": {
     "description": "រាយបញ្ជីម៉ូដែលដែលអាចប្រើបាន (តម្រូវឱ្យម៉ាស៊ីនមេកំពុងដំណើរការ)",
     "search": "ត្រងម៉ូដែលតាមលេខសម្គាល់ ឈ្មោះ អ្នកផ្តល់សេវា ឬការពិពណ៌នា",
-    "noServer": "ម៉ាស៊ីនមេមិនកំពុងដំណើរការទេ។ ចាប់ផ្តើមដោយ៖ omniroute serve",
+    "noServer": "ម៉ាស៊ីនមេមិនកំពុងដំណើរការទេ។ ចាប់ផ្តើមដោយ៖ kernelroute serve",
     "noModels": "រកមិនឃើញម៉ូដែលទេ។"
   },
   "audit": {
@@ -578,7 +578,7 @@
     }
   },
   "skills": {
-    "description": "គ្រប់គ្រងជំនាញ OmniRoute (sandbox, builtin, custom, hybrid, skillssh)",
+    "description": "គ្រប់គ្រងជំនាញ KernelRoute (sandbox, builtin, custom, hybrid, skillssh)",
     "list": {
       "description": "រាយបញ្ជីជំនាញដែលបានដំឡើង",
       "type": "ត្រងតាមប្រភេទ (sandbox|custom|builtin|hybrid|skillssh)",
@@ -651,7 +651,7 @@
     }
   },
   "memory": {
-    "description": "គ្រប់គ្រងអង្គចងចាំការសន្ទនារបស់ OmniRoute (FTS5 + vector)",
+    "description": "គ្រប់គ្រងអង្គចងចាំការសន្ទនារបស់ KernelRoute (FTS5 + vector)",
     "search": {
       "description": "ស្វែងរកធាតុអង្គចងចាំតាមសំណួរបែបសទិសន័យ",
       "type": "ត្រងតាមប្រភេទអង្គចងចាំ (user|feedback|project|reference)",
@@ -809,7 +809,7 @@
     }
   },
   "webhooks": {
-    "description": "គ្រប់គ្រង webhook របស់ OmniRoute",
+    "description": "គ្រប់គ្រង webhook របស់ KernelRoute",
     "events": {
       "description": "រាយប្រភេទព្រឹត្តិការណ៍ webhook ដែលមានទាំងអស់"
     },
@@ -841,14 +841,14 @@
     }
   },
   "program": {
-    "description": "OmniRoute — រ៉ោតទ័រ AI ឆ្លាតវៃជាមួយការប្ដូរទៅជម្រើសបម្រុងដោយស្វ័យប្រវត្តិ",
+    "description": "KernelRoute — រ៉ោតទ័រ AI ឆ្លាតវៃជាមួយការប្ដូរទៅជម្រើសបម្រុងដោយស្វ័យប្រវត្តិ",
     "version": "បង្ហាញកំណែ ហើយចាកចេញ",
     "output": "ទម្រង់លទ្ធផល (table, json, jsonl, csv)",
     "quiet": "លាក់លទ្ធផលដែលមិនចាំបាច់",
     "no_color": "បិទការបង្ហាញលទ្ធផលជាពណ៌",
     "timeout": "រយៈពេលអស់កំណត់នៃសំណើ HTTP គិតជាមិល្លីវិនាទី",
-    "api_key": "សោ API សម្រាប់ម៉ាស៊ីនមេ OmniRoute",
-    "base_url": "URL មូលដ្ឋានរបស់ម៉ាស៊ីនមេ OmniRoute",
+    "api_key": "សោ API សម្រាប់ម៉ាស៊ីនមេ KernelRoute",
+    "base_url": "URL មូលដ្ឋានរបស់ម៉ាស៊ីនមេ KernelRoute",
     "context": "បរិបទ/ប្រវត្តិរូបម៉ាស៊ីនមេដែលត្រូវប្រើសម្រាប់ពាក្យបញ្ជានេះ",
     "lang": "កំណត់ភាសាបង្ហាញរបស់ CLI (ជំនួស OMNIROUTE_LANG)"
   },
@@ -970,7 +970,7 @@
       "notRequired": "បច្ចុប្បន្នរ៉ាដាមិនតម្រូវឱ្យមានផ្កាយ GitHub ទេ។",
       "forgotten": "ការអនុញ្ញាតផ្កាយរ៉ាដាត្រូវបានសម្អាត។",
       "not_starred": "យើងមិនអាចរកឃើញផ្កាយរបស់អ្នកនៅឡើយទេ។ ដាក់ផ្កាយឃ្លាំង បន្ទាប់មកពិនិត្យម្តងទៀត។",
-      "recheckHint": "ចូលទៅកាន់ https://github.com/cheaper-inference/OmniRoute, បន្ទាប់មកដំណើរការ omniroute radar star --recheck។",
+      "recheckHint": "ចូលទៅកាន់ https://github.com/cheaper-inference/OmniRoute, បន្ទាប់មកដំណើរការ kernelroute radar star --recheck។",
       "expired": "ការអនុញ្ញាត GitHub ផុតកំណត់។ ដំណើរការពាក្យបញ្ជាម្តងទៀត។",
       "denied": "ការអនុញ្ញាត GitHub ត្រូវបានបដិសេធ។",
       "tryLater": "ការផ្ទៀងផ្ទាត់ផ្កាយរ៉ាដាគឺមិនមានជាបណ្តោះអាសន្នទេ។ ព្យាយាមម្តងទៀតនៅពេលក្រោយ។",
@@ -1124,7 +1124,7 @@
     }
   },
   "openapi": {
-    "description": "ចូលប្រើ និងសាកល្បងលក្ខណៈបច្ចេកទេស OmniRoute OpenAPI",
+    "description": "ចូលប្រើ និងសាកល្បងលក្ខណៈបច្ចេកទេស KernelRoute OpenAPI",
     "dump": {
       "description": "បញ្ចេញលក្ខណៈបច្ចេកទេស OpenAPI ទៅ stdout ឬឯកសារ",
       "format": "ទម្រង់លទ្ធផល៖ yaml|json (លំនាំដើម៖ yaml)",
@@ -1194,7 +1194,7 @@
     }
   },
   "open": {
-    "description": "បើកទំព័រផ្ទាំងគ្រប់គ្រង OmniRoute ជាក់លាក់មួយនៅក្នុងកម្មវិធីរុករក",
+    "description": "បើកទំព័រផ្ទាំងគ្រប់គ្រង KernelRoute ជាក់លាក់មួយនៅក្នុងកម្មវិធីរុករក",
     "url": "បោះពុម្ពតែ URL ប៉ុណ្ណោះ កុំបើកកម្មវិធីរុករក"
   },
   "telemetry": {
@@ -1211,7 +1211,7 @@
     }
   },
   "sync": {
-    "description": "ធ្វើសមកាលកម្មការកំណត់រចនាសម្ព័ន្ធរវាង instance របស់ OmniRoute",
+    "description": "ធ្វើសមកាលកម្មការកំណត់រចនាសម្ព័ន្ធរវាង instance របស់ KernelRoute",
     "push": {
       "description": "បញ្ជូនការកំណត់រចនាសម្ព័ន្ធទៅ cloud ឬ instance ពីចម្ងាយ"
     },
@@ -1240,7 +1240,7 @@
   },
   "config": {
     "connection": {
-      "allowContainerWriteOpt": "សរសេរ config ទោះបីជា OmniRoute ដំណើរការក្នុងកុងតឺន័រ ហើយគោលដៅមិនត្រូវបានម៉ោនពីម៉ាស៊ីនក៏ដោយ។",
+      "allowContainerWriteOpt": "សរសេរ config ទោះបីជា KernelRoute ដំណើរការក្នុងកុងតឺន័រ ហើយគោលដៅមិនត្រូវបានម៉ោនពីម៉ាស៊ីនក៏ដោយ។",
       "unknownTool": "ឧបករណ៍មិនស្គាល់៖ {tool}។ គាំទ្រ៖ {tools}។",
       "unreadable": "មិនអាចអាន {path}: {reason}. គ្មានអ្វីត្រូវបានផ្លាស់ប្តូរទេ។ ជួសជុលឯកសារឬកែសម្រួលដោយដៃ។",
       "failed": "មិនអាចធ្វើបច្ចុប្បន្នភាពការកំណត់រចនាសម្ព័ន្ធម៉ាស៊ីនភ្ញៀវ៖ {reason}"
@@ -1249,12 +1249,12 @@
       "description": "គ្រប់គ្រងបរិបទ/ប្រូហ្វាល់ម៉ាស៊ីនបម្រើ (បន្ថែម ប្រើ រាយបញ្ជី បង្ហាញ លុប ប្ដូរឈ្មោះ នាំចេញ នាំចូល)"
     },
     "disconnect": {
-      "description": "ចង្អុលអតិថិជនត្រឡប់ទៅអ្នកផ្តល់សេវារបស់ខ្លួនវិញដោយមិនចាំបាច់ដំណើរការ OmniRoute (Claude Code, Codex)",
-      "alreadyDisconnected": "{tool} មិនត្រូវបានភ្ជាប់ទៅ OmniRoute ទេ។ គ្មានអ្វីត្រូវផ្លាស់ប្តូរទេ។",
-      "done": "បានផ្តាច់ {tool} ពី OmniRoute។ បានធ្វើបច្ចុប្បន្នភាព៖ {files}",
-      "noBaseline": "គ្មានការបម្រុងទុកពីមុនពេល OmniRoute ត្រូវបានរកឃើញទេ ដូច្នេះការកំណត់ OmniRoute ត្រូវបានដកចេញជាជាងការស្ដារឡើងវិញ។",
-      "direct": "ឥឡូវនេះ{tool} ប្រើការចូល ឬសោអ្នកផ្តល់សេវាផ្ទាល់របស់អ្នកផ្ទាល់។ សំណើរបស់វារំលងថវិកា គោលការណ៍សំខាន់ៗ និងកំណត់ហេតុសំណើរបស់ OmniRoute ហើយត្រូវបានចេញវិក្កយបត្រទៅគណនីអ្នកផ្តល់សេវារបស់អ្នក។",
-      "reconnectHint": "ដើម្បីប្តូរមកវិញ សូមដំណើរការ៖ omniroute config ភ្ជាប់ {tool} ឡើងវិញ"
+      "description": "ចង្អុលអតិថិជនត្រឡប់ទៅអ្នកផ្តល់សេវារបស់ខ្លួនវិញដោយមិនចាំបាច់ដំណើរការ KernelRoute (Claude Code, Codex)",
+      "alreadyDisconnected": "{tool} មិនត្រូវបានភ្ជាប់ទៅ KernelRoute ទេ។ គ្មានអ្វីត្រូវផ្លាស់ប្តូរទេ។",
+      "done": "បានផ្តាច់ {tool} ពី KernelRoute។ បានធ្វើបច្ចុប្បន្នភាព៖ {files}",
+      "noBaseline": "គ្មានការបម្រុងទុកពីមុនពេល KernelRoute ត្រូវបានរកឃើញទេ ដូច្នេះការកំណត់ KernelRoute ត្រូវបានដកចេញជាជាងការស្ដារឡើងវិញ។",
+      "direct": "ឥឡូវនេះ{tool} ប្រើការចូល ឬសោអ្នកផ្តល់សេវាផ្ទាល់របស់អ្នកផ្ទាល់។ សំណើរបស់វារំលងថវិកា គោលការណ៍សំខាន់ៗ និងកំណត់ហេតុសំណើរបស់ KernelRoute ហើយត្រូវបានចេញវិក្កយបត្រទៅគណនីអ្នកផ្តល់សេវារបស់អ្នក។",
+      "reconnectHint": "ដើម្បីប្តូរមកវិញ សូមដំណើរការ៖ kernelroute config ភ្ជាប់ {tool} ឡើងវិញ"
     },
     "lang": {
       "description": "គ្រប់គ្រងភាសាបង្ហាញរបស់ CLI",
@@ -1264,18 +1264,18 @@
       "listTitle": "ភាសាដែលមាន",
       "current": "ភាសា៖ {code} ({name})",
       "saved": "បានកំណត់ភាសាទៅជា {code} ({name})។",
-      "noCode": "តម្រូវឱ្យមានកូដភាសា។ ដំណើរការ 'omniroute config lang list' ដើម្បីមើលកូដដែលមាន។",
-      "unknown": "មិនស្គាល់កូដភាសា៖ {code}។ ដំណើរការ 'omniroute config lang list' ដើម្បីមើលកូដដែលមាន។",
+      "noCode": "តម្រូវឱ្យមានកូដភាសា។ ដំណើរការ 'kernelroute config lang list' ដើម្បីមើលកូដដែលមាន។",
+      "unknown": "មិនស្គាល់កូដភាសា៖ {code}។ ដំណើរការ 'kernelroute config lang list' ដើម្បីមើលកូដដែលមាន។",
       "alreadySet": "ភាសាត្រូវបានកំណត់ជា {code} រួចហើយ។",
       "envHint": "គន្លឹះ៖ អ្នកក៏អាចកំណត់ OMNIROUTE_LANG={code} នៅក្នុងបរិស្ថានរបស់អ្នកបានផងដែរ។"
     },
     "reconnect": {
-      "description": "ចង្អុលអតិថិជនត្រឡប់ទៅ OmniRoute ជាមួយនឹងការកំណត់ដែលបានរក្សាទុកខណៈពេលដែលវាត្រូវបានភ្ជាប់ (ដំណើរការជាមួយ OmniRoute បានបញ្ឈប់)",
-      "alreadyConnected": "{tool} ត្រូវបានភ្ជាប់ទៅ OmniRoute រួចហើយ។ គ្មានអ្វីត្រូវផ្លាស់ប្តូរទេ។",
-      "noSnapshot": "រកមិនឃើញការបម្រុងទុក {tool} ដែលភ្ជាប់ទៅ OmniRoute ទេ។ ភ្ជាប់វាម្តងទៀតពីផ្ទាំងគ្រប់គ្រង (CLI Code) ឬជាមួយ៖ omniroute config set {toolId}",
-      "done": "បានភ្ជាប់ {tool} ទៅ OmniRoute ឡើងវិញជាមួយនឹងការកំណត់ដែលបានរក្សាទុកនៅលើ {createdAt}។ បានធ្វើបច្ចុប្បន្នភាព៖ {files}",
-      "missingKey": "រកមិនឃើញកូនសោ OmniRoute ដែលបានរក្សាទុកសម្រាប់ {tool} ទេ។ កំណត់ OPENAI_API_KEY ទៅ OmniRoute API របស់អ្នកមុនពេលប្រើវា។",
-      "startHint": "ចាប់ផ្តើម OmniRoute មុនពេលប្រើម៉ាស៊ីនភ្ញៀវ៖ សំណើរបស់វាបរាជ័យរហូតដល់ច្រកផ្លូវអាចទៅដល់បាន។"
+      "description": "ចង្អុលអតិថិជនត្រឡប់ទៅ KernelRoute ជាមួយនឹងការកំណត់ដែលបានរក្សាទុកខណៈពេលដែលវាត្រូវបានភ្ជាប់ (ដំណើរការជាមួយ KernelRoute បានបញ្ឈប់)",
+      "alreadyConnected": "{tool} ត្រូវបានភ្ជាប់ទៅ KernelRoute រួចហើយ។ គ្មានអ្វីត្រូវផ្លាស់ប្តូរទេ។",
+      "noSnapshot": "រកមិនឃើញការបម្រុងទុក {tool} ដែលភ្ជាប់ទៅ KernelRoute ទេ។ ភ្ជាប់វាម្តងទៀតពីផ្ទាំងគ្រប់គ្រង (CLI Code) ឬជាមួយ៖ kernelroute config set {toolId}",
+      "done": "បានភ្ជាប់ {tool} ទៅ KernelRoute ឡើងវិញជាមួយនឹងការកំណត់ដែលបានរក្សាទុកនៅលើ {createdAt}។ បានធ្វើបច្ចុប្បន្នភាព៖ {files}",
+      "missingKey": "រកមិនឃើញកូនសោ KernelRoute ដែលបានរក្សាទុកសម្រាប់ {tool} ទេ។ កំណត់ OPENAI_API_KEY ទៅ KernelRoute API របស់អ្នកមុនពេលប្រើវា។",
+      "startHint": "ចាប់ផ្តើម KernelRoute មុនពេលប្រើម៉ាស៊ីនភ្ញៀវ៖ សំណើរបស់វាបរាជ័យរហូតដល់ច្រកផ្លូវអាចទៅដល់បាន។"
     }
   },
   "completion": {
@@ -1292,7 +1292,7 @@
     "filter": "ត្រងតាមកម្រិត (error,warn,info) — បំបែកដោយសញ្ញាក្បៀស",
     "lines": "ចំនួនបន្ទាត់ដែលត្រូវទាញយក",
     "timeout": "រយៈពេលអស់កំណត់នៃការតភ្ជាប់គិតជា ms",
-    "baseUrl": "URL មូលដ្ឋានរបស់ OmniRoute API",
+    "baseUrl": "URL មូលដ្ឋានរបស់ KernelRoute API",
     "requestId": "ត្រងតាម ID សំណើ",
     "apiKey": "ត្រងតាម API key",
     "combo": "ត្រងតាមឈ្មោះ combo",
@@ -1308,10 +1308,10 @@
     "description": "គ្រប់គ្រងរូបតំណាងក្នុងថាសប្រព័ន្ធ",
     "show": "បង្ហាញរូបតំណាងក្នុងថាស (ប្រសិនបើម៉ាស៊ីនមេកំពុងដំណើរការជាមួយ --tray)",
     "hide": "លាក់រូបតំណាងក្នុងថាស",
-    "quit": "ចាកចេញពី OmniRoute តាមរយៈថាសប្រព័ន្ធ"
+    "quit": "ចាកចេញពី KernelRoute តាមរយៈថាសប្រព័ន្ធ"
   },
   "autostart": {
-    "description": "គ្រប់គ្រងការចាប់ផ្ដើមដោយស្វ័យប្រវត្តិរបស់ OmniRoute នៅពេលបើកប្រព័ន្ធ (Linux: systemd user service)",
+    "description": "គ្រប់គ្រងការចាប់ផ្ដើមដោយស្វ័យប្រវត្តិរបស់ KernelRoute នៅពេលបើកប្រព័ន្ធ (Linux: systemd user service)",
     "enable": "បើកការចាប់ផ្ដើមដោយស្វ័យប្រវត្តិនៅពេលបើកប្រព័ន្ធ",
     "disable": "បិទការចាប់ផ្ដើមដោយស្វ័យប្រវត្តិនៅពេលបើកប្រព័ន្ធ",
     "toggle": "បិទបើកការចាប់ផ្ដើមដោយស្វ័យប្រវត្តិនៅពេលបើកប្រព័ន្ធ",
@@ -1351,21 +1351,21 @@
     "scaffold": "បង្កើតគ្រោងកូដគំរូដំបូងសម្រាប់កម្មវិធីជំនួយថ្មី"
   },
   "launch": {
-    "description": "បើកដំណើរការឧបករណ៍សរសេរកូដ AI ដែលភ្ជាប់ទៅ OmniRoute៖ omniroute launch <tool> (Claude Code នៅពេលមិនបានបញ្ជាក់ឈ្មោះឧបករណ៍)",
+    "description": "បើកដំណើរការឧបករណ៍សរសេរកូដ AI ដែលភ្ជាប់ទៅ KernelRoute៖ kernelroute launch <tool> (Claude Code នៅពេលមិនបានបញ្ជាក់ឈ្មោះឧបករណ៍)",
     "token": "ថូខឹនដែលកម្មវិធី Claude គួរផ្ញើ (ANTHROPIC_AUTH_TOKEN)",
-    "notRunning": "មិនអាចចូលដំណើរការ OmniRoute នៅ {port} បានទេ។ ចាប់ផ្ដើមវាដោយប្រើ 'omniroute serve'។",
+    "notRunning": "មិនអាចចូលដំណើរការ KernelRoute នៅ {port} បានទេ។ ចាប់ផ្ដើមវាដោយប្រើ 'kernelroute serve'។",
     "notFound": "រកមិនឃើញ CLI 'claude' នៅក្នុង PATH ទេ។",
-    "toolsHelp": "បើកដំណើរការឧបករណ៍សរសេរកូដ (ចាប់ផ្តើមផ្លូវចេញចូលដោយស្វ័យប្រវត្តិ បញ្ជីគំរូពីអ្នកផ្តល់សេវាដែលបានភ្ជាប់របស់អ្នក)៖ omniroute launch <tool> [ជម្រើស] [-- toolArgs...] omniroute launch --list list launchable tools omniroute launch <tool> --help options for a tool launch (--model, --all-models, ... ) ដោយគ្មានឈ្មោះឧបករណ៍ ការបើកដំណើរការ Codec (ខាងលើ)។",
+    "toolsHelp": "បើកដំណើរការឧបករណ៍សរសេរកូដ (ចាប់ផ្តើមផ្លូវចេញចូលដោយស្វ័យប្រវត្តិ បញ្ជីគំរូពីអ្នកផ្តល់សេវាដែលបានភ្ជាប់របស់អ្នក)៖ kernelroute launch <tool> [ជម្រើស] [-- toolArgs...] kernelroute launch --list list launchable tools kernelroute launch <tool> --help options for a tool launch (--model, --all-models, ... ) ដោយគ្មានឈ្មោះឧបករណ៍ ការបើកដំណើរការ Codec (ខាងលើ)។",
     "gatewayDescription": "ពិនិត្យ ឬគ្រប់គ្រងច្រកចេញចូលដែលបើកដំណើរការ omniroute បានចាប់ផ្តើម"
   },
   "run": {
-    "description": "ដំណើរការគោលដៅ CLI ដែលគាំទ្រតាមរយៈ OmniRoute"
+    "description": "ដំណើរការគោលដៅ CLI ដែលគាំទ្រតាមរយៈ KernelRoute"
   },
   "setupClaude": {
-    "description": "បង្កើតប្រូហ្វាល Claude Code ក្នុង ~/.claude/profiles ពីកាតាឡុកម៉ូដែល OmniRoute"
+    "description": "បង្កើតប្រូហ្វាល Claude Code ក្នុង ~/.claude/profiles ពីកាតាឡុកម៉ូដែល KernelRoute"
   },
   "connect": {
-    "description": "ភ្ជាប់ទៅម៉ាស៊ីនមេ OmniRoute ពីចម្ងាយ ហើយចូលរបៀបពីចម្ងាយ"
+    "description": "ភ្ជាប់ទៅម៉ាស៊ីនមេ KernelRoute ពីចម្ងាយ ហើយចូលរបៀបពីចម្ងាយ"
   },
   "tokens": {
     "description": "គ្រប់គ្រងថូខឹនចូលប្រើ CLI ដែលមានវិសាលភាពកំណត់ (របៀបពីចម្ងាយ)"
@@ -1374,10 +1374,10 @@
     "description": "ជ្រើសរើសអ្នកផ្តល់សេវា+ម៉ូដែលពីម៉ាស៊ីនមេដែលកំពុងសកម្ម ហើយកំណត់រចនាសម្ព័ន្ធ CLI មូលដ្ឋានដែលគាំទ្រ"
   },
   "launchCodex": {
-    "description": "ដំណើរការ Codex CLI ដោយចង្អុលទៅ OmniRoute (VPS មូលដ្ឋាន ឬពីចម្ងាយ)"
+    "description": "ដំណើរការ Codex CLI ដោយចង្អុលទៅ KernelRoute (VPS មូលដ្ឋាន ឬពីចម្ងាយ)"
   },
   "setupCodex": {
-    "description": "បង្កើតឯកសារប្រូហ្វាល ~/.codex ពីកាតាឡុកម៉ូដែលបន្តផ្ទាល់របស់ OmniRoute"
+    "description": "បង្កើតឯកសារប្រូហ្វាល ~/.codex ពីកាតាឡុកម៉ូដែលបន្តផ្ទាល់របស់ KernelRoute"
   },
   "packs": {
     "description": "គ្រប់គ្រងកញ្ចប់ពេលដំណើរការជាជម្រើស (ML / ស្វ័យប្រវត្តិកម្មកម្មវិធីរុករក)",
@@ -1390,7 +1390,7 @@
     "errUnknown": "មិនស្គាល់កញ្ចប់៖ {name}",
     "errNoIndex": "រកមិនឃើញលិបិក្រមកញ្ចប់ទេ; សូមបញ្ជូន --source <dir> ដែលផ្ទុកទិន្នន័យកញ្ចប់ (កញ្ចប់ desktop មានឯកសារនេះភ្ជាប់មកនៅក្បែរកម្មវិធី)",
     "installed": "កញ្ចប់ \"{name}\" ត្រូវបានដំឡើង និងផ្ទៀងផ្ទាត់នៅ {dir}",
-    "restartHint": "ចាប់ផ្ដើមម៉ាស៊ីនមេ OmniRoute (ឬកម្មវិធី desktop) ឡើងវិញ ដើម្បីឱ្យប្រព័ន្ធពេលដំណើរការទទួលស្គាល់កញ្ចប់នេះ",
+    "restartHint": "ចាប់ផ្ដើមម៉ាស៊ីនមេ KernelRoute (ឬកម្មវិធី desktop) ឡើងវិញ ដើម្បីឱ្យប្រព័ន្ធពេលដំណើរការទទួលស្គាល់កញ្ចប់នេះ",
     "removed": "កញ្ចប់ \"{name}\" ត្រូវបានលុប",
     "notInstalled": "កញ្ចប់ \"{name}\" មិនត្រូវបានដំឡើងទេ",
     "verifyOk": "កញ្ចប់ដែលបានដំឡើងទាំងអស់ត្រូវបានផ្ទៀងផ្ទាត់",
@@ -1398,7 +1398,7 @@
     "noneInstalled": "មិនមានកញ្ចប់ជាជម្រើសណាមួយត្រូវបានដំឡើងទេ"
   },
   "uninstall": {
-    "description": "លុបការដំឡើង OmniRoute៖ បញ្ឈប់ដំណើរការ PM2 ហើយយកកញ្ចប់ npm សកលចេញ",
+    "description": "លុបការដំឡើង KernelRoute៖ បញ្ឈប់ដំណើរការ PM2 ហើយយកកញ្ចប់ npm សកលចេញ",
     "full": "លុបថតទិន្នន័យផងដែរ បន្ទាប់ពីចម្លងការបម្រុងទុកការកំណត់រចនាសម្ព័ន្ធម៉ាស៊ីនភ្ញៀវចេញពីវា។",
     "yes": "លុបថតទិន្នន័យដោយប្រើ --full ដោយមិនចាំបាច់សួរ",
     "needsYes": "--full លុប {dataDir}។ ដំណើរការពាក្យបញ្ជាម្តងទៀតជាមួយ --yes ដើម្បីបញ្ជាក់។",

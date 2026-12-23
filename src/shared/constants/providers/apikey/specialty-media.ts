@@ -15,9 +15,9 @@ export const APIKEY_PROVIDERS_SPECIALTY = {
     subscriptionRisk: true,
     riskNoticeVariant: "unofficial-service",
     authHint:
-      "Use your NLP Cloud API key in Authorization: Token <key>. KernelRouter targets the chatbot endpoint on https://api.nlpcloud.io/v1/gpu/<model>/chatbot by default.",
+      "Use your NLP Cloud API key in Authorization: Token <key>. KernelRoute targets the chatbot endpoint on https://api.nlpcloud.io/v1/gpu/<model>/chatbot by default.",
     apiHint:
-      "NLP Cloud uses a proprietary chatbot API instead of OpenAI chat/completions. KernelRouter adapts OpenAI messages to input/context/history and exposes a local catalog of supported chatbot models.",
+      "NLP Cloud uses a proprietary chatbot API instead of OpenAI chat/completions. KernelRoute adapts OpenAI messages to input/context/history and exposes a local catalog of supported chatbot models.",
     hasFree: true,
     freeNote:
       "The Free plan has limited throughput and new accounts are on a waitlist. Pay-as-you-go includes $15 in starter credit and requires a card.",
@@ -32,9 +32,9 @@ export const APIKEY_PROVIDERS_SPECIALTY = {
     textIcon: "RW",
     website: "https://docs.dev.runwayml.com",
     authHint:
-      "Use your Runway API key in Authorization: Bearer <key>. KernelRouter targets the current Runway API at https://api.dev.runwayml.com/v1 and sends the required X-Runway-Version header automatically.",
+      "Use your Runway API key in Authorization: Bearer <key>. KernelRoute targets the current Runway API at https://api.dev.runwayml.com/v1 and sends the required X-Runway-Version header automatically.",
     apiHint:
-      "Runway video generation is task-based. KernelRouter submits text-to-video or image-to-video jobs, polls /v1/tasks/{id}, and normalizes the finished video outputs back into the OpenAI-like /v1/videos/generations response.",
+      "Runway video generation is task-based. KernelRoute submits text-to-video or image-to-video jobs, polls /v1/tasks/{id}, and normalizes the finished video outputs back into the OpenAI-like /v1/videos/generations response.",
   },
   kie: {
     id: "kie",
@@ -203,9 +203,9 @@ export const APIKEY_PROVIDERS_SPECIALTY = {
     textIcon: "TS",
     website: "https://docs.typesafe.ai",
     authHint:
-      "Bearer API key for api.typesafe.ai. KernelRouter uses it for System One evaluation (Jev) — not chat completions. Store the key here; the jev combo strategy reads it at request time.",
+      "Bearer API key for api.typesafe.ai. KernelRoute uses it for System One evaluation (Jev) — not chat completions. Store the key here; the jev combo strategy reads it at request time.",
     apiHint:
-      "TypeSafe System One answers typed questions (noul / choice / score) against a state. KernelRouter does not expose TypeSafe models in chat pickers or combos.",
+      "TypeSafe System One answers typed questions (noul / choice / score) against a state. KernelRoute does not expose TypeSafe models in chat pickers or combos.",
   },
   subq: {
     id: "subq",
@@ -297,9 +297,9 @@ export const APIKEY_PROVIDERS_SPECIALTY = {
     textIcon: "SG",
     website: "https://segmind.com",
     authHint:
-      "Use your Segmind API key in the x-api-key header. KernelRouter targets https://api.segmind.com/v1/<model> and returns the generated image/video bytes directly.",
+      "Use your Segmind API key in the x-api-key header. KernelRoute targets https://api.segmind.com/v1/<model> and returns the generated image/video bytes directly.",
     apiHint:
-      "Segmind exposes 200+ hosted image and video models (Flux, SDXL, SD3, Kandinsky, Wan, Hunyuan, LTX, Kling, ...) under a single POST /v1/<model> REST call per model. KernelRouter ships a curated starter subset for each modality; more models can be routed by using their Segmind slug as the model id.",
+      "Segmind exposes 200+ hosted image and video models (Flux, SDXL, SD3, Kandinsky, Wan, Hunyuan, LTX, Kling, ...) under a single POST /v1/<model> REST call per model. KernelRoute ships a curated starter subset for each modality; more models can be routed by using their Segmind slug as the model id.",
     hasFree: false,
     freeNote:
       'No signup credit (Segmind blog, checked 2026-12-07: "There is no automatic signup credit on Segmind"); API calls need a $10 minimum top-up.',
@@ -356,7 +356,7 @@ export const APIKEY_PROVIDERS_SPECIALTY = {
     textIcon: "JR",
     website: "https://jina.ai/reader",
     authHint:
-      "Bearer API key for r.jina.ai URL-to-markdown (/v1/web/fetch only). Does not serve /v1/embeddings or /v1/rerank. The same Jina token as Foundation API works; KernelRouter reuses a jina-ai dashboard key or JINA_AI_API_KEY when this card is empty.",
+      "Bearer API key for r.jina.ai URL-to-markdown (/v1/web/fetch only). Does not serve /v1/embeddings or /v1/rerank. The same Jina token as Foundation API works; KernelRoute reuses a jina-ai dashboard key or JINA_AI_API_KEY when this card is empty.",
     hasFree: true,
     notice: {
       // https://jina.ai/api-dashboard/pricing/
@@ -374,7 +374,7 @@ export const APIKEY_PROVIDERS_SPECIALTY = {
     textIcon: "TF",
     website: "https://docs.tinyfish.ai/fetch-api",
     notice: {
-      text: "Fetch does not use TinyFish credits. Submit up to 10 URLs per request (KernelRouter fetches one URL per call).",
+      text: "Fetch does not use TinyFish credits. Submit up to 10 URLs per request (KernelRoute fetches one URL per call).",
       apiKeyUrl: "https://agent.tinyfish.ai/api-keys",
     },
     authHint: "X-API-Key from agent.tinyfish.ai/api-keys",
@@ -392,7 +392,7 @@ export const APIKEY_PROVIDERS_SPECIALTY = {
     authHint:
       "Use your DeepAI API key. Get one at deepai.org — requires a Pro subscription ($9.99/mo).",
     apiHint:
-      "DeepAI uses per-endpoint REST calls (e.g. /api/text2img) instead of OpenAI chat/completions. KernelRouter adapts OpenAI image generation requests to DeepAI's /api/{slug} endpoints.",
+      "DeepAI uses per-endpoint REST calls (e.g. /api/text2img) instead of OpenAI chat/completions. KernelRoute adapts OpenAI image generation requests to DeepAI's /api/{slug} endpoints.",
   },
   deapi: {
     id: "deapi",
@@ -405,7 +405,7 @@ export const APIKEY_PROVIDERS_SPECIALTY = {
     website: "https://deapi.ai",
     freeNote: "New accounts receive $5 in API credits at sign-up with no credit card required.",
     authHint:
-      "Use your deAPI API key (sk-dp-<id>-<secret>) from deapi.ai. KernelRouter sends it as Authorization: Bearer <key>.",
+      "Use your deAPI API key (sk-dp-<id>-<secret>) from deapi.ai. KernelRoute sends it as Authorization: Bearer <key>.",
     apiHint:
       "deAPI serves images, video, text-to-speech, transcription and embeddings through its OpenAI-compatible gateway at https://oai.deapi.ai/v1 (no chat/completions). Model ids are deAPI's native ids (Flux1schnell, Ltx2_3_22B_Dist_INT8, Kokoro, WhisperLargeV3, Bge_M3_FP16, ...) — there are no dall-e-3 / tts-1 / whisper-1 aliases.",
   },
@@ -419,7 +419,7 @@ export const APIKEY_PROVIDERS_SPECIALTY = {
     textIcon: "WS",
     website: "https://wavespeed.ai",
     authHint:
-      "Use your WaveSpeedAI API key from wavespeed.ai/accesskey. KernelRouter sends it as Authorization: Bearer <key>.",
+      "Use your WaveSpeedAI API key from wavespeed.ai/accesskey. KernelRoute sends it as Authorization: Bearer <key>.",
     apiHint:
       "WaveSpeedAI serves image and video generation through its prediction API at https://api.wavespeed.ai/api/v3 (no chat/completions). Address a model as wavespeed/<model id>, e.g. wavespeed/wavespeed-ai/z-image/turbo or wavespeed/google/veo3.1-fast/text-to-video. Request fields other than model, n and response_format are forwarded as the model's input (aspect_ratio, resolution, duration, seed, ...).",
   },
@@ -435,8 +435,8 @@ export const APIKEY_PROVIDERS_SPECIALTY = {
     subscriptionRisk: true,
     riskNoticeVariant: "oauth",
     authHint:
-      "Paste a Cursor user API key (crsr_... or grok_...) from cursor.com/dashboard/api. KernelRouter exchanges it for a session token on demand; no IDE or cursor-agent install is needed. Usage bills to the Cursor plan that owns the key.",
+      "Paste a Cursor user API key (crsr_... or grok_...) from cursor.com/dashboard/api. KernelRoute exchanges it for a session token on demand; no IDE or cursor-agent install is needed. Usage bills to the Cursor plan that owns the key.",
     apiHint:
-      "Same agent protocol and model catalog as the Cursor IDE provider. The Cursor CLI can also be pointed at /api/cursor-cli on this instance and authenticated with an KernelRouter API key.",
+      "Same agent protocol and model catalog as the Cursor IDE provider. The Cursor CLI can also be pointed at /api/cursor-cli on this instance and authenticated with a KernelRoute API key.",
   },
 };

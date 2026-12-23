@@ -117,7 +117,7 @@ export default defineAdapter({
       throw new LaunchError(
         "ConfigConflict",
         "--data-dir / -D conflicts with the launcher-owned Crush data dir.",
-        { hint: "Drop the flag; omniroute launch sets CRUSH_DATA_DIR itself." }
+        { hint: "Drop the flag; kernelroute launch sets CRUSH_DATA_DIR itself." }
       );
     }
 
@@ -139,7 +139,7 @@ export default defineAdapter({
     const config = {
       providers: {
         [PROVIDER_ID]: {
-          name: "OmniRoute",
+          name: "KernelRoute",
           type: "completions",
           base_url: "$OMNIROUTE_BASE_URL/v1",
           api_key: "$OMNIROUTE_API_KEY",

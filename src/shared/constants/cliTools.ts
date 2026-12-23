@@ -15,7 +15,7 @@ export const CLI_TOOLS: Record<string, CliCatalogEntry> = {
     name: "Claude Code",
     image: "/providers/claude.svg",
     color: "#D97757",
-    description: "Anthropic Claude Code CLI — ANTHROPIC_BASE_URL points to KernelRouter",
+    description: "Anthropic Claude Code CLI — ANTHROPIC_BASE_URL points to KernelRoute",
     docsUrl: "https://docs.anthropic.com/en/docs/claude-code/overview",
     configType: "env",
     category: "code",
@@ -78,7 +78,7 @@ export const CLI_TOOLS: Record<string, CliCatalogEntry> = {
     name: "OpenAI Codex CLI",
     image: "/providers/codex.svg",
     color: "#10A37F",
-    description: "OpenAI Codex CLI — OpenAI-compatible base URL targets KernelRouter",
+    description: "OpenAI Codex CLI — OpenAI-compatible base URL targets KernelRoute",
     docsUrl: "https://github.com/openai/codex",
     configType: "custom",
     category: "code",
@@ -187,7 +187,7 @@ export const CLI_TOOLS: Record<string, CliCatalogEntry> = {
       {
         step: 1,
         title: "Cline CLI 3.x: set the provider with its own command",
-        desc: "Cline CLI 3.x keeps its provider in data/settings/providers.json (under ~/.cline by default). At start-up it imports the older globalState.json and secrets.json only for providers that providers.json does not have yet, so the settings above may not change the provider it uses. To set the provider in Cline's own file, run this command once. Set OMNIROUTE_API_KEY to your OmniRoute API key and replace MODEL_ID with a model id from OmniRoute.",
+        desc: "Cline CLI 3.x keeps its provider in data/settings/providers.json (under ~/.cline by default). At start-up it imports the older globalState.json and secrets.json only for providers that providers.json does not have yet, so the settings above may not change the provider it uses. To set the provider in Cline's own file, run this command once. Set OMNIROUTE_API_KEY to your KernelRoute API key and replace MODEL_ID with a model id from KernelRoute.",
         value: 'cline auth -p openai-compatible -k "$OMNIROUTE_API_KEY" -m MODEL_ID -b {{baseUrl}}',
       },
     ],
@@ -325,7 +325,7 @@ export const CLI_TOOLS: Record<string, CliCatalogEntry> = {
   "provider": {
     "omniroute": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "KernelRouter",
+      "name": "KernelRoute",
       "options": {
         "baseURL": "{{baseUrl}}",
         "apiKey": "{{apiKey}}"
@@ -371,7 +371,7 @@ export const CLI_TOOLS: Record<string, CliCatalogEntry> = {
       {
         step: 5,
         title: "Save Provider Block",
-        desc: "Use the JSON block below as the OpenAI-compatible provider definition for KernelRouter.",
+        desc: "Use the JSON block below as the OpenAI-compatible provider definition for KernelRoute.",
       },
     ],
     codeBlock: {
@@ -430,7 +430,7 @@ export const CLI_TOOLS: Record<string, CliCatalogEntry> = {
     name: "Qwen Code",
     image: "/providers/qwen.svg",
     color: "#10B981",
-    description: "Qwen Code CLI — current V4 OpenAI-compatible model provider via KernelRouter",
+    description: "Qwen Code CLI — current V4 OpenAI-compatible model provider via KernelRoute",
     docsUrl: "https://qwenlm.github.io/qwen-code-docs/en/users/configuration/model-providers/",
     configType: "guide",
     category: "code",
@@ -442,7 +442,7 @@ export const CLI_TOOLS: Record<string, CliCatalogEntry> = {
     notes: [
       {
         type: "info",
-        text: "KernelRouter is registered under modelProviders.openai using Qwen Code's current bare-array V4 format.",
+        text: "KernelRoute is registered under modelProviders.openai using Qwen Code's current bare-array V4 format.",
       },
       {
         type: "info",
@@ -467,7 +467,7 @@ export const CLI_TOOLS: Record<string, CliCatalogEntry> = {
     "openai": [
       {
         "id": "{{model}}",
-        "name": "{{model}} (OmniRoute)",
+        "name": "{{model}} (KernelRoute)",
         "envKey": "OMNIROUTE_API_KEY",
         "baseUrl": "{{baseUrl}}"
       }
@@ -555,7 +555,7 @@ aider --openai-api-base "{{baseUrl}}" --model "{{model}}"`,
       {
         step: 3,
         title: "Use HTTP/1.1 for the agent stream",
-        desc: 'In ~/.cursor/cli-config.json add "network": { "useHttp1ForAgent": true } and keep your other settings (merge, do not replace the file). Without it the CLI opens the agent turn over HTTP/2 to a separate agent host, and only the control-plane calls reach KernelRouter.',
+        desc: 'In ~/.cursor/cli-config.json add "network": { "useHttp1ForAgent": true } and keep your other settings (merge, do not replace the file). Without it the CLI opens the agent turn over HTTP/2 to a separate agent host, and only the control-plane calls reach KernelRoute.',
       },
       {
         step: 4,
@@ -574,7 +574,7 @@ agent -p --trust "Reply with exactly OK"`,
     notes: [
       {
         type: "info",
-        text: "The CLI endpoint is the KernelRouter root plus /api/cursor-cli, without /v1. Replace localhost:20128 with the address of your KernelRouter server. KernelRouter forwards the requests through a cursor-api connection, so create a KernelRouter API key and a cursor-api connection first (see docs/providers/CURSOR-API-KEY-AND-CLI.md).",
+        text: "The CLI endpoint is the KernelRoute root plus /api/cursor-cli, without /v1. Replace localhost:20128 with the address of your KernelRoute server. KernelRoute forwards the requests through a cursor-api connection, so create a KernelRoute API key and a cursor-api connection first (see docs/providers/CURSOR-API-KEY-AND-CLI.md).",
       },
     ],
   },
@@ -671,7 +671,7 @@ openclaude --provider openai
    * A self-improving RLM coding harness (TypeScript) whose LLM toolkit
    * (prime-agent-ai) supports "any OpenAI-compatible API" + a dedicated
    * "OpenAI Codex (ChatGPT Plus/Pro OAuth)" provider, so it can point at
-   * OmniRoute's OpenAI-compatible base URL like codex/forge. Installed via
+   * KernelRoute's OpenAI-compatible base URL like codex/forge. Installed via
    * `curl -fsSL https://app.primeintellect.ai/prime-agent/install.sh | sh`;
    * provider chosen at first run via `/login`.
    */
@@ -787,7 +787,7 @@ openclaude --provider openai
         '        "sessionAffinityFormat": "openrouter"',
         "      },",
         '      "models": [',
-        '        { "id": "auto/best-coding", "name": "OmniRoute best-coding" }',
+        '        { "id": "auto/best-coding", "name": "KernelRoute best-coding" }',
         "      ]",
         "    }",
         "  }",
@@ -813,7 +813,7 @@ openclaude --provider openai
     notes: [
       {
         type: "info",
-        text: "A Crush provider of type anthropic (or messages) appends /v1/messages to its base_url, so give it the KernelRouter root URL without /v1. A base_url that ends in /v1 makes Crush request /v1/v1/messages, which KernelRouter also serves. The openai-compat provider that setup-crush writes keeps /v1.",
+        text: "A Crush provider of type anthropic (or messages) appends /v1/messages to its base_url, so give it the KernelRoute root URL without /v1. A base_url that ends in /v1 makes Crush request /v1/v1/messages, which KernelRoute also serves. The openai-compat provider that setup-crush writes keeps /v1.",
       },
     ],
     guideSteps: [
@@ -838,12 +838,12 @@ openclaude --provider openai
       {
         step: 4,
         title: "Write the provider",
-        desc: "Run omniroute setup-crush. It adds an openai-compat provider named omniroute to ~/.config/crush/crush.json and keeps the rest of the file. Then start crush and pick a KernelRouter model.",
+        desc: "Run kernelroute setup-crush. It adds an openai-compat provider named omniroute to ~/.config/crush/crush.json and keeps the rest of the file. Then start crush and pick a KernelRoute model.",
       },
     ],
   },
 
-  /** Zed editor's built-in agent via an OpenAI-compatible provider (`omniroute setup-zed`). */
+  /** Zed editor's built-in agent via an OpenAI-compatible provider (`kernelroute setup-zed`). */
   zed: {
     id: "zed",
     name: "Zed",
@@ -864,7 +864,7 @@ openclaude --provider openai
     ],
     codeBlock: {
       language: "json",
-      code: `// ~/.config/zed/settings.json — or run: omniroute setup-zed
+      code: `// ~/.config/zed/settings.json — or run: kernelroute setup-zed
 {
   "language_models": {
     "openai_compatible": {
@@ -924,7 +924,7 @@ cat > ~/.config/goose/custom_providers/custom_omniroute.json <<'EOF'
 {
   "name": "custom_omniroute",
   "engine": "openai",
-  "display_name": "OmniRoute",
+  "display_name": "KernelRoute",
   "api_key_env": "OMNIROUTE_API_KEY",
   "base_url": "{{baseUrl}}",
   "session_id_header_override": "x-session-id",
@@ -981,7 +981,7 @@ model_provider = "omniroute"
 model = "{{model}}"
 
 [model_providers.omniroute]
-name = "OmniRoute"
+name = "KernelRoute"
 base_url = "{{baseUrl}}"
 env_key = "OMNIROUTE_API_KEY"
 wire_api = "chat"`,
@@ -993,7 +993,7 @@ wire_api = "chat"`,
     name: "Oh My Pi",
     image: "/providers/cli-generic.svg",
     color: "#111111",
-    description: "Oh My Pi terminal coding agent via KernelRouter",
+    description: "Oh My Pi terminal coding agent via KernelRoute",
     docsUrl: "https://github.com/can1357/oh-my-pi",
     configType: "guide",
     category: "agent",
@@ -1006,7 +1006,7 @@ wire_api = "chat"`,
     notes: [
       {
         type: "info",
-        text: "Oh My Pi reads custom OpenAI-compatible providers from ~/.omp/agent/models.yml. KernelRouter adds itself as a provider with auto-discovery — models appear automatically in omp's /model menu.",
+        text: "Oh My Pi reads custom OpenAI-compatible providers from ~/.omp/agent/models.yml. KernelRoute adds itself as a provider with auto-discovery — models appear automatically in omp's /model menu.",
       },
       {
         type: "warning",
@@ -1014,7 +1014,7 @@ wire_api = "chat"`,
       },
       {
         type: "info",
-        text: "omp's /model picker mirrors KernelRouter's /v1/models one-to-one (combos and image/free-tier catalogs included). Narrow it with `omp models find <pattern>` or pin roles with `omniroute setup-omp --role <role>=<id>`.",
+        text: "omp's /model picker mirrors KernelRoute's /v1/models one-to-one (combos and image/free-tier catalogs included). Narrow it with `omp models find <pattern>` or pin roles with `kernelroute setup-omp --role <role>=<id>`.",
       },
     ],
     guideSteps: [
@@ -1026,19 +1026,19 @@ wire_api = "chat"`,
       { step: 2, title: "API Key", type: "apiKeySelector" },
       {
         step: 3,
-        title: "Configure KernelRouter",
-        desc: "Run: omniroute setup-omp — writes the omniroute provider into ~/.omp/agent/models.yml and model roles into ~/.omp/agent/config.yml.",
+        title: "Configure KernelRoute",
+        desc: "Run: kernelroute setup-omp — writes the omniroute provider into ~/.omp/agent/models.yml and model roles into ~/.omp/agent/config.yml.",
       },
       { step: 4, title: "Select Model", type: "modelSelector" },
       {
         step: 5,
         title: "Verify Setup",
-        desc: "List the models Oh My Pi discovered from KernelRouter: omp models omniroute",
+        desc: "List the models Oh My Pi discovered from KernelRoute: omp models omniroute",
       },
       {
         step: 6,
         title: "Run",
-        value: 'omniroute run omp --model <model> -- -p "reply with the single word OK"',
+        value: 'kernelroute run omp --model <model> -- -p "reply with the single word OK"',
         copyable: true,
       },
     ],
@@ -1070,11 +1070,11 @@ wire_api = "chat"`,
     notes: [
       {
         type: "info",
-        text: "Letta CLI uses pi-ai which sends OpenAI-compatible requests. KernelRouter configures it as an OpenAI provider with custom base URL.",
+        text: "Letta CLI uses pi-ai which sends OpenAI-compatible requests. KernelRoute configures it as an OpenAI provider with custom base URL.",
       },
       {
         type: "info",
-        text: "CLI (Local Mode): KernelRouter auto-configures ~/.letta/lc-local-backend/providers/auth.json. Use 'letta --info' to check if local mode is enabled.",
+        text: "CLI (Local Mode): KernelRoute auto-configures ~/.letta/lc-local-backend/providers/auth.json. Use 'letta --info' to check if local mode is enabled.",
       },
       {
         type: "warning",
@@ -1140,7 +1140,7 @@ wire_api = "chat"`,
     icon: "hub",
     color: "#7C3AED",
     description:
-      "5dive — self-hosted fleet of long-running coding agents; one auth profile points every claude seat at KernelRouter",
+      "5dive — self-hosted fleet of long-running coding agents; one auth profile points every claude seat at KernelRoute",
     docsUrl: "https://5dive.ai",
     configType: "custom",
     category: "agent",
@@ -1179,7 +1179,7 @@ wire_api = "chat"`,
     icon: "terminal",
     color: "#2563EB",
     description:
-      "WhyCodes — broad-purpose autonomous CLI agent (TUI, named agents, tools, memory); OpenAI-compatible base URL points at KernelRouter",
+      "WhyCodes — broad-purpose autonomous CLI agent (TUI, named agents, tools, memory); OpenAI-compatible base URL points at KernelRoute",
     docsUrl: "https://github.com/whycorporation/whycodes",
     configType: "custom",
     category: "agent",
@@ -1200,7 +1200,7 @@ wire_api = "chat"`,
       {
         step: 5,
         title: "Write the provider",
-        desc: "omniroute setup-whycodes --model <id>   (or: whycodes provider add omniroute --api-key <key> --base-url <origin>/v1)",
+        desc: "kernelroute setup-whycodes --model <id>   (or: whycodes provider add omniroute --api-key <key> --base-url <origin>/v1)",
       },
     ],
     codeBlock: {

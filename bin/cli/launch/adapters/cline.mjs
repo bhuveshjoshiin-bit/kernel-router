@@ -1,4 +1,4 @@
-// Launch adapter for Cline CLI 3.x (`omniroute launch cline`).
+// Launch adapter for Cline CLI 3.x (`kernelroute launch cline`).
 // Recipe: ephemeral injection via CLINE_SANDBOX + temp data dir.
 
 import {
@@ -135,7 +135,7 @@ export default defineAdapter({
       providers: {
         [PROVIDER_ID]: {
           provider: {
-            name: "OmniRoute",
+            name: "KernelRoute",
             baseUrl,
             defaultModelId: modelId,
             protocol: "openai-chat",

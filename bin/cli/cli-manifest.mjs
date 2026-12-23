@@ -1,5 +1,5 @@
 /**
- * Canonical executable manifest for the OmniRoute CLI command surfaces.
+ * Canonical executable manifest for the KernelRoute CLI command surfaces.
  *
  * One entry per canonical target id. `run.mjs`, `configure.mjs` and
  * `completion.mjs` derive their target lists, alias resolution and model-flag
@@ -10,8 +10,8 @@
  * plain Node CLI and TypeScript/Next.js without importing either runtime.
  *
  * Capability semantics:
- * - `run`: launchable through `omniroute run <target>`.
- * - `launch`: launchable through `omniroute launch <target>` (a launch adapter exists).
+ * - `run`: launchable through `kernelroute run <target>`.
+ * - `launch`: launchable through `kernelroute launch <target>` (a launch adapter exists).
  * - `configure`: supported by the `omniroute configure <target>` picker.
  * - `runModel`: how `run` injects `--model` for the target (`null` when the
  *   model travels via env/provider args instead of a CLI flag).

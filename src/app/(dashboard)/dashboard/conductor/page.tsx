@@ -1,7 +1,7 @@
 import ConductorPageClient from "./ConductorPageClient";
 
 export const metadata = {
-  title: "Conductor — KernelRouter",
+  title: "Conductor — KernelRoute",
   description: "OmniConductor CLI-agent fleet: runners, task queue and councils, live.",
 };
 

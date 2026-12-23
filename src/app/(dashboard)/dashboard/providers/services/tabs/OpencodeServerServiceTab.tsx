@@ -10,7 +10,7 @@ import { useServiceStatus } from "../hooks/useServiceStatus";
 
 const NAME = "opencode-server";
 
-// Start/Stop only: KernelRouter Desktop bundles/auto-installs its private pinned
+// Start/Stop only: KernelRoute Desktop bundles/auto-installs its private pinned
 // OpenCode v1.19.6 runtime, while non-desktop hosts use OPENCODE_SERVER_BIN or a
 // system install. The executor never starts the server itself (Hard Rules #15/#17).
 // The executor never starts the server itself (the request path must not reach

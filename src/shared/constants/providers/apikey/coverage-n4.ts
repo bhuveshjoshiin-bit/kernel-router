@@ -60,7 +60,7 @@ export const APIKEY_PROVIDERS_COVERAGE_N4 = {
     passthroughModels: true,
     hasFree: false,
     freeNote:
-      "A verified phone number unlocks daily token limits per chat model on spare capacity. KernelRouter does not count this offer yet. The operator, Munito AI France SAS, was founded in October 2026 (checked 2026-12-13)",
+      "A verified phone number unlocks daily token limits per chat model on spare capacity. KernelRoute does not count this offer yet. The operator, Munito AI France SAS, was founded in October 2026 (checked 2026-12-13)",
     apiHint:
       "Use https://api.munito.ai/inference/v1 with a Munito API key. The model list is public.",
   },
@@ -76,7 +76,7 @@ export const APIKEY_PROVIDERS_COVERAGE_N4 = {
     passthroughModels: true,
     hasFree: false,
     freeNote:
-      "A $1 card verification unlocks 1M tokens a day on core models. KernelRouter does not count this offer yet. Free-plan prompts may be used for training or licensing (checked 2026-12-13)",
+      "A $1 card verification unlocks 1M tokens a day on core models. KernelRoute does not count this offer yet. Free-plan prompts may be used for training or licensing (checked 2026-12-13)",
     apiHint: "Use https://api.experientiallabs.ai/v1 with an Experiential Labs API key.",
   },
 };

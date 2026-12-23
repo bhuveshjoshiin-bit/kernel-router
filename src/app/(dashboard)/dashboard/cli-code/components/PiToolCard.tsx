@@ -22,7 +22,7 @@ const PI_SETTINGS_URL = "/api/cli-tools/pi-settings";
 const PI_BACKUPS_URL = "/api/cli-tools/backups";
 const JSON_HEADERS = { "Content-Type": "application/json" };
 
-/** Pi requires an explicit `/v1` suffix on OmniRoute's base URL. */
+/** Pi requires an explicit `/v1` suffix on KernelRoute's base URL. */
 function ensurePiV1BaseUrl(baseUrl) {
   const trimmed = String(baseUrl || "")
     .trim()
@@ -617,7 +617,7 @@ function derivePiCardState({
     cliReady,
     configStatus,
     effectiveConfigStatus: configStatus || batchStatus?.configStatus || null,
-    // Only offer Reset for an entry OmniRoute owns; a hand-edited provider that
+    // Only offer Reset for an entry KernelRoute owns; a hand-edited provider that
     // merely points at this instance is not ours to delete.
     canReset: configStatus === "configured" && piStatus.omniRouteOwned !== false,
     // (#523) Store the key *id* (not the masked string) so the backend resolves
@@ -664,7 +664,7 @@ function PiModals({ card, activeProviders, modalOpen, setModalOpen, showManual, 
  * Pi Coding Agent integration card.
  *
  * Pi loads custom providers from `~/.pi/agent/models.json` (relocatable with
- * `PI_CODING_AGENT_DIR`). OmniRoute registers itself as an `openai-completions`
+ * `PI_CODING_AGENT_DIR`). KernelRoute registers itself as an `openai-completions`
  * provider named `omniroute` with an explicit model list — Pi never auto-lists
  * models for custom endpoints.
  */

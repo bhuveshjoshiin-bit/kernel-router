@@ -43,7 +43,7 @@ const modelCapabilityFields = (model: string) => {
   };
 };
 
-// Check if settings has OmniRoute config
+// Check if settings has KernelRoute config
 const hasOmniRouteConfig = (settings: any) => {
   if (!settings || !settings.models || !settings.models.providers) return false;
   return !!settings.models.providers["omniroute"];
@@ -92,7 +92,7 @@ export async function GET(request: Request) {
   }
 }
 
-// POST - Update OmniRoute settings (merge with existing settings)
+// POST - Update KernelRoute settings (merge with existing settings)
 export async function POST(request: Request) {
   const authError = await requireCliToolsAuth(request);
   if (authError) return authError;
@@ -192,7 +192,7 @@ export async function POST(request: Request) {
   }
 }
 
-// DELETE - Remove OmniRoute settings only (keep other settings)
+// DELETE - Remove KernelRoute settings only (keep other settings)
 export async function DELETE(request: Request) {
   const authError = await requireCliToolsAuth(request);
   if (authError) return authError;
@@ -223,7 +223,7 @@ export async function DELETE(request: Request) {
       throw error;
     }
 
-    // Remove OmniRoute from models.providers
+    // Remove KernelRoute from models.providers
     if (settings.models && settings.models.providers) {
       delete settings.models.providers["omniroute"];
 
@@ -250,7 +250,7 @@ export async function DELETE(request: Request) {
 
     return NextResponse.json({
       success: true,
-      message: "KernelRouter settings removed successfully",
+      message: "KernelRoute settings removed successfully",
     });
   } catch (error) {
     console.log("Error resetting openclaw settings:", error);

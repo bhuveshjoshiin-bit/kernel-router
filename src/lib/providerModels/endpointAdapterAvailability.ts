@@ -1,7 +1,7 @@
 /**
  * Provider endpoint adapter evidence (#16929).
  *
- * A model can advertise an endpoint without OmniRoute having a handler for it.
+ * A model can advertise an endpoint without KernelRoute having a handler for it.
  * Static registrations are positive evidence. Unknown dynamic/gateway providers
  * remain "unknown", not falsely labeled supported or rejected.
  */

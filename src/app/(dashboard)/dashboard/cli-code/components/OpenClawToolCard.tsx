@@ -359,7 +359,7 @@ export default function OpenClawToolCard({
                 <>
                   {/*
                     Always surface Manual Config even when the CLI is not
-                    detected locally — typical of remote KernelRouter
+                    detected locally — typical of remote KernelRoute
                     deployments where the CLI lives on the user's machine,
                     not on the server. Upstream report: #579.
                   */}

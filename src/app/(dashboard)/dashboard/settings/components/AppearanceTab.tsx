@@ -500,9 +500,9 @@ export default function AppearanceTab() {
               <Input
                 type="text"
                 aria-label={t("appName")}
-                value={settings.instanceName || "KernelRouter"}
+                value={settings.instanceName || "KernelRoute"}
                 onChange={(e) => updateSetting("instanceName", e.target.value)}
-                placeholder="KernelRouter"
+                placeholder="KernelRoute"
                 maxLength={100}
                 className="w-48 shrink-0"
               />

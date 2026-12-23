@@ -77,7 +77,7 @@ function importErrorResponse(err: unknown) {
 /**
  * POST /api/settings/import-json
  *
- * Imports a legacy OmniRoute JSON backup into the current SQLite
+ * Imports a legacy KernelRoute JSON backup into the current SQLite
  * database.  Accepts either multipart/form-data (file field) or a raw JSON body.
  *
  * 🔒 Operator-only: dashboard session, local CLI, or login disabled. The import replaces

@@ -33,7 +33,7 @@ export type CodexCatalogWriteResult =
   | { warning: string; catalogPath?: undefined; count?: undefined };
 
 /**
- * List OmniRoute's chat models through the same unified catalog `/v1/models` serves
+ * List KernelRoute's chat models through the same unified catalog `/v1/models` serves
  * (hidden models excluded, combos included). The caller's own credentials (session
  * cookie, peer stamp, bearer) are forwarded so the catalog's auth gate sees the
  * same identity that already passed the CLI-tools management check.
@@ -89,7 +89,7 @@ function prioritizeSelectedModels(selectedModels: string[], listed: CatalogModel
 }
 
 /**
- * Write the OmniRoute model catalog so Codex's `/model` picker lists routable,
+ * Write the KernelRoute model catalog so Codex's `/model` picker lists routable,
  * provider-prefixed ids instead of bare bundled slugs.
  *
  * Fail-open: every failure returns `{ warning }` instead of throwing, so Apply still
@@ -120,7 +120,7 @@ export async function writeCodexModelCatalog({
     listed = await listModels();
   } catch (error) {
     console.log(
-      "Could not build the KernelRouter model list for Codex:",
+      "Could not build the KernelRoute model list for Codex:",
       error instanceof Error ? error.message : String(error)
     );
   }
@@ -128,7 +128,7 @@ export async function writeCodexModelCatalog({
   const models = prioritizeSelectedModels(selectedModels, listed);
 
   if (models.length === 0) {
-    return { warning: "No KernelRouter models available; the /model picker was not updated" };
+    return { warning: "No KernelRoute models available; the /model picker was not updated" };
   }
 
   const catalog = buildCodexModelCatalog(bundled, models, contextWindowOverride);

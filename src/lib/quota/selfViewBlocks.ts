@@ -5,7 +5,7 @@
  * Schedules: the pool's enabled schedules resolved at `now` exactly as the gate resolves them.
  * A pool without schedules (or with only blackout rows, none active) gets no entry. A closed
  * window reports why and, when an allow window is configured, the seconds until it reopens. An
- * open window reports its reserve floors and, when it carries a budget, whether OmniRoute's own
+ * open window reports its reserve floors and, when it carries a budget, whether KernelRoute's own
  * consumption in the schedule bucket (`scheduleBucketPoolId`) has reached it.
  *
  * Model caps: the key's own per-model caps in the pool (placeholders at or below

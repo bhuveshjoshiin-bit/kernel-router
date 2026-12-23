@@ -165,7 +165,7 @@ export async function POST(request: Request): Promise<Response> {
 
     return NextResponse.json({
       success: true,
-      message: "Qwen Code now routes through KernelRouter",
+      message: "Qwen Code now routes through KernelRoute",
       settingsPath: configPaths.settings,
       envPath: configPaths.env,
     });
@@ -212,7 +212,7 @@ export async function DELETE(request: Request): Promise<Response> {
 
     return NextResponse.json({
       success: true,
-      message: "KernelRouter settings removed from Qwen Code",
+      message: "KernelRoute settings removed from Qwen Code",
     });
   } catch (error) {
     logger.error({ err: error }, "Failed to reset Qwen Code settings");

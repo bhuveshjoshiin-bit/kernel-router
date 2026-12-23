@@ -38,7 +38,7 @@ export function openCodeV1Provider(options, rows) {
   return {
     omniroute: {
       npm: "@ai-sdk/openai-compatible",
-      name: "OmniRoute",
+      name: "KernelRoute",
       options,
       models: toolCallModels(rows),
     },
@@ -46,14 +46,14 @@ export function openCodeV1Provider(options, rows) {
 }
 
 /**
- * The warning for a user --model that is not an OmniRoute model, else null.
+ * The warning for a user --model that is not a KernelRoute model, else null.
  * @param {{ value?: string | null } | null} flag a findFlag result
  * @returns {string | null}
  */
 export function foreignModelWarning(flag) {
   if (!flag || typeof flag.value !== "string" || flag.value.startsWith("omniroute/")) return null;
   return (
-    `--model ${flag.value} is not an OmniRoute model; that provider is not ` +
-    "routed through OmniRoute"
+    `--model ${flag.value} is not a KernelRoute model; that provider is not ` +
+    "routed through KernelRoute"
   );
 }

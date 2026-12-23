@@ -133,7 +133,7 @@ const routerModelId = (value: unknown): string | null =>
     ? value.slice(ROLE_PREFIX.length)
     : null;
 
-/** Official omp roles currently pointing at an OmniRoute model, as `{ role: modelId }`. */
+/** Official omp roles currently pointing at a KernelRoute model, as `{ role: modelId }`. */
 const getRouterRoles = (configYml: YamlMap): Partial<Record<OmpRoleId, string>> => {
   const roles: Partial<Record<OmpRoleId, string>> = {};
   for (const role of OMP_ROLE_IDS) {
@@ -145,7 +145,7 @@ const getRouterRoles = (configYml: YamlMap): Partial<Record<OmpRoleId, string>> 
 
 /**
  * Apply role assignments in place. A model id sets `modelRoles.<role>` to
- * `omniroute/<id>`; null/"" removes the role only when OmniRoute owns it — roles
+ * `omniroute/<id>`; null/"" removes the role only when KernelRoute owns it — roles
  * pointing at other providers and custom role keys are never touched.
  * Returns whether anything changed.
  */
@@ -174,7 +174,7 @@ const applyRoleAssignments = (
   return true;
 };
 
-/** Remove every OmniRoute-owned role value (any key, official or custom). */
+/** Remove every KernelRoute-owned role value (any key, official or custom). */
 const removeRouterRoles = (configYml: YamlMap): boolean => {
   if (!configYml.modelRoles) return false;
   const roles = Object.fromEntries(
@@ -235,7 +235,7 @@ const normalizeOmpBaseUrl = (baseUrl: string): string => {
 /**
  * Merge the managed omniroute provider fields over the existing entry (keeping
  * `models` and any other keys the user added) and write models.yml.
- * Secret policy (same as `omniroute setup-omp`): the file references the key by
+ * Secret policy (same as `kernelroute setup-omp`): the file references the key by
  * env-var NAME — a submitted key value is accepted for backwards compatibility
  * with the dashboard form but is NEVER persisted.
  */
@@ -295,7 +295,7 @@ export async function POST(request: Request) {
     return NextResponse.json({
       success: true,
       message:
-        "Oh My Pi settings applied! Export OMNIROUTE_API_KEY, then run omp — all OmniRoute models appear under omniroute in /model.",
+        "Oh My Pi settings applied! Export OMNIROUTE_API_KEY, then run omp — all KernelRoute models appear under omniroute in /model.",
       configPath: getOmpModelsYmlPath(),
       ...(configFile ? { modelRoles: getRouterRoles(configFile.doc) } : {}),
     });
@@ -327,7 +327,7 @@ export async function DELETE(request: Request) {
       }
     }
 
-    // 2. Drop modelRoles values that point at OmniRoute; keep everything else
+    // 2. Drop modelRoles values that point at KernelRoute; keep everything else
     if (removeRouterRoles(configFile.doc)) {
       await writeConfigRoles(configFile);
     }
@@ -337,7 +337,7 @@ export async function DELETE(request: Request) {
 
     return NextResponse.json({
       success: true,
-      message: "KernelRouter removed from Oh My Pi",
+      message: "KernelRoute removed from Oh My Pi",
     });
   } catch (error) {
     const refusal = configClobberRefusalResponse(error);

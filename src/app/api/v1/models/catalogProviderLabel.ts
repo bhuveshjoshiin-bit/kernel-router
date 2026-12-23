@@ -3,7 +3,7 @@ import { getProviderAlias, getProviderByAlias } from "@/shared/constants/provide
 /**
  * Opt-in (`settings.catalogProviderInName`): end every provider row's `name` with
  * ` · <Provider>` so clients that only render `name` (OpenCode, most pickers) show
- * which OmniRoute route a row uses. Catalog-only: ids, routing and every other
+ * which KernelRoute route a row uses. Catalog-only: ids, routing and every other
  * field are untouched.
  *
  * Provider-specific decorations are normalised first so the label is the single

@@ -263,7 +263,7 @@ async function editProfileContextWindow(request: Request) {
     const doc = tryParseCodexConfig(profile.configToml);
     const codexDir = path.dirname(getCliConfigPaths("codex").config);
     if (!doc || !editableProfileModel(doc, codexDir)) {
-      return NextResponse.json(buildErrorBody(400, "Profile has no editable KernelRouter model"), {
+      return NextResponse.json(buildErrorBody(400, "Profile has no editable KernelRoute model"), {
         status: 400,
       });
     }

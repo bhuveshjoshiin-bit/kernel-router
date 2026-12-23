@@ -9,11 +9,11 @@ import { withBasePath } from "@/shared/utils/basePath";
 
 type OmniRouteLogoProps = { size?: number; className?: string };
 
-/** Supplied KernelRouter logo mark (256×256 PNG copied to public/brand). */
+/** Supplied KernelRoute logo mark (256×256 PNG copied to public/brand). */
 export const KERNELROUTER_LOGO_PATH = "/brand/kernelrouter-logo.png";
 
 /**
- * KernelRouter product mark rendered from the operator-supplied logo artwork.
+ * KernelRoute product mark rendered from the operator-supplied logo artwork.
  * Uses a basePath-safe static image so the exact logo is shared by the sidebar,
  * login pages, favicons and installers.
  */
@@ -45,7 +45,7 @@ interface OmniRouteLockupProps {
   className?: string;
 }
 
-/** Full "KernelRouter by Y#U" lockup; white-label operators get their own name/logo instead. */
+/** Full "KernelRoute by Y#U" lockup; white-label operators get their own name/logo instead. */
 export function OmniRouteLockup({ name, logoSrc, className }: OmniRouteLockupProps) {
   if (name || logoSrc) {
     return (
@@ -77,7 +77,7 @@ export function OmniRouteLockup({ name, logoSrc, className }: OmniRouteLockupPro
       <OmniRouteLogo size={30} />
       <span className="kr-lockup__text" aria-hidden="true">
         <span className="kr-lockup__name">
-          Kernel<span className="kr-lockup__accent">Router</span>
+          Kernel<span className="kr-lockup__accent">Route</span>
         </span>
         <span className="kr-lockup__byline">by {APP_CONFIG.author}</span>
       </span>

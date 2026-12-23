@@ -6,19 +6,19 @@ import { writePrivateConfigFile } from "@/lib/cli-helper/privateConfigFile";
 import { getRuntimePorts } from "@/lib/runtime/ports";
 
 /**
- * Which `env.ANTHROPIC_BASE_URL` values in Claude Code's settings.json are OmniRoute's own.
+ * Which `env.ANTHROPIC_BASE_URL` values in Claude Code's settings.json are KernelRoute's own.
  *
- * A user can point Claude Code at another provider before applying OmniRoute, so a non-empty
- * URL alone does not mean "connected to OmniRoute" (#22815). A URL is OmniRoute's when it is a
- * loopback address on OmniRoute's API port, or when OmniRoute itself wrote it into settings.json
- * (the dashboard Apply, `/api/cli-tools/apply` and `omniroute config set claude` record every URL
+ * A user can point Claude Code at another provider before applying KernelRoute, so a non-empty
+ * URL alone does not mean "connected to KernelRoute" (#22815). A URL is KernelRoute's when it is a
+ * loopback address on KernelRoute's API port, or when KernelRoute itself wrote it into settings.json
+ * (the dashboard Apply, `/api/cli-tools/apply` and `kernelroute config set claude` record every URL
  * they write). The record also covers remote, tunnel and cloud URLs, which no fixed rule can tell
  * apart from a third-party provider.
  *
  * One test for every reader: the dashboard card (claude-settings route `hasOmniRoute`), the
- * batch status (checkToolConfigStatus) and `omniroute config disconnect|reconnect claude`
+ * batch status (checkToolConfigStatus) and `kernelroute config disconnect|reconnect claude`
  * (bin/cli/commands/config-connection.mjs), which also uses it to tell which backups were
- * connected. The record is a plain file under DATA_DIR so the CLI can read it with OmniRoute
+ * connected. The record is a plain file under DATA_DIR so the CLI can read it with KernelRoute
  * stopped.
  */
 
@@ -29,9 +29,9 @@ const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
 const recordSchema = z.object({ urls: z.array(z.string()) });
 
 export interface ClaudeGatewayContext {
-  /** URLs OmniRoute wrote into Claude Code's settings.json, newest first. */
+  /** URLs KernelRoute wrote into Claude Code's settings.json, newest first. */
   recordedUrls: readonly string[];
-  /** OmniRoute's API port: a loopback URL on this port is OmniRoute's. */
+  /** KernelRoute's API port: a loopback URL on this port is KernelRoute's. */
   apiPort: number;
 }
 
@@ -61,7 +61,7 @@ function isLoopbackOnPort(canonicalUrl: string, apiPort: number): boolean {
   return LOOPBACK_HOSTS.has(url.hostname) && port === String(apiPort);
 }
 
-/** The URLs OmniRoute recorded writing, newest first. A missing or unreadable record is empty. */
+/** The URLs KernelRoute recorded writing, newest first. A missing or unreadable record is empty. */
 export function readRecordedClaudeGatewayUrls(): string[] {
   let raw: string;
   try {
@@ -81,7 +81,7 @@ export function readRecordedClaudeGatewayUrls(): string[] {
 }
 
 /**
- * Records a URL OmniRoute wrote as Claude Code's `ANTHROPIC_BASE_URL`. Call it after writing
+ * Records a URL KernelRoute wrote as Claude Code's `ANTHROPIC_BASE_URL`. Call it after writing
  * settings.json. Values that are not HTTP(S) URLs are ignored. Throws when the record cannot be
  * written; callers decide whether that fails their request.
  */
@@ -97,7 +97,7 @@ export function recordClaudeGatewayUrl(value: unknown): void {
 }
 
 /**
- * Records the `env.ANTHROPIC_BASE_URL` of a settings.json text OmniRoute just wrote, for writers
+ * Records the `env.ANTHROPIC_BASE_URL` of a settings.json text KernelRoute just wrote, for writers
  * that produce the whole file. Text that is not a JSON object with that value is ignored.
  */
 export function recordClaudeGatewayUrlFromSettings(settingsJson: string): void {
@@ -116,7 +116,7 @@ export function loadClaudeGatewayContext(): ClaudeGatewayContext {
   return { recordedUrls: readRecordedClaudeGatewayUrls(), apiPort: getRuntimePorts().apiPort };
 }
 
-/** True when `baseUrl` (Claude Code's `env.ANTHROPIC_BASE_URL`) points at OmniRoute. */
+/** True when `baseUrl` (Claude Code's `env.ANTHROPIC_BASE_URL`) points at KernelRoute. */
 export function isOmniRouteClaudeBaseUrl(
   baseUrl: unknown,
   context: ClaudeGatewayContext = loadClaudeGatewayContext()
@@ -127,7 +127,7 @@ export function isOmniRouteClaudeBaseUrl(
   return context.recordedUrls.some((url) => canonicalClaudeBaseUrl(url) === canonical);
 }
 
-/** True when Claude Code's settings.json document is connected to OmniRoute. */
+/** True when Claude Code's settings.json document is connected to KernelRoute. */
 export function isClaudeSettingsConnectedToOmniRoute(
   settings: unknown,
   context: ClaudeGatewayContext = loadClaudeGatewayContext()

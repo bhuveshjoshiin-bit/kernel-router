@@ -8,7 +8,7 @@ export function getVertexCredentialCopy(t: ProviderMessageTranslator) {
     hint: providerText(
       t,
       "vertexAdcCredentialHint",
-      "Leave blank to use Application Default Credentials on the KernelRouter server. A supplied credential takes precedence."
+      "Leave blank to use Application Default Credentials on the KernelRoute server. A supplied credential takes precedence."
     ),
   };
 }

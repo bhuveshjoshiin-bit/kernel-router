@@ -1,6 +1,6 @@
 const INFO_FLAGS = new Set(["-h", "--help", "-V", "--version"]);
 const INFO_COMMANDS = new Set(["help", "completion"]);
-// `uninstall` removes OmniRoute: it must not create DATA_DIR/.env on its way out.
+// `uninstall` removes KernelRoute: it must not create DATA_DIR/.env on its way out.
 const NO_STORAGE_COMMANDS = new Set(["uninstall"]);
 const GLOBAL_VALUE_FLAGS = new Set([
   "--api-key",

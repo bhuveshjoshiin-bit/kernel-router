@@ -78,7 +78,7 @@ export function anthropicErrorResponse(
 }
 
 /**
- * Give an OmniRoute-made JSON error on the Messages route the Anthropic top-level `type: "error"`.
+ * Give a KernelRoute-made JSON error on the Messages route the Anthropic top-level `type: "error"`.
  * Every existing key stays (`error.type`, `error.code`, `retry_after`, ...), so OpenAI-shaped readers
  * keep working. Status and headers (Retry-After) are kept. Anything else is returned as it is:
  * success, non-JSON, SSE, and a body that already has a top-level `type` (an Anthropic upstream error).
@@ -111,7 +111,7 @@ export async function withAnthropicErrorType(response: Response): Promise<Respon
 
 // ── Every error status on /v1/messages ─────────────────────────────────────────────────
 //
-// withAnthropicErrorType covers the OmniRoute JSON error. An error that reaches the route
+// withAnthropicErrorType covers the KernelRoute JSON error. An error that reaches the route
 // as plain text (a proxy's "Bad Gateway"), as JSON with no `error` object, or with no body
 // at all used to leave with a body the Anthropic SDK cannot read, so Claude Code showed a
 // malformed response instead of the error. Those get a body from buildAnthropicErrorBody,
@@ -189,7 +189,7 @@ function envelopeFor(raw: unknown, text: string, status: number): object {
 
 /**
  * Every error status that leaves `/v1/messages` carries the Anthropic envelope: the
- * OmniRoute JSON error through withAnthropicErrorType, and the bodies it leaves alone
+ * KernelRoute JSON error through withAnthropicErrorType, and the bodies it leaves alone
  * (plain text, JSON with no `error` object, no body at all) through buildAnthropicErrorBody.
  * Status and headers are kept. A success or an SSE response is returned as it is, unread,
  * so a committed keepalive or a relayed stream is never buffered here.

@@ -1,5 +1,5 @@
 /**
- * LiteLLM `litellm_provider` bucket → OmniRoute pricing aliases, shared by the LiteLLM
+ * LiteLLM `litellm_provider` bucket → KernelRoute pricing aliases, shared by the LiteLLM
  * sync (writes) and the pricing layers (reads).
  */
 
@@ -43,7 +43,7 @@ export const LITELLM_PROVIDER_MAP: Record<string, string[]> = {
   gemini: ["gemini"],
   bedrock_converse: ["kr"],
   cloudflare: ["cf"],
-  // LiteLLM uses an underscore; OmniRoute's Copilot provider is github (alias gh).
+  // LiteLLM uses an underscore; KernelRoute's Copilot provider is github (alias gh).
   github_copilot: ["github", "gh"],
   // #18598: LiteLLM's bucket uses an underscore; the registry alias is `opencode-go`.
   opencode_go: ["opencode-go"],

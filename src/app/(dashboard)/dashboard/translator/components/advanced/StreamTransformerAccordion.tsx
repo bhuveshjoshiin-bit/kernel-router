@@ -23,7 +23,7 @@ import { useCopyToClipboard } from "@/shared/hooks/useCopyToClipboard";
 
 const SAMPLE_TEXT = `data: {"id":"chatcmpl_demo","object":"chat.completion.chunk","created":1745366400,"model":"gpt-4o-mini","choices":[{"index":0,"delta":{"role":"assistant","content":"Hello"},"finish_reason":null}]}
 
-data: {"id":"chatcmpl_demo","object":"chat.completion.chunk","created":1745366400,"model":"gpt-4o-mini","choices":[{"index":0,"delta":{"content":" from KernelRouter"},"finish_reason":null}]}
+data: {"id":"chatcmpl_demo","object":"chat.completion.chunk","created":1745366400,"model":"gpt-4o-mini","choices":[{"index":0,"delta":{"content":" from KernelRoute"},"finish_reason":null}]}
 
 data: {"id":"chatcmpl_demo","object":"chat.completion.chunk","created":1745366400,"model":"gpt-4o-mini","choices":[{"index":0,"delta":{},"finish_reason":"stop"}],"usage":{"prompt_tokens":12,"completion_tokens":4,"total_tokens":16}}
 
@@ -267,7 +267,7 @@ export default function StreamTransformerAccordion({
               title={translateOrFallback("streamTransformerTitle", "Responses Stream Transformer")}
               description={translateOrFallback(
                 "streamTransformerDescription",
-                "Paste a chat completions SSE stream, run it through KernelRouter's Responses transformer, and inspect the emitted response.* events before wiring a client."
+                "Paste a chat completions SSE stream, run it through KernelRoute's Responses transformer, and inspect the emitted response.* events before wiring a client."
               )}
             />
 

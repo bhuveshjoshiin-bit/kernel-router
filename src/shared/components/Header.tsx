@@ -3,7 +3,6 @@
 import { useSyncExternalStore } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Kbd, KbdGroup } from "@omniroute/ui-kit/kbd";
-import { ProductSwitcher } from "@omniroute/ui-kit/keak-brand";
 import { SidebarTrigger, useSidebar } from "@omniroute/ui-kit/sidebar";
 
 const subscribePlatform = () => () => {};
@@ -61,9 +60,10 @@ import {
   type HideableSidebarItemId,
 } from "@/shared/constants/sidebarVisibility";
 import { useIsElectron } from "@/shared/hooks/useElectron";
-import { KEAK_ACTIVE_PRODUCT, KEAK_PRODUCT_LINKS } from "@/shared/constants/keakProducts";
 import Button from "./Button";
 import Icon from "./Icon";
+import OmniRouteLogo from "./OmniRouteLogo";
+import { APP_CONFIG } from "@/shared/constants/appConfig";
 
 const isE2EMode = process.env.NEXT_PUBLIC_OMNIROUTE_E2E_MODE === "1";
 
@@ -286,12 +286,13 @@ export default function Header({ onOpenCommandPalette }: HeaderProps) {
         )}
       </div>
       <div className="ms-auto flex shrink-0 items-center gap-2">
-        <ProductSwitcher
-          items={KEAK_PRODUCT_LINKS}
-          activeProduct={KEAK_ACTIVE_PRODUCT}
-          className="hidden md:block"
-          aria-label={t("products")}
-        />
+        <span
+          className="kr-header-brand hidden md:inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-sm font-semibold text-text-main"
+          aria-label={APP_CONFIG.name}
+        >
+          <OmniRouteLogo size={22} />
+          <span>{APP_CONFIG.name}</span>
+        </span>
         {onOpenCommandPalette && (
           <Button
             variant="outline"

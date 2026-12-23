@@ -1,14 +1,14 @@
 /**
- * omniroute setup-claude — Remote-aware Claude Code profile generator.
+ * kernelroute setup-claude — Remote-aware Claude Code profile generator.
  *
  * Claude Code has no native profile files (unlike Codex). The idiomatic way to
  * keep multiple named configs is `CLAUDE_CONFIG_DIR` — a separate config dir per
  * profile (its own settings.json, credentials, history, cache). This command
- * fetches the live /v1/models catalog from a (possibly remote) OmniRoute and
+ * fetches the live /v1/models catalog from a (possibly remote) KernelRoute and
  * writes `~/.claude/profiles/<name>/settings.json` for each supported model,
  * reusing the SAME profile names as `setup-codex` (glm52, kimi-k27, …).
  *
- * Launch a profile with:  omniroute launch --profile <name>
+ * Launch a profile with:  kernelroute launch --profile <name>
  * (which injects ANTHROPIC_AUTH_TOKEN from the active context — the token is
  * never written to disk). Or export ANTHROPIC_AUTH_TOKEN and run:
  *   CLAUDE_CONFIG_DIR=~/.claude/profiles/<name> claude
@@ -73,7 +73,7 @@ export function fallbackClaudeProfile(modelId, model) {
  * itself (bash/zsh). On PowerShell or cmd.exe it either fails to parse or
  * resolves to a literal `./~/.claude/...` that does not exist — Claude Code
  * then starts with NO `ANTHROPIC_BASE_URL`, and its `firstParty` provider
- * falls back to `api.anthropic.com`, which rejects an OmniRoute key with a real
+ * falls back to `api.anthropic.com`, which rejects a KernelRoute key with a real
  * Anthropic `401 {"type":"error","error":{"type":"authentication_error",…}}`
  * (#11525).
  *
@@ -88,10 +88,10 @@ export function formatManualLaunchHint(profileDir, platform = process.platform) 
   if (platform === "win32") {
     return (
       `$env:CLAUDE_CONFIG_DIR="${profileDir}"; ` +
-      `$env:ANTHROPIC_AUTH_TOKEN="<your OmniRoute key>"; claude`
+      `$env:ANTHROPIC_AUTH_TOKEN="<your KernelRoute key>"; claude`
     );
   }
-  return `CLAUDE_CONFIG_DIR="${profileDir}" ANTHROPIC_AUTH_TOKEN="<your OmniRoute key>" claude`;
+  return `CLAUDE_CONFIG_DIR="${profileDir}" ANTHROPIC_AUTH_TOKEN="<your KernelRoute key>" claude`;
 }
 
 /**
@@ -111,7 +111,7 @@ export function inheritedAnthropicKeyWarning(env = process.env) {
     "ANTHROPIC_API_KEY is set in this shell. Claude Code sends it as x-api-key and asks " +
     '"Detected a custom API key in your environment" — if ANTHROPIC_BASE_URL is not ' +
     "picked up, that key goes to api.anthropic.com and you get a real Anthropic 401. " +
-    "Unset it, or use `omniroute launch --profile <name>` (it strips every inherited " +
+    "Unset it, or use `kernelroute launch --profile <name>` (it strips every inherited " +
     "ANTHROPIC_* var before spawning claude)."
   );
 }
@@ -120,7 +120,7 @@ export function inheritedAnthropicKeyWarning(env = process.env) {
  * Build the settings.json content for one Claude Code profile.
  * `contextWindow` is the model's real window from the catalog; without it the profile table's
  * `cfg.ctx` is used. The window rule (compact at 85% below 200k, else 190000) is the one
- * `omniroute launch` applies; it lives in claudeWindowEnv, shared by both.
+ * `kernelroute launch` applies; it lives in claudeWindowEnv, shared by both.
  * `effortTiers` is the catalog row's `capabilities.effort_tiers`; it keeps `effortLevel` within
  * the levels the model offers.
  */
@@ -245,7 +245,7 @@ export async function syncClaudeProfilesFromModels(models, opts = {}) {
 
     const dir = join(profilesRoot, cfg.name);
     const filePath = join(dir, "settings.json");
-    // Same order as `omniroute launch`: max_input_tokens, then context_length.
+    // Same order as `kernelroute launch`: max_input_tokens, then context_length.
     const catalogWindow =
       typeof m === "string" ? undefined : (m.max_input_tokens ?? m.context_length);
     const effortTiers = typeof m === "string" ? undefined : m.capabilities?.effort_tiers;
@@ -286,12 +286,12 @@ export async function runSetupClaudeCommand(opts = {}) {
   const profilesRoot = join(claudeHome, "profiles");
   const dryRun = Boolean(opts.dryRun ?? opts["dry-run"]);
 
-  printHeading("OmniRoute → Claude Code profile generator");
+  printHeading("KernelRoute → Claude Code profile generator");
   printInfo(`Connecting to ${baseUrl} …`);
 
   const guard = await guardHostConfigTarget(profilesRoot, {
     toolLabel: "Claude Code",
-    hostCommand: "omniroute setup-claude",
+    hostCommand: "kernelroute setup-claude",
     allowContainerWrite: Boolean(opts.allowContainerWrite ?? opts["allow-container-write"]),
     dryRun,
   });
@@ -320,8 +320,8 @@ export async function runSetupClaudeCommand(opts = {}) {
   } catch (err) {
     printError(`Failed to fetch models: ${err.message}`);
     printInfo(
-      "Make sure OmniRoute is running and the --remote URL is correct.\n" +
-        "You may also need --api-key if OmniRoute requires authentication."
+      "Make sure KernelRoute is running and the --remote URL is correct.\n" +
+        "You may also need --api-key if KernelRoute requires authentication."
     );
     return 1;
   }
@@ -329,7 +329,7 @@ export async function runSetupClaudeCommand(opts = {}) {
   printInfo(`Received ${models.length} models from ${baseUrl}`);
 
   // The local-CLI gate probes THIS machine, so it only answers for a server on
-  // this machine. Against a remote OmniRoute the binaries live on the server,
+  // this machine. Against a remote KernelRoute the binaries live on the server,
   // and a local probe would drop profiles that work there (#14363).
   const includeLocalFlag = Boolean(opts.includeLocal ?? opts["include-local"] ?? opts.all);
   const remoteTarget = !isLoopbackUrl(baseUrl);
@@ -355,7 +355,7 @@ export async function runSetupClaudeCommand(opts = {}) {
     const unmatched = skipped - unavailableCount;
     if (unmatched > 0) printInfo(`${unmatched} models skipped (no matching profile pattern)`);
     console.log("\nTo use a profile:");
-    console.log("  omniroute launch --profile <name>     # e.g. omniroute launch --profile glm52");
+    console.log("  kernelroute launch --profile <name>     # e.g. kernelroute launch --profile glm52");
     // Absolute path, host-shell syntax: Claude Code does not expand `~` in
     // CLAUDE_CONFIG_DIR, and a config dir that does not resolve silently drops
     // ANTHROPIC_BASE_URL — the request then goes to api.anthropic.com (#11525).
@@ -391,12 +391,12 @@ export function registerSetupClaude(program) {
   program
     .command("setup-claude")
     .description(
-      "Fetch the live model catalog from OmniRoute (local or remote VPS) and generate " +
+      "Fetch the live model catalog from KernelRoute (local or remote VPS) and generate " +
         "~/.claude/profiles/<name>/ Claude Code profiles (CLAUDE_CONFIG_DIR) for each model"
     )
-    .option("--port <port>", "Local OmniRoute port (ignored when --remote is set)", "20128")
-    .option("--remote <url>", "Remote OmniRoute URL, e.g. http://192.168.0.15:20128")
-    .option("--api-key <key>", "OmniRoute API key (defaults to OMNIROUTE_API_KEY env var)")
+    .option("--port <port>", "Local KernelRoute port (ignored when --remote is set)", "20128")
+    .option("--remote <url>", "Remote KernelRoute URL, e.g. http://192.168.0.15:20128")
+    .option("--api-key <key>", "KernelRoute API key (defaults to OMNIROUTE_API_KEY env var)")
     .option("--claude-home <dir>", "Claude home dir (default: ~/.claude)")
     .option(
       "--only <patterns>",

@@ -4,7 +4,7 @@ const SUPERVISED_STATES = new Set(["starting", "running", "stopping"]);
 
 /**
  * A volatile persisted state cannot be trusted after the in-memory supervisor
- * disappears (for example, after an OmniRoute process restart).
+ * disappears (for example, after a KernelRoute process restart).
  */
 export function projectStateWithoutSupervisor(status: string | null | undefined): string {
   if (SUPERVISED_STATES.has(status ?? "")) return "stopped";

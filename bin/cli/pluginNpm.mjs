@@ -1,4 +1,4 @@
-// npm plumbing for `omniroute plugin install|remove|update` (#21056).
+// npm plumbing for `kernelroute plugin install|remove|update` (#21056).
 //
 // Plugins are installed into a private npm prefix (`~/.omniroute/plugins`), which is
 // the same directory `discoverPlugins()` scans — a global `npm install -g` landed in

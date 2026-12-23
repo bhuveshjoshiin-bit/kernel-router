@@ -96,8 +96,8 @@ export default function ClaudeToolCard({
     if (!cliReady) return null;
     const currentUrl = claudeStatus.settings?.env?.ANTHROPIC_BASE_URL;
     if (!currentUrl) return "not_configured";
-    // The claude-settings route answers with the same OmniRoute URL test as the batch status
-    // and `omniroute config disconnect claude` (#22815). The gateway record it reads lives
+    // The claude-settings route answers with the same KernelRoute URL test as the batch status
+    // and `kernelroute config disconnect claude` (#22815). The gateway record it reads lives
     // under DATA_DIR, which only the server can read, so the card uses the route's answer.
     return claudeStatus.hasOmniRoute ? "configured" : "other";
   };
@@ -368,7 +368,7 @@ export default function ClaudeToolCard({
                   <>
                     {/*
                       Always surface Manual Config even when the CLI is not
-                      detected locally — typical of remote KernelRouter
+                      detected locally — typical of remote KernelRoute
                       deployments where the CLI lives on the user's machine,
                       not on the server. Upstream report: #589.
                     */}

@@ -75,7 +75,7 @@ export default defineAdapter({
         flag: "--api-key",
         action: "warn",
         message:
-          "--api-key did not override the provider key in testing; the OmniRoute session key stays in use",
+          "--api-key did not override the provider key in testing; the KernelRoute session key stays in use",
       },
     ],
   },
@@ -93,7 +93,7 @@ export default defineAdapter({
     const noAuth = ctx.auth.source === "none";
     const argv = buildArgv(ctx.passthroughArgs, model, notes);
     notes.push(
-      "omp models may not list the OmniRoute provider (extensions load only for sessions); use /model inside omp"
+      "omp models may not list the KernelRoute provider (extensions load only for sessions); use /model inside omp"
     );
 
     return createPlan("omp", {

@@ -2,7 +2,7 @@
  * Multi-credential client API key resolution.
  *
  * Clients can present an unrelated `Authorization: Bearer …` header ALONGSIDE a
- * valid OmniRoute key — e.g. Claude Code with an active claude.ai session or
+ * valid KernelRoute key — e.g. Claude Code with an active claude.ai session or
  * `ANTHROPIC_AUTH_TOKEN` set sends its own Bearer next to `x-api-key`, and
  * api.anthropic.com still authenticates on `x-api-key`. Auth therefore has to
  * consider every presented credential, and identity / policy / usage must bind

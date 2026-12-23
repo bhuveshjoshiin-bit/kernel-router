@@ -1,4 +1,4 @@
-// bin/cli/launch/command/gateway.mjs: `omniroute gateway status|keep|stop`.
+// bin/cli/launch/command/gateway.mjs: `kernelroute gateway status|keep|stop`.
 
 import { io, jsonLine, reportError, resolveStateDir, usageExitOverride } from "./shared.mjs";
 
@@ -26,7 +26,7 @@ function describeStatus(s) {
 
 function keepText(result) {
   return result?.kept
-    ? "gateway kept: it now runs until `omniroute stop`\n"
+    ? "gateway kept: it now runs until `kernelroute stop`\n"
     : "no launcher-started gateway to keep\n";
 }
 

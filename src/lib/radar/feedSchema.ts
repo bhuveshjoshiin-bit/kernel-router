@@ -1,5 +1,5 @@
 /**
- * feedSchema.ts — Zod schema for the OmniRoute Radar feed payload.
+ * feedSchema.ts — Zod schema for the KernelRoute Radar feed payload.
  *
  * This is the CLIENT-SIDE mirror of the server's feed schema.  The server
  * is the source of truth; this schema validates whatever we downloaded

@@ -20,11 +20,11 @@ export async function POST(): Promise<Response> {
         : DEFAULT_HEADROOM_URL;
 
     // Pair commit 50ed79fe: refuse to spawn against a non-loopback URL.
-    // External Docker sidecars must be started outside OmniRoute.
+    // External Docker sidecars must be started outside KernelRoute.
     if (!isLoopbackHeadroomUrl(url)) {
       return createErrorResponse({
         status: 400,
-        message: "External Headroom proxies must be started outside KernelRouter",
+        message: "External Headroom proxies must be started outside KernelRoute",
         type: "invalid_request",
       });
     }

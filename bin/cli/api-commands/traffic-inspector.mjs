@@ -65,7 +65,7 @@ export function register_traffic_inspector(parent) {
     });
   tag
     .command("post-api-tools-traffic-inspector-requests-id-replay")
-    .description("Replay a captured request through OmniRoute router")
+    .description("Replay a captured request through KernelRoute router")
     .requiredOption("--id <id>", "")
     .action(async (opts, cmd) => {
       const gOpts = cmd.optsWithGlobals();

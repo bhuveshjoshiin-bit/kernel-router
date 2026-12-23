@@ -1,7 +1,7 @@
 export type TrustProxyMode = "none" | "loopback" | "private";
 
 /**
- * How far a reverse proxy in front of OmniRoute is trusted to report the client, from
+ * How far a reverse proxy in front of KernelRoute is trusted to report the client, from
  * `OMNIROUTE_TRUST_PROXY`: unset or falsy trusts none, `true` / `loopback` a proxy on the
  * loopback interface, `private` / `lan` also a proxy on a private-LAN address.
  */

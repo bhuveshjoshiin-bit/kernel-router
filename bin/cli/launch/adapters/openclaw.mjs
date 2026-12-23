@@ -1,6 +1,6 @@
-// bin/cli/launch/adapters/openclaw.mjs: `omniroute launch openclaw`.
+// bin/cli/launch/adapters/openclaw.mjs: `kernelroute launch openclaw`.
 // Fully ephemeral: config and state live in ${TMP},
-// the embedded local TUI (`tui --local`) talks to OmniRoute over /v1/chat/completions.
+// the embedded local TUI (`tui --local`) talks to KernelRoute over /v1/chat/completions.
 // Pure: imports only ../contract.mjs, no I/O, no process reads.
 
 import {
@@ -65,7 +65,7 @@ function modelEntry(row) {
   const caps = Array.isArray(row.capabilities) ? row.capabilities : [];
   const entry = {
     id: row.id,
-    name: `${row.id} (OmniRoute)`,
+    name: `${row.id} (KernelRoute)`,
     input: caps.includes("vision") ? ["text", "image"] : ["text"],
     maxTokens: maxTokensFor(row),
   };
@@ -175,7 +175,7 @@ function plan(ctx) {
   if (rows.length === 0) {
     throw new LaunchError(
       "ModelNotFound",
-      "No OmniRoute model qualifies for OpenClaw (needs tool calling and a known context " +
+      "No KernelRoute model qualifies for OpenClaw (needs tool calling and a known context " +
         `window of at least ${MIN_CONTEXT} tokens).`,
       { hint: "Enable a provider with tool-capable chat models, then retry." }
     );

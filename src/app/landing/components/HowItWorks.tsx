@@ -30,7 +30,7 @@ export default function HowItWorks() {
             </div>
           </div>
 
-          {/* Step 2: OmniRoute Hub */}
+          {/* Step 2: KernelRoute Hub */}
           <div className="flex flex-col gap-6 relative group md:items-center md:text-center">
             <div className="w-24 h-24 rounded-2xl bg-bg border-2 border-[var(--ci-color-accent-ink)] flex items-center justify-center shadow-[0_0_30px_color-mix(in_srgb,var(--color-primary)_20%,transparent)] z-10 mx-auto">
               <Icon name="hub" size={36} className="text-primary animate-pulse" />

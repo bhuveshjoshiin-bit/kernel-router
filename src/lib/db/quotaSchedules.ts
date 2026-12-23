@@ -1,7 +1,7 @@
 /**
  * db/quotaSchedules.ts — CRUD for the quota_schedules table.
  *
- * Time-aware quota windows for a quota pool: when OmniRoute may use the pool's
+ * Time-aware quota windows for a quota pool: when KernelRoute may use the pool's
  * accounts, how much upstream quota it must leave behind (`reserve_percent`),
  * and how much it may consume itself inside the window (`budget_*`).
  * See migration 189 and src/lib/quota/schedules.ts for the semantics.

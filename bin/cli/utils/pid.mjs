@@ -35,7 +35,7 @@ function readRawPid(service) {
 
 // A pid file can outlive its process (crash, reboot) and the pid can then be
 // reused by an unrelated process of the same user. A live pid is "ours" only
-// when its command line names OmniRoute: the CLI path, the server process
+// when its command line names KernelRoute: the CLI path, the server process
 // title, or an install directory called omniroute. An unreadable command line
 // is "unknown" and is NOT signalled. `deps` lets tests stub /proc, ps and
 // PowerShell. shortcut: no start-time check or cache, the pid file stores only
@@ -127,7 +127,7 @@ const RUNTIME_VALUE_OPTIONS = new Set([
 // (--trace-event-file-pattern, --experimental-sea-config and --inspect-port all take one), and
 // any other bare option may take the next token as its value, so what follows it cannot be
 // proven to be the script. `--opt=value` forms carry their value and are always skipped.
-// OmniRoute spawns itself with --dns-result-order=, --max-old-space-size= (both `=` forms),
+// KernelRoute spawns itself with --dns-result-order=, --max-old-space-size= (both `=` forms),
 // --import / --preload <path> (RUNTIME_VALUE_OPTIONS) and --no-warnings (plugins/loader.ts).
 const RUNTIME_FLAGS = new Set([
   "--no-warnings",

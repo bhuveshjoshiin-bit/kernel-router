@@ -39,7 +39,7 @@ export function getBifrostInstallDir(): string {
  *
  * The container's HOME may intentionally point at an unmounted/unwritable
  * location. Keeping Bifrost's lazy Go transport download beside its npm host
- * package makes the entire embedded service live under OmniRoute's existing
+ * package makes the entire embedded service live under KernelRoute's existing
  * writable DATA_DIR mount without requiring another bind mount.
  */
 export function getBifrostCacheDir(): string {

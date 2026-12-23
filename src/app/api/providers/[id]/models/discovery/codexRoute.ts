@@ -89,7 +89,7 @@ export function buildCodexClientCompatibilityWarning(
   );
   const astra = incompatibleModels.find((model) => model.id === GPT_6_3_ASTRA);
   const astraWarning = astra
-    ? `GPT-6.3 Astra requires a newer Codex connector (${astra.minimalClientVersion}). This connector reports ${clientVersion}. Refresh discovery after upgrading KernelRouter.`
+    ? `GPT-6.3 Astra requires a newer Codex connector (${astra.minimalClientVersion}). This connector reports ${clientVersion}. Refresh discovery after upgrading KernelRoute.`
     : undefined;
   const others = incompatibleModels.filter((model) => model.id !== GPT_6_3_ASTRA);
   const warning = others.length ? generalCompatibilityWarning(others, clientVersion) : undefined;
@@ -115,9 +115,9 @@ function generalCompatibilityWarning(
   const summary = remaining > 0 ? `${modelIds}, and ${remaining} more` : modelIds;
   return (
     `Skipped ChatGPT/Codex models that require a newer HTTP client profile (${summary}). ` +
-    `KernelRouter reports ${clientVersion}; this catalog requires at least ${requiredVersion}. ` +
+    `KernelRoute reports ${clientVersion}; this catalog requires at least ${requiredVersion}. ` +
     `Refresh model discovery to update the client profile automatically (unless CODEX_CLIENT_VERSION is set). If it remains too old, ` +
-    `upgrade KernelRouter. If this release is otherwise protocol-compatible, temporarily set ` +
+    `upgrade KernelRoute. If this release is otherwise protocol-compatible, temporarily set ` +
     `CODEX_CLIENT_VERSION=${requiredVersion} and restart. Installing Codex CLI is only relevant ` +
     `to the separate codex-app-server provider.`
   );

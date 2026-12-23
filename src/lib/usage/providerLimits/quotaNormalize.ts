@@ -26,7 +26,7 @@ const ANTIGRAVITY_FAMILY_QUOTA_KEYS = new Set([
  *
  * `liveModelIds` is the provider's live discovery catalog when the caller has it: a model
  * the connection actually reports is always allowed, so a tier Google ships between two
- * OmniRoute releases keeps its quota instead of being dropped. The static catalogs stay as
+ * KernelRoute releases keeps its quota instead of being dropped. The static catalogs stay as
  * the fallback for cold start / logged-out / discovery-failure.
  */
 export function isUsageQuotaKeyAllowed(

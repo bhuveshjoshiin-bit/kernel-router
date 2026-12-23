@@ -1,8 +1,8 @@
 {
   "common": {
     "error": "Fel: {message}",
-    "serverOffline": "OmniRoute-servern är offline. Starta med: omniroute serve",
-    "authRequired": "Autentisering krävs. Ange OMNIROUTE_API_KEY eller kör: omniroute setup",
+    "serverOffline": "KernelRoute-servern är offline. Starta med: kernelroute serve",
+    "authRequired": "Autentisering krävs. Ange OMNIROUTE_API_KEY eller kör: kernelroute setup",
     "rateLimited": "Begäransgräns nådd. Försök igen om {seconds}s.",
     "timeout": "Begäran tog slut efter {ms}ms.",
     "success": "Klar.",
@@ -14,10 +14,10 @@
     "jsonOpt": "Utdata som JSON",
     "yesOpt": "Hoppa över bekräftelse",
     "positiveIntegerRequired": "Gränsen måste vara ett positivt heltal.",
-    "starHint": "★ OmniRoute är gratis. Om det hjälpte, hjälper en stjärna andra att hitta den: {url}"
+    "starHint": "★ KernelRoute är gratis. Om det hjälpte, hjälper en stjärna andra att hitta den: {url}"
   },
   "setup": {
-    "title": "OmniRoute-konfiguration",
+    "title": "KernelRoute-konfiguration",
     "passwordPrompt": "Administratörslösenord",
     "providerPrompt": "Standardleverantör (lämna tomt för att hoppa över)",
     "done": "Konfigurationen är klar",
@@ -32,19 +32,19 @@
     "opencode": "Installera och konfigurera det medföljande @omniroute/opencode-plugin för OpenCode"
   },
   "doctor": {
-    "title": "OmniRoute-diagnostik",
+    "title": "KernelRoute-diagnostik",
     "dbOk": "Databas: OK ({path})",
-    "dbMissing": "Databas: inte initierad – kör `omniroute setup`",
+    "dbMissing": "Databas: inte initierad – kör `kernelroute setup`",
     "portOk": "Port {port}: tillgänglig",
     "portConflict": "Port {port}: används av en annan process",
     "encryptionOk": "Krypteringsnyckel: konfigurerad",
-    "encryptionMissing": "Krypteringsnyckel saknas – kör `omniroute setup`",
+    "encryptionMissing": "Krypteringsnyckel saknas – kör `kernelroute setup`",
     "allGood": "Alla kontroller godkändes.",
     "warnings": "{count} varning(ar) – se ovan."
   },
   "providers": {
     "title": "Leverantörer",
-    "noProviders": "Inga leverantörer har konfigurerats. Kör: omniroute setup",
+    "noProviders": "Inga leverantörer har konfigurerats. Kör: kernelroute setup",
     "testing": "Testar {name}...",
     "available": "{count} leverantör(er) tillgänglig(a)",
     "connected": "Ansluten",
@@ -73,7 +73,7 @@
       "dryRunOpt": "Visa vad som skulle ändras utan att skriva något",
       "confirmPrompt": "Ersätt API-nyckeln för anslutningen \"{name}\" ({id})? [y/N]",
       "dryRunResult": "[dry-run] Skulle rotera nyckeln för \"{name}\" ({id}). Inga ändringar gjordes.",
-      "oauthHint": "OAuth-anslutning — kör: omniroute oauth {provider}",
+      "oauthHint": "OAuth-anslutning — kör: kernelroute oauth {provider}",
       "envVarEmpty": "Miljövariabeln {var} är inte angiven eller är tom.",
       "success": "Nyckeln har roterats för \"{name}\". Kör `providers test {id}` för att verifiera.",
       "testPassed": "Testet efter rotationen lyckades.",
@@ -84,7 +84,7 @@
       "providerOpt": "Filtrera efter leverantörsnamn",
       "header": "ID         Leverantör     Namn                     Utgång Status  Teststatus   Vänteperiod till",
       "noData": "Det finns inga data om leverantörsanslutningar.",
-      "requiresServer": "providers status kräver att OmniRoute-servern körs."
+      "requiresServer": "providers status kräver att KernelRoute-servern körs."
     }
   },
   "keys": {
@@ -92,8 +92,8 @@
     "addDescription": "Lägg till eller uppdatera en API-nyckel för en leverantör",
     "listDescription": "Lista alla konfigurerade API-nycklar",
     "removeDescription": "Ta bort en API-nyckel för en leverantör",
-    "regenerateDescription": "Generera en ny OmniRoute API-nyckel",
-    "revokeDescription": "Återkalla en OmniRoute API-nyckel",
+    "regenerateDescription": "Generera en ny KernelRoute API-nyckel",
+    "revokeDescription": "Återkalla en KernelRoute API-nyckel",
     "revealDescription": "Visa det omaskerade API-nyckelvärdet",
     "usageDescription": "Visa senaste användningen av en API-nyckel",
     "usageLimitOpt": "Antal senaste förfrågningar",
@@ -146,7 +146,7 @@
     "warning": "⚠ Detta skriver ut/sparar DEKRYPTERADE API-nycklar och OAuth-token i klartext. Se till att din skärm, skikhistorik och eventuella utdatafiler förblir privata.",
     "confirmHeading": "⚠ VARNING: detta exporterar DEKRYPTERADE leverantörsuppgifter i klartext",
     "confirmBody": "Detta kommando dekrypterar och skriver ut/sparar apiKey, accessToken, refreshToken och\nidToken för de valda anslutningarna. Behandla dessa utdata som en hemlighet.",
-    "confirmFooter": "Bekräfta genom att köra:\n  omniroute auth export --force",
+    "confirmFooter": "Bekräfta genom att köra:\n  kernelroute auth export --force",
     "missingKey": "STORAGE_ENCRYPTION_KEY krävs för att exportera autentiseringsuppgifter.",
     "notFound": "Anslutningen hittades inte: {id}",
     "invalidFormat": "Ogiltigt format: {format}. Använd json eller env."
@@ -238,10 +238,10 @@
     "reasoning": "Nivå för resonemangsansträngning (low|medium|high)",
     "thinking": "Tokenbudget för utökat tänkande",
     "explain": "Skriv reservträdet och kostnadsintervallet till stderr",
-    "noCombo": "Ingen matchande kombination hittades. Konfigurera en med: omniroute combo create"
+    "noCombo": "Ingen matchande kombination hittades. Konfigurera en med: kernelroute combo create"
   },
   "chat": {
-    "description": "Skicka en enstaka chattprompt till OmniRoute",
+    "description": "Skicka en enstaka chattprompt till KernelRoute",
     "file": "Läs prompt från fil",
     "stdin": "Läs prompt från standardindata",
     "system": "Systemprompt",
@@ -260,8 +260,8 @@
     }
   },
   "serve": {
-    "description": "Starta OmniRoute-servern (standardåtgärd)",
-    "starting": "Startar OmniRoute-servern på port {port}...",
+    "description": "Starta KernelRoute-servern (standardåtgärd)",
+    "starting": "Startar KernelRoute-servern på port {port}...",
     "ready": "Redo på http://localhost:{port}",
     "stopping": "Stoppar servern (PID {pid})...",
     "stopped": "Servern har stoppats.",
@@ -281,7 +281,7 @@
   },
   "backup": {
     "title": "Säkerhetskopiering",
-    "description": "Skapa en säkerhetskopia av OmniRoute-data",
+    "description": "Skapa en säkerhetskopia av KernelRoute-data",
     "creating": "Skapar säkerhetskopia...",
     "done": "Säkerhetskopian sparades i {path}",
     "noFiles": "Inga filer att säkerhetskopiera (databasen har inte initierats)",
@@ -293,7 +293,7 @@
     "noBackups": "Inga säkerhetskopior hittades.",
     "notFound": "Säkerhetskopian hittades inte: {name}",
     "confirmRestore": "Skriv över aktuella data med säkerhetskopian från {ts}?",
-    "createDescription": "Skapa en säkerhetskopia av OmniRoute-data",
+    "createDescription": "Skapa en säkerhetskopia av KernelRoute-data",
     "nameOpt": "Anpassat namn på säkerhetskopian",
     "cloudOpt": "Ladda upp säkerhetskopian till molnlagring",
     "encryptOpt": "Kryptera säkerhetskopian med AES-256-GCM",
@@ -312,14 +312,14 @@
       "statusDescription": "Visa aktuell status för säkerhetskopieringsschemat",
       "cronOpt": "Cron-uttryck för schemat (standard: dagligen kl. 03.00)",
       "enabled": "Automatisk säkerhetskopiering aktiverad (cron: {cron}).",
-      "hint": "Schemat läses av omniroute serve vid start.",
+      "hint": "Schemat läses av kernelroute serve vid start.",
       "disabled": "Automatisk säkerhetskopiering inaktiverad.",
       "notConfigured": "Inget schema för säkerhetskopiering har konfigurerats."
     }
   },
   "health": {
     "description": "Kontrollera serverns hälsa och komponentstatus",
-    "noServer": "Servern körs inte. Starta med: omniroute serve",
+    "noServer": "Servern körs inte. Starta med: kernelroute serve",
     "title": "Hälsa",
     "status": "Status: {status}",
     "uptime": "Drifttid: {uptime}",
@@ -328,21 +328,21 @@
   },
   "quota": {
     "description": "Visa användning av leverantörskvot",
-    "noServer": "Servern körs inte. Starta med: omniroute serve",
+    "noServer": "Servern körs inte. Starta med: kernelroute serve",
     "noData": "Ingen kvotinformation är tillgänglig."
   },
   "cache": {
     "description": "Hantera svarscache",
-    "noServer": "Servern körs inte. Starta med: omniroute serve",
+    "noServer": "Servern körs inte. Starta med: kernelroute serve",
     "cleared": "Cachen har rensats.",
     "clearFailed": "Det gick inte att rensa cachen."
   },
   "redis": {
-    "description": "Starta en lokal Redis-container med ett klick (Podman eller Docker) för OmniRoute-cachning och kvotspårning"
+    "description": "Starta en lokal Redis-container med ett klick (Podman eller Docker) för KernelRoute-cachning och kvotspårning"
   },
   "test": {
     "description": "Testa en leverantörsanslutning",
-    "noServer": "Servern körs inte. Starta med: omniroute serve",
+    "noServer": "Servern körs inte. Starta med: kernelroute serve",
     "testing": "Testar {provider} / {model}...",
     "passed": "Anslutningen lyckades!",
     "failed": "Anslutningen misslyckades: {error}",
@@ -354,7 +354,7 @@
     "saved": "Resultaten har sparats i {path}",
     "compareTitle": "Modelljämförelse",
     "compareMinTwo": "Minst två modeller krävs för --compare (kommaseparerade)",
-    "noProviders": "Inga leverantörer har konfigurerats. Lägg till en med: omniroute keys add"
+    "noProviders": "Inga leverantörer har konfigurerats. Lägg till en med: kernelroute keys add"
   },
   "update": {
     "checking": "Söker efter uppdateringar...",
@@ -368,7 +368,7 @@
     "running": "MCP-servern körs ({transport})",
     "stopped": "MCP-servern har stoppats.",
     "restarted": "MCP-servern har startats om.",
-    "stoppedHint": "Kör `omniroute mcp enable` för att aktivera den.",
+    "stoppedHint": "Kör `kernelroute mcp enable` för att aktivera den.",
     "enabled": "MCP-servern har aktiverats.",
     "disabled": "MCP-servern har inaktiverats.",
     "enable": {
@@ -436,7 +436,7 @@
     }
   },
   "policy": {
-    "description": "Hantera OmniRoute-auktoriseringspolicyer",
+    "description": "Hantera KernelRoute-auktoriseringspolicyer",
     "list": {
       "description": "Lista policyer",
       "kind": "Filtrera efter typ (allow|deny|rate-limit|cost-cap)",
@@ -527,18 +527,18 @@
     "confirmRotate": "Rotera tunnel {type}? (en ny URL kommer att genereras)"
   },
   "stop": {
-    "description": "Stoppa OmniRoute-servern",
+    "description": "Stoppa KernelRoute-servern",
     "stopping": "Stoppar servern (PID {pid})...",
     "stopped": "Servern stoppades.",
     "notRunning": "Ingen server körs.",
     "portFallback": "Ingen PID-fil hittades, försöker stoppa baserat på port..."
   },
   "restart": {
-    "description": "Starta om OmniRoute-servern",
-    "restarting": "Startar om OmniRoute-servern..."
+    "description": "Starta om KernelRoute-servern",
+    "restarting": "Startar om KernelRoute-servern..."
   },
   "dashboard": {
-    "description": "Öppna OmniRoute-instrumentpanelen i en webbläsare",
+    "description": "Öppna KernelRoute-instrumentpanelen i en webbläsare",
     "opening": "Öppnar instrumentpanelen på {url}",
     "urlOnly": "Skriv ut instrumentpanelens URL utan att öppna webbläsaren",
     "tui": "Öppna en interaktiv TUI-instrumentpanel (terminalgränssnitt, 7 flikar)"
@@ -546,7 +546,7 @@
   "models": {
     "description": "Lista tillgängliga modeller (kräver server)",
     "search": "Filtrera modeller efter id, namn, leverantör eller beskrivning",
-    "noServer": "Servern körs inte. Starta med: omniroute serve",
+    "noServer": "Servern körs inte. Starta med: kernelroute serve",
     "noModels": "Inga modeller hittades."
   },
   "audit": {
@@ -578,7 +578,7 @@
     }
   },
   "skills": {
-    "description": "Hantera OmniRoute-färdigheter (sandbox, builtin, custom, hybrid, skillssh)",
+    "description": "Hantera KernelRoute-färdigheter (sandbox, builtin, custom, hybrid, skillssh)",
     "list": {
       "description": "Lista installerade färdigheter",
       "type": "Filtrera efter typ (sandbox|custom|builtin|hybrid|skillssh)",
@@ -809,7 +809,7 @@
     }
   },
   "webhooks": {
-    "description": "Hantera OmniRoute-webhooks",
+    "description": "Hantera KernelRoute-webhooks",
     "events": {
       "description": "Lista alla tillgängliga händelsetyper för webhooks"
     },
@@ -841,14 +841,14 @@
     }
   },
   "program": {
-    "description": "OmniRoute — Smart AI-router med automatisk fallback",
+    "description": "KernelRoute — Smart AI-router med automatisk fallback",
     "version": "Skriv ut version och avsluta",
     "output": "Utdataformat (table, json, jsonl, csv)",
     "quiet": "Undertryck icke-väsentlig utdata",
     "no_color": "Inaktivera färgad utdata",
     "timeout": "HTTP-begärans timeout i millisekunder",
-    "api_key": "API-nyckel för OmniRoute-servern",
-    "base_url": "OmniRoute-serverns bas-URL",
+    "api_key": "API-nyckel för KernelRoute-servern",
+    "base_url": "KernelRoute-serverns bas-URL",
     "context": "Serverkontext/profil för det här kommandot",
     "lang": "Ange CLI-visningsspråk (åsidosätter OMNIROUTE_LANG)"
   },
@@ -970,13 +970,13 @@
       "notRequired": "Radar kräver för närvarande ingen GitHub stjärna.",
       "forgotten": "Radarstjärna auktorisering rensad.",
       "not_starred": "Vi kunde inte hitta din stjärna ännu. Stjärnmärk arkivet och kontrollera sedan igen.",
-      "recheckHint": "Besök https://github.com/cheaper-inference/OmniRoute, och kör sedan omniroute radar star --recheck.",
+      "recheckHint": "Besök https://github.com/cheaper-inference/OmniRoute, och kör sedan kernelroute radar star --recheck.",
       "expired": "GitHub -auktorisering har löpt ut. Kör kommandot igen.",
       "denied": "GitHub -tillstånd nekades.",
       "tryLater": "Radarstjärneverifiering är för tillfället inte tillgänglig. Försök igen senare.",
       "tokenInvalid": "Auktorisera GitHub igen med omniroute radarstjärna.",
       "notConfigured": "GitHub inloggningen är inte konfigurerad på den lokala servern.",
-      "loginRequired": "Kör omniroute radar star för att auktorisera GitHub.",
+      "loginRequired": "Kör kernelroute radar star för att auktorisera GitHub.",
       "conflictingOptions": "Välj bara en av --status, --forget eller --recheck.",
       "error": "Det gick inte att slutföra upplåsningen av radarstjärnan."
     }
@@ -1124,7 +1124,7 @@
     }
   },
   "openapi": {
-    "description": "Öppna och testa OmniRoute OpenAPI-specifikationen",
+    "description": "Öppna och testa KernelRoute OpenAPI-specifikationen",
     "dump": {
       "description": "Skriv OpenAPI-specifikationen till stdout eller en fil",
       "format": "Utdataformat: yaml|json (standard: yaml)",
@@ -1194,7 +1194,7 @@
     }
   },
   "open": {
-    "description": "Öppna en specifik OmniRoute-instrumentpanelsida i webbläsaren",
+    "description": "Öppna en specifik KernelRoute-instrumentpanelsida i webbläsaren",
     "url": "Skriv endast ut URL:en, öppna inte webbläsaren"
   },
   "telemetry": {
@@ -1211,7 +1211,7 @@
     }
   },
   "sync": {
-    "description": "Synkronisera konfiguration mellan OmniRoute-instanser",
+    "description": "Synkronisera konfiguration mellan KernelRoute-instanser",
     "push": {
       "description": "Skicka konfiguration till molnet eller en fjärrinstans"
     },
@@ -1240,7 +1240,7 @@
   },
   "config": {
     "connection": {
-      "allowContainerWriteOpt": "Skriv konfigurationen även när OmniRoute körs i en behållare och målet inte är monterat från värden",
+      "allowContainerWriteOpt": "Skriv konfigurationen även när KernelRoute körs i en behållare och målet inte är monterat från värden",
       "unknownTool": "Okänt verktyg: {tool}. Stöds: {tools}.",
       "unreadable": "Kunde inte läsa {path}: {reason}. Ingenting ändrades. Fixa filen eller redigera den för hand.",
       "failed": "Kunde inte uppdatera klientkonfigurationen: {reason}"
@@ -1249,12 +1249,12 @@
       "description": "Hantera serverkontexter/profiler (lägg till, använd, lista, visa, ta bort, byt namn, exportera, importera)"
     },
     "disconnect": {
-      "description": "Rikta en klient tillbaka till sin egen leverantör utan OmniRoute körs (Claude Code, Codex)",
-      "alreadyDisconnected": "{tool} är inte ansluten till OmniRoute. Inget att ändra på.",
-      "done": "Kopplad från {tool} från OmniRoute. Uppdaterad: {files}",
-      "noBaseline": "Ingen säkerhetskopia från innan OmniRoute hittades, så OmniRoute inställningarna togs bort istället för att återställas.",
-      "direct": "{tool} använder nu din egen inloggnings- eller leverantörsnyckel direkt. Dess förfrågningar hoppar över OmniRoute budgetar, nyckelpolicyer och förfrågningsloggar och faktureras ditt leverantörskonto.",
-      "reconnectHint": "För att byta tillbaka, kör: omniroute config reconnect {tool}"
+      "description": "Rikta en klient tillbaka till sin egen leverantör utan KernelRoute körs (Claude Code, Codex)",
+      "alreadyDisconnected": "{tool} är inte ansluten till KernelRoute. Inget att ändra på.",
+      "done": "Kopplad från {tool} från KernelRoute. Uppdaterad: {files}",
+      "noBaseline": "Ingen säkerhetskopia från innan KernelRoute hittades, så KernelRoute inställningarna togs bort istället för att återställas.",
+      "direct": "{tool} använder nu din egen inloggnings- eller leverantörsnyckel direkt. Dess förfrågningar hoppar över KernelRoute budgetar, nyckelpolicyer och förfrågningsloggar och faktureras ditt leverantörskonto.",
+      "reconnectHint": "För att byta tillbaka, kör: kernelroute config reconnect {tool}"
     },
     "lang": {
       "description": "Hantera CLI-visningsspråk",
@@ -1264,18 +1264,18 @@
       "listTitle": "Tillgängliga språk",
       "current": "Språk: {code} ({name})",
       "saved": "Språket har ställts in på {code} ({name}).",
-      "noCode": "Språkkod krävs. Kör 'omniroute config lang list' för att visa tillgängliga koder.",
-      "unknown": "Okänd språkkod: {code}. Kör 'omniroute config lang list' för att visa tillgängliga koder.",
+      "noCode": "Språkkod krävs. Kör 'kernelroute config lang list' för att visa tillgängliga koder.",
+      "unknown": "Okänd språkkod: {code}. Kör 'kernelroute config lang list' för att visa tillgängliga koder.",
       "alreadySet": "Språket är redan inställt på {code}.",
       "envHint": "Tips: du kan även ställa in OMNIROUTE_LANG={code} i din miljö."
     },
     "reconnect": {
-      "description": "Peka en klient tillbaka till OmniRoute med inställningarna sparade medan den var ansluten (fungerar med OmniRoute stoppad)",
-      "alreadyConnected": "{tool} är redan ansluten till OmniRoute. Inget att ändra på.",
-      "noSnapshot": "Ingen säkerhetskopia av {tool} ansluten till OmniRoute hittades. Anslut den igen från instrumentpanelen (CLI -kod) eller med: omniroute config set {toolId}",
-      "done": "Återanslutit {tool} till OmniRoute med inställningarna sparade på {createdAt}. Uppdaterad: {files}",
-      "missingKey": "Ingen sparad OmniRoute nyckel hittades för {tool}. Ställ in OPENAI_API_KEY på din OmniRoute API nyckel innan du använder den.",
-      "startHint": "Starta OmniRoute innan du använder klienten: dess förfrågningar misslyckas tills gatewayen kan nås."
+      "description": "Peka en klient tillbaka till KernelRoute med inställningarna sparade medan den var ansluten (fungerar med KernelRoute stoppad)",
+      "alreadyConnected": "{tool} är redan ansluten till KernelRoute. Inget att ändra på.",
+      "noSnapshot": "Ingen säkerhetskopia av {tool} ansluten till KernelRoute hittades. Anslut den igen från instrumentpanelen (CLI -kod) eller med: kernelroute config set {toolId}",
+      "done": "Återanslutit {tool} till KernelRoute med inställningarna sparade på {createdAt}. Uppdaterad: {files}",
+      "missingKey": "Ingen sparad KernelRoute nyckel hittades för {tool}. Ställ in OPENAI_API_KEY på din KernelRoute API nyckel innan du använder den.",
+      "startHint": "Starta KernelRoute innan du använder klienten: dess förfrågningar misslyckas tills gatewayen kan nås."
     }
   },
   "completion": {
@@ -1292,7 +1292,7 @@
     "filter": "Filtrera efter nivå (error,warn,info) — kommaseparerat",
     "lines": "Antal rader att hämta",
     "timeout": "Tidsgräns för anslutning i ms",
-    "baseUrl": "Bas-URL för OmniRoute API",
+    "baseUrl": "Bas-URL för KernelRoute API",
     "requestId": "Filtrera efter begärande-ID",
     "apiKey": "Filtrera efter API-nyckel",
     "combo": "Filtrera efter kombinationsnamn",
@@ -1308,10 +1308,10 @@
     "description": "Styr ikonen i systemfältet",
     "show": "Visa ikonen i systemfältet (om servern körs med --tray)",
     "hide": "Dölj ikonen i systemfältet",
-    "quit": "Avsluta OmniRoute via systemfältet"
+    "quit": "Avsluta KernelRoute via systemfältet"
   },
   "autostart": {
-    "description": "Hantera automatisk start av OmniRoute vid systemstart (Linux: systemd-användartjänst)",
+    "description": "Hantera automatisk start av KernelRoute vid systemstart (Linux: systemd-användartjänst)",
     "enable": "Aktivera automatisk start vid systemstart",
     "disable": "Inaktivera automatisk start vid systemstart",
     "toggle": "Växla automatisk start vid systemstart",
@@ -1351,21 +1351,21 @@
     "scaffold": "Skapa en grundstruktur för ett nytt insticksprogram"
   },
   "launch": {
-    "description": "Starta ett AI-kodningsverktyg riktat mot OmniRoute: omniroute launch <tool> (Claude Code när inget verktyg anges)",
+    "description": "Starta ett AI-kodningsverktyg riktat mot KernelRoute: kernelroute launch <tool> (Claude Code när inget verktyg anges)",
     "token": "Token som Claude-klienten ska skicka (ANTHROPIC_AUTH_TOKEN)",
-    "notRunning": "OmniRoute kan inte nås på {port}. Starta det med 'omniroute serve'.",
+    "notRunning": "KernelRoute kan inte nås på {port}. Starta det med 'kernelroute serve'.",
     "notFound": "CLI-verktyget 'claude' hittades inte i PATH.",
-    "toolsHelp": "Starta ett kodningsverktyg (startar automatiskt gatewayen, modelllista från dina anslutna leverantörer): omniroute launch <tool> [alternativ] [-- toolArgs...] omniroute launch --list list startbara verktyg omniroute launch <tool> --help alternativ för en verktygslansering (--model, --all-models, ...) Utan ett verktygsnamn med startalternativen ovan (Claudedeprec).",
+    "toolsHelp": "Starta ett kodningsverktyg (startar automatiskt gatewayen, modelllista från dina anslutna leverantörer): kernelroute launch <tool> [alternativ] [-- toolArgs...] kernelroute launch --list list startbara verktyg kernelroute launch <tool> --help alternativ för en verktygslansering (--model, --all-models, ...) Utan ett verktygsnamn med startalternativen ovan (Claudedeprec).",
     "gatewayDescription": "Inspektera eller kontrollera gatewayen som omniroute-lanseringen startade"
   },
   "run": {
-    "description": "Starta ett CLI-mål som stöds via OmniRoute"
+    "description": "Starta ett CLI-mål som stöds via KernelRoute"
   },
   "setupClaude": {
     "description": "Generera Claude Code-profiler i ~/.claude/profiles från OmniRoutes modellkatalog"
   },
   "connect": {
-    "description": "Anslut till en fjärrserver för OmniRoute och aktivera fjärrläge"
+    "description": "Anslut till en fjärrserver för KernelRoute och aktivera fjärrläge"
   },
   "tokens": {
     "description": "Hantera omfångsbegränsade CLI-åtkomsttoken (fjärrläge)"
@@ -1374,7 +1374,7 @@
     "description": "Välj en leverantör och modell från den aktiva servern och konfigurera ett lokalt CLI-verktyg som stöds"
   },
   "launchCodex": {
-    "description": "Starta Codex CLI anslutet till OmniRoute (lokalt eller på en fjärr-VPS)"
+    "description": "Starta Codex CLI anslutet till KernelRoute (lokalt eller på en fjärr-VPS)"
   },
   "setupCodex": {
     "description": "Generera profilfiler i ~/.codex från OmniRoutes aktuella modellkatalog"
@@ -1390,7 +1390,7 @@
     "errUnknown": "okänt paket: {name}",
     "errNoIndex": "paketindexet hittades inte; ange --source <dir> som innehåller paketdata (i skrivbordspaketen finns det bredvid appen)",
     "installed": "paketet \"{name}\" har installerats och verifierats i {dir}",
-    "restartHint": "starta om OmniRoute-servern (eller skrivbordsappen) så att körmiljön registrerar paketet",
+    "restartHint": "starta om KernelRoute-servern (eller skrivbordsappen) så att körmiljön registrerar paketet",
     "removed": "paketet \"{name}\" har tagits bort",
     "notInstalled": "paketet \"{name}\" var inte installerat",
     "verifyOk": "alla installerade paket har verifierats",
@@ -1398,7 +1398,7 @@
     "noneInstalled": "inga valfria paket är installerade"
   },
   "uninstall": {
-    "description": "Avinstallera OmniRoute: stoppa PM2 processen och ta bort det globala npm-paketet",
+    "description": "Avinstallera KernelRoute: stoppa PM2 processen och ta bort det globala npm-paketet",
     "full": "Radera även datakatalogen efter att ha kopierat klientkonfigurationssäkerhetskopiorna ur den",
     "yes": "Radera datakatalogen med --full utan att fråga",
     "needsYes": "--full raderar {dataDir}. Kör kommandot igen med --yes för att bekräfta.",

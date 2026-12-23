@@ -26,7 +26,7 @@ const PASSTHROUGH = [
   {
     flag: "--model",
     action: "reject",
-    message: "cn --model takes a Hub slug; use omniroute launch continue --model <id>",
+    message: "cn --model takes a Hub slug; use kernelroute launch continue --model <id>",
   },
   {
     flag: "--org",
@@ -36,7 +36,7 @@ const PASSTHROUGH = [
   {
     flag: "--agent",
     action: "warn",
-    message: "--agent loads a Continue Hub agent and may replace the OmniRoute models.",
+    message: "--agent loads a Continue Hub agent and may replace the KernelRoute models.",
   },
 ];
 
@@ -113,7 +113,7 @@ export default defineAdapter({
     }
     assertViewRows(
       ctx,
-      "No OmniRoute model matches the continue view.",
+      "No KernelRoute model matches the continue view.",
       "Connect a provider with tool-calling chat models, then retry."
     );
     checkPassthrough(ctx.passthroughArgs, warnings);
@@ -122,7 +122,7 @@ export default defineAdapter({
     const apiBase = ensureV1(ctx.gateway.rootUrl);
     const models = rows.map((row) => modelEntry(row, apiBase));
     const config = {
-      name: "OmniRoute Launch",
+      name: "KernelRoute Launch",
       version: "1.0.0",
       schema: "v1",
       models,

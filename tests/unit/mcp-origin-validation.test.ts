@@ -42,6 +42,7 @@ const MANAGED_ENV = [
   "JWT_SECRET",
   "INITIAL_PASSWORD",
   "REQUIRE_API_KEY",
+  "KERNELROUTE_PUBLIC_BASE_URL",
   "OMNIROUTE_PUBLIC_BASE_URL",
   "NEXT_PUBLIC_BASE_URL",
   "NEXT_PUBLIC_APP_URL",
@@ -464,5 +465,5 @@ test("buildMcpInvalidOriginBody keeps its guidance intact through sanitization",
   const body = buildMcpInvalidOriginBody("req_123");
   assert.equal(body.error.data.correlation_id, "req_123");
   assert.match(body.error.message, /^Invalid request origin for the MCP endpoint\./);
-  assert.match(body.error.message, /OMNIROUTE_PUBLIC_BASE_URL/);
+  assert.match(body.error.message, /KERNELROUTE_PUBLIC_BASE_URL/);
 });

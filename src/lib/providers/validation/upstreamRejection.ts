@@ -5,7 +5,7 @@
  * "Invalid API key". A provider-side *access refusal* (403 from an egress /
  * geo block, 451, an nginx "403 Forbidden" HTML page, "not available in your
  * region") is a different failure: the key may be perfectly valid, but this
- * OmniRoute instance is not allowed to reach the provider. Reporting it as an
+ * KernelRoute instance is not allowed to reach the provider. Reporting it as an
  * invalid key sends the operator off rotating keys that are fine.
  *
  * Instead of re-auditing every validator, the shared transport

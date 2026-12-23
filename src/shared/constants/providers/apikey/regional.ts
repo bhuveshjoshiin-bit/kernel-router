@@ -55,7 +55,7 @@ export const APIKEY_PROVIDERS_REGIONAL = {
     freeNote:
       "The standard API lists zero input and output prices for GLM-4.7-Flash, GLM-4-Flash-250414, GLM-Z1-Flash, GLM-4.6V-Flash, GLM-4V-Flash and GLM-4.1V-Thinking-Flash. Account phone verification and model rate limits apply.",
     apiHint:
-      "Create an API key at https://bigmodel.cn/usercenter/proj-mgmt/apikeys. KernelRouter uses BigModel.cn's OpenAI-compatible chat API.",
+      "Create an API key at https://bigmodel.cn/usercenter/proj-mgmt/apikeys. KernelRoute uses BigModel.cn's OpenAI-compatible chat API.",
     passthroughModels: true,
   },
   glmt: {
@@ -555,7 +555,7 @@ export const APIKEY_PROVIDERS_REGIONAL = {
     freeNote:
       "New Naver Cloud customers can apply for KRW 100,000 in cloud credits valid for three months after registering a payment method.",
     apiHint:
-      "KernelRouter routes chat traffic to the native Chat Completions v3 API (/v3/chat-completions/{model}), not the OpenAI-compatibility shim. All three v3 models are served: HCX-007 (reasoning, text only), HCX-005 (vision — accepts both public image URLs and inline base64 images), and HCX-DASH-002 (lightweight, text only). Requests stream upstream and are accumulated into a JSON body when the client asks for a non-streaming response.",
+      "KernelRoute routes chat traffic to the native Chat Completions v3 API (/v3/chat-completions/{model}), not the OpenAI-compatibility shim. All three v3 models are served: HCX-007 (reasoning, text only), HCX-005 (vision — accepts both public image URLs and inline base64 images), and HCX-DASH-002 (lightweight, text only). Requests stream upstream and are accumulated into a JSON body when the client asks for a non-streaming response.",
   },
   internlm: {
     id: "internlm",
@@ -584,7 +584,7 @@ export const APIKEY_PROVIDERS_REGIONAL = {
     freeNote:
       "The new billing platform issues one ¥10 inference coupon per account on the first of each month, expiring at month end. Link Alipay before your first API call. The former daily token allowance ended.",
     authHint:
-      "Register and create an API key at the Ant Ling API console (https://chat.ant-ling.com/open), then paste it here. KernelRouter routes chat traffic to https://api.ant-ling.com/v1/chat/completions; the provider is OpenAI-compatible and also exposes an Anthropic-compatible surface.",
+      "Register and create an API key at the Ant Ling API console (https://chat.ant-ling.com/open), then paste it here. KernelRoute routes chat traffic to https://api.ant-ling.com/v1/chat/completions; the provider is OpenAI-compatible and also exposes an Anthropic-compatible surface.",
   },
   sarvam: {
     id: "sarvam",
@@ -596,7 +596,7 @@ export const APIKEY_PROVIDERS_REGIONAL = {
     textIcon: "SV",
     website: "https://docs.sarvam.ai",
     apiHint:
-      "Sarvam AI is OpenAI-compatible on /v1. KernelRouter probes /v1/models and routes chat traffic to /v1/chat/completions. Models are tuned for Indic languages.",
+      "Sarvam AI is OpenAI-compatible on /v1. KernelRoute probes /v1/models and routes chat traffic to /v1/chat/completions. Models are tuned for Indic languages.",
     hasFree: true,
     freeNote:
       "Verified users get ₹100 in one-time signup credits that never expire (https://docs.sarvam.ai/api/getting-started/pricing, checked 2026-12-07).",
@@ -704,7 +704,7 @@ export const APIKEY_PROVIDERS_REGIONAL = {
     authHint:
       "Create an API token with the AI Tools scope in the Infomaniak Manager. Base URL must include your AI Tools product id, for example https://api.infomaniak.com/2/ai/<product_id>/openai/v1.",
     apiHint:
-      "KernelRouter probes <baseUrl>/models and routes chat traffic to <baseUrl>/chat/completions.",
+      "KernelRoute probes <baseUrl>/models and routes chat traffic to <baseUrl>/chat/completions.",
     passthroughModels: true,
   },
 };

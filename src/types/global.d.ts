@@ -1,5 +1,5 @@
 /**
- * Global Type Declarations for OmniRoute
+ * Global Type Declarations for KernelRoute
  *
  * Ambient declarations for modules and globals that don't ship their own types.
  */
@@ -21,6 +21,7 @@ declare namespace NodeJS {
     PORT?: string;
     API_HOST?: string;
     DASHBOARD_PORT?: string;
+    KERNELROUTE_PUBLIC_BASE_URL?: string;
     OMNIROUTE_PUBLIC_BASE_URL?: string;
     OMNIROUTE_BASE_URL?: string;
     OMNIROUTE_DISABLE_BACKGROUND_SERVICES?: string;

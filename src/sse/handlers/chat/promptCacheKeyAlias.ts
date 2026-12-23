@@ -1,7 +1,7 @@
 /**
  * AI SDK clients (Kilo) send the prompt cache key as the provider option `promptCacheKey`.
  * Every reader behind the route entry looks for `prompt_cache_key`, so the client's key was
- * ignored: OmniRoute derived its own key, or forwarded the camelCase field to an upstream that
+ * ignored: KernelRoute derived its own key, or forwarded the camelCase field to an upstream that
  * does not know it. The route entry folds the alias into the snake_case field once, before any
  * reader runs, and never leaves both on the body.
  */

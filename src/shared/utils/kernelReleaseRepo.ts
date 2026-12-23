@@ -1,9 +1,9 @@
 /**
- * Public release-feed configuration for KernelRouter desktop builds.
+ * Public release-feed configuration for KernelRoute desktop builds.
  *
- * KernelRouter is based on OmniRoute, but it must never send users to the
+ * KernelRoute is based on KernelRoute, but it must never send users to the
  * upstream OmniRoute release binaries or auto-update from the upstream feed.
- * Until an operator publishes KernelRouter releases from their own repository,
+ * Until an operator publishes KernelRoute releases from their own repository,
  * release links are hidden. Set `NEXT_PUBLIC_KERNELROUTER_RELEASE_REPO=owner/repo`
  * at web-build time to enable downloads from that repository; the matching
  * desktop build should configure its own `build.publish` target in
@@ -27,7 +27,7 @@ export function getConfiguredKernelRouterReleaseRepo(): string | null {
 }
 
 /**
- * Server-side/update-check lookup of the configured KernelRouter release repo.
+ * Server-side/update-check lookup of the configured KernelRoute release repo.
  * Accepts either the public build-time variable or a server-only variable.
  */
 export function readKernelRouterReleaseRepoFromEnv(
@@ -49,7 +49,7 @@ export function normalizeKernelRouterNpmPackage(raw: string | null | undefined):
 }
 
 /**
- * Optional npm package configured for KernelRouter CLI updates
+ * Optional npm package configured for KernelRoute CLI updates
  * (`KERNELROUTER_NPM_PACKAGE`). Without it the dashboard never queries the
  * upstream OmniRoute npm package for updates.
  */
@@ -59,7 +59,7 @@ export function readKernelRouterNpmPackageFromEnv(
   return normalizeKernelRouterNpmPackage(env.KERNELROUTER_NPM_PACKAGE);
 }
 
-/** True when the operator configured at least one KernelRouter update feed. */
+/** True when the operator configured at least one KernelRoute update feed. */
 export function hasConfiguredKernelRouterUpdateSource(
   env: Record<string, string | undefined> = process.env
 ): boolean {
@@ -83,7 +83,7 @@ export interface KernelRouterDockerRegistrySource {
 
 /**
  * Docker image registries used to gate the update notice for published-image
- * installs. Upstream OmniRoute registries are never queried by default: an
+ * installs. Upstream KernelRoute registries are never queried by default: an
  * operator opts in with `KERNELROUTER_DOCKER_HUB_REPOSITORY` and/or
  * `KERNELROUTER_GHCR_REPOSITORY` (e.g. `your-org/kernelrouter`).
  */

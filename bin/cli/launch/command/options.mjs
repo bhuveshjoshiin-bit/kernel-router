@@ -107,10 +107,10 @@ export function helpFooter(registry) {
     `Reserved for a later release (exit 2): ${reservedNames()} @<preset>`,
     "",
     "Examples:",
-    "  omniroute launch claude",
-    "  omniroute launch codex -m openai/gpt-5.2 -- --full-auto",
-    "  omniroute launch opencode --dry-run --json",
-    "  omniroute launch --list",
+    "  kernelroute launch claude",
+    "  kernelroute launch codex -m openai/gpt-5.2 -- --full-auto",
+    "  kernelroute launch opencode --dry-run --json",
+    "  kernelroute launch --list",
   ];
   return `${lines.join("\n")}\n`;
 }

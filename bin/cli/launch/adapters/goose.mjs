@@ -1,4 +1,4 @@
-// bin/cli/launch/adapters/goose.mjs: `omniroute launch goose`.
+// bin/cli/launch/adapters/goose.mjs: `kernelroute launch goose`.
 //
 // Env-only launch through the OpenAI Chat Completions provider. GOOSE_PATH_ROOT=${TMP} isolates
 // config, sessions, logs and secrets from the user's HOME and keyring. The model list is
@@ -65,7 +65,7 @@ function requireModel(ctx) {
   const rows = ctx.view?.rows ?? [];
   if (rows.length === 0) {
     throw new LaunchError("ModelNotFound", "No models in the goose launch view.", {
-      hint: "Connect a provider with tool-capable chat models (omniroute providers), then retry.",
+      hint: "Connect a provider with tool-capable chat models (kernelroute providers), then retry.",
     });
   }
   if (!ctx.model) {
@@ -196,7 +196,7 @@ export default defineAdapter({
       {
         flag: "--provider",
         action: "warn",
-        message: "goose --provider overrides the OmniRoute provider set by the launcher.",
+        message: "goose --provider overrides the KernelRoute provider set by the launcher.",
       },
       {
         flag: "--model",

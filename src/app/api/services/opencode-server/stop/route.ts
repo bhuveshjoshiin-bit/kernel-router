@@ -4,7 +4,7 @@ import { stopOpencodeServer } from "@omniroute/open-sse/services/opencodeServerL
 
 import { toServiceStatus } from "../_status";
 
-// Stops only the server this OmniRoute process started (local-only via /api/services/).
+// Stops only the server this KernelRoute process started (local-only via /api/services/).
 export async function POST(): Promise<Response> {
   try {
     return Response.json(toServiceStatus(await stopOpencodeServer()));

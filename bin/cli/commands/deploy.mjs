@@ -1,5 +1,5 @@
 /**
- * `omniroute deploy` — Kubernetes manifests and cluster provisioning commands.
+ * `kernelroute deploy` — Kubernetes manifests and cluster provisioning commands.
  *
  * Both subcommands write their artifacts to stdout. Nothing here touches a cluster, runs
  * kubectl, or connects to a server: provisioning a cluster is a privileged
@@ -7,8 +7,8 @@
  * shipping an SSH client and holding a private key. You pipe the output where
  * you want it:
  *
- *   omniroute deploy k8s --target local | kubectl apply -f -
- *   omniroute deploy k8s provision --target vps --server 203.0.113.10
+ *   kernelroute deploy k8s --target local | kubectl apply -f -
+ *   kernelroute deploy k8s provision --target vps --server 203.0.113.10
  *
  * The generation logic lives in src/lib/deploy/kubernetes/ (TypeScript, unit
  * tested); this file is the argument surface. Dynamic .ts imports work because

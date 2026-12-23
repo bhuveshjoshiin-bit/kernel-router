@@ -2,7 +2,7 @@ import { dump } from "js-yaml";
 import { fetchOmniRouteCatalog } from "./opencode";
 
 /**
- * Normalize an OmniRoute base URL to the `/v1` surface OMP talks to.
+ * Normalize a KernelRoute base URL to the `/v1` surface OMP talks to.
  * Trailing slashes are trimmed; `/v1` is appended when absent.
  */
 export function ensureV1BaseUrl(baseUrl: string): string {
@@ -12,7 +12,7 @@ export function ensureV1BaseUrl(baseUrl: string): string {
 
 export interface GenerateOmpOptions {
   baseUrl: string;
-  /** Optional explicit model subset — a single OmniRoute model id. */
+  /** Optional explicit model subset — a single KernelRoute model id. */
   model?: string;
   /** Used only to read the live catalog when a model subset is requested. */
   apiKey?: string;

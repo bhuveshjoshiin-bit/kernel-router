@@ -10,7 +10,7 @@
  * This block trusts any standards-compliant OIDC issuer (Keycloak first) whose
  * access token carries a configured audience and realm/client roles, e.g.
  * Claude Desktop BYOD signing users into Keycloak and sending the access
- * token as a Bearer to the gateway. Roles map to OmniRoute key groups, so
+ * token as a Bearer to the gateway. Roles map to KernelRoute key groups, so
  * model allowlists, budgets and attribution come from the existing policy
  * engine unchanged — same design as Entra shadow keys.
  */
@@ -21,7 +21,7 @@ import { getCachedSettings } from "@/lib/db/readCache";
 export interface OidcInferenceRoleMapping {
   /** Role name from the realm or from the client named by the configured audience. */
   role: string;
-  /** OmniRoute key_groups.id applied when the user holds the role. */
+  /** KernelRoute key_groups.id applied when the user holds the role. */
   keyGroupId: string;
 }
 

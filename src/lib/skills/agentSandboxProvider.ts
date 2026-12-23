@@ -6,7 +6,7 @@
  * the command in it with `kubectl exec`, and deletes the claim afterwards.
  * Isolation (gVisor / Kata via RuntimeClass), CPU/memory limits, network policy
  * and the root filesystem are owned by the operator's `SandboxTemplate`, so
- * code can run on a separate cluster instead of next to the OmniRoute process.
+ * code can run on a separate cluster instead of next to the KernelRoute process.
  *
  * Opt-in only: it never participates in auto-detection. Select it with
  * `SKILLS_SANDBOX_RUNTIME=agent-sandbox` and map images to warm pools with
@@ -133,7 +133,7 @@ function claimReadyTimeoutSeconds(): number {
 }
 
 /**
- * Claim manifest. `shutdownTime` is a cluster-side backstop: if OmniRoute dies
+ * Claim manifest. `shutdownTime` is a cluster-side backstop: if KernelRoute dies
  * before it can delete the claim, the controller removes it anyway.
  */
 export function buildClaimManifest(

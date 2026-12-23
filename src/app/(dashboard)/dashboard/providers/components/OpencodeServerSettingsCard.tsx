@@ -34,7 +34,7 @@ function StatusBanner({ ok, text }: { ok: boolean; text: string }) {
  *
  * The URL is optional: with it empty the executor falls back to
  * OPENCODE_SERVER_URL / http://127.0.0.1:4096. The CLI binary is deliberately
- * not editable here — it comes from KernelRouter's private pinned OpenCode
+ * not editable here — it comes from KernelRoute's private pinned OpenCode
  * runtime, OPENCODE_SERVER_BIN, or the usual install locations, so a dashboard
  * setting can never choose what the server executes.
  *

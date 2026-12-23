@@ -18,7 +18,7 @@ const POLL_MAX_ATTEMPTS = 40; // ~2 min
 
 function buildRelayFunction(relayAuth: string): string {
   // relayAuth is a random hex string generated server-side — no user input.
-  // The standalone deployment cannot import OmniRoute's source tree.
+  // The standalone deployment cannot import KernelRoute's source tree.
   // Its inline destination guard blocks RFC1918, loopback,
   // link-local, IPv6 ULA, and embedded credentials on the x-relay-target host.
   // `resolveRelayTarget` (shared with the Deno worker) closes the x-relay-path

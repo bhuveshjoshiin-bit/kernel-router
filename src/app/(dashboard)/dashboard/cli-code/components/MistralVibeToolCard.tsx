@@ -174,7 +174,7 @@ function parseEndpointOptions(bodies: unknown[]): EndpointOption[] {
 
 /**
  * The endpoint the saved config points at: the listed option with that URL, or
- * Custom when none has it. Empty when the CLI is not configured for OmniRoute.
+ * Custom when none has it. Empty when the CLI is not configured for KernelRoute.
  */
 function findSavedEndpoint(endpoints: EndpointOption[], savedBaseUrl: string): string {
   if (!savedBaseUrl) return "";
@@ -707,7 +707,7 @@ function MistralVibeStatusNotices({
 }
 
 /**
- * `config.toml` names OmniRoute but `.env` has no key for it. A restored backup
+ * `config.toml` names KernelRoute but `.env` has no key for it. A restored backup
  * leaves the CLI like this, because a backup holds `config.toml` only.
  */
 function MistralVibeMissingKeyNotice({ status }: { status: VibeStatus | null }) {
@@ -863,7 +863,7 @@ const EMPTY_PROVIDERS: NonNullable<MistralVibeToolCardProps["activeProviders"]> 
 const EMPTY_MODELS: ModelOption[] = [];
 const NOOP = () => undefined;
 
-/** Configure Mistral Vibe CLI (`~/.vibe/config.toml` and `.env`) for OmniRoute. */
+/** Configure Mistral Vibe CLI (`~/.vibe/config.toml` and `.env`) for KernelRoute. */
 export default function MistralVibeToolCard(props: MistralVibeToolCardProps) {
   const isExpanded = props.isExpanded ?? true;
   const onToggle = props.onToggle ?? NOOP;

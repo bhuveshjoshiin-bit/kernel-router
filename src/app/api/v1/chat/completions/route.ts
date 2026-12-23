@@ -235,7 +235,7 @@ export async function POST(request) {
           // #14485: the divert must still run the same key-policy enforcement as
           // the normal cloud pipeline (enforceApiKeyPolicy, called deep inside
           // handleChat() on that path) — otherwise a disabled/rate-limited/
-          // schedule-restricted OmniRoute API key reaches the self-hosted upstream
+          // schedule-restricted KernelRoute API key reaches the self-hosted upstream
           // unchecked. Run it ONLY when the divert is configured (it then answers
           // every request): the cloud path already runs it once in handleChat(),
           // and a second run would consume the rate-limit window twice, apply

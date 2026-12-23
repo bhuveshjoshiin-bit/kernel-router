@@ -3,8 +3,8 @@ import type { OmpRoleId } from "@/shared/constants/ompRoles";
 /**
  * Pure helpers for the Oh My Pi role picker card (OmpToolCard). The card writes
  * through `/api/cli-tools/omp-settings`, whose `roles` map takes a bare
- * OmniRoute model id per role (written as `omniroute/<id>`) or null to remove
- * a role OmniRoute owns.
+ * KernelRoute model id per role (written as `omniroute/<id>`) or null to remove
+ * a role KernelRoute owns.
  */
 export const OMP_ROLE_PREFIX = "omniroute/";
 
@@ -49,7 +49,7 @@ export interface OmpAvailableModel {
   alias?: string;
 }
 
-/** Active OmniRoute model ids grouped by prefix (cc/, cx/, gc/, …) for the role selects. */
+/** Active KernelRoute model ids grouped by prefix (cc/, cx/, gc/, …) for the role selects. */
 export function groupOmpModels(availableModels: OmpAvailableModel[]): Array<[string, string[]]> {
   const groups = new Map<string, string[]>();
   for (const m of availableModels) {

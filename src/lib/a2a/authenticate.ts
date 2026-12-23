@@ -23,7 +23,7 @@ function tokensMatch(provided: string, expected: string): boolean {
 
 /**
  * Whether the request may use the A2A surface at all. Mirrors the JSON-RPC
- * posture: when a client key is required, demand a valid OmniRoute key;
+ * posture: when a client key is required, demand a valid KernelRoute key;
  * otherwise honor the legacy explicit A2A key; otherwise stay keyless (the
  * same local-first default as /v1).
  */

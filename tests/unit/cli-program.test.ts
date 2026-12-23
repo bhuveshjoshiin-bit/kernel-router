@@ -12,9 +12,9 @@ test("createProgram returns a Command instance", () => {
   assert.equal(typeof program.commands, "object", "has commands array");
 });
 
-test("program name is 'omniroute'", () => {
+test("program name is 'kernelroute'", () => {
   const program = createProgram();
-  assert.equal(program.name(), "omniroute");
+  assert.equal(program.name(), "kernelroute");
 });
 
 test("program description is non-empty", () => {

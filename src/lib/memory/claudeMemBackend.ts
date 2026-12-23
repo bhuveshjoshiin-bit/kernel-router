@@ -3,7 +3,7 @@
  * (https://github.com/thedotmack/claude-mem).
  *
  * claude-mem captures Claude Code / Codex / Cursor sessions into "observations" and serves
- * them from a worker bound to loopback. Registering this backend lets OmniRoute's memory
+ * them from a worker bound to loopback. Registering this backend lets KernelRoute's memory
  * REST API and A2A memory search read (and write) that same store.
  *
  * The worker only listens on loopback, which the GenericMemoryBackend SSRF guard rejects by
@@ -43,7 +43,7 @@ export const ClaudeMemBackendConfigSchema = z
     /** claude-mem worker port (CLAUDE_MEM_WORKER_PORT; default is 37700 + uid % 100). */
     port: z.number().int().min(1024).max(65535),
     /**
-     * claude-mem project to read/write. When unset, each OmniRoute API key maps to its own
+     * claude-mem project to read/write. When unset, each KernelRoute API key maps to its own
      * project (the apiKeyId). Set it to a Claude Code project name to share that memory.
      */
     project: z.string().trim().min(1).max(200).optional(),
@@ -70,7 +70,7 @@ interface ClaudeMemObservation {
   created_at_epoch?: number | null;
 }
 
-/** OmniRoute fields stashed in claude-mem's free-form metadata so they round-trip. */
+/** KernelRoute fields stashed in claude-mem's free-form metadata so they round-trip. */
 interface OmniRouteMeta {
   apiKeyId?: string;
   sessionId?: string;

@@ -8,7 +8,7 @@ import { listManifestTargets } from "../cli-manifest.mjs";
 import { launchToolWords, GATEWAY_SUBCOMMANDS } from "../launch/completion.mjs";
 import { loadModelCatalog, ModelCommandError } from "./model-api.mjs";
 
-// Target lists shared with `omniroute run` / `omniroute configure` — always
+// Target lists shared with `kernelroute run` / `omniroute configure` — always
 // derived from the canonical manifest so the completion scripts cannot drift.
 const RUN_TARGET_WORDS = listManifestTargets("run").join(" ");
 const CONFIGURE_TARGET_WORDS = listManifestTargets("configure").join(" ");
@@ -26,7 +26,7 @@ function readCache() {
     if (raw && typeof raw.ts === "number" && Date.now() - raw.ts < CACHE_TTL_MS) return raw;
   } catch (err) {
     if (process.env.OMNIROUTE_DEBUG_COMPLETION) {
-      console.error("[omniroute completion] readCache failed:", err?.message ?? err);
+      console.error("[kernelroute completion] readCache failed:", err?.message ?? err);
     }
   }
   return null;
@@ -52,7 +52,7 @@ async function refreshCache(opts = {}) {
     }
   } catch (err) {
     if (process.env.OMNIROUTE_DEBUG_COMPLETION) {
-      console.error("[omniroute completion] refreshCache failed:", err?.message ?? err);
+      console.error("[kernelroute completion] refreshCache failed:", err?.message ?? err);
     }
   }
   const data = { combos, providers, models, ts: Date.now() };
@@ -61,7 +61,7 @@ async function refreshCache(opts = {}) {
     writeFileSync(cachePath(), JSON.stringify(data));
   } catch (err) {
     if (process.env.OMNIROUTE_DEBUG_COMPLETION) {
-      console.error("[omniroute completion] writeCache failed:", err?.message ?? err);
+      console.error("[kernelroute completion] writeCache failed:", err?.message ?? err);
     }
   }
   return data;
@@ -89,7 +89,7 @@ function modelSubcommandWords(program) {
 function generateZshScript(modelCommands) {
   return `#compdef omniroute
 
-# OmniRoute zsh completion (dynamic)
+# KernelRoute zsh completion (dynamic)
 _omniroute_get_cache() {
   local key="$1"
   local cache="$HOME/.omniroute/completion-cache.json"
@@ -99,7 +99,7 @@ _omniroute_get_cache() {
     mtime=$(stat -c %Y "$cache" 2>/dev/null || stat -f %m "$cache" 2>/dev/null || echo 0)
   fi
   if [[ $((now - mtime)) -gt 3600 ]]; then
-    omniroute completion refresh --quiet >/dev/null 2>&1
+    kernelroute completion refresh --quiet >/dev/null 2>&1
   fi
   if command -v python3 &>/dev/null && [[ -f "$cache" ]]; then
     python3 -c "import json,sys;d=json.load(open('$cache'));print(' '.join(d.get('$key',[])))" 2>/dev/null
@@ -109,10 +109,10 @@ _omniroute_get_cache() {
 _omniroute() {
   local -a commands
   commands=(
-    'serve:Start the OmniRoute server'
+    'serve:Start the KernelRoute server'
     'stop:Stop the server'
     'restart:Restart the server'
-    'setup:Configure OmniRoute'
+    'setup:Configure KernelRoute'
     'doctor:Run health diagnostics'
     'status:Show server status'
     'logs:View application logs'
@@ -139,13 +139,13 @@ _omniroute() {
     'completion:Shell completion'
     'memory:Manage memory store'
     'skills:Manage skills'
-    'connect:Connect to a local or remote OmniRoute server'
+    'connect:Connect to a local or remote KernelRoute server'
     'contexts:Manage local and remote server contexts'
     'configure:Configure a supported AI CLI'
-    'launch:Launch an AI CLI through OmniRoute'
+    'launch:Launch an AI CLI through KernelRoute'
     'gateway:Inspect or control the launcher gateway'
-    'launch-codex:Launch Codex through OmniRoute'
-    'run:Run a supported AI CLI through OmniRoute'
+    'launch-codex:Launch Codex through KernelRoute'
+    'run:Run a supported AI CLI through KernelRoute'
     'runtime:Inspect CLI runtime capabilities'
     'repair:Repair native runtime dependencies'
   )
@@ -214,7 +214,7 @@ compdef _omniroute omniroute
 
 function generateBashScript(modelCommands) {
   return `#!/bin/bash
-# OmniRoute CLI bash completion (dynamic)
+# KernelRoute CLI bash completion (dynamic)
 
 _omniroute_get_cache() {
   local key="$1"
@@ -224,7 +224,7 @@ _omniroute_get_cache() {
   local mtime=0
   [[ -f "$cache" ]] && mtime=$(stat -c %Y "$cache" 2>/dev/null || stat -f %m "$cache" 2>/dev/null || echo 0)
   if (( now - mtime > 3600 )); then
-    omniroute completion refresh --quiet >/dev/null 2>&1
+    kernelroute completion refresh --quiet >/dev/null 2>&1
   fi
   if command -v python3 &>/dev/null && [[ -f "$cache" ]]; then
     python3 -c "import json,sys;d=json.load(open('$cache'));print(' '.join(d.get('$key',[])))" 2>/dev/null
@@ -274,7 +274,7 @@ complete -F _omniroute omniroute
 }
 
 function generateFishScript(modelCommands) {
-  return `# OmniRoute CLI fish completion (dynamic)
+  return `# KernelRoute CLI fish completion (dynamic)
 complete -c omniroute -f
 
 set -l commands serve stop restart setup doctor status logs providers config keys models combo chat stream completion dashboard open backup restore health quota cache mcp a2a tunnel env memory skills connect contexts configure launch launch-codex gateway update test run runtime repair
@@ -306,7 +306,7 @@ function __omniroute_cache_get
   set -l mtime 0
   test -f $cache; and set mtime (stat -c %Y $cache 2>/dev/null; or stat -f %m $cache 2>/dev/null; or echo 0)
   if test (math $now - $mtime) -gt 3600
-    omniroute completion refresh --quiet >/dev/null 2>&1
+    kernelroute completion refresh --quiet >/dev/null 2>&1
   end
   if command -q python3; and test -f $cache
     python3 -c "import json,sys;d=json.load(open('$cache'));print('\\n'.join(d.get('$key',[])))" 2>/dev/null
@@ -384,7 +384,7 @@ export function registerCompletion(program) {
       }
     });
 
-  // Backward-compat: `omniroute completion <shell>` (positional arg form)
+  // Backward-compat: `kernelroute completion <shell>` (positional arg form)
   comp
     .command("<shell>")
     .description("Print completion script for shell (bash, zsh, fish)")

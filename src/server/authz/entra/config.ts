@@ -87,7 +87,7 @@ function asGroupMappings(value: unknown): EntraGroupMapping[] {
  *
  * Checked before the auth policy treats a JWT-shaped bearer as SSO, so that
  * with SSO off a client presenting its own unrelated JWT (VS Code Copilot sends
- * one even when the OmniRoute key travels in the URL path) keeps the exact
+ * one even when the KernelRoute key travels in the URL path) keeps the exact
  * pre-SSO behavior instead of being hard-rejected.
  */
 export async function isEntraSsoEnabled(): Promise<boolean> {

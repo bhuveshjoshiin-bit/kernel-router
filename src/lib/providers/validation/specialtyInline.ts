@@ -120,7 +120,7 @@ export async function validateQoderProvider({
       return {
         valid: false,
         error:
-          "Saving a Qoder Personal Access Token is only accepted from a local connection (this machine or its local network, not through a reverse proxy or tunnel). OmniRoute checks the token with the local qodercli, which it runs only for local requests, so this token was not checked. Open the dashboard locally to add this connection.",
+          "Saving a Qoder Personal Access Token is only accepted from a local connection (this machine or its local network, not through a reverse proxy or tunnel). KernelRoute checks the token with the local qodercli, which it runs only for local requests, so this token was not checked. Open the dashboard locally to add this connection.",
         unsupported: false,
         localOnly: true,
       };

@@ -70,7 +70,7 @@ const resolveCatalogFlags = (entry: OpenCodeCatalogModel | undefined) => {
   return flags;
 };
 
-/** Effort levels OmniRoute accepts as `reasoning_effort` on every route. */
+/** Effort levels KernelRoute accepts as `reasoning_effort` on every route. */
 const V2_REASONING_EFFORTS = ["low", "medium", "high"] as const;
 
 /**
@@ -177,7 +177,7 @@ export const buildOpenCodeProviderConfig = ({
 
   return {
     npm: "@ai-sdk/openai-compatible",
-    name: "OmniRoute",
+    name: "KernelRoute",
     options: {
       baseURL: normalizedBaseUrl,
       apiKey: apiKey || "sk_omniroute",

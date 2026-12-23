@@ -4,7 +4,7 @@ import { Badge as KitBadge, type BadgeChartTone } from "@omniroute/ui-kit/badge"
 import { cn } from "@/shared/utils/cn";
 import Icon from "./Icon";
 
-// OmniRoute's status variants are kit tones on the borderless `secondary` badge.
+// KernelRoute's status variants are kit tones on the borderless `secondary` badge.
 const TONES = {
   default: null,
   primary: "accent",

@@ -16,6 +16,8 @@ import { normalizeOrigin } from "./publicOrigin";
 
 /** The only two variables this resolver reads (a whole NodeJS.ProcessEnv fits too). */
 interface PublicApiBaseUrlEnv {
+  KERNELROUTE_PUBLIC_API_BASE_URL?: string;
+  KERNELROUTE_PUBLIC_BASE_URL?: string;
   OMNIROUTE_PUBLIC_API_BASE_URL?: string;
   OMNIROUTE_PUBLIC_BASE_URL?: string;
 }
@@ -32,12 +34,12 @@ const PROCESS_NOTICE: InvalidApiOriginNotice = {
   log: createLogger("public-api-base-url"),
 };
 
-function warnInvalidApiOrigin(notice: InvalidApiOriginNotice): void {
+function warnInvalidApiOrigin(notice: InvalidApiOriginNotice, variable: string): void {
   if (notice.warned) return;
   notice.warned = true;
   notice.log.warn(
-    { variable: "OMNIROUTE_PUBLIC_API_BASE_URL" },
-    "OMNIROUTE_PUBLIC_API_BASE_URL is set but is not an http(s) origin; no public API base URL is reported"
+    { variable },
+    `${variable} is set but is not an http(s) origin; no public API base URL is reported`
   );
 }
 
@@ -52,6 +54,8 @@ function originOrNull(value: string): string | null {
 /** The two variables above, read from process.env when called. */
 function readProcessEnv(): PublicApiBaseUrlEnv {
   return {
+    KERNELROUTE_PUBLIC_API_BASE_URL: process.env.KERNELROUTE_PUBLIC_API_BASE_URL,
+    KERNELROUTE_PUBLIC_BASE_URL: process.env.KERNELROUTE_PUBLIC_BASE_URL,
     OMNIROUTE_PUBLIC_API_BASE_URL: process.env.OMNIROUTE_PUBLIC_API_BASE_URL,
     OMNIROUTE_PUBLIC_BASE_URL: process.env.OMNIROUTE_PUBLIC_BASE_URL,
   };
@@ -66,12 +70,20 @@ export function resolvePublicApiBaseUrl(
   env: PublicApiBaseUrlEnv = readProcessEnv(),
   notice: InvalidApiOriginNotice = PROCESS_NOTICE
 ): string | null {
-  const apiValue = env.OMNIROUTE_PUBLIC_API_BASE_URL?.trim();
+  const kernelApiValue = env.KERNELROUTE_PUBLIC_API_BASE_URL?.trim();
+  const legacyApiValue = env.OMNIROUTE_PUBLIC_API_BASE_URL?.trim();
+  const apiValue = kernelApiValue || legacyApiValue;
   if (apiValue) {
     const apiOrigin = originOrNull(apiValue);
-    if (apiOrigin === null) warnInvalidApiOrigin(notice);
+    if (apiOrigin === null) {
+      warnInvalidApiOrigin(
+        notice,
+        kernelApiValue ? "KERNELROUTE_PUBLIC_API_BASE_URL" : "OMNIROUTE_PUBLIC_API_BASE_URL"
+      );
+    }
     return apiOrigin;
   }
-  const publicOrigin = env.OMNIROUTE_PUBLIC_BASE_URL?.trim();
+  const publicOrigin =
+    env.KERNELROUTE_PUBLIC_BASE_URL?.trim() || env.OMNIROUTE_PUBLIC_BASE_URL?.trim();
   return publicOrigin ? originOrNull(publicOrigin) : null;
 }

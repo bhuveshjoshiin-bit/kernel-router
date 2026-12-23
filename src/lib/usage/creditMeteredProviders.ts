@@ -2,7 +2,7 @@
  * Credit-metered provider classification.
  *
  * Some providers do not bill per token: the upstream meters each request in its own
- * credits and reports how many were consumed, which OmniRoute converts to USD and
+ * credits and reports how many were consumed, which KernelRoute converts to USD and
  * carries as an exact provider-reported cost (`cost_in_usd_ticks`, read by
  * `extractExactCostUsd` in {@link module:lib/usage/costCalculator}). Those providers
  * still carry per-token pricing rows — the model catalog fills them for every

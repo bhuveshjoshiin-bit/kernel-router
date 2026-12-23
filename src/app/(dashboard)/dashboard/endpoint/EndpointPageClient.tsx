@@ -872,7 +872,7 @@ export default function APIPageClient({ machineId }: Readonly<APIPageClientProps
           type: "info",
           message: translateOrFallback(
             "tailscaleWaitingForLogin",
-            "Complete the Tailscale login in the opened browser tab. KernelRouter will retry automatically."
+            "Complete the Tailscale login in the opened browser tab. KernelRoute will retry automatically."
           ),
         });
 
@@ -900,7 +900,7 @@ export default function APIPageClient({ machineId }: Readonly<APIPageClientProps
           type: "info",
           message: translateOrFallback(
             "tailscaleWaitingForFunnel",
-            "Enable Funnel for this device in the opened browser tab. KernelRouter will keep polling."
+            "Enable Funnel for this device in the opened browser tab. KernelRoute will keep polling."
           ),
         });
 
@@ -1448,7 +1448,7 @@ export default function APIPageClient({ machineId }: Readonly<APIPageClientProps
               </span>
             </div>
 
-            {/* Cloud OmniRoute — wraps below sm: the text block keeps a minimum width so the
+            {/* Cloud KernelRoute — wraps below sm: the text block keeps a minimum width so the
               status pill and the action move to the next line instead of squeezing it; only
               the URL may break anywhere ("Cloud sync d|estination" at 390 px, F4). */}
             <div className="flex flex-wrap items-center gap-3 py-3">
@@ -2212,7 +2212,7 @@ export default function APIPageClient({ machineId }: Readonly<APIPageClientProps
             <p className="text-sm mt-2">
               {translateOrFallback(
                 "cloudUploadWarning",
-                "Cloud sync is disabled by default on new installations. Enabling it uploads provider API keys, OAuth access/refresh tokens, KernelRouter API keys, and configuration to the destination above, now and during future syncs. This is separate from local Storage backups. Only enable it if you trust that server."
+                "Cloud sync is disabled by default on new installations. Enabling it uploads provider API keys, OAuth access/refresh tokens, KernelRoute API keys, and configuration to the destination above, now and during future syncs. This is separate from local Storage backups. Only enable it if you trust that server."
               )}
             </p>
             <Checkbox
@@ -2358,7 +2358,7 @@ export default function APIPageClient({ machineId }: Readonly<APIPageClientProps
             <p className="text-sm font-medium text-info">
               {translateOrFallback(
                 "tailscaleInstallIntro",
-                "Installs Tailscale on this machine and prepares KernelRouter to enable Funnel."
+                "Installs Tailscale on this machine and prepares KernelRoute to enable Funnel."
               )}
             </p>
             <p className="mt-2 text-sm text-info/80">

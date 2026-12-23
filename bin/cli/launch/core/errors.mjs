@@ -61,7 +61,7 @@ const BAD_REQUEST_STATUSES = new Set([400, 422]);
 
 function authFailed(status, what) {
   return new LaunchError("AuthFailed", `${what} was refused (HTTP ${status})`, {
-    hint: "check --api-key / --context, or log in with `omniroute login`",
+    hint: "check --api-key / --context, or log in with `kernelroute login`",
   });
 }
 
@@ -69,7 +69,7 @@ function endpointNotFound(what, code) {
   return new LaunchError(code, `${what}: endpoint not found (HTTP 404)`, {
     hint:
       code === "GatewayTooOld"
-        ? "upgrade the OmniRoute gateway, or use `omniroute run <tool>` (unscoped)"
+        ? "upgrade the KernelRoute gateway, or use `kernelroute run <tool>` (unscoped)"
         : undefined,
   });
 }

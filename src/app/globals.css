@@ -49,7 +49,7 @@
 }
 
 /* ── Token bridge → CI UI Kit ──────────────────────────────────────────────────────────
-   Every OmniRoute token keeps its NAME (hundreds of `var(--color-*)` and Tailwind utilities
+   Every KernelRoute token keeps its NAME (hundreds of `var(--color-*)` and Tailwind utilities
    depend on it) but now points to the kit token. The kit flips the `--ci-*` values itself via
    `data-theme="dark"` (set by themeStore next to the `.dark` class), so light and dark share
    this single block. Values are never hex here — see tests/unit/design-kit-bridge.test.ts. */
@@ -804,7 +804,7 @@ html[dir="rtl"] :where(.react-flow) {
   }
 }
 
-/* ── KernelRouter visual system: porcelain glass (light) + obsidian glass (dark) ──────────
+/* ── KernelRoute visual system: porcelain glass (light) + obsidian glass (dark) ──────────
    The default look is a white-shaded glass stage: animated aurora orbs, a perspective grid
    floor, floating glass rings and frosted surfaces with 3D tilt. The dark appearance keeps
    the same geometry with luminous charcoal glass and pearl highlights. Every animation is
@@ -1104,7 +1104,6 @@ html[data-theme="dark"] body {
 }
 
 .kr-ambient__orb,
-.kr-ambient__ring,
 .kr-ambient__grid,
 .kr-ambient__glow {
   position: absolute;
@@ -1164,40 +1163,6 @@ html[data-theme="dark"] body {
   animation-delay: -5s;
 }
 
-.kr-ambient__ring {
-  border: 1px solid var(--kr-ring-border);
-  border-radius: 999px;
-  box-shadow: var(--kr-ring-shadow);
-  opacity: 0.82;
-  transform-style: preserve-3d;
-  animation: kr-ring-float 22s ease-in-out infinite alternate;
-}
-
-.kr-ambient__ring--1 {
-  top: 6%;
-  right: 12%;
-  width: 17vw;
-  height: 17vw;
-  min-width: 8rem;
-  min-height: 8rem;
-  max-width: 15rem;
-  max-height: 15rem;
-  animation-duration: 24s;
-}
-
-.kr-ambient__ring--2 {
-  bottom: 12%;
-  left: 18%;
-  width: 12vw;
-  height: 12vw;
-  min-width: 6rem;
-  min-height: 6rem;
-  max-width: 11rem;
-  max-height: 11rem;
-  opacity: 0.45;
-  animation-duration: 30s;
-  animation-delay: -10s;
-}
 
 .kr-ambient__grid {
   right: -30%;
@@ -1234,17 +1199,6 @@ html[data-theme="dark"] body {
   }
 }
 
-@keyframes kr-ring-float {
-  0% {
-    transform: perspective(900px) rotateX(58deg) rotateZ(0deg) translate3d(0, 0, 0);
-  }
-  50% {
-    transform: perspective(900px) rotateX(48deg) rotateZ(18deg) translate3d(0, -1.5rem, 0);
-  }
-  100% {
-    transform: perspective(900px) rotateX(64deg) rotateZ(-10deg) translate3d(0, 1rem, 0);
-  }
-}
 
 @keyframes kr-grid-drift {
   from {
@@ -1990,7 +1944,6 @@ html[data-theme] .animate-pulse {
   .kr-rb-reveal,
   html[data-theme] .ci-page-header__title,
   .kr-ambient__orb,
-  .kr-ambient__ring,
   .kr-ambient__grid,
   .kr-ambient__glow {
     animation: none;
@@ -2024,4 +1977,60 @@ html[data-theme] .animate-pulse {
   .kr-provider-card::before {
     display: none;
   }
+}
+
+/* ── Brand lockup + header brand pill ─────────────────────────────────────────────────── */
+.kr-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.kr-lockup__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.05rem;
+  min-width: 0;
+  line-height: 1.05;
+}
+
+.kr-lockup__name {
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+.kr-lockup__accent {
+  background: linear-gradient(120deg, rgb(45 104 255), rgb(126 84 255));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.kr-lockup__byline {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--ci-color-text-muted, rgb(100 116 139));
+  white-space: nowrap;
+}
+
+.kr-header-brand {
+  border: 1px solid rgb(255 255 255 / 0.62);
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.72), rgb(219 232 255 / 0.38));
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.9) inset,
+    0 8px 22px -14px rgb(31 53 120 / 0.35);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+}
+
+html[data-theme="dark"] .kr-header-brand {
+  border-color: rgb(255 255 255 / 0.14);
+  background: linear-gradient(135deg, rgb(112 164 255 / 0.18), rgb(140 170 255 / 0.06));
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.14) inset,
+    0 8px 22px -14px rgb(0 0 0 / 0.55);
 }

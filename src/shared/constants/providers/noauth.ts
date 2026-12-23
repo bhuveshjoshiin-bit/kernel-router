@@ -15,9 +15,9 @@ export const NOAUTH_PROVIDERS = {
     noAuth: true,
     hasFree: false,
     authHint:
-      "No API key required. Routes through KernelRouter's private OpenCode v1.19.6 headless server (`opencode serve`), which uses its own isolated config and credential. KernelRouter Desktop bundles/auto-installs the pinned runtime; elsewhere set OPENCODE_SERVER_BIN or run `opencode serve` yourself. The server is started from Providers > Services > OpenCode or this provider page (loopback URLs only); chat requests never start it.",
+      "No API key required. Routes through KernelRoute's private OpenCode v1.19.6 headless server (`opencode serve`), which uses its own isolated config and credential. KernelRoute Desktop bundles/auto-installs the pinned runtime; elsewhere set OPENCODE_SERVER_BIN or run `opencode serve` yourself. The server is started from Providers > Services > OpenCode or this provider page (loopback URLs only); chat requests never start it.",
     notice: {
-      text: "Uses KernelRouter's private OpenCode runtime and isolated data directory, separate from any system OpenCode installation. Start the server from the dashboard; requests never spawn processes.",
+      text: "Uses KernelRoute's private OpenCode runtime and isolated data directory, separate from any system OpenCode installation. Start the server from the dashboard; requests never spawn processes.",
     },
   },
   rosebud: {
@@ -127,11 +127,11 @@ export const NOAUTH_PROVIDERS = {
     serviceKinds: ["llm"],
     isLocalCli: true,
     freeNote:
-      "Local passthrough — runs the Augment CLI (`auggie`) on this machine. Auth is handled by `auggie login`, not KernelRouter.",
+      "Local passthrough — runs the Augment CLI (`auggie`) on this machine. Auth is handled by `auggie login`, not KernelRoute.",
     authHint:
-      "No API key stored by KernelRouter. Install the Auggie CLI and run `auggie login` on this machine, then KernelRouter spawns it locally for each request.",
+      "No API key stored by KernelRoute. Install the Auggie CLI and run `auggie login` on this machine, then KernelRoute spawns it locally for each request.",
     notice: {
-      text: "Augment (Auggie CLI) requires the `auggie` binary installed and authenticated locally (`auggie login`). KernelRouter spawns it as a subprocess and never sees or stores your Augment credentials.",
+      text: "Augment (Auggie CLI) requires the `auggie` binary installed and authenticated locally (`auggie login`). KernelRoute spawns it as a subprocess and never sees or stores your Augment credentials.",
     },
   },
   zcode: {
@@ -147,9 +147,9 @@ export const NOAUTH_PROVIDERS = {
     serviceKinds: ["llm"],
     isLocalCli: true,
     authHint:
-      "No API key stored by KernelRouter. The local ZCode app-server uses the existing builtin:zai-coding-plan login.",
+      "No API key stored by KernelRoute. The local ZCode app-server uses the existing builtin:zai-coding-plan login.",
     notice: {
-      text: "ZCode runs locally through its native app-server. KernelRouter never receives or stores the Z.ai credential.",
+      text: "ZCode runs locally through its native app-server. KernelRoute never receives or stores the Z.ai credential.",
     },
   },
   "minimax-code": {
@@ -165,9 +165,9 @@ export const NOAUTH_PROVIDERS = {
     serviceKinds: ["llm"],
     toolCalling: "native",
     authHint:
-      "No API key stored by KernelRouter. The provider reads the local MiniMax Code profile to authenticate a run. You can also sign in to your MiniMax account from this page (device code) \u2014 the credential is written into that same local profile.",
+      "No API key stored by KernelRoute. The provider reads the local MiniMax Code profile to authenticate a run. You can also sign in to your MiniMax account from this page (device code) \u2014 the credential is written into that same local profile.",
     notice: {
-      text: "MiniMax Code talks to the managed MiniMax subscription gateway. The credential lives in your local MiniMax Code profile: KernelRouter reads it to authenticate a run, writes a rotated credential back to it, and the dashboard sign-in writes the account credential into it too. The dashboard connection is the account entry \u2014 the credential a run uses is the one in your local profile.",
+      text: "MiniMax Code talks to the managed MiniMax subscription gateway. The credential lives in your local MiniMax Code profile: KernelRoute reads it to authenticate a run, writes a rotated credential back to it, and the dashboard sign-in writes the account credential into it too. The dashboard connection is the account entry \u2014 the credential a run uses is the one in your local profile.",
     },
   },
   "codex-app-server": {
@@ -186,12 +186,12 @@ export const NOAUTH_PROVIDERS = {
     // replays your ChatGPT/OpenAI session token to the API), this transport drives
     // the Codex CLI's own `codex app-server` over JSON-RPC/WebSocket. The CLI owns
     // and self-refreshes its OAuth (~/.codex/auth.json) exactly like an interactive
-    // `codex` session — KernelRouter never replays a token to the API — so the
+    // `codex` session — KernelRoute never replays a token to the API — so the
     // "official session not authorized for proxy use" caveat does not apply.
     authHint:
-      "No token stored by KernelRouter. The Codex CLI app-server manages its own ChatGPT sign-in (~/.codex/auth.json, auto-refreshed). Use \u201cSign in with ChatGPT\u201d if the CLI is not yet authenticated.",
+      "No token stored by KernelRoute. The Codex CLI app-server manages its own ChatGPT sign-in (~/.codex/auth.json, auto-refreshed). Use \u201cSign in with ChatGPT\u201d if the CLI is not yet authenticated.",
     notice: {
-      text: "OpenAI Codex (App-Server) drives the Codex CLI's local app-server (JSON-RPC over WebSocket). The CLI self-manages its OpenAI OAuth, so KernelRouter never sees or replays your token. Requires the codex CLI reachable at the configured app-server URL; sign in via the CLI or the dashboard \u201cSign in with ChatGPT\u201d action.",
+      text: "OpenAI Codex (App-Server) drives the Codex CLI's local app-server (JSON-RPC over WebSocket). The CLI self-manages its OpenAI OAuth, so KernelRoute never sees or replays your token. Requires the codex CLI reachable at the configured app-server URL; sign in via the CLI or the dashboard \u201cSign in with ChatGPT\u201d action.",
     },
   },
   aihorde: {
@@ -233,7 +233,7 @@ export const NOAUTH_PROVIDERS = {
 };
 
 // Provider-level proxy controls are exposed only for transports whose complete
-// upstream path runs through KernelRouter's proxy-aware global fetch. Providers
+// upstream path runs through KernelRoute's proxy-aware global fetch. Providers
 // with browser, WebSocket, direct dispatcher, media, or local CLI paths stay
 // hidden until those paths can guarantee the configured provider proxy.
 export const NOAUTH_PROVIDER_PROXY_SUPPORTED = new Set<string>();

@@ -5,7 +5,7 @@
  *   copper accent, the same look as omniroute.online. The kit ships it as pure CSS in
  *   packages/ui-kit/src/ci-editions.css, switched on by `data-ci-appearance="editions"` on
  *   `<html>`; it combines with the existing `data-theme="light|dark"`.
- * - `classic`: the kit's base tokens (ci-tokens.css) — the lime accent OmniRoute shipped before.
+ * - `classic`: the kit's base tokens (ci-tokens.css) — the lime accent KernelRoute shipped before.
  *   Classic is the absence of the attribute, so removing it restores the base kit look.
  *
  * The choice is persisted next to the theme in the `theme` store (src/store/themeStore.ts) and

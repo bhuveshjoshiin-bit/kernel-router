@@ -56,7 +56,7 @@ const REAPER_PATH = join(HERE, "..", "reaper.mjs");
 const OMNIROUTE_BIN = join(HERE, "..", "..", "..", "..", "omniroute.mjs");
 const CLI_VERSION = process.env.npm_package_version || null;
 
-/** `omniroute serve --headless --no-open --port {port}` (serve.mjs:89,94). */
+/** `kernelroute serve --headless --no-open --port {port}` (serve.mjs:89,94). */
 function defaultGatewayCommand() {
   return [process.execPath, OMNIROUTE_BIN, "serve", "--headless", "--no-open", "--port", "{port}"];
 }
@@ -321,7 +321,7 @@ async function startGateway(ctx, g, d) {
   if (!(await probePortFree(port))) {
     throw new LaunchError(
       "PortInUse",
-      `Port ${port} is in use by a process that is not a healthy OmniRoute gateway`,
+      `Port ${port} is in use by a process that is not a healthy KernelRoute gateway`,
       { hint: "Free the port, or pass --port <other-port>" }
     );
   }
@@ -342,7 +342,7 @@ const OUTCOMES = {
     throw new LaunchError(
       "UsageError",
       `A launcher-started gateway already runs on port ${g.port}, not ${ctx.port}`,
-      { hint: `Use --port ${g.port}, or stop it with \`omniroute gateway stop\`` }
+      { hint: `Use --port ${g.port}, or stop it with \`kernelroute gateway stop\`` }
     );
   },
   retry: (_ctx, g) => ({ retryAfterReaper: g.reaperPid }),
@@ -354,8 +354,8 @@ const OUTCOMES = {
     return { owned: false, generation: null };
   },
   unreachable: (ctx) => {
-    throw new LaunchError("GatewayUnreachable", `OmniRoute is not reachable at ${ctx.rootUrl}`, {
-      hint: "Start it with `omniroute serve`, or drop --no-start",
+    throw new LaunchError("GatewayUnreachable", `KernelRoute is not reachable at ${ctx.rootUrl}`, {
+      hint: "Start it with `kernelroute serve`, or drop --no-start",
     });
   },
   joinStarting: (_ctx, g) => ({ ...ownedBy(g, true), reaperPid: g.reaperPid }),

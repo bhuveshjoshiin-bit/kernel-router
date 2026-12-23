@@ -5,7 +5,7 @@
  * `<agent-dir>/models.json`, where `agent-dir` is `~/.pi/agent` by default and
  * can be relocated with `PI_CODING_AGENT_DIR`. The root schema is
  * `{ providers: Record<providerName, ProviderConfig> }` and each provider entry
- * accepts `baseUrl`, `apiKey`, `api` (`openai-completions` for OmniRoute) plus an
+ * accepts `baseUrl`, `apiKey`, `api` (`openai-completions` for KernelRoute) plus an
  * explicit `models` list — Pi never auto-discovers models for custom endpoints,
  * they have to be listed. Unknown keys (e.g. `piGuiCustomEndpoint`) are tolerated
  * by the TypeBox validator, which has no `additionalProperties: false`, so we use
@@ -27,7 +27,7 @@ import { writeOwnerOnlyFile } from "@/lib/cli-helper/writeOwnerOnlyFile";
 /** Tool id used for backups + last-configured bookkeeping. */
 export const PI_TOOL_ID = "pi";
 
-/** Provider name Pi addresses OmniRoute by in models.json. */
+/** Provider name Pi addresses KernelRoute by in models.json. */
 export const OMNIROUTE_PROVIDER_KEY = "omniroute";
 
 /**
@@ -41,7 +41,7 @@ export const OMNIROUTE_PROVIDER_KEY = "omniroute";
 export const OMNIROUTE_PROVIDER_MARKER = "omnirouteManaged";
 
 /**
- * Pi is OpenAI-compatible from OmniRoute's point of view: we serve
+ * Pi is OpenAI-compatible from KernelRoute's point of view: we serve
  * `/v1/chat/completions` and Pi speaks `openai-completions`.
  */
 export const OMNIROUTE_PROVIDER_API = "openai-completions";
@@ -166,7 +166,7 @@ export async function readPiModelsJson(
 }
 
 /**
- * True when an OmniRoute-owned provider entry exists in models.json.
+ * True when a KernelRoute-owned provider entry exists in models.json.
  *
  * The marker is authoritative; a same-named entry the user wrote by hand without
  * it is reported as not configured so we never clobber it silently.
@@ -182,7 +182,7 @@ export function hasOmniRoutePiProvider(config: ModelsJson | null): boolean {
  * True when an `omniroute` provider exists but was not written by us — e.g. the
  * user hand-edited models.json, or pi-gui's "Custom endpoints" UI created it.
  *
- * Such an entry is genuinely configured and points at this OmniRoute instance,
+ * Such an entry is genuinely configured and points at this KernelRoute instance,
  * so the dashboard should report "configured" rather than "not configured".
  * We still never claim ownership of it: Apply only rewrites an entry that carries
  * our marker, Reset leaves it alone, and the ownership marker is added on the
@@ -198,7 +198,7 @@ export function hasUnownedOmniRoutePiProvider(config: ModelsJson | null, apiPort
   if (!baseUrl) return false;
   if (!baseUrl.startsWith("http://") && !baseUrl.startsWith("https://")) return false;
 
-  // Only claim a foreign entry points at *this* OmniRoute when the host/port
+  // Only claim a foreign entry points at *this* KernelRoute when the host/port
   // match our own bound port (loopback, a named local address, or a tunnel).
   try {
     const parsedUrl = new URL(baseUrl);
@@ -214,7 +214,7 @@ export function hasUnownedOmniRoutePiProvider(config: ModelsJson | null, apiPort
 }
 
 /**
- * Read the OmniRoute provider entry, or null when absent/not owned.
+ * Read the KernelRoute provider entry, or null when absent/not owned.
  */
 export function readOmniRoutePiProvider(config: ModelsJson | null): ProviderEntry | null {
   if (!hasOmniRoutePiProvider(config)) return null;
@@ -222,7 +222,7 @@ export function readOmniRoutePiProvider(config: ModelsJson | null): ProviderEntr
 }
 
 /**
- * Normalise a OmniRoute base URL to the `/v1` form Pi's OpenAI transport needs.
+ * Normalise a KernelRoute base URL to the `/v1` form Pi's OpenAI transport needs.
  * Idempotent, trims whitespace and collapses a trailing slash before `/v1`.
  */
 export function ensurePiV1BaseUrl(baseUrl: string): string {
@@ -232,7 +232,7 @@ export function ensurePiV1BaseUrl(baseUrl: string): string {
   return trimmed.endsWith("/v1") ? trimmed : `${trimmed}/v1`;
 }
 
-/** Validate and normalize a user-entered OmniRoute endpoint for Pi. */
+/** Validate and normalize a user-entered KernelRoute endpoint for Pi. */
 export function normalizePiBaseUrl(baseUrl: string): string {
   const normalized = ensurePiV1BaseUrl(baseUrl);
   let parsed: URL;
@@ -258,9 +258,9 @@ export function normalizePiBaseUrl(baseUrl: string): string {
 }
 
 interface ApplyOptions {
-  /** OmniRoute base URL, already validated non-empty by the caller. */
+  /** KernelRoute base URL, already validated non-empty by the caller. */
   baseUrl: string;
-  /** Plaintext OmniRoute API key to persist. */
+  /** Plaintext KernelRoute API key to persist. */
   apiKey: string;
   /** Model id (provider/model) Pi should request. */
   model: string;
@@ -288,7 +288,7 @@ function mergePiModels(
   const prev = previous.find((m) => m.id === options.model) ?? {};
   const prevName = typeof prev.name === "string" && prev.name ? prev.name : undefined;
   // Pi reads `model.baseUrl ?? provider.baseUrl` (same for `api`), so leaving these
-  // on the applied entry would send it past the OmniRoute endpoint Apply just wrote.
+  // on the applied entry would send it past the KernelRoute endpoint Apply just wrote.
   const { baseUrl: _baseUrl, api: _api, ...prevKept } = prev;
   return [
     {
@@ -310,12 +310,12 @@ function mergePiModels(
 }
 
 /**
- * Merge the OmniRoute provider into models.json.
+ * Merge the KernelRoute provider into models.json.
  *
  * - Creates `~/.pi/agent/models.json` when absent.
  * - Preserves every other provider and every unrelated root key.
  * - Overwrites only our own entry (identified by the ownership marker or an
- *   existing `omniroute` key pointing at this OmniRoute instance).
+ *   existing `omniroute` key pointing at this KernelRoute instance).
  * - Merges into the existing `models` list instead of replacing it, so an
  *   Apply keeps hand-set model names, caps and extra models.
  *
@@ -355,13 +355,13 @@ export async function applyOmniRoutePiProvider(
 }
 
 /**
- * Remove the OmniRoute-owned provider from models.json.
+ * Remove the KernelRoute-owned provider from models.json.
  *
  * Never touches other providers. Deletes the file only when it would otherwise
  * be left holding an empty `providers` object with nothing else in it.
  *
  * Returns `{ removed: true, modelsPath }`, or `{ removed: false }` when there
- * was nothing owned by OmniRoute to remove.
+ * was nothing owned by KernelRoute to remove.
  */
 export async function removeOmniRoutePiProvider(
   env: NodeJS.ProcessEnv = process.env

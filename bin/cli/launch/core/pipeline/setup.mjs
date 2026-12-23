@@ -32,7 +32,7 @@ export function rejectReserved(flags) {
     const value = flags[key];
     if (value !== undefined && value !== false && value !== null) {
       throw new LaunchError("UsageError", `${spelled} is not yet supported`, {
-        hint: "it arrives with a later OmniRoute release",
+        hint: "it arrives with a later KernelRoute release",
       });
     }
   }

@@ -3,7 +3,7 @@
 # deploy. Part of the deploy-rollback incident-recovery flow.
 #
 # Methods (auto-detected; override with --method):
-#   • npm    — `npm install -g omniroute@<version>` and, if PM2 manages it,
+#   • npm    — `npm install -g kernelroute@<version>` and, if PM2 manages it,
 #              `pm2 restart omniroute`. This is how the VPS deploy runs.
 #   • docker — re-tag the local image omniroute:<version> to omniroute:prod and
 #              recreate the prod service from docker-compose.prod.yml. (That
@@ -55,7 +55,7 @@ if [ -z "$VERSION" ]; then
   ops_require_cmd node
   current="$(node -p "require('$REPO_ROOT/package.json').version" 2>/dev/null || true)"
   [ -n "$current" ] || ops_die "cannot read current version from package.json — pass <version>"
-  VERSION="$(npm view omniroute versions --json 2>/dev/null | node -e '
+  VERSION="$(npm view kernelroute versions --json 2>/dev/null | node -e '
     let s = "";
     process.stdin.on("data", (d) => (s += d)).on("end", () => {
       let vs;

@@ -377,7 +377,7 @@ export async function createEmbeddingResponse(
     // (e.g. a customModels override whose id prefix doesn't match its own
     // connection's provider id, or a stale synced-model cache -- both silent
     // for months in production) previously left no trace anywhere in
-    // OmniRoute's own logs or dashboard, only in the calling client's log.
+    // KernelRoute's own logs or dashboard, only in the calling client's log.
     log.warn(
       "EMBED",
       `Unknown embedding provider ${provider} for model "${body.model}" -- checked static ` +

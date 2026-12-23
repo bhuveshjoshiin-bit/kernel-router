@@ -23,15 +23,15 @@ const applySchema = configRequestSchema.extend({
   planFingerprint: z.string().regex(PLAN_FINGERPRINT_PATTERN).optional(),
 });
 
-/** The host-side command that does the same job when OmniRoute is containerised. */
+/** The host-side command that does the same job when KernelRoute is containerised. */
 const HOST_SETUP_COMMANDS: Record<string, string> = {
-  claude: "omniroute setup-claude",
-  codex: "omniroute setup-codex",
-  opencode: "omniroute setup-opencode",
-  cline: "omniroute setup-cline",
-  kilo: "omniroute setup-kilo",
-  continue: "omniroute setup-continue",
-  whycodes: "omniroute setup-whycodes",
+  claude: "kernelroute setup-claude",
+  codex: "kernelroute setup-codex",
+  opencode: "kernelroute setup-opencode",
+  cline: "kernelroute setup-cline",
+  kilo: "kernelroute setup-kilo",
+  continue: "kernelroute setup-continue",
+  whycodes: "kernelroute setup-whycodes",
 };
 
 function ensureBackup(configPath: string): string | null {
@@ -86,7 +86,7 @@ function stalePlanRefusal(
 }
 
 /**
- * Lets every reader recognize the Claude Code base URL just written as OmniRoute's (#22815).
+ * Lets every reader recognize the Claude Code base URL just written as KernelRoute's (#22815).
  * The file is already written: a failure here costs only that recognition, not the apply.
  */
 function recordClaudeGatewayAfterApply(toolId: string, content: string): void {

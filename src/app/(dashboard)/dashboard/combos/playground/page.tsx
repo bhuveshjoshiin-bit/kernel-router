@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ComboPlaygroundClient from "./ComboPlaygroundClient";
 
 export const metadata: Metadata = {
-  title: "KernelRouter — Combo Playground",
+  title: "KernelRoute — Combo Playground",
   description: "Simulate combo routing paths visually",
 };
 

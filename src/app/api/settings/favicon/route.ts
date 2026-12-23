@@ -59,7 +59,7 @@ export async function GET(request: NextRequest) {
           guard: "public-only",
           timeoutMs: FETCH_TIMEOUT,
           headers: {
-            "User-Agent": "OmniRoute/2.0",
+            "User-Agent": "KernelRoute/2.0",
           },
         });
 

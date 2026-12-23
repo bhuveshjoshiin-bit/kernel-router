@@ -85,7 +85,7 @@ export default async function RootLayout({ children }) {
       suppressHydrationWarning
     >
       <head>
-        {/* OmniRoute ships its own dark theme. Dark Reader's dark-theme detection adds and removes
+        {/* KernelRoute ships its own dark theme. Dark Reader's dark-theme detection adds and removes
             nodes in <head> even on sites it is disabled for, which races React's hoisted elements
             ("removeChild ... parentNode is null" when a route is hidden). Opt out entirely. */}
         <meta name="darkreader-lock" />
@@ -157,15 +157,13 @@ export default async function RootLayout({ children }) {
       {/* No skip link here: its #main-content target exists only in the dashboard shell, which
           renders its own skip link as the first tab stop (F4). */}
       <body className="font-sans antialiased" suppressHydrationWarning>
-        {/* KernelRouter ambient stage: aurora orbs, 3D perspective grid and top light bloom.
+        {/* KernelRoute ambient stage: aurora orbs, 3D perspective grid and top light bloom.
             Fixed behind the app layer, pointer-transparent, motion-safe (see globals.css). */}
         <div className="kr-ambient" aria-hidden="true">
           <span className="kr-ambient__orb kr-ambient__orb--1" />
           <span className="kr-ambient__orb kr-ambient__orb--2" />
           <span className="kr-ambient__orb kr-ambient__orb--3" />
           <span className="kr-ambient__orb kr-ambient__orb--4" />
-          <span className="kr-ambient__ring kr-ambient__ring--1" />
-          <span className="kr-ambient__ring kr-ambient__ring--2" />
           <span className="kr-ambient__grid" />
           <span className="kr-ambient__glow" />
         </div>

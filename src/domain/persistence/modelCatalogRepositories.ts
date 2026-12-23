@@ -18,7 +18,7 @@ export interface ModelAliasRepository {
   /** Deletes one alias row; missing aliases are a no-op. */
   remove(alias: string): Promise<void>;
   /**
-   * Alias names OmniRoute generated or adopted during a managed provider model sync
+   * Alias names KernelRoute generated or adopted during a managed provider model sync
    * (#11836). An unreadable or non-array record reads as empty.
    */
   listManagedNames(): Promise<Set<string>>;

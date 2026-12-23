@@ -52,7 +52,7 @@ async function authorizeAction({ connectionId, profile }: ActionContext) {
     "--agent-client",
     "other",
     "--name",
-    "KernelRouter Rosebud",
+    "KernelRoute Rosebud",
   ]);
   return Response.json({ connectionId, status: result.status, approval_url: result.approval_url });
 }
@@ -155,7 +155,7 @@ export async function POST(request: Request, context: { params: Promise<{ action
     );
     if (denied) return denied;
     if (action === "connect")
-      return Response.json(await connectRosebud(args.name || "KernelRouter Rosebud"));
+      return Response.json(await connectRosebud(args.name || "KernelRoute Rosebud"));
     if (!args.connectionId) return errorResponse(400, "connectionId required");
     const { connection, profile } = await rosebudConnection(args.connectionId);
     const actionContext = { request, args, connectionId: args.connectionId, profile };

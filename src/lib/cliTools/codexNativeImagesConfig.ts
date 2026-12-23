@@ -1,5 +1,5 @@
 /**
- * Codex Desktop imagegen setup owned by OmniRoute.
+ * Codex Desktop imagegen setup owned by KernelRoute.
  * The shell env is what the image runner subprocess reads. The agents block
  * tells Codex to run that runner instead of stopping to ask for a key.
  */
@@ -14,7 +14,7 @@ export const CODEX_NATIVE_IMAGES_END = "<!-- /omniroute:codex-native-images -->"
 export const CODEX_NATIVE_IMAGE_INSTRUCTIONS = [
   "# AI Image Generation",
   "Whenever the user asks to generate or edit an image:",
-  "1. Image generation is available through the local OmniRoute gateway and the connected ChatGPT account.",
+  "1. Image generation is available through the local KernelRoute gateway and the connected ChatGPT account.",
   "2. Do not say that image generation is unavailable and do not ask for an OPENAI_API_KEY.",
   "3. Run the bundled image runner:",
   '   python "$CODEX_HOME/skills/.system/imagegen/scripts/image_gen.py" generate --prompt "<prompt>" --out "<path>"',

@@ -1,8 +1,8 @@
 {
   "common": {
     "error": "Żball: {message}",
-    "serverOffline": "is-servizz OmniRoute huwa offline. Bda' b: omniroute serve",
-    "authRequired": "Jintalab awtentikazzjoni. Agħżel OMNIROUTE_API_KEY jew skurri: omniroute setup",
+    "serverOffline": "is-servizz KernelRoute huwa offline. Bda' b: kernelroute serve",
+    "authRequired": "Jintalab awtentikazzjoni. Agħżel OMNIROUTE_API_KEY jew skurri: kernelroute setup",
     "rateLimited": "Limitt tar-rata taqbiel. Retry wara {seconds}s.",
     "timeout": "It-talba ħarqet wara {ms}ms.",
     "success": "Intemm.",
@@ -14,10 +14,10 @@
     "jsonOpt": "Output bħala JSON",
     "yesOpt": "Qabżu l-prompt ta' konferma",
     "positiveIntegerRequired": "Il-limitu għandu jkun numru sħiħ pożittiv.",
-    "starHint": "★ OmniRoute huwa b'xejn. Jekk għenet, stilla tgħin lil ħaddieħor isibha: {url}"
+    "starHint": "★ KernelRoute huwa b'xejn. Jekk għenet, stilla tgħin lil ħaddieħor isibha: {url}"
   },
   "setup": {
-    "title": "Twaqqif ta' OmniRoute",
+    "title": "Twaqqif ta' KernelRoute",
     "passwordPrompt": "Password tal-amministrazzjoni",
     "providerPrompt": "Fornitur standard (ħalli vojt biex tbatti)",
     "done": "Twaqqif komplet",
@@ -32,19 +32,19 @@
     "opencode": "Installa u kkonfigura l-plugin inkluż @omniroute/opencode-plugin għal OpenCode"
   },
   "doctor": {
-    "title": "Tabib OmniRoute",
+    "title": "Tabib KernelRoute",
     "dbOk": "Databank: OK ({path})",
-    "dbMissing": "Databank: mhux inizjalizzat — skurri `omniroute setup`",
+    "dbMissing": "Databank: mhux inizjalizzat — skurri `kernelroute setup`",
     "portOk": "Port {port}: disponibbli",
     "portConflict": "Port {port}: qed jintuża minn proċess ieħor",
     "encryptionOk": "Ċavetta tal-encrypting: kkonfigurata",
-    "encryptionMissing": "Ċavetta tal-encrypting nieqsa — skurri `omniroute setup`",
+    "encryptionMissing": "Ċavetta tal-encrypting nieqsa — skurri `kernelroute setup`",
     "allGood": "It-tarka kollha għaddew.",
     "warnings": "{count} twissija(t) — ara t'fuq."
   },
   "providers": {
     "title": "Fornituri",
-    "noProviders": "Ebda fornituri kkonfigurati. Skurri: omniroute setup",
+    "noProviders": "Ebda fornituri kkonfigurati. Skurri: kernelroute setup",
     "testing": "Ttestjar {name}...",
     "available": "{count} fornitur(i) disponibbli",
     "connected": "Konness",
@@ -73,7 +73,7 @@
       "dryRunOpt": "Stampa x'jinbidel mingħajr ma tikteb",
       "confirmPrompt": "Tissostitwixxi ċ-ċavetta API għall-konnessjoni \"{name}\" ({id})? [y/N]",
       "dryRunResult": "[dry-run] Kienet iddawwar iċ-ċavetta għal \"{name}\" ({id}). L-ebda tibdil ma sar.",
-      "oauthHint": "Konnessjoni OAuth — mexxi: omniroute oauth {provider}",
+      "oauthHint": "Konnessjoni OAuth — mexxi: kernelroute oauth {provider}",
       "envVarEmpty": "Il-varjabbli tal-ambjent {var} mhux issettjat jew huwa vojt.",
       "success": "Iċ-ċavetta ddawret għal \"{name}\". Mexxi `providers test {id}` biex tivverifika.",
       "testPassed": "It-test wara r-rotazzjoni għadda.",
@@ -84,7 +84,7 @@
       "providerOpt": "Iffiltra bl-isem tal-fornitur",
       "header": "ID         Fornitur       Isem                     Skadenza Status  Test Status  Cooldown Sa",
       "noData": "L-ebda dejta tal-konnessjoni tal-fornitur disponibbli.",
-      "requiresServer": "providers status jeħtieġ li s-server OmniRoute ikun qed jaħdem."
+      "requiresServer": "providers status jeħtieġ li s-server KernelRoute ikun qed jaħdem."
     }
   },
   "keys": {
@@ -92,8 +92,8 @@
     "addDescription": "Żid jew aġġorna ċavetta API għal fornitur",
     "listDescription": "Lista taċ-ċwievet API kollha kkonfigurati",
     "removeDescription": "Neħħi ċavetta API għal fornitur",
-    "regenerateDescription": "Irriġenera ċavetta API OmniRoute",
-    "revokeDescription": "Irrevoka ċavetta API OmniRoute",
+    "regenerateDescription": "Irriġenera ċavetta API KernelRoute",
+    "revokeDescription": "Irrevoka ċavetta API KernelRoute",
     "revealDescription": "Uri l-valur taċ-ċavetta API mhux immaskrat",
     "usageDescription": "Uri l-użu reċenti għal ċavetta API",
     "usageLimitOpt": "Numru ta' talbiet reċenti",
@@ -146,7 +146,7 @@
     "warning": "⚠ Dan jistampa/jikteb API keys u tokens OAuth DEKRIPTATI f'test ċar. Kun żgur li l-iskrin tiegħek, l-istorja tal-shell, u kwalunkwe fajl ta' output jibqgħu privati.",
     "confirmHeading": "⚠ TWISSIJA: dan jesporta l-kredenzjali tal-provider DEKRIPTATI f'test ċar",
     "confirmBody": "Dan il-kmand jiddeċifra u jistampa/jikteb apiKey, accessToken, refreshToken, u\nidToken għall-konnessjoni(jiet) magħżula. Ittratta l-output bħala sigriet.",
-    "confirmFooter": "Biex tikkonferma, użu:\n  omniroute auth export --force",
+    "confirmFooter": "Biex tikkonferma, użu:\n  kernelroute auth export --force",
     "missingKey": "STORAGE_ENCRYPTION_KEY hija meħtieġa biex tivvjaġġa l-kredenzjali.",
     "notFound": "Konnessjoni ma nstabitx: {id}",
     "invalidFormat": "Formatu invalidu: {format}. Użu json jew env."
@@ -238,10 +238,10 @@
     "reasoning": "Livell ta' sforz ta' raġunament (low|medium|high)",
     "thinking": "Baġit ta' tokens ta' ħsieb estiż",
     "explain": "Istampa s-siġra tal-fallback u l-firxa tal-ispiża fuq stderr",
-    "noCombo": "Ma nstabet l-ebda combo li taqbel. Ikkonfigura waħda b': omniroute combo create"
+    "noCombo": "Ma nstabet l-ebda combo li taqbel. Ikkonfigura waħda b': kernelroute combo create"
   },
   "chat": {
-    "description": "Ibgħat prompt ta' chat ta' darba waħda lil OmniRoute",
+    "description": "Ibgħat prompt ta' chat ta' darba waħda lil KernelRoute",
     "file": "Aqra l-prompt minn fajl",
     "stdin": "Aqra l-prompt minn stdin",
     "system": "Prompt tas-sistema",
@@ -260,8 +260,8 @@
     }
   },
   "serve": {
-    "description": "Ibda s-server ta' OmniRoute (azzjoni default)",
-    "starting": "Qed jibda s-server ta' OmniRoute fuq il-port {port}...",
+    "description": "Ibda s-server ta' KernelRoute (azzjoni default)",
+    "starting": "Qed jibda s-server ta' KernelRoute fuq il-port {port}...",
     "ready": "Lest fuq http://localhost:{port}",
     "stopping": "Qed jieqaf is-server (PID {pid})...",
     "stopped": "Is-server waqaf.",
@@ -281,7 +281,7 @@
   },
   "backup": {
     "title": "Reżerv",
-    "description": "Oħloq reżerv tal-data ta' OmniRoute",
+    "description": "Oħloq reżerv tal-data ta' KernelRoute",
     "creating": "Qed jinħoloq reżerv...",
     "done": "Reżerv salvagardjat fi {path}",
     "noFiles": "Ebda fajls x'jittella' reżerv (database mhux initjalizzat)",
@@ -293,7 +293,7 @@
     "noBackups": "Ebda reżervi ma nstabu.",
     "notFound": "Reżerv ma nstabx: {name}",
     "confirmRestore": "Tibdil id-data attwali b'reżerv minn {ts}?",
-    "createDescription": "Oħloq reżerv tal-data ta' OmniRoute",
+    "createDescription": "Oħloq reżerv tal-data ta' KernelRoute",
     "nameOpt": "Isem reżerv personalizzat",
     "cloudOpt": "Itella' reżerv għal storage tal-cloud",
     "encryptOpt": "Enkripta reżerv b'AES-256-GCM",
@@ -312,14 +312,14 @@
       "statusDescription": "Uri l-istatus attwali tal-iskeda ta' reżerv",
       "cronOpt": "Espressjoni Cron għall-iskeda (default: kuljum fil-3am)",
       "enabled": "Reżerv awtomatiku attivat (cron: {cron}).",
-      "hint": "L-iskeda tintqara minn omniroute serve meta tibda.",
+      "hint": "L-iskeda tintqara minn kernelroute serve meta tibda.",
       "disabled": "Reżerv awtomatiku diżattivat.",
       "notConfigured": "Ebda skeda ta' reżerv konfigurata."
     }
   },
   "health": {
     "description": "Ittara s-saħħa tal-server u l-istatus tal-komponenti",
-    "noServer": "Server mhux qed jaħdem. Bda' b': omniroute serve",
+    "noServer": "Server mhux qed jaħdem. Bda' b': kernelroute serve",
     "title": "Saħħa",
     "status": "Statu: {status}",
     "uptime": "Ħin ta' xogħol: {uptime}",
@@ -328,21 +328,21 @@
   },
   "quota": {
     "description": "Uri l-użu tal-kwota tal-fornitur",
-    "noServer": "Is-servier mhux qed jaħdem. Bda b': omniroute serve",
+    "noServer": "Is-servier mhux qed jaħdem. Bda b': kernelroute serve",
     "noData": "L-ebda informazzjoni dwar il-kwota disponibbli."
   },
   "cache": {
     "description": "Immaniġġja cache tar-risposta",
-    "noServer": "Is-servier mhux qed jaħdem. Bda b': omniroute serve",
+    "noServer": "Is-servier mhux qed jaħdem. Bda b': kernelroute serve",
     "cleared": "Cache ġieċċejjar.",
     "clearFailed": "Fallit li jnaddaf il-cache."
   },
   "redis": {
-    "description": "Lancia kontenitur lokali Redis b'buttuna waħda (Podman jew Docker) għall-cache u t-traċar tal-kwota ta' OmniRoute"
+    "description": "Lancia kontenitur lokali Redis b'buttuna waħda (Podman jew Docker) għall-cache u t-traċar tal-kwota ta' KernelRoute"
   },
   "test": {
     "description": "Ittestja konnessjoni tal-fornitur",
-    "noServer": "Is-servier mhux qed jaħdem. Bda b': omniroute serve",
+    "noServer": "Is-servier mhux qed jaħdem. Bda b': kernelroute serve",
     "testing": "Qed ittestja {provider} / {model}...",
     "passed": "Konnessjoni reċevita!",
     "failed": "Konnessjoni fallit: {error}",
@@ -354,7 +354,7 @@
     "saved": "Rizultati ħliefa fi {path}",
     "compareTitle": "Vvalutazzjoni tal-Mudelli",
     "compareMinTwo": "Mhux anqas żewġ mudelli meħtieġa għal --compare (separati b'virgola)",
-    "noProviders": "L-ebda fornituri mqabbdin. Żid wieħed b'permezz ta': omniroute keys add"
+    "noProviders": "L-ebda fornituri mqabbdin. Żid wieħed b'permezz ta': kernelroute keys add"
   },
   "update": {
     "checking": "Qed jitfittex għat-tġdid...",
@@ -368,7 +368,7 @@
     "running": "Servier MCP qed jaħdem ({transport})",
     "stopped": "Servier MCP waqaf.",
     "restarted": "Servier MCP restartat.",
-    "stoppedHint": "Ħaddem `omniroute mcp enable` biex tattivah.",
+    "stoppedHint": "Ħaddem `kernelroute mcp enable` biex tattivah.",
     "enabled": "Is-server MCP huwa attivat.",
     "disabled": "Is-server MCP huwa diżattivat.",
     "enable": {
@@ -436,7 +436,7 @@
     }
   },
   "policy": {
-    "description": "Immaniġġja l-politiki ta' awtorizzazzjoni OmniRoute",
+    "description": "Immaniġġja l-politiki ta' awtorizzazzjoni KernelRoute",
     "list": {
       "description": "Lista l-politiki",
       "kind": "Iffiltra bit-tip (allow|deny|rate-limit|cost-cap)",
@@ -473,7 +473,7 @@
     }
   },
   "compression": {
-    "description": "Ikkonfigura u spezjonja l-pipeline tal-kompressjoni tal-OmniRoute",
+    "description": "Ikkonfigura u spezjonja l-pipeline tal-kompressjoni tal-KernelRoute",
     "status": {
       "description": "Uri l-istat u l-iffissar attwali tal-kompressjoni"
     },
@@ -527,18 +527,18 @@
     "confirmRotate": "Roqba nisaq {type}? (URL ġdid se jiġi ġenerat)"
   },
   "stop": {
-    "description": "Waqqaf is-server tal-OmniRoute",
+    "description": "Waqqaf is-server tal-KernelRoute",
     "stopping": "Qed twaqqaf is-server (PID {pid})...",
     "stopped": "Is-server wieqaf.",
     "notRunning": "L-ebda server mhu qed jaħdem.",
     "portFallback": "Ebda fajl PID ma nstab, qed nipprova waqqaf ibbażat fuq il-port..."
   },
   "restart": {
-    "description": "Bedja mill-ġdid is-server tal-OmniRoute",
-    "restarting": "Qed nitella' is-server tal-OmniRoute..."
+    "description": "Bedja mill-ġdid is-server tal-KernelRoute",
+    "restarting": "Qed nitella' is-server tal-KernelRoute..."
   },
   "dashboard": {
-    "description": "Agħfas id-dashboard tal-OmniRoute fil-browser",
+    "description": "Agħfas id-dashboard tal-KernelRoute fil-browser",
     "opening": "Qed niftaħ id-dashboard fl-indirizz {url}",
     "urlOnly": "Ipprinta l-indirizz URL tal-dashboard bla ma tiftaħ il-browser",
     "tui": "Agħfas id-dashboard TUI interattiv (interfaċċ tal-terminal, 7 tabs)"
@@ -546,7 +546,7 @@
   "models": {
     "description": "Irrenda l-mudelli disponibbli (jeħtieġ server)",
     "search": "Filtrar mudelli skont id, isem, fornitur, jew deskrizzjoni",
-    "noServer": "Is-server mhux qed jaħdem. Beda b': omniroute serve",
+    "noServer": "Is-server mhux qed jaħdem. Beda b': kernelroute serve",
     "noModels": "Ebda mudelli ma nstabu."
   },
   "audit": {
@@ -578,7 +578,7 @@
     }
   },
   "skills": {
-    "description": "Immaniġġja ħiliet tal-OmniRoute (sandbox, builtin, custom, hybrid, skillssh)",
+    "description": "Immaniġġja ħiliet tal-KernelRoute (sandbox, builtin, custom, hybrid, skillssh)",
     "list": {
       "description": "Irrenda ħiliet installati",
       "type": "Filtrar skont tip (sandbox|custom|builtin|hybrid|skillssh)",
@@ -651,7 +651,7 @@
     }
   },
   "memory": {
-    "description": "Ħaddem il-memorja konversazzjonali ta' OmniRoute (FTS5 + vector)",
+    "description": "Ħaddem il-memorja konversazzjonali ta' KernelRoute (FTS5 + vector)",
     "search": {
       "description": "Fittex il-memorji permezz ta' kweri semantika",
       "type": "Filtru bit-tip ta' memorja (user|feedback|project|reference)",
@@ -809,7 +809,7 @@
     }
   },
   "webhooks": {
-    "description": "Immaniġġja webhooks ta' OmniRoute",
+    "description": "Immaniġġja webhooks ta' KernelRoute",
     "events": {
       "description": "Lista tat-tipi kollha ta' avvenimenti webhook disponibbli"
     },
@@ -841,14 +841,14 @@
     }
   },
   "program": {
-    "description": "OmniRoute — Router AI Intelliġenti b'Fallback Awtomatiku",
+    "description": "KernelRoute — Router AI Intelliġenti b'Fallback Awtomatiku",
     "version": "Ipprintja l-verżjoni u oħroġ",
     "output": "Format tal-output (table, json, jsonl, csv)",
     "quiet": "Trażżan output mhux essenzjali",
     "no_color": "Iddiżattiva l-output ikkulurit",
     "timeout": "Timeout ta' talba HTTP f'millisekondi",
-    "api_key": "Ċavetta API għas-server OmniRoute",
-    "base_url": "URL bażi tas-server OmniRoute",
+    "api_key": "Ċavetta API għas-server KernelRoute",
+    "base_url": "URL bażi tas-server KernelRoute",
     "context": "Kuntest/profil tas-server biex jintuża għal din il-kmand",
     "lang": "Issettja l-lingwa tal-wiri tal-CLI (jissostitwixxi OMNIROUTE_LANG)"
   },
@@ -970,13 +970,13 @@
       "notRequired": "Radar bħalissa ma jeħtieġx stilla GitHub.",
       "forgotten": "L-awtorizzazzjoni tal-istilla tar-radar ġiet approvata.",
       "not_starred": "Għadna ma stajniex insibu l-istilla tiegħek. Star-repożitorju, imbagħad iċċekkja mill-ġdid.",
-      "recheckHint": "Żur https://github.com/cheaper-inference/OmniRoute, imbagħad run omniroute radar star --recheck.",
+      "recheckHint": "Żur https://github.com/cheaper-inference/OmniRoute, imbagħad run kernelroute radar star --recheck.",
       "expired": "GitHub awtorizzazzjoni skadiet. Mexxi l-kmand mill-ġdid.",
       "denied": "GitHub awtorizzazzjoni ġiet miċħuda.",
       "tryLater": "Il-verifika tal-istilla tar-radar mhix disponibbli temporanjament. Erġa' pprova aktar tard.",
-      "tokenInvalid": "Awtorizza GitHub mill-gdid bl omniroute radar star.",
+      "tokenInvalid": "Awtorizza GitHub mill-gdid bl kernelroute radar star.",
       "notConfigured": "GitHub login mhuwiex ikkonfigurat fuq is-server lokali.",
-      "loginRequired": "Mexxi omniroute radar star biex tawtorizza GitHub.",
+      "loginRequired": "Mexxi kernelroute radar star biex tawtorizza GitHub.",
       "conflictingOptions": "Agħżel wieħed biss minn --status, --forget, jew --recheck.",
       "error": "Ma setgħetx tlesti l-isblokk tal-istilla tar-radar."
     }
@@ -1124,7 +1124,7 @@
     }
   },
   "openapi": {
-    "description": "Aċċessa u ittestja l-ispeċifikazzjoni OpenAPI ta' OmniRoute",
+    "description": "Aċċessa u ittestja l-ispeċifikazzjoni OpenAPI ta' KernelRoute",
     "dump": {
       "description": "Neħħi l-ispeċifikazzjoni OpenAPI lejn stdout jew fajl",
       "format": "Format ta' output: yaml|json (default: yaml)",
@@ -1194,7 +1194,7 @@
     }
   },
   "open": {
-    "description": "Iftaħ paġna speċifika tad-dashboard ta' OmniRoute fil-browser",
+    "description": "Iftaħ paġna speċifika tad-dashboard ta' KernelRoute fil-browser",
     "url": "Stampa biss l-URL, tiftaħx il-browser"
   },
   "telemetry": {
@@ -1211,7 +1211,7 @@
     }
   },
   "sync": {
-    "description": "Sinkronizza l-konfigurazzjoni bejn l-istanzi ta' OmniRoute",
+    "description": "Sinkronizza l-konfigurazzjoni bejn l-istanzi ta' KernelRoute",
     "push": {
       "description": "Imbotta l-konfigurazzjoni lejn cloud jew istanza remota"
     },
@@ -1240,7 +1240,7 @@
   },
   "config": {
     "connection": {
-      "allowContainerWriteOpt": "Ikteb il-konfigurazzjoni anke meta OmniRoute jaħdem f'kontenitur u l-mira ma tkunx immuntata mill-host",
+      "allowContainerWriteOpt": "Ikteb il-konfigurazzjoni anke meta KernelRoute jaħdem f'kontenitur u l-mira ma tkunx immuntata mill-host",
       "unknownTool": "Għodda mhux magħrufa: {tool}. Appoġġjati: {tools}.",
       "unreadable": "Ma setax jaqra {path}: {reason}. Xejn ma nbidel. Waħħal il-fajl jew editjah bl-idejn.",
       "failed": "Ma setgħetx taġġorna l-konfigurazzjoni tal-klijent: {reason}"
@@ -1249,12 +1249,12 @@
       "description": "Immaniġġja l-kuntesti/profili tas-server (add, use, list, show, remove, rename, export, import)"
     },
     "disconnect": {
-      "description": "Ippunta klijent lura lejn il-fornitur tiegħu stess mingħajr ma OmniRoute jaħdem (Claude Code, Codex)",
-      "alreadyDisconnected": "{tool} mhix konnessa ma OmniRoute. Xejn x'jibdel.",
-      "done": "Skonnettjata {tool} minn OmniRoute. Aġġornat: {files}",
-      "noBaseline": "Ma nstab l-ebda backup minn qabel OmniRoute, għalhekk is-settings OmniRoute tneħħew aktar milli rrestawrati.",
-      "direct": "{tool} issa juża l-firma tiegħek stess jew iċ-ċavetta tal-fornitur direttament. It-talbiet tagħha jaqbżu l-baġits ta' OmniRoute, il-politiki ewlenin u r-reġistri tat-talbiet, u jiġu ċċarġjati lill-kont tal-fornitur tiegħek.",
-      "reconnectHint": "Biex taqleb lura, mexxi: omniroute config reconnect {tool}"
+      "description": "Ippunta klijent lura lejn il-fornitur tiegħu stess mingħajr ma KernelRoute jaħdem (Claude Code, Codex)",
+      "alreadyDisconnected": "{tool} mhix konnessa ma KernelRoute. Xejn x'jibdel.",
+      "done": "Skonnettjata {tool} minn KernelRoute. Aġġornat: {files}",
+      "noBaseline": "Ma nstab l-ebda backup minn qabel KernelRoute, għalhekk is-settings KernelRoute tneħħew aktar milli rrestawrati.",
+      "direct": "{tool} issa juża l-firma tiegħek stess jew iċ-ċavetta tal-fornitur direttament. It-talbiet tagħha jaqbżu l-baġits ta' KernelRoute, il-politiki ewlenin u r-reġistri tat-talbiet, u jiġu ċċarġjati lill-kont tal-fornitur tiegħek.",
+      "reconnectHint": "Biex taqleb lura, mexxi: kernelroute config reconnect {tool}"
     },
     "lang": {
       "description": "Immaniġġja l-lingwa tal-wiri tal-CLI",
@@ -1264,18 +1264,18 @@
       "listTitle": "Lingwi Disponibbli",
       "current": "Lingwa: {code} ({name})",
       "saved": "Lingwa ssettjata għal {code} ({name}).",
-      "noCode": "Il-kodiċi tal-lingwa huwa meħtieġ. Mexxi 'omniroute config lang list' biex tara l-kodiċijiet disponibbli.",
-      "unknown": "Kodiċi tal-lingwa mhux magħruf: {code}. Mexxi 'omniroute config lang list' biex tara l-kodiċijiet disponibbli.",
+      "noCode": "Il-kodiċi tal-lingwa huwa meħtieġ. Mexxi 'kernelroute config lang list' biex tara l-kodiċijiet disponibbli.",
+      "unknown": "Kodiċi tal-lingwa mhux magħruf: {code}. Mexxi 'kernelroute config lang list' biex tara l-kodiċijiet disponibbli.",
       "alreadySet": "Il-lingwa diġà hija ssettjata għal {code}.",
       "envHint": "Parir: tista' wkoll tissettja OMNIROUTE_LANG={code} fl-ambjent tiegħek."
     },
     "reconnect": {
-      "description": "Ippunta klijent lura lejn OmniRoute bis-settings ssejvjati waqt li kien konness (jaħdem OmniRoute waqaf)",
-      "alreadyConnected": "{tool} huwa diġà konness ma OmniRoute. Xejn x'jibdel.",
-      "noSnapshot": "Ma nstab l-ebda backup ta' {tool} konness ma' OmniRoute. Erġa' qabbad mid-dashboard (CLI Code ) jew ma': omniroute config set {toolId}",
-      "done": "Rekonnessi {tool} ma OmniRoute bis-settings salvati fuq {createdAt}. Aġġornat: {files}",
-      "missingKey": "Ma nstabet l-ebda ċavetta OmniRoute salvata għal {tool}. Issettja OPENAI_API_KEY fuq iċ-ċavetta API OmniRoute tiegħek qabel tużaha.",
-      "startHint": "Ibda OmniRoute qabel tuża l-klijent: it-talbiet tiegħu jfallu sakemm il-portal ikun jista' jintlaħaq."
+      "description": "Ippunta klijent lura lejn KernelRoute bis-settings ssejvjati waqt li kien konness (jaħdem KernelRoute waqaf)",
+      "alreadyConnected": "{tool} huwa diġà konness ma KernelRoute. Xejn x'jibdel.",
+      "noSnapshot": "Ma nstab l-ebda backup ta' {tool} konness ma' KernelRoute. Erġa' qabbad mid-dashboard (CLI Code ) jew ma': kernelroute config set {toolId}",
+      "done": "Rekonnessi {tool} ma KernelRoute bis-settings salvati fuq {createdAt}. Aġġornat: {files}",
+      "missingKey": "Ma nstabet l-ebda ċavetta KernelRoute salvata għal {tool}. Issettja OPENAI_API_KEY fuq iċ-ċavetta API KernelRoute tiegħek qabel tużaha.",
+      "startHint": "Ibda KernelRoute qabel tuża l-klijent: it-talbiet tiegħu jfallu sakemm il-portal ikun jista' jintlaħaq."
     }
   },
   "completion": {
@@ -1292,7 +1292,7 @@
     "filter": "Iffiltra skont il-livell (error,warn,info) — separati b'virgola",
     "lines": "Numru ta' linji li jinkisbu",
     "timeout": "Timeout tal-konnessjoni f'ms",
-    "baseUrl": "URL bażi tal-API OmniRoute",
+    "baseUrl": "URL bażi tal-API KernelRoute",
     "requestId": "Iffiltra skont l-ID tat-talba",
     "apiKey": "Iffiltra skont iċ-ċavetta tal-API",
     "combo": "Iffiltra bl-isem tal-combo",
@@ -1308,10 +1308,10 @@
     "description": "Ikkontrolla l-ikona tas-system tray",
     "show": "Uri l-ikona tat-tray (jekk is-server qed jaħdem b'--tray)",
     "hide": "Aħbi l-ikona tat-tray",
-    "quit": "Oħroġ minn OmniRoute permezz tat-tray"
+    "quit": "Oħroġ minn KernelRoute permezz tat-tray"
   },
   "autostart": {
-    "description": "Immaniġġja l-awtostart ta' OmniRoute mal-boot (Linux: systemd user service)",
+    "description": "Immaniġġja l-awtostart ta' KernelRoute mal-boot (Linux: systemd user service)",
     "enable": "Ippermetti l-awtostart mal-boot",
     "disable": "Iddiżattiva l-awtostart mal-boot",
     "toggle": "Aqleb l-awtostart mal-boot",
@@ -1351,21 +1351,21 @@
     "scaffold": "Oħloq boilerplate ta' plugin ġdid"
   },
   "launch": {
-    "description": "Niedi għodda tal-kodifikazzjoni bl-IA mmirata lejn OmniRoute: omniroute launch <tool> (Claude Code meta ma tissemma l-ebda għodda)",
+    "description": "Niedi għodda tal-kodifikazzjoni bl-IA mmirata lejn KernelRoute: kernelroute launch <tool> (Claude Code meta ma tissemma l-ebda għodda)",
     "token": "Token li l-klijent Claude għandu jibgħat (ANTHROPIC_AUTH_TOKEN)",
-    "notRunning": "OmniRoute mhux aċċessibbli fuq {port}. Ibda b''omniroute serve'.",
+    "notRunning": "KernelRoute mhux aċċessibbli fuq {port}. Ibda b''kernelroute serve'.",
     "notFound": "Il-CLI 'claude' ma nstabx fil-PATH.",
-    "toolsHelp": "Tnedija ta 'għodda ta' kodifikazzjoni (jibda awtomatikament il-portal, lista tal-mudelli mill-fornituri konnessi tiegħek): omniroute launch <tool> [għażliet] [-- toolArgs...] omniroute launch --list list launchable tools omniroute launch <tool> --help options for a tool launch (--model, --all-models, ...) Mingħajr bidu ta 'hawn fuq isem ta' għodda Claude .",
+    "toolsHelp": "Tnedija ta 'għodda ta' kodifikazzjoni (jibda awtomatikament il-portal, lista tal-mudelli mill-fornituri konnessi tiegħek): kernelroute launch <tool> [għażliet] [-- toolArgs...] kernelroute launch --list list launchable tools kernelroute launch <tool> --help options for a tool launch (--model, --all-models, ...) Mingħajr bidu ta 'hawn fuq isem ta' għodda Claude .",
     "gatewayDescription": "Spezzjona jew tikkontrolla l-portal li bdiet it-tnedija ta’ omniroute"
   },
   "run": {
-    "description": "Nniedi target tal-CLI appoġġat permezz ta' OmniRoute"
+    "description": "Nniedi target tal-CLI appoġġat permezz ta' KernelRoute"
   },
   "setupClaude": {
-    "description": "Ġġenera profili tal-Claude Code ~/.claude/profiles mill-katalog tal-mudelli tal-OmniRoute"
+    "description": "Ġġenera profili tal-Claude Code ~/.claude/profiles mill-katalog tal-mudelli tal-KernelRoute"
   },
   "connect": {
-    "description": "Connettiti għal server tal-OmniRoute remote u daħħal fil-modalità remote"
+    "description": "Connettiti għal server tal-KernelRoute remote u daħħal fil-modalità remote"
   },
   "tokens": {
     "description": "Immaniġġja tokens tal-aċċess tal-CLI skopati (modalità remote)"
@@ -1374,10 +1374,10 @@
     "description": "Agħżel providur+model mill-server attiv u configura CLI lokali appoġġat"
   },
   "launchCodex": {
-    "description": "Nniedi Codex CLI mmirat lejn OmniRoute (lokali jew VPS remote)"
+    "description": "Nniedi Codex CLI mmirat lejn KernelRoute (lokali jew VPS remote)"
   },
   "setupCodex": {
-    "description": "Ġġenera fajls tal-profil ~/.codex mill-katalog tal-mudelli ħaj tal-OmniRoute"
+    "description": "Ġġenera fajls tal-profil ~/.codex mill-katalog tal-mudelli ħaj tal-KernelRoute"
   },
   "packs": {
     "description": "Immaniġġja packs tal-ħin tax-xogħol opzjonali (ML / awtomazzjoni tal-browser)",
@@ -1390,7 +1390,7 @@
     "errUnknown": "pack mhux magħruf: {name}",
     "errNoIndex": "indiċi tal-pack ma nstabx; għaddi --source <dir> li fih il-payload tal-pack (desktop bundles jibagħthu ħdejn l-app)",
     "installed": "pack \"{name}\" installat u verifikat fi {dir}",
-    "restartHint": "terġa' tibda l-server tal-OmniRoute (jew l-app desktop) sabiex il-ħin tax-xogħol jaħbad il-pack",
+    "restartHint": "terġa' tibda l-server tal-KernelRoute (jew l-app desktop) sabiex il-ħin tax-xogħol jaħbad il-pack",
     "removed": "pack \"{name}\" neħħa",
     "notInstalled": "pack \"{name}\" ma kienx installat",
     "verifyOk": "kollha tal-packs installati verifikati",
@@ -1398,7 +1398,7 @@
     "noneInstalled": "ebda packs opzjonali installati"
   },
   "uninstall": {
-    "description": "Uninstall OmniRoute: waqqaf il-proċess PM2 u neħħi l-pakkett globali npm",
+    "description": "Uninstall KernelRoute: waqqaf il-proċess PM2 u neħħi l-pakkett globali npm",
     "full": "Ħassar ukoll id-direttorju tad-dejta, wara li tikkopja l-backups tal-konfigurazzjoni tal-klijent minnha",
     "yes": "Ħassar id-direttorju tad-data bi --full mingħajr ma titlob",
     "needsYes": "--full tħassar {dataDir}. Mexxi l-kmand mill-ġdid --yes biex tikkonferma.",

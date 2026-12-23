@@ -8,7 +8,7 @@ const PLUGIN_PREFIX_RE = /^(@[^/]+\/)?omniroute-cmd-/;
 
 function getPluginDirs() {
   const prefix = join(homedir(), ".omniroute", "plugins");
-  // `omniroute plugin install` uses `prefix` as an npm --prefix, so packages land in
+  // `kernelroute plugin install` uses `prefix` as an npm --prefix, so packages land in
   // `<prefix>/node_modules` (#21056).
   return [prefix, join(prefix, "node_modules"), process.env.OMNIROUTE_PLUGIN_PATH].filter(Boolean);
 }

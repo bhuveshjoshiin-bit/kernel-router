@@ -1,8 +1,8 @@
 {
   "common": {
     "error": "Earráid: {message}",
-    "serverOffline": "Tá freastalaí OmniRoute as líne. Tosaigh le: omniroute serve",
-    "authRequired": "Fíordheimhniú ag teastáil. Socraigh OMNIROUTE_API_KEY nó rith: omniroute setup",
+    "serverOffline": "Tá freastalaí KernelRoute as líne. Tosaigh le: kernelroute serve",
+    "authRequired": "Fíordheimhniú ag teastáil. Socraigh OMNIROUTE_API_KEY nó rith: kernelroute setup",
     "rateLimited": "Teorainn ráta sáraithe. Athbheochan i ndiaidh {seconds}s.",
     "timeout": "Am istigh tar éis {ms}ms.",
     "success": "Déanta.",
@@ -14,10 +14,10 @@
     "jsonOpt": "Aschur mar JSON",
     "yesOpt": "Scipeáil an契ordheimhniú",
     "positiveIntegerRequired": "Ní mór teorainn a bheith ina slánuimhir dhearfach.",
-    "starHint": "Tá ★ OmniRoute saor in aisce. Má chabhraigh sé, cuidíonn réalta le daoine eile é a fháil: {url}"
+    "starHint": "Tá ★ KernelRoute saor in aisce. Má chabhraigh sé, cuidíonn réalta le daoine eile é a fháil: {url}"
   },
   "setup": {
-    "title": "Socrú OmniRoute",
+    "title": "Socrú KernelRoute",
     "passwordPrompt": "Pasfhocal riaracháin",
     "providerPrompt": "Soláthraí réamhshocraithe (fág bán le scipeáil)",
     "done": "Socrú críochnaithe",
@@ -32,19 +32,19 @@
     "opencode": "Suiteáil agus coinníollach an @omniroute/opencode-plugin comhtháite le haghaidh OpenCode"
   },
   "doctor": {
-    "title": "Doiciméadóir OmniRoute",
+    "title": "Doiciméadóir KernelRoute",
     "dbOk": "Bunachar sonraí: ceart go leor ({path})",
-    "dbMissing": "Bunachar sonraí: gan túsú — rith `omniroute setup`",
+    "dbMissing": "Bunachar sonraí: gan túsú — rith `kernelroute setup`",
     "portOk": "Port {port}: ar fáil",
     "portConflict": "Port {port}: in úsáid ag próiseas eile",
     "encryptionOk": "Eochair chriptithe: socraithe",
-    "encryptionMissing": "Eochair chriptithe in easnamh — rith `omniroute setup`",
+    "encryptionMissing": "Eochair chriptithe in easnamh — rith `kernelroute setup`",
     "allGood": "Tá gach seiceáil rathúil.",
     "warnings": "{count} rabhadh (rabhaidh) — feic thuas."
   },
   "providers": {
     "title": "Soláthraithe",
-    "noProviders": "Níl aon soláthraithe socraithe. Rith: omniroute setup",
+    "noProviders": "Níl aon soláthraithe socraithe. Rith: kernelroute setup",
     "testing": "Ag tástáil {name}...",
     "available": "{count} soláthraí (soláthraithe) ar fáil",
     "connected": "Ceangailte",
@@ -73,7 +73,7 @@
       "dryRunOpt": "Priontáil cad a athrófar gan scríobh",
       "confirmPrompt": "Cuir in ionad eochair API do cheangal \"{name}\" ({id})? [y/N]",
       "dryRunResult": "[dry-run] Rothlófaí eochair do \"{name}\" ({id}). Níor déanadh aon athruithe.",
-      "oauthHint": "Ceangal OAuth — rith: omniroute oauth {provider}",
+      "oauthHint": "Ceangal OAuth — rith: kernelroute oauth {provider}",
       "envVarEmpty": "Níl athróg timpeallachta {var} socraithe nó tá sé folamh.",
       "success": "Rothlaíodh eochair do \"{name}\". Rith `providers test {id}` le fíorú.",
       "testPassed": "Tháinig an tástáil i ndiaidh rothlaithe tríd.",
@@ -84,7 +84,7 @@
       "providerOpt": "Scag de réir ainm soláthraí",
       "header": "ID         Soláthraí       Ainm                     Stádas dul in éag  Stádas tástála  Fuarú go dtí",
       "noData": "Níl aon sonraí ceangail soláthraí ar fáil.",
-      "requiresServer": "Éilíonn stádas soláthraithe go mbeadh an freastalaí OmniRoute ag rith."
+      "requiresServer": "Éilíonn stádas soláthraithe go mbeadh an freastalaí KernelRoute ag rith."
     }
   },
   "keys": {
@@ -92,8 +92,8 @@
     "addDescription": "Cuir leis nó nuashonraigh eochair API do sholáthraí",
     "listDescription": "Liostaigh gach eochair API cumraithe",
     "removeDescription": "Bain eochair API do sholáthraí",
-    "regenerateDescription": "Athghine eochair API OmniRoute",
-    "revokeDescription": "Cealaigh eochair API OmniRoute",
+    "regenerateDescription": "Athghine eochair API KernelRoute",
+    "revokeDescription": "Cealaigh eochair API KernelRoute",
     "revealDescription": "Nocht luach na heochrach API gan masc",
     "usageDescription": "Taispeáin úsáid le déanaí do eochair API",
     "usageLimitOpt": "Líon na n-iarratas le déanaí",
@@ -146,7 +146,7 @@
     "warning": "⚠ Scríobhann/prints seo DECRYPTED plain-text eochracha API agus comharthaí OAuth. Déan cinnte go dtaobhann do scáileán, stair shell, agus aon chomhain aschurtha príobháideach.",
     "confirmHeading": "⚠ RABHADH: easpórtálann seo comhthéacsanna soláthraí DECRYPTED i plain-text",
     "confirmBody": "Díchódann an t-ordú seo agus scríobhann/prints apiKey, accessToken, refreshToken, agus\nidToken do na ceangail roghnaithe. Déan déileáil leis an aschur mar rún.",
-    "confirmFooter": "Le deimhniú, rith:\n  omniroute auth export --force",
+    "confirmFooter": "Le deimhniú, rith:\n  kernelroute auth export --force",
     "missingKey": "É i dteideal STORAGE_ENCRYPTION_KEY onnmhairiú creidiúintí.",
     "notFound": "Ní aimsíodh an nasc: {id}",
     "invalidFormat": "Formáid neamh bhailí: {format}. Úsáid json nó env."
@@ -238,10 +238,10 @@
     "reasoning": "Leibhéal iarrachta réasúnaigh (íseal|meánach|ard)",
     "thinking": "Buget comharthaí smaointeoireachta sínte",
     "explain": "Priontáil crann filleadh agus raon costais go dtí stderr",
-    "noCombo": "Níor aimsíodh comhoibriú comhoiriúnach. Cumraigh ceann le: omniroute combo create"
+    "noCombo": "Níor aimsíodh comhoibriú comhoiriúnach. Cumraigh ceann le: kernelroute combo create"
   },
   "chat": {
-    "description": "Seol teachtaireacht comhrá aon-uair go OmniRoute",
+    "description": "Seol teachtaireacht comhrá aon-uair go KernelRoute",
     "file": "Léigh an t-impulse ó chomhad",
     "stdin": "Léigh an t-impulse ó stdin",
     "system": "Impulse córais",
@@ -260,8 +260,8 @@
     }
   },
   "serve": {
-    "description": "Tosaigh freastalaí OmniRoute (gníomh réamhshocraithe)",
-    "starting": "Ag tosú freastalaí OmniRoute ar port {port}...",
+    "description": "Tosaigh freastalaí KernelRoute (gníomh réamhshocraithe)",
+    "starting": "Ag tosú freastalaí KernelRoute ar port {port}...",
     "ready": "Réidh ag http://localhost:{port}",
     "stopping": "Ag stopadh freastalaí (PID {pid})...",
     "stopped": "Tá an freastalaí stoptha.",
@@ -281,7 +281,7 @@
   },
   "backup": {
     "title": "Cúltaca",
-    "description": "Cruthaigh cúltaca de shonraí OmniRoute",
+    "description": "Cruthaigh cúltaca de shonraí KernelRoute",
     "creating": "Ag cruthú cúltaca...",
     "done": "Cúltaca shábháilte go {path}",
     "noFiles": "Níl aon chomhaid le cúltaca (níl an bunachar sonraí cumasaithe)",
@@ -293,7 +293,7 @@
     "noBackups": "Níl aon chúltacaí aimsithe.",
     "notFound": "Cúltaca gan aimsiú: {name}",
     "confirmRestore": "Forscríobh sonraí reatha le cúltaca ó {ts}?",
-    "createDescription": "Cruthaigh cúltaca de shonraí OmniRoute",
+    "createDescription": "Cruthaigh cúltaca de shonraí KernelRoute",
     "nameOpt": "Ainm saincheaptha cúltaca",
     "cloudOpt": "Uaslódáil cúltaca go stóráil scamall",
     "encryptOpt": "Criptigh cúltaca le AES-256-GCM",
@@ -312,14 +312,14 @@
       "statusDescription": "Taispeáin stádas reatha sceideal cúltaca",
       "cronOpt": "Slonn cron le haghaidh sceidil (réamhshocrú: go laethúil ag 3am)",
       "enabled": "Cúltaca uathoibríoch cumasaithe (cron: {cron}).",
-      "hint": "Léann omniroute serve an sceideal ag tosú.",
+      "hint": "Léann kernelroute serve an sceideal ag tosú.",
       "disabled": "Cúltaca uathoibríoch díchumasaithe.",
       "notConfigured": "Níl sceideal cúltaca cumraithe."
     }
   },
   "health": {
     "description": "Seiceáil sláinte an fhreastalaí agus stádas comhpháirteanna",
-    "noServer": "Níl an freastalaí ag rith. Tosaigh le: omniroute serve",
+    "noServer": "Níl an freastalaí ag rith. Tosaigh le: kernelroute serve",
     "title": "Sláinte",
     "status": "Stádas: {status}",
     "uptime": "Am feidhmiúcháin: {uptime}",
@@ -328,21 +328,21 @@
   },
   "quota": {
     "description": "Taispeáin úsáid cion an soláthraí",
-    "noServer": "Níl an freastalaí ag rith. Tosaigh le: omniroute serve",
+    "noServer": "Níl an freastalaí ag rith. Tosaigh le: kernelroute serve",
     "noData": "Níl aon fhaisnéis cion ar fáil."
   },
   "cache": {
     "description": "Bainistigh taisce freagartha",
-    "noServer": "Níl an freastalaí ag rith. Tosaigh le: omniroute serve",
+    "noServer": "Níl an freastalaí ag rith. Tosaigh le: kernelroute serve",
     "cleared": "Taisce glanta.",
     "clearFailed": "Theip ar ghlanadh na taisce."
   },
   "redis": {
-    "description": "Seol coimeádán Redis áitiúil le cliceáil amháin (Podman nó Docker) le haghaidh taisce agus rianú cion le haghaidh OmniRoute"
+    "description": "Seol coimeádán Redis áitiúil le cliceáil amháin (Podman nó Docker) le haghaidh taisce agus rianú cion le haghaidh KernelRoute"
   },
   "test": {
     "description": "Tástáil ceangal soláthraí",
-    "noServer": "Níl an freastalaí ag rith. Tosaigh le: omniroute serve",
+    "noServer": "Níl an freastalaí ag rith. Tosaigh le: kernelroute serve",
     "testing": "Ag tástáil {provider} / {model}...",
     "passed": "Ceangal rathúil!",
     "failed": "Theip ar an gceangal: {error}",
@@ -354,7 +354,7 @@
     "saved": "Torthaí sábháilte go {path}",
     "compareTitle": "Comparáid Samhlacha",
     "compareMinTwo": "Ní mór dhá samhail ar a laghad le haghaidh --compare (ina n-aonar le camóga)",
-    "noProviders": "Níl aon soláthraí cumraithe. Cuir ceann le: omniroute keys add"
+    "noProviders": "Níl aon soláthraí cumraithe. Cuir ceann le: kernelroute keys add"
   },
   "update": {
     "checking": "Ag seiceáil le haghaidh nuashonruithe...",
@@ -368,7 +368,7 @@
     "running": "Tá freastalaí MCP ag rith ({transport})",
     "stopped": "Tá freastalaí MCP stoptha.",
     "restarted": "Tá freastalaí MCP atosaíte.",
-    "stoppedHint": "Rith `omniroute mcp enable` chun é a chur ar siúl.",
+    "stoppedHint": "Rith `kernelroute mcp enable` chun é a chur ar siúl.",
     "enabled": "Freastalaí MCP cumasaithe.",
     "disabled": "Freastalaí MCP díchumasaithe.",
     "enable": {
@@ -436,7 +436,7 @@
     }
   },
   "policy": {
-    "description": "Bainistigh polasaithe údarúcháin OmniRoute",
+    "description": "Bainistigh polasaithe údarúcháin KernelRoute",
     "list": {
       "description": "Liostaigh polasaithe",
       "kind": "Scag de réir cineáil (allow|deny|rate-limit|cost-cap)",
@@ -473,7 +473,7 @@
     }
   },
   "compression": {
-    "description": "Cumraigh agus déan iniúchadh ar phipelines comhbhrúite OmniRoute",
+    "description": "Cumraigh agus déan iniúchadh ar phipelines comhbhrúite KernelRoute",
     "status": {
       "description": "Taispeáin stádas comhbhrúite reatha agus socruithe"
     },
@@ -527,18 +527,18 @@
     "confirmRotate": "Rothlaigh túinéal {type}? (ginefar URL nua)"
   },
   "stop": {
-    "description": "Stop freastalaí OmniRoute",
+    "description": "Stop freastalaí KernelRoute",
     "stopping": "Ag stopadh freastalaí (PID {pid})...",
     "stopped": "Freastalaí stoptha.",
     "notRunning": "Níl freastalaí ag rith.",
     "portFallback": "Comhad PID gan aimsiú, ag triail stop bunaithe ar phort..."
   },
   "restart": {
-    "description": "Atosaigh freastalaí OmniRoute",
-    "restarting": "Ag atosú freastalaí OmniRoute..."
+    "description": "Atosaigh freastalaí KernelRoute",
+    "restarting": "Ag atosú freastalaí KernelRoute..."
   },
   "dashboard": {
-    "description": "Oscail painéal riaracháin OmniRoute i mbrabhsálaí",
+    "description": "Oscail painéal riaracháin KernelRoute i mbrabhsálaí",
     "opening": "Ag oscailt an phainéil ag {url}",
     "urlOnly": "Priontáil URL an phainéil gan oscailt an bhrabhsálaí",
     "tui": "Oscail painéal idirghníomhach TUI (éadáil teirminéil, 7 cluaisín)"
@@ -546,7 +546,7 @@
   "models": {
     "description": "Liostaigh samhlacha ar fáil (teastáiltear freastalaí)",
     "search": "Scag samhlacha de réir aitheantais, ainm, soláthraí, nó cur síos",
-    "noServer": "Níl an freastalaí ag rith. Tosaigh le: omniroute serve",
+    "noServer": "Níl an freastalaí ag rith. Tosaigh le: kernelroute serve",
     "noModels": "Níor aimsíodh samhlacha."
   },
   "audit": {
@@ -578,7 +578,7 @@
     }
   },
   "skills": {
-    "description": "Bainistigh scileanna OmniRoute (sandbox, builtin, custom, hybrid, skillssh)",
+    "description": "Bainistigh scileanna KernelRoute (sandbox, builtin, custom, hybrid, skillssh)",
     "list": {
       "description": "Liostaigh scileanna suiteáilte",
       "type": "Scag de réir cineáil (sandbox|custom|builtin|hybrid|skillssh)",
@@ -651,7 +651,7 @@
     }
   },
   "memory": {
-    "description": "Bainistigh cuimhne comhrá OmniRoute (FTS5 + veicteoir)",
+    "description": "Bainistigh cuimhne comhrá KernelRoute (FTS5 + veicteoir)",
     "search": {
       "description": "Cuardaigh iontrálacha cuimhne le ceist shéimeantach",
       "type": "Scag de réir cineál cuimhne (úsáideoir|aiseolas|tionscadal|tagairt)",
@@ -809,7 +809,7 @@
     }
   },
   "webhooks": {
-    "description": "Bainistigh ciorcaid shnáithe OmniRoute",
+    "description": "Bainistigh ciorcaid shnáithe KernelRoute",
     "events": {
       "description": "Liostaigh gach cineál ócáid webhook atá ar fáil"
     },
@@ -841,14 +841,14 @@
     }
   },
   "program": {
-    "description": "OmniRoute — Ródaí AI Cliste le Filleadh Uathoibríoch",
+    "description": "KernelRoute — Ródaí AI Cliste le Filleadh Uathoibríoch",
     "version": "Priontáil leagan agus scoir",
     "output": "Formáid aschuir (bord, json, jsonl, csv)",
     "quiet": "Bac aschur neamhriachtanach",
     "no_color": "Díchumasaigh aschur daite",
     "timeout": "Am ama iarratais HTTP i soicindí milliúmana",
-    "api_key": "Eochair API do fhreastalaí OmniRoute",
-    "base_url": "Bun-URL freastalaí OmniRoute",
+    "api_key": "Eochair API do fhreastalaí KernelRoute",
+    "base_url": "Bun-URL freastalaí KernelRoute",
     "context": "Comhthéacs/próifíl freastalaí le húsáid don ordú seo",
     "lang": "Socraigh teanga taispeáinte CLI (forbronnar OMNIROUTE_LANG)"
   },
@@ -970,7 +970,7 @@
       "notRequired": "Níl réalta GitHub de dhíth ar Radar faoi láthair.",
       "forgotten": "Glanadh údarú réalta radar.",
       "not_starred": "Níorbh fhéidir linn do réalta a aimsiú go fóill. Cuir réalta ar an stór, ansin seiceáil arís.",
-      "recheckHint": "Tabhair cuairt ar https://github.com/cheaper-inference/OmniRoute, ansin rith omniroute radar star --recheck.",
+      "recheckHint": "Tabhair cuairt ar https://github.com/cheaper-inference/OmniRoute, ansin rith kernelroute radar star --recheck.",
       "expired": "údarú GitHub imithe in éag. Rith an t-ordú arís.",
       "denied": "diúltaíodh údarú GitHub.",
       "tryLater": "Níl fíorú réalta radar ar fáil faoi láthair. Bain triail eile as ar ball.",
@@ -1124,7 +1124,7 @@
     }
   },
   "openapi": {
-    "description": "Rochtain agus tástáil an spec OpenAPI OmniRoute",
+    "description": "Rochtain agus tástáil an spec OpenAPI KernelRoute",
     "dump": {
       "description": "Dumpáil an spec OpenAPI go stdout nó comhad",
       "format": "Formáid aschur: yaml|json (réamhshocrú: yaml)",
@@ -1194,7 +1194,7 @@
     }
   },
   "open": {
-    "description": "Oscail leathanach painéil rialaithe OmniRoute sonrach sa bhrabhsálaí",
+    "description": "Oscail leathanach painéil rialaithe KernelRoute sonrach sa bhrabhsálaí",
     "url": "Priontáil URL amháin, ná oscail an brabhsálaí"
   },
   "telemetry": {
@@ -1211,7 +1211,7 @@
     }
   },
   "sync": {
-    "description": "Sioncronaigh cumraíocht idir imthaispíní OmniRoute",
+    "description": "Sioncronaigh cumraíocht idir imthaispíní KernelRoute",
     "push": {
       "description": "Brúigh cumraíocht go scamall nó imthaispín iargúlta"
     },
@@ -1240,7 +1240,7 @@
   },
   "config": {
     "connection": {
-      "allowContainerWriteOpt": "Scríobh an cumraíocht fiú nuair a ritheann OmniRoute i gcoimeádán agus nach bhfuil an sprioc gléasta ón ósta",
+      "allowContainerWriteOpt": "Scríobh an cumraíocht fiú nuair a ritheann KernelRoute i gcoimeádán agus nach bhfuil an sprioc gléasta ón ósta",
       "unknownTool": "Uirlis anaithnid: {tool}. Tacaithe: {tools}.",
       "unreadable": "Níorbh fhéidir {path}: {reason} a léamh . Níor athraíodh aon rud. Deisigh an comhad nó cuir in eagar é de láimh.",
       "failed": "Níorbh fhéidir cumraíocht an chliaint a nuashonrú: {reason}"
@@ -1249,12 +1249,12 @@
       "description": "Bainistigh comhthéacsanna/proifílí freastalaí (cuir le, úsáid, liostaigh, taispeáin, bain, athainmnigh, easpórtáil, iompórtáil)"
     },
     "disconnect": {
-      "description": "Cuir cliant ar ais chuig a sholáthraí féin gan OmniRoute ag rith (Cód Claude, Codex)",
-      "alreadyDisconnected": "Níl {tool} ceangailte le OmniRoute. Ní dhéanfaidh aon ní a athrú.",
-      "done": "{tool} dícheangailte ó OmniRoute. Nuashonraithe: {files}",
-      "noBaseline": "Níor aimsíodh aon chúltaca ó roimhe OmniRoute, mar sin baineadh na socruithe OmniRoute seachas iad a athchóiriú.",
-      "direct": "Úsáideann {tool} anois d'eochair síniú isteach nó soláthraí féin go díreach. Ní dhéanann a chuid iarratas buiséid, príomhbheartais agus logaí iarratas OmniRoute, agus gearrtar iad chuig do chuntas soláthraí.",
-      "reconnectHint": "Chun athrú ar ais, rith: omniroute config reconnect {tool}"
+      "description": "Cuir cliant ar ais chuig a sholáthraí féin gan KernelRoute ag rith (Cód Claude, Codex)",
+      "alreadyDisconnected": "Níl {tool} ceangailte le KernelRoute. Ní dhéanfaidh aon ní a athrú.",
+      "done": "{tool} dícheangailte ó KernelRoute. Nuashonraithe: {files}",
+      "noBaseline": "Níor aimsíodh aon chúltaca ó roimhe KernelRoute, mar sin baineadh na socruithe KernelRoute seachas iad a athchóiriú.",
+      "direct": "Úsáideann {tool} anois d'eochair síniú isteach nó soláthraí féin go díreach. Ní dhéanann a chuid iarratas buiséid, príomhbheartais agus logaí iarratas KernelRoute, agus gearrtar iad chuig do chuntas soláthraí.",
+      "reconnectHint": "Chun athrú ar ais, rith: kernelroute config reconnect {tool}"
     },
     "lang": {
       "description": "Bainistigh teanga taispeána CLI",
@@ -1264,18 +1264,18 @@
       "listTitle": "Teangacha Ar Fáil",
       "current": "Teanga: {code} ({name})",
       "saved": "Teanga socrtha go {code} ({name}).",
-      "noCode": "Cód teanga de dhíth. Rith 'omniroute config lang list' chun códanna atá ar fáil a fheiceáil.",
-      "unknown": "Cód teanga anaithnid: {code}. Rith 'omniroute config lang list' chun códanna atá ar fáil a fheiceáil.",
+      "noCode": "Cód teanga de dhíth. Rith 'kernelroute config lang list' chun códanna atá ar fáil a fheiceáil.",
+      "unknown": "Cód teanga anaithnid: {code}. Rith 'kernelroute config lang list' chun códanna atá ar fáil a fheiceáil.",
       "alreadySet": "Tá an teanga socrtha cheana féin go {code}.",
       "envHint": "Leid: is féidir leat OMNIROUTE_LANG={code} a shocrú i do thimpeallacht."
     },
     "reconnect": {
-      "description": "Cuir cliant in iúl ar ais go OmniRoute leis na socruithe sábháilte agus é ceangailte (stopadh an obair le OmniRoute )",
-      "alreadyConnected": "Tá {tool} ceangailte le OmniRoute cheana féin. Ní dhéanfaidh aon ní a athrú.",
-      "noSnapshot": "Níor aimsíodh aon chúltaca de {tool} ceangailte le OmniRoute. Ceangail arís é ón deais ( Cód CLI ) nó le: omniroute config set {toolId}",
-      "done": "{tool} a athcheangal le OmniRoute leis na socruithe a shábháiltear ar {createdAt}. Nuashonraithe: {files}",
-      "missingKey": "Níor aimsíodh eochair OmniRoute sábháilte le haghaidh {tool}. Socraigh OPENAI_API_KEY ar d'eochair OmniRoute API sula n-úsáideann tú é.",
-      "startHint": "Tosaigh OmniRoute roimh úsáid a bhaint as an gcliant: teipeann ar a iarrataí go dtí go bhfuil an geata inrochtana."
+      "description": "Cuir cliant in iúl ar ais go KernelRoute leis na socruithe sábháilte agus é ceangailte (stopadh an obair le KernelRoute )",
+      "alreadyConnected": "Tá {tool} ceangailte le KernelRoute cheana féin. Ní dhéanfaidh aon ní a athrú.",
+      "noSnapshot": "Níor aimsíodh aon chúltaca de {tool} ceangailte le KernelRoute. Ceangail arís é ón deais ( Cód CLI ) nó le: kernelroute config set {toolId}",
+      "done": "{tool} a athcheangal le KernelRoute leis na socruithe a shábháiltear ar {createdAt}. Nuashonraithe: {files}",
+      "missingKey": "Níor aimsíodh eochair KernelRoute sábháilte le haghaidh {tool}. Socraigh OPENAI_API_KEY ar d'eochair KernelRoute API sula n-úsáideann tú é.",
+      "startHint": "Tosaigh KernelRoute roimh úsáid a bhaint as an gcliant: teipeann ar a iarrataí go dtí go bhfuil an geata inrochtana."
     }
   },
   "completion": {
@@ -1292,7 +1292,7 @@
     "filter": "Scag de réir leibhéal (earráid, rabhadh, eolas) — le cultacha leithliseach",
     "lines": "Líon na línte le fáil",
     "timeout": "Am feithimh ceangail i ms",
-    "baseUrl": "URL bonn API OmniRoute",
+    "baseUrl": "URL bonn API KernelRoute",
     "requestId": "Scag de réir ID iarratais",
     "apiKey": "Scag de réir eochair API",
     "combo": "Scag de réir ainm an chomhá",
@@ -1308,10 +1308,10 @@
     "description": "Rialaigh an t-ícon trála córais",
     "show": "Taispeáin an t-ícon trála (má tá an tseirbhís ag rith le --tray)",
     "hide": "Folaigh an t-ícon trála",
-    "quit": "Scoir OmniRoute tríd an trála"
+    "quit": "Scoir KernelRoute tríd an trála"
   },
   "autostart": {
-    "description": "Bainistigh tús-uathoibriú OmniRoute ag tosú (Linux: seirbhís úsáideora systemd)",
+    "description": "Bainistigh tús-uathoibriú KernelRoute ag tosú (Linux: seirbhís úsáideora systemd)",
     "enable": "Cumasaigh tús-uathoibriú ag tosú",
     "disable": "Díchumasaigh tús-uathoibriú ag tosú",
     "toggle": "Scoránaigh tús-uathoibriú ag tosú",
@@ -1351,21 +1351,21 @@
     "scaffold": "Creadum i mbunchaighde breiseáin nua"
   },
   "launch": {
-    "description": "Seol uirlis códaithe IS atá dírithe ar OmniRoute: omniroute launch <tool> (Claude Code nuair nach sonraítear aon uirlis)",
+    "description": "Seol uirlis códaithe IS atá dírithe ar KernelRoute: kernelroute launch <tool> (Claude Code nuair nach sonraítear aon uirlis)",
     "token": "Comhartha a sheolfaidh an cliant Claude (ANTHROPIC_AUTH_TOKEN)",
-    "notRunning": "Níl OmniRoute inrochtana ag {port}. Tosaigh é le 'omniroute serve'.",
+    "notRunning": "Níl KernelRoute inrochtana ag {port}. Tosaigh é le 'kernelroute serve'.",
     "notFound": "Níor aimsíodh an CLI 'claude' i PATH.",
     "toolsHelp": "Seoladh uirlis códaithe (auto-tosaíonn an geata, liosta samhail ó do sholáthraithe nasctha): omniroute seoladh <tool> [roghanna] [-- toolArgs...] omniroute seoladh liosta --list uirlisí seoltaí omniroute seoladh <tool> --help roghanna le haghaidh seoladh uirlis (--model, --all-models, ...) Gan ainm uirlis, a thosaíonn seoladh Cód Claude leis na roghanna thuas (neamhcheadaithe).",
     "gatewayDescription": "Déan iniúchadh nó rialú ar an ngeata ar cuireadh tús leis an seoladh omniway"
   },
   "run": {
-    "description": "Seol sprioc CLI a thacaítear trí OmniRoute"
+    "description": "Seol sprioc CLI a thacaítear trí KernelRoute"
   },
   "setupClaude": {
-    "description": "Gineadh próifílí ~/.claude/profiles Claude Code ó chatalóg samhlacha OmniRoute"
+    "description": "Gineadh próifílí ~/.claude/profiles Claude Code ó chatalóg samhlacha KernelRoute"
   },
   "connect": {
-    "description": "Ceangail le freastalaí cianda OmniRoute agus téigh isteach i mód cianda"
+    "description": "Ceangail le freastalaí cianda KernelRoute agus téigh isteach i mód cianda"
   },
   "tokens": {
     "description": "Bainistigh comharthacha rochtana CLI scópáilte (mód cianda)"
@@ -1374,10 +1374,10 @@
     "description": "Roghnaigh soláthraí+samhail ón bhfreastalaí gníomhach agus cumraigh CLI áitiúil a thacaítear"
   },
   "launchCodex": {
-    "description": "Seol Codex CLI dírithe ar OmniRoute (áitiúil nó VPS cianda)"
+    "description": "Seol Codex CLI dírithe ar KernelRoute (áitiúil nó VPS cianda)"
   },
   "setupCodex": {
-    "description": "Gineadh comhaid próifíle ~/.codex ó chatalóg beo samhlacha OmniRoute"
+    "description": "Gineadh comhaid próifíle ~/.codex ó chatalóg beo samhlacha KernelRoute"
   },
   "packs": {
     "description": "Bainistigh paicéid rithaithe roghnach (ML / uathoibriú brabhsálaí)",
@@ -1390,7 +1390,7 @@
     "errUnknown": "paicéad anaithnid: {name}",
     "errNoIndex": "innéacs paicéad gan aimsiú; seol --source <dir> a shealbhaíonn ualach an phaicéid (seoltar é i mbraisle deisce in aice an aip)",
     "installed": "paicéad \"{name}\" suiteáilte agus deimhnithe ag {dir}",
-    "restartHint": "atosaigh freastalaí OmniRoute (nó an aip deisce) ionas go bhfaigheann an rith an paicéad suas",
+    "restartHint": "atosaigh freastalaí KernelRoute (nó an aip deisce) ionas go bhfaigheann an rith an paicéad suas",
     "removed": "paicéad \"{name}\" bainte",
     "notInstalled": "paicéad \"{name}\" ní raibh suiteáilte",
     "verifyOk": "gach paicéad suiteáilte deimhnithe",
@@ -1398,7 +1398,7 @@
     "noneInstalled": "níl aon phaicéid roghnach suiteáilte"
   },
   "uninstall": {
-    "description": "Díshuiteáil OmniRoute: stop an próiseas PM2 agus bain an pacáiste npm domhanda",
+    "description": "Díshuiteáil KernelRoute: stop an próiseas PM2 agus bain an pacáiste npm domhanda",
     "full": "Chomh maith leis sin scrios an t-eolaire sonraí, tar éis a chóipeáil an gcliant cúltacaí chumraíocht as é",
     "yes": "Scrios an t-eolaire sonraí le --full gan fiafraí",
     "needsYes": "scriosann --full {dataDir}. Rith an t-ordú arís le --yes chun a dhearbhú.",

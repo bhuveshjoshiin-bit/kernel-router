@@ -1,7 +1,7 @@
 /**
  * Headless mode (R0.1, rail 3.8.53) — single source of truth.
  *
- * `OMNIROUTE_HEADLESS=1` (or `omniroute serve --headless`) boots only the proxy
+ * `OMNIROUTE_HEADLESS=1` (or `kernelroute serve --headless`) boots only the proxy
  * engine: `/v1/*`, `/api/monitoring/health` and the auth surface keep working,
  * the optional boot subsystems (`src/instrumentation-node.ts`) are skipped and
  * the dashboard pages answer 404 from the route gate in `src/proxy.ts`.

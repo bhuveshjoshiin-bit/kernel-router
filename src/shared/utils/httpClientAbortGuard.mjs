@@ -94,7 +94,7 @@ export function isClientAbortError(err) {
   const e = /** @type {NodeJS.ErrnoException} */ (err);
   // Node emits `Error: aborted` (no code) from http.Server#abortIncoming.
   if (e.message === "aborted" || e.message === "Aborted") return true;
-  // OmniRoute's SSE teardown aborts in-flight legs with
+  // KernelRoute's SSE teardown aborts in-flight legs with
   // `Error [AbortError]: request_signal_aborted` on client disconnects
   // (open-sse/utils/streamHandler.ts), and fetch/DOM cancellation surfaces as
   // `AbortError` with an abort-flavoured message. Same benign class as
@@ -296,7 +296,7 @@ function isSemaphoreCapacityError(err) {
 }
 
 /**
- * A stream-lifecycle error OmniRoute's own streaming pipeline already accounted
+ * A stream-lifecycle error KernelRoute's own streaming pipeline already accounted
  * for. `open-sse/utils/stream.ts` stamps `markPendingRequestCleared()` on every
  * stream error whose pending-request entry was cleared at emit time (the empty
  * Claude flush `empty_response`, the upstream-start timeout, the empty-choices

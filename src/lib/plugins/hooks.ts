@@ -1,7 +1,7 @@
 /**
  * Custom hook registry — event-driven plugin hook system.
  *
- * Plugins can register handlers for any OmniRoute event. Built-in events
+ * Plugins can register handlers for any KernelRoute event. Built-in events
  * cover the full request lifecycle plus routing, rate limiting, and errors.
  *
  * @module plugins/hooks
@@ -238,7 +238,7 @@ export interface PluginContext {
 }
 
 // ── Credential redaction ──
-// Plugins are third-party code running as an ordinary Node process with the OmniRoute
+// Plugins are third-party code running as an ordinary Node process with the KernelRoute
 // user's privileges, so anything in the hook context is readable by them. The client's
 // credentials never go there: the request pipeline keeps its own (unmodified) copy.
 

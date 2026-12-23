@@ -1,7 +1,7 @@
 // bin/cli/launch/adapters/deepseek.mjs: DeepSeek Harness (`dsh`) launch adapter.
 //
 // `dsh web --patch ${TMP}/omniroute.cordis.yml`: the patch is a YAML list of {id, config} rows
-// (applied last, wins over bundle/profile/home layers) carrying the OmniRoute provider and the
+// (applied last, wins over bundle/profile/home layers) carrying the KernelRoute provider and the
 // default model. The key travels only as the env var OMNIROUTER_DSH_API_KEY (apiKeyEnv).
 //
 // Deviations / open items:
@@ -81,7 +81,7 @@ function plan(ctx) {
     if (ctx.passthroughArgs.some((arg) => arg === flag || arg.startsWith(`${flag}=`))) {
       throw new LaunchError(
         "ConfigConflict",
-        `${flag} is set by omniroute launch for DeepSeek Harness.`,
+        `${flag} is set by kernelroute launch for DeepSeek Harness.`,
         {
           hint: `Remove ${flag} from the arguments after --.`,
         }
@@ -96,7 +96,7 @@ function plan(ctx) {
       config: {
         providers: {
           [PROVIDER_ID]: {
-            displayName: "OmniRoute",
+            displayName: "KernelRoute",
             api: "openai-completions",
             baseURL: ensureV1(ctx.gateway.rootUrl),
             apiKeyEnv: KEY_ENV,
@@ -173,12 +173,12 @@ export default defineAdapter({
       {
         flag: "--patch",
         action: "reject",
-        message: "omniroute launch injects its own --patch file for DeepSeek Harness.",
+        message: "kernelroute launch injects its own --patch file for DeepSeek Harness.",
       },
       {
         flag: "--profile",
         action: "reject",
-        message: "omniroute launch starts the web profile of DeepSeek Harness.",
+        message: "kernelroute launch starts the web profile of DeepSeek Harness.",
       },
     ],
   },

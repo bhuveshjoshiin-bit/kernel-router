@@ -50,7 +50,7 @@ export async function resolveCodexSpawn(platform, opts = {}) {
  * DEP0190 warning). That mangles every launch-codex invocation on Windows, not
  * just the ones with a multi-word user argument: the injected `-c` provider
  * flags carry TOML values whose quotes cmd.exe strips
- * (`model_providers.omniroute.name="OmniRoute"` arrives unquoted and no longer
+ * (`model_providers.omniroute.name="KernelRoute"` arrives unquoted and no longer
  * parses as TOML). Quote the args ourselves on that path; off Windows there is
  * no shell, so argv is passed through untouched. Same fix as `launch` (#8837).
  *
@@ -76,7 +76,7 @@ function tomlAssign(key, value) {
 }
 
 /**
- * Resolve the OmniRoute root base URL + auth for codex, honouring (in order):
+ * Resolve the KernelRoute root base URL + auth for codex, honouring (in order):
  * explicit flags → active context (remote mode) → localhost:<port>.
  * @returns {{ baseUrl:string, authToken:string|undefined }}
  */
@@ -110,7 +110,7 @@ export function resolveCodexTarget(opts = {}) {
   return { baseUrl, authToken };
 }
 
-/** Health-check an OmniRoute root URL before launching Codex. */
+/** Health-check a KernelRoute root URL before launching Codex. */
 async function healthCheck(baseUrl, timeoutMs = 3000) {
   try {
     const res = await fetch(`${baseUrl}/api/monitoring/health`, {
@@ -139,7 +139,7 @@ export function buildCodexEnv(baseEnv, authToken, options = {}) {
 /**
  * Codex `-c` flags that define the `omniroute` provider inline, so launch works
  * WITHOUT a pre-existing ~/.codex/config.toml. Mirrors free-claude-code.
- * @param {string} baseUrl  OmniRoute root URL (no /v1)
+ * @param {string} baseUrl  KernelRoute root URL (no /v1)
  * @returns {string[]}
  */
 export function buildCodexProviderArgs(baseUrl, model) {
@@ -147,7 +147,7 @@ export function buildCodexProviderArgs(baseUrl, model) {
     "-c",
     tomlAssign("model_provider", "omniroute"),
     "-c",
-    tomlAssign("model_providers.omniroute.name", "OmniRoute"),
+    tomlAssign("model_providers.omniroute.name", "KernelRoute"),
     "-c",
     tomlAssign("model_providers.omniroute.base_url", `${baseUrl}/v1`),
     "-c",
@@ -180,7 +180,7 @@ export async function runLaunchCodexCommand(opts = {}, codexArgs = []) {
     console.error(
       (
         t("launch.notRunning") ||
-        "OmniRoute is not reachable at {port}. Start it with 'omniroute serve'."
+        "KernelRoute is not reachable at {port}. Start it with 'kernelroute serve'."
       ).replace("{port}", baseUrl)
     );
     return 1;
@@ -216,18 +216,18 @@ export function registerLaunchCodex(program) {
   program
     .command("launch-codex")
     .description(
-      t("launchCodex.description") || "Launch Codex CLI pointed at OmniRoute (local or remote VPS)"
+      t("launchCodex.description") || "Launch Codex CLI pointed at KernelRoute (local or remote VPS)"
     )
-    .option("--port <port>", "Local OmniRoute port (ignored when --remote is set)", "20128")
+    .option("--port <port>", "Local KernelRoute port (ignored when --remote is set)", "20128")
     .option(
       "--remote <url>",
-      "Remote OmniRoute base URL, e.g. http://192.168.0.15:20128 (overrides --port + context)"
+      "Remote KernelRoute base URL, e.g. http://192.168.0.15:20128 (overrides --port + context)"
     )
     .option("--profile <name>", "Codex profile to activate (passed as --profile <name>)")
     .option("-p, --p <name>", "Alias for --profile")
     .option(
       "--api-key <key>",
-      "OmniRoute API key (overrides OMNIROUTE_API_KEY env var for this invocation)"
+      "KernelRoute API key (overrides OMNIROUTE_API_KEY env var for this invocation)"
     )
     .option(
       "--inherit-env",
@@ -237,9 +237,9 @@ export function registerLaunchCodex(program) {
     .allowExcessArguments(true)
     .argument("[codexArgs...]", "arguments passed through to the codex binary")
     .action(async (codexArgs, opts) => {
-      // Note lives here, not in runLaunchCodexCommand: `omniroute run codex` reuses that.
+      // Note lives here, not in runLaunchCodexCommand: `kernelroute run codex` reuses that.
       legacyDeprecationNote(
-        "`omniroute launch-codex` is deprecated, use `omniroute launch codex` " +
+        "`kernelroute launch-codex` is deprecated, use `kernelroute launch codex` " +
           "(silence with OMNIROUTE_NO_DEPRECATION=1)"
       );
       const merged = { ...opts, profile: opts.profile ?? opts.p };

@@ -77,7 +77,7 @@ export const CHART_INK_CLASSES = [
 export const CATEGORICAL_SHAPES = ["circle", "square", "diamond"] as const;
 export type CategoricalShape = (typeof CATEGORICAL_SHAPES)[number];
 
-/** Kit `LegendMarker` shape for each OmniRoute shape name. */
+/** Kit `LegendMarker` shape for each KernelRoute shape name. */
 export const CATEGORICAL_LEGEND_SHAPES = {
   circle: "dot",
   square: "square",

@@ -27,13 +27,13 @@ const PUBLIC_API_ROUTE_PREFIXES = [
   // auth (503 when TELEGRAM_BOT_TOKEN is unset; 401 on invalid initData
   // HMAC). See src/app/api/telegram/update/route.ts. Do not widen.
   "/api/telegram/",
-  // Cursor CLI passthrough (CURSOR_API_ENDPOINT -> OmniRoute -> api2.cursor.sh).
+  // Cursor CLI passthrough (CURSOR_API_ENDPOINT -> KernelRoute -> api2.cursor.sh).
   // The handler enforces its own auth: /auth/exchange_user_api_key requires an
-  // OmniRoute API key (validateApiKey); every other path requires the
-  // OmniRoute-minted session JWT that exchange returns. See
+  // KernelRoute API key (validateApiKey); every other path requires the
+  // KernelRoute-minted session JWT that exchange returns. See
   // open-sse/handlers/cursorCliProxy.ts. Do not widen.
   "/api/cursor-cli/",
-  // `omniroute launch` sessions (mint/heartbeat/view/revoke/usage) and capabilities. Spawns
+  // `kernelroute launch` sessions (mint/heartbeat/view/revoke/usage) and capabilities. Spawns
   // nothing, so not LOCAL_ONLY. Every handler enforces its own auth
   // (src/app/api/launch/launchRouteHelpers.ts resolveLaunchCaller): a valid API key or the
   // session's own olx_ token; no credential only from a trusted loopback peer with

@@ -2,7 +2,7 @@
 
 /**
  * ProviderCliVersionSection — operator control for the CLI client version
- * OmniRoute advertises for the Claude Code and Codex identity presets.
+ * KernelRoute advertises for the Claude Code and Codex identity presets.
  *
  * Both upstreams gate new models on the client version they see ("The
  * 'gpt-6-astra' model requires a newer version of Codex"; Anthropic does the
@@ -47,7 +47,7 @@ const KIND_COPY: Partial<Record<string, KindCopy>> = {
     hintKey: "cliVersionHintClaude",
     hint:
       "Anthropic gates newer Claude models on the Claude Code client version it sees. " +
-      "This is the version KernelRouter advertises on every Anthropic-bound request.",
+      "This is the version KernelRoute advertises on every Anthropic-bound request.",
     caveatKey: "cliVersionCaveatClaude",
     caveat:
       "Billing caveat: the billing version is <version>.<build-revision>, and the build " +

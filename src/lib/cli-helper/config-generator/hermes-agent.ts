@@ -15,11 +15,11 @@
  *
  * interface HermesAgentRoleSelection {
  *   role: 'default' | 'delegation' | 'vision' | 'compression' | 'skills_hub' | 'approval' | ...;
- *   model: string;                    // the model name the user chose from OmniRoute
+ *   model: string;                    // the model name the user chose from KernelRoute
  * }
  *
  * interface HermesAgentConfigPayload {
- *   baseUrl: string;                  // usually the OmniRoute base URL
+ *   baseUrl: string;                  // usually the KernelRoute base URL
  *   keyId?: string | null;            // preferred: reference to a stored key
  *   apiKey?: string | null;           // fallback plaintext key
  *   selections: HermesAgentRoleSelection[];
@@ -107,7 +107,7 @@ function normalizeBaseUrl(base: string): string {
   return b;
 }
 
-/** Remove legacy per-role endpoint credentials once a role uses the shared OmniRoute provider. */
+/** Remove legacy per-role endpoint credentials once a role uses the shared KernelRoute provider. */
 export function sanitizeOmniRouteRoleCredentials(config: any): void {
   const scrub = (block: any) => {
     if (!block || typeof block !== "object" || block.provider !== "omniroute") return;

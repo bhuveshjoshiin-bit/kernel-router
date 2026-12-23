@@ -38,7 +38,7 @@ export function buildSlackPayload(
         elements: [
           {
             type: "mrkdwn",
-            text: `KernelRouter · ${new Date().toISOString()}`,
+            text: `KernelRoute · ${new Date().toISOString()}`,
           },
         ],
       },

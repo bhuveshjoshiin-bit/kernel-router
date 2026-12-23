@@ -38,13 +38,13 @@ const getLegacyConfigPath = (): string =>
 const getPrimaryConfigDir = () => path.dirname(getPrimaryConfigPath());
 
 /**
- * Render the OmniRoute config block in CodeWhale TOML format.
+ * Render the KernelRoute config block in CodeWhale TOML format.
  * CodeWhale reads OPENAI_BASE_URL and OPENAI_API_KEY from its config.
  * Reference: https://github.com/Hmbown/CodeWhale
  */
 function renderCodewhaleConfig(baseUrl: string, apiKey: string, model: string): string {
   return [
-    "# CodeWhale config — managed by OmniRoute (plan 14)",
+    "# CodeWhale config — managed by KernelRoute (plan 14)",
     "",
     "[openai]",
     `base_url = "${baseUrl}"`,
@@ -55,11 +55,11 @@ function renderCodewhaleConfig(baseUrl: string, apiKey: string, model: string): 
 }
 
 /**
- * Check if the config file contains OmniRoute settings.
+ * Check if the config file contains KernelRoute settings.
  */
 const hasOmniRouteConfig = (content: string | null): boolean => {
   if (!content) return false;
-  return content.includes("managed by OmniRoute");
+  return content.includes("managed by KernelRoute");
 };
 
 // Read current config.toml — prefers the primary ~/.codewhale path, falling
@@ -117,7 +117,7 @@ export async function GET(request: Request) {
   }
 }
 
-// POST — write OmniRoute settings to CodeWhale's config.toml (primary), and
+// POST — write KernelRoute settings to CodeWhale's config.toml (primary), and
 // keep the legacy ~/.deepseek/config.toml in sync when it already exists so
 // users who have not yet upgraded their CLI binary keep working.
 export async function POST(request: Request) {
@@ -183,7 +183,7 @@ export async function POST(request: Request) {
   }
 }
 
-// DELETE — remove OmniRoute CodeWhale config (primary + legacy, if present)
+// DELETE — remove KernelRoute CodeWhale config (primary + legacy, if present)
 export async function DELETE(request: Request) {
   const authError = await requireCliToolsAuth(request);
   if (authError) return authError;

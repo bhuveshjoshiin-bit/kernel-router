@@ -31,7 +31,7 @@ export function KeakLogo({ label = "Keak", showMark = true, className, ...props 
 
 export type KeakProduct = "optimize" | "inference" | "omniroute";
 export const keakProductNames: Record<KeakProduct, string> = {
-  optimize: "Optimize", inference: "Inference", omniroute: "OmniRoute",
+  optimize: "Optimize", inference: "Inference", omniroute: "KernelRoute",
 };
 
 export interface ProductIconProps extends SVGProps<SVGSVGElement> {

@@ -102,7 +102,7 @@ export const devinDesktop = {
   mapTokens,
 };
 
-/** Devin CLI owns its own login, so OmniRoute only imports its token. */
+/** Devin CLI owns its own login, so KernelRoute only imports its token. */
 export const devinCli = {
   config: DEVIN_DESKTOP_CONFIG,
   flowType: "import_token" as const,

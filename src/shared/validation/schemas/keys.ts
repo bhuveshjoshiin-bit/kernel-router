@@ -107,7 +107,7 @@ export function parseSyncTokenTtlMs(ttl: string): number | null {
 
 export const createSyncTokenSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(200),
-  // Same shape the CLI already sends (`omniroute sync tokens create --ttl 30d`).
+  // Same shape the CLI already sends (`kernelroute sync tokens create --ttl 30d`).
   ttl: z
     .string()
     .trim()

@@ -15,10 +15,10 @@ export const ainetcafeGateway = {
     website: "https://ainetcafe.com/k3/",
     // New accounts receive a small sign-up credit ($2 at the time of writing)
     // that is spendable on inference; amount and eligibility are set by
-    // ainetcafe, not KernelRouter. Inference is otherwise billed per token.
+    // ainetcafe, not KernelRoute. Inference is otherwise billed per token.
     hasFree: true,
     freeNote:
-      "Sign-up credit toward available models; amount and eligibility are set by ainetcafe, not KernelRouter.",
+      "Sign-up credit toward available models; amount and eligibility are set by ainetcafe, not KernelRoute.",
     apiHint:
       "Create an API key in the ainetcafe console (Token Management), then use https://microquickjs.com/v1 as the OpenAI-compatible base URL. Kimi K3 is served as model ID Kimi-K3.",
   },

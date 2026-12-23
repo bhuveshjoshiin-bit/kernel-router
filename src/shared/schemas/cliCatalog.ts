@@ -65,7 +65,7 @@ export const CliCatalogSchema = z.record(z.string(), CliCatalogEntrySchema);
 // +1 (2026-07-02): "codewhale" added as a dual entry alongside "deepseek-tui"
 // (CodeWhale is the actively-maintained successor to DeepSeek TUI).
 // +1 (grok-build, decolua/9router#2571): xAI Grok Build TUI coding agent.
-// +1 (zed): Zed editor's built-in agent via an OpenAI-compatible provider (`omniroute setup-zed`).
+// +1 (zed): Zed editor's built-in agent via an OpenAI-compatible provider (`kernelroute setup-zed`).
 // +1 (openclaude): OpenClaude (Gitlawb/openclaude) guide card.
 // +1 (mistral-vibe): Mistral Vibe CLI & vibe-acp coding agent.
 export const EXPECTED_CODE_COUNT = 24;

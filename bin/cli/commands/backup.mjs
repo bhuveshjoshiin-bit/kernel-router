@@ -86,11 +86,11 @@ export function registerBackup(program) {
       if (exitCode !== 0) process.exit(exitCode);
     });
 
-  // Legacy: `omniroute backup` without a subcommand still creates a backup
+  // Legacy: `kernelroute backup` without a subcommand still creates a backup
   // (documented as the canonical usage in USER_GUIDE.md / CLI-TOOLS.md /
   // AGENT-SKILLS.md). No flags are declared here — declaring the same
   // option names as `create`/`auto enable` here previously shadowed them
-  // (#8512), and no doc shows `omniroute backup` invoked with flags.
+  // (#8512), and no doc shows `kernelroute backup` invoked with flags.
   backup.action(async (opts) => {
     const exitCode = await runBackupCommand(opts);
     if (exitCode !== 0) process.exit(exitCode);
@@ -499,7 +499,7 @@ export async function runRestoreCommand(backupId, opts = {}) {
       return 1;
     }
 
-    if (!backupId) console.log("\nUsage: omniroute restore <backup-id>");
+    if (!backupId) console.log("\nUsage: kernelroute restore <backup-id>");
     return 0;
   }
 
@@ -520,7 +520,7 @@ export async function runRestoreCommand(backupId, opts = {}) {
   async function restoreBlockedByServer() {
     if (!(await isServerUp())) return false;
     console.error(
-      `A server answers at ${getBaseUrl()}. Stop it (omniroute stop) before restore; nothing was changed.`
+      `A server answers at ${getBaseUrl()}. Stop it (kernelroute stop) before restore; nothing was changed.`
     );
     return true;
   }

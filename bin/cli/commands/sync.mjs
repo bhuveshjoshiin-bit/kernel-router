@@ -48,7 +48,7 @@ export function archiveFileName(contentDisposition, now = new Date()) {
 /** Hint for a status meaning "this server does not mount the route" (older/newer server). */
 function routeUnavailableHint(status, route) {
   return isRouteUnavailableStatus(status)
-    ? `the server does not serve ${route}; update OmniRoute on the server.`
+    ? `the server does not serve ${route}; update KernelRoute on the server.`
     : null;
 }
 
@@ -115,7 +115,7 @@ function writePrivateFile(target, buf) {
 }
 
 /**
- * `omniroute sync pull [outPath]` — download the server's full backup archive (`.tar.gz`)
+ * `kernelroute sync pull [outPath]` — download the server's full backup archive (`.tar.gz`)
  * from `GET /api/db-backups/exportAll`. The route is operator-only, so against a loopback
  * server `apiFetch` attaches the machine-bound local CLI credential.
  */
@@ -158,7 +158,7 @@ function pushFailureHint(status) {
 }
 
 /**
- * `omniroute sync push` — run one cloud sync now: `POST /api/sync/cloud {action: "sync"}`, the
+ * `kernelroute sync push` — run one cloud sync now: `POST /api/sync/cloud {action: "sync"}`, the
  * same call the dashboard makes. The route has no partial, dry-run or per-target mode, and it
  * refuses to sync (502) while cloud sync is disabled.
  */
@@ -177,7 +177,7 @@ export async function runSyncPush(globalOpts = {}) {
 
 const SYNC_BUNDLE_PATH = "/api/sync/bundle";
 const SYNC_TOKEN_HINT =
-  "create one with `omniroute sync tokens create --name <name>` and pass it with --token " +
+  "create one with `kernelroute sync tokens create --name <name>` and pass it with --token " +
   "or OMNIROUTE_SYNC_TOKEN.";
 
 function bundleFailureHint(status) {
@@ -188,7 +188,7 @@ function bundleFailureHint(status) {
 }
 
 /**
- * `omniroute sync bundle <outPath>` — download the config-sync bundle (`{version, bundle}` JSON)
+ * `kernelroute sync bundle <outPath>` — download the config-sync bundle (`{version, bundle}` JSON)
  * from `GET /api/sync/bundle`. That route authenticates ONLY with a sync token (API keys and the
  * local CLI credential are not accepted) and always returns the whole bundle.
  */
@@ -223,7 +223,7 @@ export async function runSyncBundle(outPath, token, globalOpts = {}) {
   return writeExit;
 }
 
-/** `omniroute sync initialize` — `POST /api/sync/initialize` (starts the sync schedulers). */
+/** `kernelroute sync initialize` — `POST /api/sync/initialize` (starts the sync schedulers). */
 export async function runSyncInitialize(globalOpts = {}) {
   const route = "/api/sync/initialize";
   const { res, exitCode } = await sendSyncRequest("sync initialize", route, globalOpts, {
@@ -253,7 +253,7 @@ function importFailureHint(status) {
 }
 
 /**
- * `omniroute sync import <file> [--dry-run]` — replace the server's database with a `.sqlite`
+ * `kernelroute sync import <file> [--dry-run]` — replace the server's database with a `.sqlite`
  * backup via `POST /api/db-backups/import`. With `--dry-run` the file is only validated
  * locally and the server is never contacted: an older server ignores `dryRun` and would
  * replace the live database.

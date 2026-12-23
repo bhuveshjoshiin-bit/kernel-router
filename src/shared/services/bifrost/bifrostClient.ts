@@ -90,7 +90,7 @@ export async function dispatchToBifrost({
   const responseHeaders = stripSensitiveResponseHeaders(upstream.headers);
   responseHeaders.set("X-Routed-By", "bifrost");
 
-  // The sidecar is a third-party binary (@maximhq/bifrost), outside OmniRoute's own
+  // The sidecar is a third-party binary (@maximhq/bifrost), outside KernelRoute's own
   // sanitization layer — its 4xx body is never guaranteed to be free of internal
   // paths/stack traces, so (unlike the 2xx fast-path below) it must go through the
   // same sanitizeErrorMessage()/buildErrorBody() path as every native error response

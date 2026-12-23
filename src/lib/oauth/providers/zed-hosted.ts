@@ -24,20 +24,20 @@ import {
  * (`http://127.0.0.1:<port>/?user_id=...&access_token=...`) — Zed always
  * redirects to loopback + native_app_port, ignoring any path we'd send. When
  * the dashboard itself listens on a loopback port, `buildAuthUrl` reuses it as
- * native_app_port so the redirect lands back on OmniRoute (auto-completed via
+ * native_app_port so the redirect lands back on KernelRoute (auto-completed via
  * the /callback relay); otherwise the dead default port is used and the user
  * completes the flow by pasting the browser's full URL.
  */
 /**
  * Extract the dashboard's loopback port so Zed's browser redirect can land back
- * on OmniRoute itself. Zed always redirects to `http://127.0.0.1:<native_app_port>/`
+ * on KernelRoute itself. Zed always redirects to `http://127.0.0.1:<native_app_port>/`
  * — it ignores any path/redirect_uri — so reusing the dashboard's own loopback
  * port (e.g. 20128) turns the dead "site can't be reached" page into a loadable
  * `/callback` relay (the root page forwards ?user_id=...&access_token=... there).
  *
  * The redirect URI only tells us WHICH HOSTNAME the browser used (loopback vs.
  * LAN/remote) — its scheme and port reflect what the *browser* sees, which can
- * differ from what the OmniRoute Node process actually listens on (e.g. a local
+ * differ from what the KernelRoute Node process actually listens on (e.g. a local
  * TLS-terminating reverse proxy fronting the dashboard on 443 while the real
  * process listens on 20128 in plain HTTP). Trusting the browser-supplied port
  * previously produced `http://127.0.0.1:443/` redirects that nothing serves in

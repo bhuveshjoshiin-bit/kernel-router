@@ -89,7 +89,7 @@ export const codexContextWindowSchema = z.number().int().positive().max(100_000_
 
 /**
  * Codex variant of `cliModelConfigSchema`. `modelCatalog: true` also writes an
- * OmniRoute `model_catalog_json` so Codex's `/model` picker lists routable ids.
+ * KernelRoute `model_catalog_json` so Codex's `/model` picker lists routable ids.
  * A custom context window also needs a catalog entry for the selected model.
  */
 export const codexSettingsConfigSchema = z.discriminatedUnion("mode", [
@@ -137,8 +137,8 @@ export const cliAuthOnlyConfigSchema = z.object({
 
 /**
  * omp-settings POST body: the auth-only shape plus optional `modelRoles`
- * assignments. Each value is an OmniRoute model id (written as
- * `omniroute/<id>`), or null/"" to unset a role OmniRoute owns.
+ * assignments. Each value is a KernelRoute model id (written as
+ * `omniroute/<id>`), or null/"" to unset a role KernelRoute owns.
  */
 export const ompSettingsSchema = cliAuthOnlyConfigSchema.extend({
   roles: z

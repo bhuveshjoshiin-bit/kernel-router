@@ -1899,7 +1899,7 @@ function ComboUsageGuide({ onHide, onHideForever, onCreateCombo }) {
           {getI18nOrFallback(
             t,
             "usageGuideInvokeOpenrouterNote",
-            "openrouter/auto is a real paid OpenRouter product (Auto Best Available), not a KernelRouter alias — exclude it via Settings → Routing → Hide paid models."
+            "openrouter/auto is a real paid OpenRouter product (Auto Best Available), not a KernelRoute alias — exclude it via Settings → Routing → Hide paid models."
           )}
         </p>
       </div>
@@ -4851,7 +4851,7 @@ function ComboFormModal({
                           help={getI18nOrFallback(
                             t,
                             "contextRelayHandoffThresholdHelp",
-                            "When quota usage reaches this threshold, KernelRouter generates a structured handoff summary before the account is exhausted."
+                            "When quota usage reaches this threshold, KernelRoute generates a structured handoff summary before the account is exhausted."
                           )}
                           showHelp={!isExpertMode}
                           htmlFor="combo-cfg-handoff-threshold"

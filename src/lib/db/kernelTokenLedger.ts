@@ -3,7 +3,7 @@ import { storedUsageEvidence } from "../usage/storedUsageEvidence";
 import type { SqliteAdapter } from "./adapters/types";
 
 /**
- * KernelRouter persistent token ledger.
+ * KernelRoute persistent token ledger.
  *
  * Every `usage_history` row has at most one immutable ledger row keyed by
  * `usage_history_id` (UNIQUE). Live usage writes insert the ledger row in the

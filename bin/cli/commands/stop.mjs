@@ -178,7 +178,7 @@ function parseNetstatPids(stdout, port) {
 }
 
 async function terminatePids(allPids, { kill, running, wait, identify }) {
-  // A listener on the port is only stopped when its command line names OmniRoute (same proof
+  // A listener on the port is only stopped when its command line names KernelRoute (same proof
   // as the pid-file path). A foreign or unreadable one is someone else's server: leave it alone
   // and do not report the port free.
   // A "gone" pid had no process behind it when classified: nothing to signal.
@@ -189,7 +189,7 @@ async function terminatePids(allPids, { kill, running, wait, identify }) {
     if (identity === "ours") pids.push(p);
     else if (identity !== "gone") {
       skipped++;
-      console.error(`Skipped PID ${p} on the port: it does not look like an OmniRoute process.`);
+      console.error(`Skipped PID ${p} on the port: it does not look like a KernelRoute process.`);
     }
   }
   if (pids.length === 0) return skipped === 0;
@@ -200,7 +200,7 @@ async function terminatePids(allPids, { kill, running, wait, identify }) {
   }
   await wait(1000);
   // A pid that exited during the wait can already belong to another process: prove it is still
-  // OmniRoute before SIGKILL. A foreign or gone survivor means ours exited; an unproven one
+  // KernelRoute before SIGKILL. A foreign or gone survivor means ours exited; an unproven one
   // cannot be counted as stopped.
   const escalated = [];
   let unproven = false;
@@ -216,6 +216,6 @@ async function terminatePids(allPids, { kill, running, wait, identify }) {
       unproven = true;
     }
   }
-  // Confirm the port is free: any OmniRoute PID still alive means we failed.
+  // Confirm the port is free: any KernelRoute PID still alive means we failed.
   return skipped === 0 && !unproven && escalated.every((p) => !running(p));
 }

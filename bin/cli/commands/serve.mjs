@@ -41,7 +41,7 @@ import { refreshWinAutostartCliPath } from "../tray/autostart.mjs";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const _pkg = JSON.parse(readFileSync(join(__dirname, "..", "..", "..", "package.json"), "utf8"));
 
-// URL scheme for the "OmniRoute is running" banner — flipped to https when
+// URL scheme for the "KernelRoute is running" banner — flipped to https when
 // opt-in TLS (#5242) is active. Process-scoped: one `serve` run = one scheme.
 let urlScheme = "http";
 // Headless mode (R0.1): one `serve` run = one mode. Drives the ready banner and
@@ -212,7 +212,7 @@ export async function runServe(opts = {}) {
       tlsCert,
       tlsKey,
     });
-    console.log(`\x1b[32m✔ OmniRoute tray started in background\x1b[0m`);
+    console.log(`\x1b[32m✔ KernelRoute tray started in background\x1b[0m`);
     console.log(`  \x1b[1mDashboard:\x1b[0m  ${urlScheme}://localhost:${port}`);
     return result;
   }
@@ -248,7 +248,7 @@ export async function runServe(opts = {}) {
 
      Supported secure runtimes: ${nodeSupport.supportedDisplay}
      Recommended: use Node.js ${nodeSupport.recommendedVersion} or newer on the 22.x LTS line.
-     Native SQLite repair: omniroute runtime repair\x1b[0m
+     Native SQLite repair: kernelroute runtime repair\x1b[0m
 `);
   }
 
@@ -272,7 +272,7 @@ export async function runServe(opts = {}) {
     const isNvm = nodeExec.includes(".nvm") || nodeExec.includes("nvm");
     if (isMise) {
       console.error(
-        "  \x1b[33m⚠ mise detected:\x1b[0m If you installed via `npm install -g omniroute`,"
+        "  \x1b[33m⚠ mise detected:\x1b[0m If you installed via `npm install -g kernelroute`,"
       );
       console.error("    try: \x1b[36mnpx omniroute@latest\x1b[0m  (downloads a fresh copy)");
       console.error("    or:  \x1b[36mmise exec -- npx omniroute\x1b[0m");
@@ -280,7 +280,7 @@ export async function runServe(opts = {}) {
       console.error(
         "  \x1b[33m⚠ nvm detected:\x1b[0m Try reinstalling after loading the correct Node version:"
       );
-      console.error("    \x1b[36mnvm use --lts && npm install -g omniroute\x1b[0m");
+      console.error("    \x1b[36mnvm use --lts && npm install -g kernelroute\x1b[0m");
     } else {
       console.error("  Try: \x1b[36mnpm install -g omniroute\x1b[0m  (reinstall)");
       console.error("  Or:  \x1b[36mnpx omniroute@latest\x1b[0m");
@@ -293,7 +293,7 @@ export async function runServe(opts = {}) {
   if (!process.versions.bun && !probeBetterSqlite(APP_DIR)) {
     console.warn(
       "[omniroute] better-sqlite3 could not open an in-memory database. " +
-        "The server will try its SQLite fallbacks. Run: omniroute runtime repair"
+        "The server will try its SQLite fallbacks. Run: kernelroute runtime repair"
     );
   }
   if (process.platform === "android" || isTermux()) {
@@ -338,7 +338,7 @@ export async function runServe(opts = {}) {
       DASHBOARD_PORT: String(dashboardPort),
       API_PORT: String(apiPort),
       // #10492: HOSTNAME is standard shell state on Unix-like systems, not an
-      // OmniRoute bind setting. The resolver only keeps its legacy meaning on
+      // KernelRoute bind setting. The resolver only keeps its legacy meaning on
       // Windows; OMNIROUTE_SERVER_HOST is the cross-platform explicit setting.
       HOSTNAME: serverHost,
       NODE_ENV: "production",
@@ -440,11 +440,11 @@ export function reportPortInUse(port, pids = []) {
         : `PIDs ${known.join(", ")}`;
   console.error(`\n\x1b[31m✖ Port ${port} is already in use by ${owner}.\x1b[0m`);
   console.error(
-    `  Another OmniRoute is most likely already serving there, so open` +
+    `  Another KernelRoute is most likely already serving there, so open` +
       ` ${urlScheme}://localhost:${port} before starting a second one.`
   );
   console.error(`  To replace it:    \x1b[36momniroute stop\x1b[0m, then start again`);
-  console.error(`  To run alongside: \x1b[36momniroute serve --port <other-port>\x1b[0m\n`);
+  console.error(`  To run alongside: \x1b[36mkernelroute serve --port <other-port>\x1b[0m\n`);
 }
 
 function runDaemon(serverJs, env, memoryLimit, dashboardPort, apiPort) {
@@ -467,7 +467,7 @@ function runDaemon(serverJs, env, memoryLimit, dashboardPort, apiPort) {
   );
   writePidFile("server", server.pid);
   server.unref();
-  console.log(`\x1b[32m✔ OmniRoute started in background (PID: ${server.pid})\x1b[0m`);
+  console.log(`\x1b[32m✔ KernelRoute started in background (PID: ${server.pid})\x1b[0m`);
   console.log(
     `  \x1b[1mDashboard:\x1b[0m  ${serveHeadless ? "disabled (headless)" : `${urlScheme}://localhost:${dashboardPort}`}`
   );
@@ -531,7 +531,7 @@ function runWithoutRecovery(serverJs, env, memoryLimit, dashboardPort, apiPort, 
   const shutdown = () => {
     if (shuttingDown) return;
     shuttingDown = true;
-    console.log("\n\x1b[33m⏹ Shutting down OmniRoute...\x1b[0m");
+    console.log("\n\x1b[33m⏹ Shutting down KernelRoute...\x1b[0m");
     cleanupPidFile("server");
     server.kill("SIGTERM");
     setTimeout(() => {
@@ -734,7 +734,7 @@ async function onReady(dashboardPort, apiPort, noOpen, startedAt) {
       : "0.0";
 
   console.log(`
-  \x1b[32m✔ OmniRoute is running!\x1b[0m \x1b[2m(started in ${elapsed}s)\x1b[0m
+  \x1b[32m✔ KernelRoute is running!\x1b[0m \x1b[2m(started in ${elapsed}s)\x1b[0m
 
   \x1b[1m  Dashboard:\x1b[0m  ${serveHeadless ? "disabled (headless)" : dashboardUrl}
   \x1b[1m  API Base:\x1b[0m   ${apiUrl}/v1

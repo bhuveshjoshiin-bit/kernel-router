@@ -1,4 +1,4 @@
-// bin/cli/launch/core/gateway.mjs: gateway lifecycle for `omniroute launch`.
+// bin/cli/launch/core/gateway.mjs: gateway lifecycle for `kernelroute launch`.
 // Frozen interface (core/target.mjs codes against it):
 //
 //   acquireGateway({target, flags:{noStart, keepGateway, port, startTimeoutMs}, stateDir, log})
@@ -189,8 +189,8 @@ function notOwnedError(record) {
   return new LaunchError("UsageError", "No launcher-started gateway is running", {
     hint:
       record?.state === "kept"
-        ? "It was kept, so it is a normal gateway now: use `omniroute stop`"
-        : "Use `omniroute stop` for a gateway you started yourself",
+        ? "It was kept, so it is a normal gateway now: use `kernelroute stop`"
+        : "Use `kernelroute stop` for a gateway you started yourself",
   });
 }
 

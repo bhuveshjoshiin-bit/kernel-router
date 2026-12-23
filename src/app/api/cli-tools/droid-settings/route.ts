@@ -31,7 +31,7 @@ const getDroidSettingsPath = () => getCliPrimaryConfigPath("droid");
 const getDroidDir = () => path.dirname(getDroidSettingsPath());
 
 // `customModels` is filtered and re-spread below; a non-array value would be
-// reset to OmniRoute's entries only, so refuse it like an unparsable file.
+// reset to KernelRoute's entries only, so refuse it like an unparsable file.
 const parseDroidSettings = (raw: string): Record<string, any> => {
   const parsed = parseJsoncObject(raw);
   if (parsed.customModels != null && !Array.isArray(parsed.customModels)) {
@@ -46,7 +46,7 @@ const parseDroidSettings = (raw: string): Record<string, any> => {
 // "installed but not configured" instead of a 500 misread as "not installed".
 const readSettings = async () => readJsoncConfig(getDroidSettingsPath());
 
-// Check if settings has OmniRoute customModels.
+// Check if settings has KernelRoute customModels.
 // Multi-model entries are stored as `custom:OmniRoute-0`, `custom:OmniRoute-1`, …
 // (Ported from upstream PR decolua/9router#618.)
 const hasOmniRouteConfig = (settings: any) => {
@@ -97,7 +97,7 @@ export async function GET(request: Request) {
   }
 }
 
-// POST - Update OmniRoute customModels (merge with existing settings)
+// POST - Update KernelRoute customModels (merge with existing settings)
 export async function POST(request: Request) {
   const authError = await requireCliToolsAuth(request);
   if (authError) return authError;
@@ -167,13 +167,13 @@ export async function POST(request: Request) {
       settings.customModels = [];
     }
 
-    // Remove every existing OmniRoute config (multi-model: index 0..N)
+    // Remove every existing KernelRoute config (multi-model: index 0..N)
     settings.customModels = settings.customModels.filter((m) => !isOmniRouteCustomModel(m));
 
     // Normalize baseUrl to ensure /v1 suffix
     const normalizedBaseUrl = baseUrl.endsWith("/v1") ? baseUrl : `${baseUrl}/v1`;
 
-    // Build and prepend OmniRoute entries (one per requested model)
+    // Build and prepend KernelRoute entries (one per requested model)
     const newEntries = buildDroidCustomModels(modelList, {
       baseUrl: normalizedBaseUrl,
       apiKey: apiKey || "your_api_key",
@@ -204,7 +204,7 @@ export async function POST(request: Request) {
   }
 }
 
-// DELETE - Remove OmniRoute customModels only (keep other settings)
+// DELETE - Remove KernelRoute customModels only (keep other settings)
 export async function DELETE(request: Request) {
   const authError = await requireCliToolsAuth(request);
   if (authError) return authError;
@@ -235,7 +235,7 @@ export async function DELETE(request: Request) {
       throw error;
     }
 
-    // Remove OmniRoute customModels (every index, multi-model)
+    // Remove KernelRoute customModels (every index, multi-model)
     if (settings.customModels) {
       settings.customModels = settings.customModels.filter((m) => !isOmniRouteCustomModel(m));
 
@@ -257,7 +257,7 @@ export async function DELETE(request: Request) {
 
     return NextResponse.json({
       success: true,
-      message: "KernelRouter settings removed successfully",
+      message: "KernelRoute settings removed successfully",
     });
   } catch (error) {
     console.log("Error resetting droid settings:", error);

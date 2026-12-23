@@ -209,11 +209,11 @@ export function defaultHeapPressureCheck(): boolean {
  *
  * A fixed message count is a *deployment policy*, not a universal property of a chat request:
  * the same 900-message conversation is trivial on a 16 GB host and fatal in a 1 GB container.
- * Enforcing one here rejected conversations before OmniRoute's own compression pipeline — the
+ * Enforcing one here rejected conversations before KernelRoute's own compression pipeline — the
  * component that exists precisely to make them servable — ever ran, and returned a terminal 413
  * that no client can retry its way out of. Message count is also not an input the caller fully
  * controls: translation from other protocols expands a single turn into several `messages[]`
- * entries, so the metric an operator caps is partly manufactured by OmniRoute itself.
+ * entries, so the metric an operator caps is partly manufactured by KernelRoute itself.
  *
  * What actually bounds heap growth is the heavyweight lease below (bounded concurrency through
  * the allocation-heavy path) plus the heap-pressure shed in the chat handler. Both remain in
@@ -341,7 +341,7 @@ function defaultChatAdmissionShedSink(event: ChatAdmissionShedEvent): void {
 
 /**
  * Process-local heavyweight reservation. The capacity check and increment execute in one
- * synchronous JavaScript turn, making acquisition atomic within an OmniRoute process.
+ * synchronous JavaScript turn, making acquisition atomic within a KernelRoute process.
  * Unavailable capacity is a bounded wait (see `acquireHeavyWithin`) and only then a
  * retryable 503, so short agent bursts serialize instead of killing the client's
  * retry budget.

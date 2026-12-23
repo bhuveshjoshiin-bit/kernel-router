@@ -11,7 +11,7 @@ import {
 } from "./outboundUrlGuard";
 
 // #7682: this module is the DB/feature-flag-backed half of the outbound URL guard, split out
-// of `./outboundUrlGuard.ts` so the CLI (`omniroute setup-opencode`, loaded via tsx with no
+// of `./outboundUrlGuard.ts` so the CLI (`kernelroute setup-opencode`, loaded via tsx with no
 // tsconfig.json in a global npm install) never has to resolve the `@/` alias. Only Next.js /
 // webpack-bundled server code (never the CLI) should import from here.
 
@@ -20,7 +20,7 @@ const TRUE_ENV_VALUES = new Set(["1", "true", "yes", "on"]);
 export const PRIVATE_PROVIDER_URLS_ENV = "OMNIROUTE_ALLOW_PRIVATE_PROVIDER_URLS";
 // #5066: scoped to provider validation/use. Allows local/private provider endpoints
 // (127.0.0.1, localhost, LAN) so local-first OpenAI-compatible providers validate, while
-// cloud-metadata endpoints stay blocked. Defaults ON (OmniRoute is local-first); operators
+// cloud-metadata endpoints stay blocked. Defaults ON (KernelRoute is local-first); operators
 // who only use public providers can disable it to restore strict SSRF blocking.
 export const LOCAL_PROVIDER_URLS_ENV = "OMNIROUTE_ALLOW_LOCAL_PROVIDER_URLS";
 const SSRF_GUARD_FLAG = "OUTBOUND_SSRF_GUARD_ENABLED";
@@ -109,7 +109,7 @@ export function getProviderOutboundGuard({
 
 /**
  * #5066: whether provider endpoints on local/private addresses are permitted. Defaults ON
- * (OmniRoute is local-first — local OpenAI-compatible providers should validate out of the
+ * (KernelRoute is local-first — local OpenAI-compatible providers should validate out of the
  * box). Disable via the `OMNIROUTE_ALLOW_LOCAL_PROVIDER_URLS` flag (DB toggle or env) to
  * restore strict public-only SSRF blocking. Cloud-metadata stays blocked regardless.
  */

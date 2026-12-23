@@ -1,5 +1,5 @@
 /**
- * Release channel of a running OmniRoute version, plus the published channel
+ * Release channel of a running KernelRoute version, plus the published channel
  * heads, for `GET /api/system/version` (docs/ops/RELEASE_STRATEGY.md):
  *
  *   latest  — the current stable major (v3 until the 4.0 GA)

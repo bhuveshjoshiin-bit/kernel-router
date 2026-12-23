@@ -54,7 +54,7 @@ export default function FlowAnimation() {
   return (
     <div className="mt-16 w-full max-w-4xl overflow-hidden">
       <div className="relative h-[360px] hidden md:flex items-center justify-center animate-[float_6s_ease-in-out_infinite] overflow-hidden">
-        {/* OmniRoute Hub - Center */}
+        {/* KernelRoute Hub - Center */}
         <div className="relative z-20 w-32 h-32 rounded-full bg-surface border-2 border-[var(--ci-color-accent-ink)] shadow-[0_0_40px_color-mix(in_srgb,var(--color-primary)_30%,transparent)] flex flex-col items-center justify-center gap-1 group cursor-pointer hover:scale-105 transition-transform duration-500">
           <Icon name="hub" size={36} className="text-primary" />
           <span className="text-xs font-semibold text-text-main tracking-widest uppercase">
@@ -77,7 +77,7 @@ export default function FlowAnimation() {
           ))}
         </div>
 
-        {/* SVG Lines from CLI to OmniRoute */}
+        {/* SVG Lines from CLI to KernelRoute */}
         <svg
           className="absolute inset-0 w-full h-full z-10 pointer-events-none stroke-text-muted"
           xmlns="http://www.w3.org/2000/svg"
@@ -112,7 +112,7 @@ export default function FlowAnimation() {
           ></path>
         </svg>
 
-        {/* SVG Lines from OmniRoute to Providers: the active route in the accent ink, the others in
+        {/* SVG Lines from KernelRoute to Providers: the active route in the accent ink, the others in
             the muted ink (both ≥ 3:1 on the background in every palette). */}
         <svg
           className="absolute inset-0 w-full h-full z-10 pointer-events-none"

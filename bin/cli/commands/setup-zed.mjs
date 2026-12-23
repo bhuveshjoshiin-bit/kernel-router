@@ -1,5 +1,5 @@
 /**
- * omniroute setup-zed — point Zed's built-in agent at OmniRoute.
+ * kernelroute setup-zed — point Zed's built-in agent at KernelRoute.
  *
  * Writes `language_models.openai_compatible.omniroute` into Zed's settings.json
  * (`$XDG_CONFIG_HOME/zed` or `~/.config/zed`; `%APPDATA%\Zed` on Windows) with
@@ -151,13 +151,13 @@ export async function runSetupZedCommand(opts = {}) {
 
   const guard = await guardHostConfigTarget(configPath, {
     toolLabel: "Zed",
-    hostCommand: "omniroute setup-zed",
+    hostCommand: "kernelroute setup-zed",
     allowContainerWrite: Boolean(opts.allowContainerWrite ?? opts["allow-container-write"]),
     dryRun,
   });
   if (guard !== 0) return guard;
 
-  printHeading("OmniRoute → Zed (openai_compatible)");
+  printHeading("KernelRoute → Zed (openai_compatible)");
   const current = readSettings(configPath);
 
   let out;
@@ -174,7 +174,7 @@ export async function runSetupZedCommand(opts = {}) {
         models = await fetchModels(baseUrl, apiKey);
       } catch (e) {
         printError(`Could not fetch models: ${e.message}`);
-        printInfo("Make sure OmniRoute is running and --remote/--api-key are correct.");
+        printInfo("Make sure KernelRoute is running and --remote/--api-key are correct.");
         return 1;
       }
       if (only) models = models.filter((m) => only.some((f) => String(m.id).includes(f)));
@@ -214,13 +214,13 @@ export async function runSetupZedCommand(opts = {}) {
 export function registerSetupZed(program) {
   program
     .command("setup-zed")
-    .description("Add OmniRoute as an OpenAI-compatible provider in Zed's settings.json")
-    .option("--port <port>", "Local OmniRoute port (ignored when --remote is set)", "20128")
-    .option("--remote <url>", "Remote OmniRoute URL, e.g. http://192.168.0.15:20128")
-    .option("--api-key <key>", "OmniRoute API key used to list models (never written to disk)")
+    .description("Add KernelRoute as an OpenAI-compatible provider in Zed's settings.json")
+    .option("--port <port>", "Local KernelRoute port (ignored when --remote is set)", "20128")
+    .option("--remote <url>", "Remote KernelRoute URL, e.g. http://192.168.0.15:20128")
+    .option("--api-key <key>", "KernelRoute API key used to list models (never written to disk)")
     .option("--only <patterns>", "Comma-separated substrings — keep only matching model IDs")
     .option("--config-path <path>", "settings.json path (default: ~/.config/zed/settings.json)")
-    .option("--reset", "Remove the OmniRoute provider from settings.json")
+    .option("--reset", "Remove the KernelRoute provider from settings.json")
     .option("--dry-run", "Print what would be written without touching the filesystem")
     .option(
       "--allow-container-write",

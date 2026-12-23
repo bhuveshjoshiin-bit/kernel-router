@@ -122,7 +122,7 @@ function normalizeBaseUrl(baseUrl: string): string {
   return url.toString().replace(/\/$/, "");
 }
 
-/** Return Mistral Vibe CLI runtime and OmniRoute config status. */
+/** Return Mistral Vibe CLI runtime and KernelRoute config status. */
 export async function GET(request: Request): Promise<Response> {
   const authError = await requireCliToolsAuth(request);
   if (authError) return authError;
@@ -155,7 +155,7 @@ export async function GET(request: Request): Promise<Response> {
   }
 }
 
-/** Apply OmniRoute provider + model entries to `$VIBE_HOME/config.toml` and `.env`. */
+/** Apply KernelRoute provider + model entries to `$VIBE_HOME/config.toml` and `.env`. */
 export async function POST(request: Request): Promise<Response> {
   const authError = await requireCliToolsAuth(request);
   if (authError) return authError;
@@ -220,7 +220,7 @@ export async function POST(request: Request): Promise<Response> {
   }
 }
 
-/** Remove OmniRoute provider + model entries from `$VIBE_HOME/config.toml` and `.env`. */
+/** Remove KernelRoute provider + model entries from `$VIBE_HOME/config.toml` and `.env`. */
 export async function DELETE(request: Request): Promise<Response> {
   const authError = await requireCliToolsAuth(request);
   if (authError) return authError;
@@ -267,7 +267,7 @@ export async function DELETE(request: Request): Promise<Response> {
 
     return NextResponse.json({
       success: true,
-      message: "KernelRouter entries removed from Mistral Vibe",
+      message: "KernelRoute entries removed from Mistral Vibe",
     });
   } catch (error) {
     logger.error({ err: error }, "Failed to reset Mistral Vibe settings");

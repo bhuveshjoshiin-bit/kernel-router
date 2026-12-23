@@ -30,7 +30,7 @@ type AppServerProbeConfig = Parameters<
 
 /**
  * Runs after /readyz returned 200 and confirms the app-server can serve a turn:
- * OmniRoute needs its wreq-js WebSocket transport, and the server's Codex CLI must
+ * KernelRoute needs its wreq-js WebSocket transport, and the server's Codex CLI must
  * be signed in. Probes account/read over the JSON-RPC WebSocket. Returns a failed
  * health result, or null when the server counts as healthy. An inconclusive auth
  * probe (timeout, connect error, load failure) counts as healthy rather than
@@ -50,7 +50,7 @@ async function checkAppServerTransportAndAuth(
     const websocketTransport = getCodexAppServerWebsocketTransport();
     if (websocketTransport === null) {
       const error =
-        "Codex app-server is running, but KernelRouter could not load its WebSocket transport (the wreq-js native module is unavailable), so requests cannot reach it.";
+        "Codex app-server is running, but KernelRoute could not load its WebSocket transport (the wreq-js native module is unavailable), so requests cannot reach it.";
       return {
         valid: false,
         error,

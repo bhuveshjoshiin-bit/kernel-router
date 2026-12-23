@@ -162,7 +162,7 @@ export default function SimpleControls({
             <InfoTooltip
               text={tr(
                 "simpleSendToHint",
-                "Where to actually send the request (a provider connected in KernelRouter)."
+                "Where to actually send the request (a provider connected in KernelRoute)."
               )}
             />
           </div>

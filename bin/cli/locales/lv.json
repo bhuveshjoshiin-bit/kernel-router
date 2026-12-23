@@ -1,8 +1,8 @@
 {
   "common": {
     "error": "Kļūda: {message}",
-    "serverOffline": "OmniRoute serveris nedarbojas. Startējiet to ar: omniroute serve",
-    "authRequired": "Nepieciešama autentifikācija. Iestatiet OMNIROUTE_API_KEY vai palaidiet: omniroute setup",
+    "serverOffline": "KernelRoute serveris nedarbojas. Startējiet to ar: kernelroute serve",
+    "authRequired": "Nepieciešama autentifikācija. Iestatiet OMNIROUTE_API_KEY vai palaidiet: kernelroute setup",
     "rateLimited": "Pieprasījumu limits pārsniegs. Mēģiniet vēlreiz pēc {seconds}s.",
     "timeout": "Pieprasījums beidzās pēc {ms}ms.",
     "success": "Gatavs.",
@@ -14,10 +14,10 @@
     "jsonOpt": "Izvade JSON formātā",
     "yesOpt": "Izlaist apstiprinājuma pieprasījumu",
     "positiveIntegerRequired": "Ierobežojumam ir jābūt pozitīvam veselam skaitlim.",
-    "starHint": "★ OmniRoute ir bezmaksas. Ja tas palīdzēja, zvaigzne palīdz citiem to atrast: {url}"
+    "starHint": "★ KernelRoute ir bezmaksas. Ja tas palīdzēja, zvaigzne palīdz citiem to atrast: {url}"
   },
   "setup": {
-    "title": "OmniRoute iestatīšana",
+    "title": "KernelRoute iestatīšana",
     "passwordPrompt": "Administrēšanas parole",
     "providerPrompt": "Noklusējuma pakalpojumu sniedzējs (atstājiet tukšu, lai izlaistu)",
     "done": "Iestatīšana pabeigta",
@@ -32,19 +32,19 @@
     "opencode": "Instalēt un konfigurēt iekļauto @omniroute/opencode-plugin OpenCode lietošanai"
   },
   "doctor": {
-    "title": "OmniRoute Diagnostika",
+    "title": "KernelRoute Diagnostika",
     "dbOk": "Datubāze: kārtībā ({path})",
     "dbMissing": "Datubāze nav inicializēta — palaidiet `omnīroute setup`",
     "portOk": "Ports {port}: pieejams",
     "portConflict": "Ports {port}: aizņemts ar citu procesu",
     "encryptionOk": "Šifrēšanas atslēga: konfigurēta",
-    "encryptionMissing": "Trūkst šifrēšanas atslēgas — palaidiet `omniroute setup`",
+    "encryptionMissing": "Trūkst šifrēšanas atslēgas — palaidiet `kernelroute setup`",
     "allGood": "Visas pārbaudes veiksmīgas.",
     "warnings": "{count} brīdinājumi — skatīt iepriekš."
   },
   "providers": {
     "title": "Pakalpojumu sniedzēji",
-    "noProviders": "Nav konfigurētu pakalpojumu sniedzēju. Palaidiet: omniroute setup",
+    "noProviders": "Nav konfigurētu pakalpojumu sniedzēju. Palaidiet: kernelroute setup",
     "testing": "Pārbauda {name}...",
     "available": "{count} pakalpojumu sniedzējs(-i) pieejami(-s)",
     "connected": "Savienots",
@@ -73,7 +73,7 @@
       "dryRunOpt": "Drukāt, kas mainītos bez rakstīšanas",
       "confirmPrompt": "Aizstāt API atslēgu savienojumam \"{name}\" ({id})? [y/N]",
       "dryRunResult": "[dry-run] Rotētu atslēgu \"{name}\" ({id}). Nav veiktas izmaiņas.",
-      "oauthHint": "OAuth savienojums — palaid: omniroute oauth {provider}",
+      "oauthHint": "OAuth savienojums — palaid: kernelroute oauth {provider}",
       "envVarEmpty": "Vides mainīgais {var} nav iestatīts vai ir tukšs.",
       "success": "Atslēga rotēta \"{name}\". Palaid `providers test {id}`, lai verificētu.",
       "testPassed": "Pēc rotācijas tests veiksmīgs.",
@@ -84,7 +84,7 @@
       "providerOpt": "Filtrēt pēc pakalpojumu sniedzēja nosaukuma",
       "header": "ID         Pakalpojumu sniedzējs       Nosaukums                     Termiņa beigu statuss  Testa statuss  Atdzesēšana līdz",
       "noData": "Nav pieejamu pakalpojumu sniedzēju savienojumu datu.",
-      "requiresServer": "providers status prasa, lai OmniRoute serveris darbotos."
+      "requiresServer": "providers status prasa, lai KernelRoute serveris darbotos."
     }
   },
   "keys": {
@@ -92,8 +92,8 @@
     "addDescription": "Pievienot vai atjaunināt API atslēgu pakalpojumu sniedzējam",
     "listDescription": "Uzskaitīt visus konfigurētos API atslēgas",
     "removeDescription": "Noņemt API atslēgu pakalpojumu sniedzējam",
-    "regenerateDescription": "Ģenerēt OmniRoute API atslēgu atkārtoti",
-    "revokeDescription": "Atsaukt OmniRoute API atslēgu",
+    "regenerateDescription": "Ģenerēt KernelRoute API atslēgu atkārtoti",
+    "revokeDescription": "Atsaukt KernelRoute API atslēgu",
     "revealDescription": "Atklāt neaizsegto API atslēgas vērtību",
     "usageDescription": "Rādīt neseno lietojumu API atslēgai",
     "usageLimitOpt": "Neseno pieprasījumu skaits",
@@ -146,7 +146,7 @@
     "warning": "⚠ Tas izdrukā/raksta DEKRYPTĒTAS teksta API atslēgas un OAuth tokenus. Pārliecinieties, ka jūsu ekrāns, čellas vēsture un jebkāds izejas fails ir privāts.",
     "confirmHeading": "⚠ BRĪDINĀJUMS: tas eksportē DEKRYPTĒTAS piegādātāja akreditācijas datus tekstā",
     "confirmBody": "Šī komanda atšifrē un izdrukā/raksta apiKey, accessToken, refreshToken un\nidToken izvēlētajam(-iem) savienojum(-iem). Izturas pret izeju kā pret noslēpumu.",
-    "confirmFooter": "Lai apstiprinātu, palaidiet:\n  omniroute auth export --force",
+    "confirmFooter": "Lai apstiprinātu, palaidiet:\n  kernelroute auth export --force",
     "missingKey": "STORAGE_ENCRYPTION_KEY ir nepieciešams, lai eksportētu akreditācijas datus.",
     "notFound": "Savienojums nav atrasts: {id}",
     "invalidFormat": "Nepareizs formāts: {format}. Izmantojiet json vai env."
@@ -238,10 +238,10 @@
     "reasoning": "Domāšanas pūļu līmenis (zems|vidējs|augsts)",
     "thinking": "Paplašinātas domāšanas žetonu budžets",
     "explain": "Drukāt atkāpšanās koku un izmaksu diapazonu uz stderr",
-    "noCombo": "Nav atbilstošas kombinācijas. Konfigurēt vienu ar: omniroute combo create"
+    "noCombo": "Nav atbilstošas kombinācijas. Konfigurēt vienu ar: kernelroute combo create"
   },
   "chat": {
-    "description": "Sūtīt vienreizēju tērzēšanas pieprasījumu uz OmniRoute",
+    "description": "Sūtīt vienreizēju tērzēšanas pieprasījumu uz KernelRoute",
     "file": "Lasīt pieprasījumu no faila",
     "stdin": "Lasīt pieprasījumu no stdin",
     "system": "Sistēmas pieprasījums",
@@ -260,8 +260,8 @@
     }
   },
   "serve": {
-    "description": "Startēt OmniRoute serveri (noklusējuma darbība)",
-    "starting": "Startēju OmniRoute serveri uz porta {port}...",
+    "description": "Startēt KernelRoute serveri (noklusējuma darbība)",
+    "starting": "Startēju KernelRoute serveri uz porta {port}...",
     "ready": "Gatavs pie http://localhost:{port}",
     "stopping": "Apturot serveri (PID {pid})...",
     "stopped": "Serveris apturēts.",
@@ -281,7 +281,7 @@
   },
   "backup": {
     "title": "Dublēšana",
-    "description": "Izveidot OmniRoute datu dublējumu",
+    "description": "Izveidot KernelRoute datu dublējumu",
     "creating": "Veido dublējumu...",
     "done": "Dublējums saglabāts {path}",
     "noFiles": "Nav failu dublēšanai (datubāze nav inicializēta)",
@@ -293,7 +293,7 @@
     "noBackups": "Dublējumi nav atrasti.",
     "notFound": "Dublējums nav atrasts: {name}",
     "confirmRestore": "Pārrakstīt pašreizējos datus ar dublējumu no {ts}?",
-    "createDescription": "Izveidot OmniRoute datu dublējumu",
+    "createDescription": "Izveidot KernelRoute datu dublējumu",
     "nameOpt": "Pielāgots dublējuma nosaukums",
     "cloudOpt": "Augšupielādēt dublējumu mākoņkrātuvē",
     "encryptOpt": "Šifrēt dublējumu ar AES-256-GCM",
@@ -312,14 +312,14 @@
       "statusDescription": "Rādīt pašreizējo dublēšanas grafika statusu",
       "cronOpt": "Cron izteiksme grafikam (noklusējums: katru dienu plkst. 3:00)",
       "enabled": "Automātiskā dublēšana iespējota (cron: {cron}).",
-      "hint": "Grafiku nolasīja omniroute serve startēšanas laikā.",
+      "hint": "Grafiku nolasīja kernelroute serve startēšanas laikā.",
       "disabled": "Automātiskā dublēšana atspējota.",
       "notConfigured": "Dublēšanas grafiks nav konfigurēts."
     }
   },
   "health": {
     "description": "Pārbaudīt servera veselību un komponentu statusu",
-    "noServer": "Serveris nedarbojas. Sākt ar: omniroute serve",
+    "noServer": "Serveris nedarbojas. Sākt ar: kernelroute serve",
     "title": "Veselība",
     "status": "Statuss: {status}",
     "uptime": "Pieejamības laiks: {uptime}",
@@ -328,21 +328,21 @@
   },
   "quota": {
     "description": "Rādīt pakalpojumu sniedzēja kvotas lietojumu",
-    "noServer": "Serveris nedarbojas. Sāc ar: omniroute serve",
+    "noServer": "Serveris nedarbojas. Sāc ar: kernelroute serve",
     "noData": "Kvotas informācija nav pieejama."
   },
   "cache": {
     "description": "Pārvaldīt atbildes kešatmiņu",
-    "noServer": "Serveris nedarbojas. Sāc ar: omniroute serve",
+    "noServer": "Serveris nedarbojas. Sāc ar: kernelroute serve",
     "cleared": "Kešatmiņa iztīrīta.",
     "clearFailed": "Neizdevās iztīrīt kešatmiņu."
   },
   "redis": {
-    "description": "Palaidiet vienas klikšķa lokālo Redis konteineru (Podman vai Docker) OmniRoute kešatmiņai un kvotas izsekošanai"
+    "description": "Palaidiet vienas klikšķa lokālo Redis konteineru (Podman vai Docker) KernelRoute kešatmiņai un kvotas izsekošanai"
   },
   "test": {
     "description": "Testēt pakalpojumu sniedzēja savienojumu",
-    "noServer": "Serveris nedarbojas. Sāc ar: omniroute serve",
+    "noServer": "Serveris nedarbojas. Sāc ar: kernelroute serve",
     "testing": "Testēju {provider} / {model}...",
     "passed": "Savienojums veiksmīgs!",
     "failed": "Savienojums neizdevās: {error}",
@@ -354,7 +354,7 @@
     "saved": "Rezultāti saglabāti {path}",
     "compareTitle": "Modeļu salīdzinājums",
     "compareMinTwo": "Vismaz divi modeļi nepieciešami --compare (ar komatu atdalīti)",
-    "noProviders": "Nav konfigurētu pakalpojumu sniedzēju. Pievienojiet vienu ar: omniroute keys add"
+    "noProviders": "Nav konfigurētu pakalpojumu sniedzēju. Pievienojiet vienu ar: kernelroute keys add"
   },
   "update": {
     "checking": "Pārbaudu atjauninājumus...",
@@ -368,7 +368,7 @@
     "running": "MCP serveris darbojas ({transport})",
     "stopped": "MCP serveris apturēts.",
     "restarted": "MCP serveris restartēts.",
-    "stoppedHint": "Lai to ieslēgtu, palaidiet `omniroute mcp enable`.",
+    "stoppedHint": "Lai to ieslēgtu, palaidiet `kernelroute mcp enable`.",
     "enabled": "MCP serveris ir iespējots.",
     "disabled": "MCP serveris ir atspējots.",
     "enable": {
@@ -436,7 +436,7 @@
     }
   },
   "policy": {
-    "description": "Pārvaldīt OmniRoute autorizācijas politikas",
+    "description": "Pārvaldīt KernelRoute autorizācijas politikas",
     "list": {
       "description": "Uzskaitīt politikas",
       "kind": "Filtrēt pēc veida (allow|deny|rate-limit|cost-cap)",
@@ -473,7 +473,7 @@
     }
   },
   "compression": {
-    "description": "Konfigurēt un pārbaudīt OmniRoute saspiešanas kanālu",
+    "description": "Konfigurēt un pārbaudīt KernelRoute saspiešanas kanālu",
     "status": {
       "description": "Parādīt pašreizējo saspiešanas statusu un iestatījumus"
     },
@@ -527,18 +527,18 @@
     "confirmRotate": "Mainīt tuneļu {type}? (tiks ģenerēts jauns URL)"
   },
   "stop": {
-    "description": "Apturēt OmniRoute serveri",
+    "description": "Apturēt KernelRoute serveri",
     "stopping": "Aptur serveri (PID {pid})...",
     "stopped": "Serveris apturēts.",
     "notRunning": "Nedarbojas neviens serveris.",
     "portFallback": "PID fails nav atrasts, mēģina apturēt, balstoties uz portu..."
   },
   "restart": {
-    "description": "Restartēt OmniRoute serveri",
-    "restarting": "Restartēju OmniRoute serveri..."
+    "description": "Restartēt KernelRoute serveri",
+    "restarting": "Restartēju KernelRoute serveri..."
   },
   "dashboard": {
-    "description": "Atveriet OmniRoute vadīklu pārlūkprogrammā",
+    "description": "Atveriet KernelRoute vadīklu pārlūkprogrammā",
     "opening": "Atveru vadīklu {url}",
     "urlOnly": "Izdrukāt vadīkla URL neatverot pārlūkprogrammu",
     "tui": "Atvērt interaktīvu TUI vadīklu (termināla interfeiss, 7 cilnes)"
@@ -546,7 +546,7 @@
   "models": {
     "description": "Uzskaitīt pieejamos modeļus (nepieciešams serveris)",
     "search": "Filtrēt modeļus pēc id, nosaukuma, nodrošinātāja vai apraksta",
-    "noServer": "Serveris nedarbojas. Sākt ar: omniroute serve",
+    "noServer": "Serveris nedarbojas. Sākt ar: kernelroute serve",
     "noModels": "Modeļi nav atrasti."
   },
   "audit": {
@@ -578,7 +578,7 @@
     }
   },
   "skills": {
-    "description": "Pārvaldīt OmniRoute prasmes (sandbox, builtin, custom, hybrid, skillssh)",
+    "description": "Pārvaldīt KernelRoute prasmes (sandbox, builtin, custom, hybrid, skillssh)",
     "list": {
       "description": "Uzskaitīt instalētās prasmes",
       "type": "Filtrēt pēc veida (sandbox|custom|builtin|hybrid|skillssh)",
@@ -651,7 +651,7 @@
     }
   },
   "memory": {
-    "description": "Pārvaldīt OmniRoute sarunu atmiņu (FTS5 + vektors)",
+    "description": "Pārvaldīt KernelRoute sarunu atmiņu (FTS5 + vektors)",
     "search": {
       "description": "Meklēt atmiņas ierakstus ar semantisko vaicājumu",
       "type": "Filtrēt pēc atmiņas veida (user|feedback|project|reference)",
@@ -809,7 +809,7 @@
     }
   },
   "webhooks": {
-    "description": "Pārvaldīt OmniRoute tīmekļa āķus",
+    "description": "Pārvaldīt KernelRoute tīmekļa āķus",
     "events": {
       "description": "Uzskaitīt visus pieejamos tīmekļa āķa notikumu veidus"
     },
@@ -841,14 +841,14 @@
     }
   },
   "program": {
-    "description": "OmniRoute — Viedais AI maršrutētājs ar automātisko rezerves režīmu",
+    "description": "KernelRoute — Viedais AI maršrutētājs ar automātisko rezerves režīmu",
     "version": "Drukāt versiju un iziet",
     "output": "Izvades formāts (table, json, jsonl, csv)",
     "quiet": "Nomāc nebūtisko izvadi",
     "no_color": "Atspējot krāsaino izvadi",
     "timeout": "HTTP pieprasījuma taimauts milisekundēs",
-    "api_key": "API atslēga OmniRoute serverim",
-    "base_url": "OmniRoute servera bāzes URL",
+    "api_key": "API atslēga KernelRoute serverim",
+    "base_url": "KernelRoute servera bāzes URL",
     "context": "Servera konteksts/profils šai komandai",
     "lang": "Iestatīt CLI displeja valodu (pārraksta OMNIROUTE_LANG)"
   },
@@ -970,13 +970,13 @@
       "notRequired": "Pašlaik radaram nav nepieciešama GitHub zvaigzne.",
       "forgotten": "Radara zvaigznes autorizācija ir notīrīta.",
       "not_starred": "Mēs vēl nevarējām atrast jūsu zvaigzni. Atzīmējiet repozitoriju ar zvaigznīti un pēc tam pārbaudiet vēlreiz.",
-      "recheckHint": "Apmeklējiet vietni https://github.com/cheaper-inference/OmniRoute, pēc tam palaidiet omniroute radar star --recheck.",
+      "recheckHint": "Apmeklējiet vietni https://github.com/cheaper-inference/OmniRoute, pēc tam palaidiet kernelroute radar star --recheck.",
       "expired": "GitHub pilnvaras termiņš ir beidzies. Palaidiet komandu vēlreiz.",
       "denied": "GitHub atļauja tika liegta.",
       "tryLater": "Radara zvaigznes verifikācija īslaicīgi nav pieejama. Vēlāk mēģiniet vēlreiz.",
       "tokenInvalid": "Atkārtoti autorizējiet GitHub ar omniroute radara zvaigzni.",
       "notConfigured": "GitHub pieteikšanās nav konfigurēta vietējā serverī.",
-      "loginRequired": "Palaidiet omniroute radar star, lai autorizētu GitHub.",
+      "loginRequired": "Palaidiet kernelroute radar star, lai autorizētu GitHub.",
       "conflictingOptions": "Izvēlieties tikai vienu no --status, --forget vai --recheck.",
       "error": "Nevarēja pabeigt radara zvaigžņu atbloķēšanu."
     }
@@ -1124,7 +1124,7 @@
     }
   },
   "openapi": {
-    "description": "Piekļūt un pārbaudīt OmniRoute OpenAPI specifikāciju",
+    "description": "Piekļūt un pārbaudīt KernelRoute OpenAPI specifikāciju",
     "dump": {
       "description": "Izvadīt OpenAPI specifikāciju uz stdout vai failu",
       "format": "Izvades formāts: yaml|json (noklusējums: yaml)",
@@ -1194,7 +1194,7 @@
     }
   },
   "open": {
-    "description": "Atvērt konkrētu OmniRoute informācijas paneli pārlūkā",
+    "description": "Atvērt konkrētu KernelRoute informācijas paneli pārlūkā",
     "url": "Tikai izdrukāt URL, neatvērt pārlūku"
   },
   "telemetry": {
@@ -1211,7 +1211,7 @@
     }
   },
   "sync": {
-    "description": "Sinhronizēt konfigurāciju starp OmniRoute instancēm",
+    "description": "Sinhronizēt konfigurāciju starp KernelRoute instancēm",
     "push": {
       "description": "Iespiest konfigurāciju mākoņvai attālai instancei"
     },
@@ -1240,7 +1240,7 @@
   },
   "config": {
     "connection": {
-      "allowContainerWriteOpt": "Rakstiet konfigurāciju pat tad, ja OmniRoute darbojas konteinerā un mērķis nav uzstādīts no resursdatora",
+      "allowContainerWriteOpt": "Rakstiet konfigurāciju pat tad, ja KernelRoute darbojas konteinerā un mērķis nav uzstādīts no resursdatora",
       "unknownTool": "Nezināms rīks: {tool}. Atbalstīts: {tools}.",
       "unreadable": "Nevarēja nolasīt {path}: {reason}. Nekas netika mainīts. Labojiet failu vai rediģējiet to ar roku.",
       "failed": "Nevarēja atjaunināt klienta konfigurāciju: {reason}"
@@ -1249,12 +1249,12 @@
       "description": "Pārvaldīt servera kontekstus/profilus (pievienot, izmantot, sarakstīt, parādīt, noņemt, pārdēvēt, eksportēt, importēt)"
     },
     "disconnect": {
-      "description": "Novirziet klientu atpakaļ uz tā pakalpojumu sniedzēju bez OmniRoute palaišanas (Claude Code, Codex)",
-      "alreadyDisconnected": "{tool} nav savienots ar OmniRoute. Nav ko mainīt.",
-      "done": "Atvienots {tool} no OmniRoute. Atjaunināts: {files}",
-      "noBaseline": "Netika atrasts dublējums no pirms OmniRoute, tāpēc OmniRoute iestatījumi tika noņemti, nevis atjaunoti.",
-      "direct": "{tool} tagad tieši izmanto jūsu pierakstīšanās vai pakalpojumu sniedzēja atslēgu. Tās pieprasījumos tiek izlaists OmniRoute budžets, galvenās politikas un pieprasījumu žurnāli, un rēķini tiek iekasēti no jūsu pakalpojumu sniedzēja konta.",
-      "reconnectHint": "Lai pārslēgtos atpakaļ, palaidiet: omniroute config reconnect {tool}"
+      "description": "Novirziet klientu atpakaļ uz tā pakalpojumu sniedzēju bez KernelRoute palaišanas (Claude Code, Codex)",
+      "alreadyDisconnected": "{tool} nav savienots ar KernelRoute. Nav ko mainīt.",
+      "done": "Atvienots {tool} no KernelRoute. Atjaunināts: {files}",
+      "noBaseline": "Netika atrasts dublējums no pirms KernelRoute, tāpēc KernelRoute iestatījumi tika noņemti, nevis atjaunoti.",
+      "direct": "{tool} tagad tieši izmanto jūsu pierakstīšanās vai pakalpojumu sniedzēja atslēgu. Tās pieprasījumos tiek izlaists KernelRoute budžets, galvenās politikas un pieprasījumu žurnāli, un rēķini tiek iekasēti no jūsu pakalpojumu sniedzēja konta.",
+      "reconnectHint": "Lai pārslēgtos atpakaļ, palaidiet: kernelroute config reconnect {tool}"
     },
     "lang": {
       "description": "Pārvaldīt CLI displeja valodu",
@@ -1264,18 +1264,18 @@
       "listTitle": "Pieejamās valodas",
       "current": "Valoda: {code} ({name})",
       "saved": "Valoda iestatīta uz {code} ({name}).",
-      "noCode": "Valodas kods nepieciešams. Izpildiet 'omniroute config lang list', lai redzētu pieejamos kodus.",
-      "unknown": "Nezināms valodas kods: {code}. Izpildiet 'omniroute config lang list', lai redzētu pieejamos kodus.",
+      "noCode": "Valodas kods nepieciešams. Izpildiet 'kernelroute config lang list', lai redzētu pieejamos kodus.",
+      "unknown": "Nezināms valodas kods: {code}. Izpildiet 'kernelroute config lang list', lai redzētu pieejamos kodus.",
       "alreadySet": "Valoda jau ir iestatīta uz {code}.",
       "envHint": "Padoms: jūs varat arī iestatīt OMNIROUTE_LANG={code} savā vidē."
     },
     "reconnect": {
-      "description": "Novirziet klientu atpakaļ uz OmniRoute ar iestatījumiem, kas saglabāti, kamēr tas bija savienots (darbojas ar apturētu OmniRoute )",
-      "alreadyConnected": "{tool} jau ir savienots ar OmniRoute. Nav ko mainīt.",
-      "noSnapshot": "Ar OmniRoute savienotā {tool} dublējums netika atrasts. Pievienojiet to vēlreiz no informācijas paneļa (CLI Code) vai ar: omniroute config set {toolId}",
-      "done": "Atkārtoti savienots {tool} ar OmniRoute ar {createdAt} saglabātajiem iestatījumiem. Atjaunināts: {files}",
-      "missingKey": "{tool} saglabāta OmniRoute atslēga netika atrasta. Pirms lietošanas iestatiet OPENAI_API_KEY uz OmniRoute API taustiņu.",
-      "startHint": "Sāciet OmniRoute pirms klienta izmantošanas: tā pieprasījumi neizdodas, līdz vārteja ir sasniedzama."
+      "description": "Novirziet klientu atpakaļ uz KernelRoute ar iestatījumiem, kas saglabāti, kamēr tas bija savienots (darbojas ar apturētu KernelRoute )",
+      "alreadyConnected": "{tool} jau ir savienots ar KernelRoute. Nav ko mainīt.",
+      "noSnapshot": "Ar KernelRoute savienotā {tool} dublējums netika atrasts. Pievienojiet to vēlreiz no informācijas paneļa (CLI Code) vai ar: kernelroute config set {toolId}",
+      "done": "Atkārtoti savienots {tool} ar KernelRoute ar {createdAt} saglabātajiem iestatījumiem. Atjaunināts: {files}",
+      "missingKey": "{tool} saglabāta KernelRoute atslēga netika atrasta. Pirms lietošanas iestatiet OPENAI_API_KEY uz KernelRoute API taustiņu.",
+      "startHint": "Sāciet KernelRoute pirms klienta izmantošanas: tā pieprasījumi neizdodas, līdz vārteja ir sasniedzama."
     }
   },
   "completion": {
@@ -1292,7 +1292,7 @@
     "filter": "Filtrēt pēc līmeņa (error,warn,info) — atdalīts ar komatu",
     "lines": "Ielādējamo rindu skaits",
     "timeout": "Savienojuma taimauts milisekundēs",
-    "baseUrl": "OmniRoute API bāzes URL",
+    "baseUrl": "KernelRoute API bāzes URL",
     "requestId": "Filtrēt pēc pieprasījuma ID",
     "apiKey": "Filtrēt pēc API atslēgas",
     "combo": "Filtrēt pēc kombo nosaukuma",
@@ -1308,10 +1308,10 @@
     "description": "Kontrolēt sistēkas paneļa ikonu",
     "show": "Rādīt paneļa ikonu (ja serveris darbojas ar --tray)",
     "hide": "Paslēpt paneļa ikonu",
-    "quit": "Iziet no OmniRoute caur paneli"
+    "quit": "Iziet no KernelRoute caur paneli"
   },
   "autostart": {
-    "description": "Pārvaldīt OmniRoute automātisko startu pie startēšanas (Linux: systemd lietotāja pakalpojums)",
+    "description": "Pārvaldīt KernelRoute automātisko startu pie startēšanas (Linux: systemd lietotāja pakalpojums)",
     "enable": "Iespējot automātisko startu pie startēšanas",
     "disable": "Atspējot automātisko startu pie startēšanas",
     "toggle": "Pārslēgt automātisko startu pie startēšanas",
@@ -1351,21 +1351,21 @@
     "scaffold": "Izveidot jauna spraudņa veidni"
   },
   "launch": {
-    "description": "Palaidiet AI programmēšanas rīku, kas izmanto OmniRoute: omniroute launch <tool> (Claude Code, ja rīks nav norādīts)",
+    "description": "Palaidiet AI programmēšanas rīku, kas izmanto KernelRoute: kernelroute launch <tool> (Claude Code, ja rīks nav norādīts)",
     "token": "Tokens, ko Claude klients jānosūta (ANTHROPIC_AUTH_TOKEN)",
-    "notRunning": "OmniRoute nav sasniedzams pie {port}. Palaidiet to ar 'omniroute serve'.",
+    "notRunning": "KernelRoute nav sasniedzams pie {port}. Palaidiet to ar 'kernelroute serve'.",
     "notFound": "'claude' CLI netika atrasts PATH.",
     "toolsHelp": "Palaidiet kodēšanas rīku (automātiski palaiž vārteju, modeļu sarakstu no jūsu pievienotajiem pakalpojumu sniedzējiem): omniroute palaišana <tool> [opcijas] [-- toolArgs...] omniroute palaišana --list saraksts palaišanas rīki omniroute palaišana <tool> --help opcijas rīka palaišanai (--model, --all-models palaišanas opcijas ar iepriekš minēto rīku, startēt ar Claud rīka nosaukumu, ...) (novecojis).",
     "gatewayDescription": "Pārbaudiet vai kontrolējiet vārteju, kurā sākās universālā maršruta palaišana"
   },
   "run": {
-    "description": "Palaidiet atbalstītu CLI mērķi caur OmniRoute"
+    "description": "Palaidiet atbalstītu CLI mērķi caur KernelRoute"
   },
   "setupClaude": {
-    "description": "Ģenerēt ~/.claude/profiles Claude Code profilus no OmniRoute modeļu kataloga"
+    "description": "Ģenerēt ~/.claude/profiles Claude Code profilus no KernelRoute modeļu kataloga"
   },
   "connect": {
-    "description": "Savienoties ar attālinātu OmniRoute serveri un ievadīt attālināto režīmu"
+    "description": "Savienoties ar attālinātu KernelRoute serveri un ievadīt attālināto režīmu"
   },
   "tokens": {
     "description": "Pārvaldīt ierobežotus CLI pieejas žetonus (attālinātais režīms)"
@@ -1374,10 +1374,10 @@
     "description": "Izvēlēties piegādātāju+modeli no aktīvā servera un konfigurēt atbalstītu vietējo CLI"
   },
   "launchCodex": {
-    "description": "Palaidiet Codex CLI vērstu uz OmniRoute (vietējā vai attālinātā VPS)"
+    "description": "Palaidiet Codex CLI vērstu uz KernelRoute (vietējā vai attālinātā VPS)"
   },
   "setupCodex": {
-    "description": "Ģenerēt ~/.codex profila failus no OmniRoute dzīvā modeļu kataloga"
+    "description": "Ģenerēt ~/.codex profila failus no KernelRoute dzīvā modeļu kataloga"
   },
   "packs": {
     "description": "Pārvaldīt izvēles runtime pakotnes (ML / pārlūkprogrammu automatizācija)",
@@ -1390,7 +1390,7 @@
     "errUnknown": "nezināma pakotne: {name}",
     "errNoIndex": "pakotnes indekss nav atrasts; padod --source <dir>, kas satur pakotnes ielādi (darbvirsmas komplekti to piegādā blakus lietotnei)",
     "installed": "pakotne \"{name}\" instalēta un pārbaudīta {dir}",
-    "restartHint": "restartēt OmniRoute serveri (vai darbvirsmas lietotni), lai runtime pārņemtu pakotni",
+    "restartHint": "restartēt KernelRoute serveri (vai darbvirsmas lietotni), lai runtime pārņemtu pakotni",
     "removed": "pakotne \"{name}\" noņemta",
     "notInstalled": "pakotne \"{name}\" netika instalēta",
     "verifyOk": "visas instalētās pakotnes pārbaudītas",
@@ -1398,7 +1398,7 @@
     "noneInstalled": "nav instalētu izvēles pakotņu"
   },
   "uninstall": {
-    "description": "Atinstalējiet OmniRoute: apturiet PM2 procesu un noņemiet globālo npm pakotni",
+    "description": "Atinstalējiet KernelRoute: apturiet PM2 procesu un noņemiet globālo npm pakotni",
     "full": "Izdzēsiet arī datu direktoriju pēc klienta konfigurācijas dublējumkopiju kopēšanas no tā",
     "yes": "Izdzēsiet datu direktoriju ar --full bez prasīšanas",
     "needsYes": "--full izdzēš {dataDir}. Palaidiet komandu vēlreiz ar --yes, lai apstiprinātu.",

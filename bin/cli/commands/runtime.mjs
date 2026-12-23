@@ -104,8 +104,8 @@ export function registerRuntime(program, { operatorAgyEnv } = {}) {
     )
     .action(runRepairAction);
 
-  // Top-level discoverability alias: `omniroute repair` invokes the SAME action
-  // as `omniroute runtime repair` (no duplicated logic). Surfaced in the
+  // Top-level discoverability alias: `kernelroute repair` invokes the SAME action
+  // as `kernelroute runtime repair` (no duplicated logic). Surfaced in the
   // native-error / startup hints for a broken better-sqlite3 binding.
   program
     .command("repair")

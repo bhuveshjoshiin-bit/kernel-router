@@ -224,7 +224,7 @@ export const updateSettingsSchema = z.object({
   entraTenantId: z.string().max(100).optional(),
   entraClientId: z.string().max(200).optional(),
   entraApiAudience: z.string().max(300).optional(),
-  /** Entra security-group objectId → OmniRoute key_groups.id. */
+  /** Entra security-group objectId → KernelRoute key_groups.id. */
   entraGroupMappings: z
     .array(
       z.object({
@@ -248,7 +248,7 @@ export const updateSettingsSchema = z.object({
   oidcInferenceAudience: z.string().max(300).optional(),
   /** Authorized client IDs from the access token's azp claim. */
   oidcInferenceAllowedAzp: z.array(z.string().trim().min(1).max(300)).max(100).optional(),
-  /** Token role name (realm or configured audience's client) → OmniRoute key_groups.id. */
+  /** Token role name (realm or configured audience's client) → KernelRoute key_groups.id. */
   oidcInferenceRoleMappings: z
     .array(
       z.object({

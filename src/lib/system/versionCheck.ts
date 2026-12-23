@@ -2,7 +2,7 @@
  * Latest-version discovery + comparison for the dashboard "Update Available" banner.
  *
  * #4100: the banner is gated on `isNewer(latest, current)`. Previously `latest` came
- * ONLY from `npm info omniroute version --json` (the `npm` CLI binary). When that binary
+ * ONLY from `npm info kernelroute version --json` (the `npm` CLI binary). When that binary
  * is absent (Docker / desktop / locked-down installs) or the registry is unreachable, the
  * call returned null and the banner silently never rendered — even when an update existed.
  *
@@ -45,7 +45,7 @@ function getNpmRegistryLatestUrl(packageName: string): string {
  * GitHub (where `getNews()` already succeeds) but block the npm registry — the most likely
  * surviving cause of "#4100 still not fixed" after the registry fallback shipped in v3.8.28.
  *
- * KernelRouter builds only use this source when an operator configured their own release
+ * KernelRoute builds only use this source when an operator configured their own release
  * repository (`KERNELROUTER_RELEASE_REPO` / `NEXT_PUBLIC_KERNELROUTER_RELEASE_REPO`).
  * Without one, the GitHub fallback is skipped rather than querying the upstream OmniRoute
  * release feed.
@@ -364,7 +364,7 @@ async function hasDockerManifest(registry: KernelRouterDockerRegistrySource, tag
 
 /**
  * Gate the dashboard notice on the exact stable Docker tag for published-image installs.
- * Only operator-configured KernelRouter registries are queried; without them the gate is
+ * Only operator-configured KernelRoute registries are queried; without them the gate is
  * skipped rather than checking the upstream OmniRoute images.
  */
 export async function resolveUpdateAvailability(
@@ -489,7 +489,7 @@ export async function resolveDistTags(opts?: {
   registry?: () => Promise<ReleaseDistTags | null>;
 }): Promise<ReleaseDistTags | null> {
   // Never query the upstream `omniroute` npm package unless the operator
-  // configured a KernelRouter npm package. Injected thunks (tests/embedders)
+  // configured a KernelRoute npm package. Injected thunks (tests/embedders)
   // keep their explicit behavior.
   const npmPackage = readKernelRouterNpmPackageFromEnv();
   const npmCli =
@@ -515,9 +515,9 @@ export async function resolveLatestVersion(opts?: {
   registry?: () => Promise<string | null>;
   github?: () => Promise<string | null>;
 }): Promise<string | null> {
-  // KernelRouter only queries feeds the operator explicitly configured for
-  // this fork. Calling the upstream `omniroute` npm package or OmniRoute
-  // GitHub releases by default would offer updates that replace KernelRouter.
+  // KernelRoute only queries feeds the operator explicitly configured for
+  // this fork. Calling the upstream `omniroute` npm package or KernelRoute
+  // GitHub releases by default would offer updates that replace KernelRoute.
   const npmPackage = readKernelRouterNpmPackageFromEnv();
   const releaseRepo = readKernelRouterReleaseRepoFromEnv();
   const npmCli =
@@ -547,7 +547,7 @@ export async function resolveLatestVersion(opts?: {
 
   if (attempted) {
     log.warn(
-      "Latest-version lookup failed for the configured KernelRouter source(s) — the update banner will not show even if a newer release exists"
+      "Latest-version lookup failed for the configured KernelRoute source(s) — the update banner will not show even if a newer release exists"
     );
   }
   return null;

@@ -17,9 +17,9 @@ import {
 import { sanitizeForwardedHost, trustsForwardedHeaders } from "@/server/origin/publicOrigin";
 import { getLoginLockoutKey } from "@/server/auth/loginPeer";
 
-export const PASSKEY_RP_NAME = "OmniRoute";
+export const PASSKEY_RP_NAME = "KernelRoute";
 export const PASSKEY_USER_NAME = "admin";
-export const PASSKEY_USER_DISPLAY = "OmniRoute admin";
+export const PASSKEY_USER_DISPLAY = "KernelRoute admin";
 export const PASSKEY_CHALLENGE_COOKIE = "passkey_challenge";
 export const PASSKEY_CHALLENGE_TTL_MS = 5 * 60 * 1000;
 export const PASSKEY_CHALLENGE_MAX_AGE_SECONDS = 300;
@@ -32,6 +32,7 @@ const PER_CLIENT_CHALLENGE_CAP = 5;
 const SHARED_CLIENT_KEYS = new Set(["unknown", "__unknown_peer__"]);
 
 const PUBLIC_BASE_URL_ENV = [
+  "KERNELROUTE_PUBLIC_BASE_URL",
   "OMNIROUTE_PUBLIC_BASE_URL",
   "NEXT_PUBLIC_BASE_URL",
   "NEXT_PUBLIC_APP_URL",

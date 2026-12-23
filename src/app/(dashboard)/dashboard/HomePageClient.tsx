@@ -166,28 +166,28 @@ export default function HomePageClient({ machineId }: HomePageClientProps) {
   const latestVersion = versionInfo?.latest || "";
   const electronDownload = useMemo(() => {
     // Only link to downloads when this build was explicitly configured with
-    // the operator's own KernelRouter release repository. Never silently fall
+    // the operator's own KernelRoute release repository. Never silently fall
     // back to the upstream OmniRoute binaries.
     if (!KERNELROUTER_RELEASE_REPO) return null;
     const cleanLatest = latestVersion.replace(/^v/, "");
     if (platform === "darwin") {
       return {
         label: t("downloadDmg"),
-        url: `https://github.com/${KERNELROUTER_RELEASE_REPO}/releases/download/v${cleanLatest}/KernelRouter-${cleanLatest}.dmg`,
+        url: `https://github.com/${KERNELROUTER_RELEASE_REPO}/releases/download/v${cleanLatest}/KernelRoute-${cleanLatest}.dmg`,
         desc: t("downloadDmgDescription", { version: runningVersion }),
       };
     }
     if (platform === "win32") {
       return {
         label: t("downloadExe"),
-        url: `https://github.com/${KERNELROUTER_RELEASE_REPO}/releases/download/v${cleanLatest}/KernelRouter.Setup.${cleanLatest}.exe`,
+        url: `https://github.com/${KERNELROUTER_RELEASE_REPO}/releases/download/v${cleanLatest}/KernelRoute.Setup.${cleanLatest}.exe`,
         desc: t("downloadExeDescription", { version: runningVersion }),
       };
     }
     if (platform === "linux") {
       return {
         label: t("downloadAppImage"),
-        url: `https://github.com/${KERNELROUTER_RELEASE_REPO}/releases/download/v${cleanLatest}/KernelRouter-${cleanLatest}.AppImage`,
+        url: `https://github.com/${KERNELROUTER_RELEASE_REPO}/releases/download/v${cleanLatest}/KernelRoute-${cleanLatest}.AppImage`,
         desc: t("downloadAppImageDescription", { version: runningVersion }),
       };
     }

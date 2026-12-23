@@ -1,7 +1,7 @@
 export const HIDEABLE_SIDEBAR_ITEM_IDS = [
   // Home
   "home",
-  // OmniProxy — flat
+  // KernelProxy — flat
   "api-manager",
   "endpoints",
   "providers",
@@ -10,7 +10,7 @@ export const HIDEABLE_SIDEBAR_ITEM_IDS = [
   "combos",
   "combos-live",
   "quota",
-  // OmniProxy > Compression Context (Settings → Combos → engines → Studio)
+  // KernelProxy > Compression Context (Settings → Combos → engines → Studio)
   "context-settings",
   "context-combos",
   "context-caveman",
@@ -25,7 +25,7 @@ export const HIDEABLE_SIDEBAR_ITEM_IDS = [
   "context-omniglyph",
   "compression-studio",
   "compression-exclusions",
-  // OmniProxy > Tools
+  // KernelProxy > Tools
   "cli-code",
   "cli-agents",
   "acp-agents",
@@ -35,11 +35,11 @@ export const HIDEABLE_SIDEBAR_ITEM_IDS = [
   "agent-bridge",
   "traffic-inspector",
   "discovery",
-  // OmniProxy > Integrations
+  // KernelProxy > Integrations
   "api-endpoints",
   "webhooks",
   "log-export",
-  // OmniProxy — proxy tools
+  // KernelProxy — proxy tools
   "mitm-proxy",
   "1proxy",
   // Analytics

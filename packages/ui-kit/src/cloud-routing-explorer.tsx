@@ -29,7 +29,7 @@ export interface CloudRoutingExplorerLabels {
   providersExplanation: string;
 }
 export const defaultCloudRoutingExplorerLabels: CloudRoutingExplorerLabels = {
-  name: "Your OmniRoute",
+  name: "Your KernelRoute",
   title: "How requests are routed",
   clientColumn: "CLIENT",
   gatewayColumn: "OMNIROUTE",
@@ -44,7 +44,7 @@ export const defaultCloudRoutingExplorerLabels: CloudRoutingExplorerLabels = {
   yourApp: "Your app",
   inferenceExplanation: "Use your existing account balance and model access. No API keys to copy.",
   providersExplanationTitle: "Your provider accounts",
-  providersExplanation: "Connect provider API keys, subscriptions, or OAuth accounts in OmniRoute.",
+  providersExplanation: "Connect provider API keys, subscriptions, or OAuth accounts in KernelRoute.",
 };
 
 export interface CloudRoutingExplorerProps {

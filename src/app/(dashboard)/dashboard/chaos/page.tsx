@@ -6,7 +6,7 @@ import ChaosConfigPageClient from "./ChaosConfigPageClient";
 
 export async function generateMetadata() {
   const t = await getTranslations("chaosConfig");
-  return { title: `${t("pageTitle")} — KernelRouter` };
+  return { title: `${t("pageTitle")} — KernelRoute` };
 }
 
 export default function Page() {

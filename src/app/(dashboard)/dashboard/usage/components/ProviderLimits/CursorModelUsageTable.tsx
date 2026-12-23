@@ -13,7 +13,7 @@ import { translateUsageOrFallback } from "./i18nFallback";
 
 /**
  * Compact per-model token + billed-cost table for a Cursor connection (current billing cycle).
- * `costUsd` is the amount Cursor billed, not an OmniRoute pricing estimate.
+ * `costUsd` is the amount Cursor billed, not a KernelRoute pricing estimate.
  */
 
 export interface CursorModelUsageRow {

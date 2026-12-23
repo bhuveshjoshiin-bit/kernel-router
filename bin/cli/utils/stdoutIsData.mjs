@@ -13,7 +13,7 @@ import { getNativeAgyCommand } from "./storageKeyProvision.mjs";
  *
  * `deploy` needs the same treatment for the same reason: it prints Kubernetes
  * YAML (or JSON) on stdout and is meant to be piped —
- * `omniroute deploy k8s | kubectl apply -f -`. Env-loading notices and DB
+ * `kernelroute deploy k8s | kubectl apply -f -`. Env-loading notices and DB
  * warnings on stdout make that YAML unparseable ("control characters are not
  * allowed"), so they belong on stderr where a human still sees them. Same for
  * `launch`/`gateway` and JSON output from `radar star`.

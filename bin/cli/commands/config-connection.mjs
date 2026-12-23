@@ -6,14 +6,14 @@ import { t } from "../i18n.mjs";
 import { assertHostConfigTarget, CONTAINER_WRITE_EXIT_CODE } from "../utils/config-home-guard.mjs";
 
 /**
- * `omniroute config disconnect <tool>` and `omniroute config reconnect <tool>`.
+ * `kernelroute config disconnect <tool>` and `kernelroute config reconnect <tool>`.
  *
- * Both work with OmniRoute stopped: they never call the gateway. They read and write the
+ * Both work with KernelRoute stopped: they never call the gateway. They read and write the
  * client's own config files and reuse the backups the dashboard keeps in
  * <DATA_DIR>/backups/<tool>/ (src/shared/services/backupService.ts).
  *
  * - disconnect removes the settings the dashboard's Reset removes. When a backup from before
- *   OmniRoute exists, it puts back the values those settings had there instead.
+ *   KernelRoute exists, it puts back the values those settings had there instead.
  * - reconnect copies the same settings back from the newest backup taken while connected.
  *
  * Only those settings change; everything else in the files stays as it is. Before writing,
@@ -105,7 +105,7 @@ async function claudeProfile() {
     label: "Claude Code",
     files: [{ name: "settings", path: settings, format: "json" }],
     // Same test as the dashboard card (claude-settings route, `hasOmniRoute`): a base URL that
-    // points at OmniRoute, not any base URL. A backup holding the user's own provider URL is
+    // points at KernelRoute, not any base URL. A backup holding the user's own provider URL is
     // then the baseline disconnect restores, not a connected state (#22815).
     isConnected: (docs) => isClaudeSettingsConnectedToOmniRoute(docs.settings, gateway),
     disconnectPaths: () => ({ settings: paths }),
@@ -113,7 +113,7 @@ async function claudeProfile() {
   };
 }
 
-// Settings the dashboard writes into ~/.codex/config.toml for OmniRoute
+// Settings the dashboard writes into ~/.codex/config.toml for KernelRoute
 // (src/app/api/cli-tools/codex-settings/route.ts and codexNativeImagesConfig.ts).
 const CODEX_RECONNECT_PATHS = Object.freeze([
   ["model_provider"],
@@ -179,7 +179,7 @@ async function codexProfile() {
         paths.push(["openai_base_url"]);
       }
       if (usesOmniRouteCatalog(doc)) paths.push(["model_catalog_json"]);
-      // The CLI mode keeps OmniRoute's key in auth.json as OPENAI_API_KEY; Reset removes it.
+      // The CLI mode keeps KernelRoute's key in auth.json as OPENAI_API_KEY; Reset removes it.
       return { config: paths, auth: desktop ? [] : [["OPENAI_API_KEY"]] };
     },
     reconnectPaths: (snapshot) => ({
@@ -230,7 +230,7 @@ async function loadFileBackups(backups, toolId, file) {
 }
 
 /**
- * The kind of a saved file: for the main file, whether it is connected to OmniRoute; for
+ * The kind of a saved file: for the main file, whether it is connected to KernelRoute; for
  * auth.json, whether it holds an API key. Repeated runs compare against the newest backup
  * of the same kind only, so a state that was active more recently is never shadowed by an
  * identical older backup.
@@ -340,7 +340,7 @@ async function prepare(rawTool, opts, verb) {
   const profile = await CONNECTION_TOOLS[toolId]();
   const guard = await assertHostConfigTarget(profile.files[0].path, {
     toolLabel: toolId,
-    hostCommand: `omniroute config ${verb} ${toolId}`,
+    hostCommand: `kernelroute config ${verb} ${toolId}`,
     allowContainerWrite: Boolean(opts.allowContainerWrite),
   });
   if (guard.warning) {
@@ -412,7 +412,7 @@ async function disconnect({ toolId, profile, backups, current, docs }, opts) {
   for (const file of profile.files) {
     const filePaths = paths[file.name] ?? [];
     if (filePaths.length === 0) continue;
-    // The newest backup from before OmniRoute was connected, if the rotation still has one.
+    // The newest backup from before KernelRoute was connected, if the rotation still has one.
     // auth.json values are never restored from it: only removed (as the dashboard Reset does).
     const baseline =
       file.name === "auth"
@@ -470,7 +470,7 @@ async function reconnect({ toolId, profile, backups, current, docs }, opts) {
     const filePaths = paths[file.name] ?? [];
     if (filePaths.length === 0) continue;
     // auth.json: only a key backed up together with a config connected through auth.json is
-    // OmniRoute's. The dashboard Apply backs up auth.json before connecting, and Codex desktop
+    // KernelRoute's. The dashboard Apply backs up auth.json before connecting, and Codex desktop
     // mode leaves auth.json alone: both copies can hold the user's own key.
     const source =
       file === primary

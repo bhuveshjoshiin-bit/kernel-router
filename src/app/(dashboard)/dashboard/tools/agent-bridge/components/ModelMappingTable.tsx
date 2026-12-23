@@ -27,7 +27,7 @@ interface ModelMappingTableProps {
 }
 
 /**
- * Editable table: source model → target OmniRoute model.
+ * Editable table: source model → target KernelRoute model.
  */
 export function ModelMappingTable({ agentId, mappings, onSave }: ModelMappingTableProps) {
   const t = useTranslations("agentBridge");
@@ -67,7 +67,7 @@ export function ModelMappingTable({ agentId, mappings, onSave }: ModelMappingTab
         <div className="rounded-control border border-border bg-bg-subtle px-4 py-6 text-center">
           <p className="mb-3 text-xs text-text-muted">
             {t("noMappingsDesc") ||
-              "No model mappings configured yet. Add mappings to route agent requests through KernelRouter."}
+              "No model mappings configured yet. Add mappings to route agent requests through KernelRoute."}
           </p>
           <Button size="sm" variant="secondary" icon="add" onClick={addMapping}>
             {t("addMapping") || "Add mapping"}
@@ -84,7 +84,7 @@ export function ModelMappingTable({ agentId, mappings, onSave }: ModelMappingTab
             <TableHeader>
               <TableRow>
                 <TableHead>{t("sourceModel") || "Source model (agent native)"}</TableHead>
-                <TableHead>{t("targetModel") || "Target model (KernelRouter)"}</TableHead>
+                <TableHead>{t("targetModel") || "Target model (KernelRoute)"}</TableHead>
                 <TableHead action>
                   <span className="sr-only">{t("removeMapping")}</span>
                 </TableHead>
@@ -110,7 +110,7 @@ export function ModelMappingTable({ agentId, mappings, onSave }: ModelMappingTab
                       size="sm"
                       fullWidth
                       className="justify-between font-mono"
-                      aria-label={`${t("targetModel") || "Target model (KernelRouter)"}: ${row.target || t("selectModel") || "Select…"}`}
+                      aria-label={`${t("targetModel") || "Target model (KernelRoute)"}: ${row.target || t("selectModel") || "Select…"}`}
                       onClick={() => setSelectorOpen(i)}
                     >
                       {row.target || (

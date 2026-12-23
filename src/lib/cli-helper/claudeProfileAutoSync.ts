@@ -52,11 +52,11 @@ export async function autoSyncClaudeProfilesFromLiveCatalog(
   }
   const claudeHome = path.dirname(claudePaths.settings);
 
-  // Each generated profile points ANTHROPIC_BASE_URL at the OmniRoute this server serves.
+  // Each generated profile points ANTHROPIC_BASE_URL at the KernelRoute this server serves.
   // Strip a trailing /v1 (Claude Code appends the version segment itself).
   const profileBaseUrl = internalBase.replace(/\/v1$/, "");
 
-  // Reuse the CLI generator so automatic sync and `omniroute setup-claude` stay
+  // Reuse the CLI generator so automatic sync and `kernelroute setup-claude` stay
   // behaviorally identical.
   // @ts-ignore - bin CLI modules are shipped as ESM JavaScript, without TS declarations.
   const { syncClaudeProfilesFromModels } =

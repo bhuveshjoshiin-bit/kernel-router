@@ -249,7 +249,7 @@ export default function LoginPage() {
           </Card>
 
           <p className="text-center text-xs text-text-muted mt-8">
-            KernelRouter — {t("unifiedProxy")}
+            KernelRoute — {t("unifiedProxy")}
           </p>
         </div>
       </div>
@@ -286,7 +286,7 @@ export default function LoginPage() {
           </Card>
 
           <p className="text-center text-xs text-text-muted mt-8">
-            KernelRouter — {t("unifiedAiApiProxy")}
+            KernelRoute — {t("unifiedAiApiProxy")}
           </p>
         </div>
       </div>

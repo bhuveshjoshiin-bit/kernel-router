@@ -22,7 +22,7 @@ const PASSTHROUGH = [
   {
     flag: "--model",
     action: "reject",
-    message: "use omniroute launch copilot --model <id>",
+    message: "use kernelroute launch copilot --model <id>",
   },
 ];
 
@@ -56,10 +56,10 @@ function preflightSpec(ctx) {
     gate: VERSION_GATE,
     tooOld: `Copilot CLI ${ctx.tool.version} is older than ${MIN_VERSION}; a saved providers.json could override the launch env.`,
     tooOldHint: UPGRADE_HINT,
-    noRows: "No OmniRoute model matches the copilot view.",
+    noRows: "No KernelRoute model matches the copilot view.",
     noRowsHint: "Connect a provider with a tool-calling chat model, then retry.",
     noModel: "Copilot CLI needs a model.",
-    noModelHint: "use omniroute launch copilot --model <id>",
+    noModelHint: "use kernelroute launch copilot --model <id>",
   };
 }
 

@@ -8,5 +8,5 @@ export function launchToolWords() {
   return listManifestTargets("launch").join(" ");
 }
 
-/** `omniroute gateway <sub>` subcommands. */
+/** `kernelroute gateway <sub>` subcommands. */
 export const GATEWAY_SUBCOMMANDS = "status keep stop";

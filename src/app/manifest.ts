@@ -57,7 +57,7 @@ export default function manifest(): MetadataRoute.Manifest {
         sizes: "1280x720",
         type: "image/png",
         form_factor: "wide",
-        label: "KernelRouter Dashboard",
+        label: "KernelRoute Dashboard",
       },
     ],
   };

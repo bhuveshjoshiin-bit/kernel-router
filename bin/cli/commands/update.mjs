@@ -98,7 +98,7 @@ export async function createBackup() {
 // package.json from disk to confirm it, but a long-lived server process keeps
 // serving whatever it loaded at its last start — Node caches a `require()`d
 // package.json per resolved path for the life of the process. A later
-// `omniroute update` then correctly reports "already up to date" (the files
+// `kernelroute update` then correctly reports "already up to date" (the files
 // ARE current) while the running server is still stale, matching the reported
 // symptom. `--apply` never restarted anything and its success message ("Run
 // `omniroute --version` to verify.") implied the update was already live.
@@ -119,11 +119,11 @@ export async function printPostApplyGuidance(latest, deps = { readPidFile, isPid
   const running = await isServerProcessRunning(deps);
   if (running) {
     printWarning(`Files updated to ${latest}, but the running server is still on the old version.`);
-    printInfo("  Run `omniroute restart` now to apply this update.");
+    printInfo("  Run `kernelroute restart` now to apply this update.");
   } else {
-    printInfo(`No running OmniRoute server was detected via the CLI's PID file.`);
+    printInfo(`No running KernelRoute server was detected via the CLI's PID file.`);
     printInfo(
-      `  Start it with \`omniroute serve\` (or restart your existing process) to run ${latest}.`
+      `  Start it with \`kernelroute serve\` (or restart your existing process) to run ${latest}.`
     );
   }
   printInfo(
@@ -136,9 +136,9 @@ const MANAGED_UNSUPPORTED_REASONS = {
   "unsupported-platform": "automatic rollback is only available on Linux",
   container: "this is a container, update it from the host",
   electron: "the desktop app updates itself",
-  "not-global-install": "OmniRoute is not a global npm install",
+  "not-global-install": "KernelRoute is not a global npm install",
   "version-mismatch": "the installed package does not match the running version",
-  "no-managed-service": "no CLI-managed service (`omniroute serve --daemon`) is running",
+  "no-managed-service": "no CLI-managed service (`kernelroute serve --daemon`) is running",
   "supervisor-managed": "the service runs under the foreground supervisor",
   "other-supervisor": "the service is managed by another supervisor (systemd, pm2)",
   "environment-unreadable": "the service environment cannot be read",
@@ -326,7 +326,7 @@ export async function runUpdateCommand(opts = {}) {
     return 0;
   }
 
-  printHeading("OmniRoute Update");
+  printHeading("KernelRoute Update");
   console.log(`  Current version: ${current}`);
   console.log(`  Latest version:  ${latest}`);
 
@@ -339,13 +339,13 @@ export async function runUpdateCommand(opts = {}) {
   console.log(`\n  Update available: ${current} → ${latest}`);
 
   if (checkOnly) {
-    console.log("\n  Run `omniroute update --apply` to install automatically.");
+    console.log("\n  Run `kernelroute update --apply` to install automatically.");
     return 1; // exit 1 = outdated (useful for scripts)
   }
 
   if (dryRun) {
     console.log(
-      "\n  [DRY RUN] Would run: npm install -g omniroute@latest --include=optional --legacy-peer-deps --ignore-scripts"
+      "\n  [DRY RUN] Would run: npm install -g kernelroute@latest --include=optional --legacy-peer-deps --ignore-scripts"
     );
     if (!skipBackup) console.log("  [DRY RUN] Would create backup in ~/.omniroute/backups/");
     if (rollbackOnFailure) {
@@ -385,13 +385,13 @@ export async function runUpdateCommand(opts = {}) {
     if (managed.handled) return managed.exitCode;
   }
 
-  printInfo("Updating OmniRoute...");
+  printInfo("Updating KernelRoute...");
   try {
     const { execSync } = await import("child_process");
     // --include=optional keeps the optionalDependencies (better-sqlite3, keytar,
     // tls-client, llmlingua SLM stack) on update so an omit=optional config can't drop them.
     execSync(
-      "npm install -g omniroute@latest --include=optional --legacy-peer-deps --ignore-scripts",
+      "npm install -g kernelroute@latest --include=optional --legacy-peer-deps --ignore-scripts",
       {
         stdio: "inherit",
       }

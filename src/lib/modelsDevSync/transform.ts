@@ -2,7 +2,7 @@
  * modelsDevSync/transform — pure data model + transform layer.
  *
  * Extracted verbatim from modelsDevSync.ts. Holds the models.dev data-model
- * types, the provider-id mapping table, and the raw→OmniRoute transform
+ * types, the provider-id mapping table, and the raw→KernelRoute transform
  * functions. No DB access, no module state — pure functions and static data; the
  * only import is the shared reasoning-effort vocabulary. The host
  * (modelsDevSync.ts) imports these for its sync orchestration and re-exports the
@@ -112,11 +112,11 @@ export interface ModelsDevProvider {
 
 export type ModelsDevData = Record<string, ModelsDevProvider>;
 
-// ─── Provider mapping: models.dev provider ID → OmniRoute provider IDs/aliases ──
+// ─── Provider mapping: models.dev provider ID → KernelRoute provider IDs/aliases ──
 //
 // models.dev uses canonical provider IDs (e.g. "openai", "anthropic", "google").
-// OmniRoute uses both full IDs and short aliases (e.g. "cc" for claude, "cx" for codex).
-// We map each models.dev provider to ALL OmniRoute identifiers that should receive
+// KernelRoute uses both full IDs and short aliases (e.g. "cc" for claude, "cx" for codex).
+// We map each models.dev provider to ALL KernelRoute identifiers that should receive
 // its pricing/capability data.
 
 export const MODELS_DEV_PROVIDER_MAP: Record<string, string[]> = {
@@ -153,7 +153,7 @@ export const MODELS_DEV_PROVIDER_MAP: Record<string, string[]> = {
   // The `opencode` models.dev entry is OpenCode Zen.
   opencode: ["opencode-zen"],
   "opencode-go": ["opencode-go", "opencode-zen"],
-  // Additional providers that may overlap with OmniRoute
+  // Additional providers that may overlap with KernelRoute
   alibaba: ["ali", "alibaba"],
   "alibaba-cn": ["ali-cn", "alibaba-cn", "alibaba-china"],
   "alibaba-coding-plan": ["bcp", "bailian-coding-plan"],
@@ -181,7 +181,7 @@ export const MODELS_DEV_PROVIDER_MAP: Record<string, string[]> = {
 };
 
 /**
- * Map a models.dev provider ID to OmniRoute provider IDs.
+ * Map a models.dev provider ID to KernelRoute provider IDs.
  * Returns array of provider identifiers (may include aliases).
  */
 export function mapProviderId(modelsDevProviderId: string): string[] {
@@ -191,9 +191,9 @@ export function mapProviderId(modelsDevProviderId: string): string[] {
 // ─── Transform: Pricing ──────────────────────────────────
 
 /**
- * Transform models.dev raw data → OmniRoute PricingByProvider format.
+ * Transform models.dev raw data → KernelRoute PricingByProvider format.
  *
- * models.dev costs are already in $/1M tokens (same as OmniRoute format).
+ * models.dev costs are already in $/1M tokens (same as KernelRoute format).
  * Maps: cache_read → cached, cache_write → cache_creation.
  */
 export function transformModelsDevToPricing(raw: ModelsDevData): PricingByProvider {
@@ -223,7 +223,7 @@ export function transformModelsDevToPricing(raw: ModelsDevData): PricingByProvid
         entry.reasoning = model.cost.reasoning;
       }
 
-      // Write to ALL mapped OmniRoute providers
+      // Write to ALL mapped KernelRoute providers
       for (const omniProvider of omniRouteProviders) {
         if (!result[omniProvider]) result[omniProvider] = {};
         result[omniProvider][modelId] = entry;

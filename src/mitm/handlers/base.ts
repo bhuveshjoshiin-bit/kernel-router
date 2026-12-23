@@ -6,7 +6,7 @@
  * The base handles the cross-cutting concerns shared by every IDE-agent handler:
  *   - request body capture + secret masking
  *   - source model extraction
- *   - forwarding to the OmniRoute router (Next.js API)
+ *   - forwarding to the KernelRoute router (Next.js API)
  *   - SSE piping
  *   - optional Traffic Inspector hook (F4 — loaded via dynamic import; no-op when
  *     `agentBridgeHook.ts` is not yet present in the build)
@@ -145,7 +145,7 @@ export abstract class MitmHandlerBase {
    * Concrete handlers must:
    *   1. Optionally call `this.hookBufferStart(req, body, mappedModel)`.
    *   2. Build the upstream-bound payload (translate model, format, etc.).
-   *   3. Call `this.fetchRouter(...)` for the OmniRoute router round-trip.
+   *   3. Call `this.fetchRouter(...)` for the KernelRoute router round-trip.
    *   4. Pipe the response back via `this.pipeSSE(...)` for streaming
    *      or write the JSON body directly for non-streaming flows.
    *   5. Call `this.hookBufferUpdate(intercepted)` on completion / error.
@@ -185,7 +185,7 @@ export abstract class MitmHandlerBase {
   }
 
   /**
-   * Forward the prepared body to the OmniRoute router (Next.js API).
+   * Forward the prepared body to the KernelRoute router (Next.js API).
    * Adds AgentBridge correlation headers (`x-omniroute-source`, `x-omniroute-agent`)
    * and forwards a sanitized copy of the original request headers (secrets masked,
    * hop-by-hop stripped).

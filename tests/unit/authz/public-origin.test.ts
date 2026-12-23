@@ -11,6 +11,7 @@ import {
 } from "@/server/origin/publicOrigin";
 
 const ORIGINAL_ENV = {
+  KERNELROUTE_PUBLIC_BASE_URL: process.env.KERNELROUTE_PUBLIC_BASE_URL,
   OMNIROUTE_PUBLIC_BASE_URL: process.env.OMNIROUTE_PUBLIC_BASE_URL,
   NEXT_PUBLIC_BASE_URL: process.env.NEXT_PUBLIC_BASE_URL,
   NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
@@ -26,6 +27,7 @@ function restoreEnv() {
 }
 
 function clearPublicOriginEnv() {
+  delete process.env.KERNELROUTE_PUBLIC_BASE_URL;
   delete process.env.OMNIROUTE_PUBLIC_BASE_URL;
   delete process.env.NEXT_PUBLIC_BASE_URL;
   delete process.env.NEXT_PUBLIC_APP_URL;
@@ -75,6 +77,20 @@ describe("public origin resolution", () => {
       origin: "http://omniroute:20128",
       source: "configured",
     });
+  });
+
+  it("honors KERNELROUTE_PUBLIC_BASE_URL as the same-origin mutation origin", () => {
+    process.env.KERNELROUTE_PUBLIC_BASE_URL = "https://kernel.example.test/app/";
+    const request = new Request("http://omniroute:20128/api/settings", {
+      method: "POST",
+      headers: { origin: "https://kernel.example.test" },
+    });
+
+    assert.deepEqual(resolvePublicOrigin(request), {
+      origin: "https://kernel.example.test",
+      source: "configured",
+    });
+    assert.equal(validateBrowserMutationOrigin(request).ok, true);
   });
 
   it("accepts all configured public origins while resolving the highest-priority one", () => {

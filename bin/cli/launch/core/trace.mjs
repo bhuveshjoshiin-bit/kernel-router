@@ -1,4 +1,4 @@
-// bin/cli/launch/core/trace.mjs: opt-in startup timing trace for `omniroute launch`.
+// bin/cli/launch/core/trace.mjs: opt-in startup timing trace for `kernelroute launch`.
 //
 // OMNIROUTE_LAUNCH_TRACE=1 prints one stderr line per pipeline step with the milliseconds since
 // process start (performance.now() counts from the process time origin). Off by default: the

@@ -1,5 +1,5 @@
 /**
- * Credential for A2A skills that call back into OmniRoute over HTTP.
+ * Credential for A2A skills that call back into KernelRoute over HTTP.
  *
  * The self-loop must act as the A2A caller. Sending OMNIROUTE_API_KEY for an
  * API-key caller lends it the deployment key's `manage` scope and bypasses the
@@ -22,7 +22,7 @@ import { embeddedIpv4Host, ipVersion, normalizeHost } from "@/shared/network/pri
 import { resolveOmniRouteBaseUrl } from "@/shared/utils/resolveOmniRouteBaseUrl";
 
 const PRIVATE_DNS_SUFFIX = /\.(localhost|local|internal)$/;
-// Link-local is where cloud metadata services listen, never an OmniRoute instance.
+// Link-local is where cloud metadata services listen, never a KernelRoute instance.
 const LINK_LOCAL_IP = /^(169\.254\.|fe[89ab])/;
 
 export interface A2ACallerContext {
@@ -64,7 +64,7 @@ export function mayForwardSelfLoopCredential(baseUrl: string): boolean {
 export class UnsafeSelfLoopTargetError extends Error {
   constructor() {
     super(
-      "Refusing to send an API key to the configured OmniRoute base URL: use https, or http to a loopback, container or private-network host, with no credentials in the URL"
+      "Refusing to send an API key to the configured KernelRoute base URL: use https, or http to a loopback, container or private-network host, with no credentials in the URL"
     );
     this.name = "UnsafeSelfLoopTargetError";
   }

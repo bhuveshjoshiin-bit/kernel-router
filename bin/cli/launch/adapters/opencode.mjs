@@ -83,7 +83,7 @@ function buildConfigV2(model, rows, baseUrl, keyless) {
     agents: { title: { model: `omniroute/${model.id}` } },
     providers: {
       omniroute: {
-        name: "OmniRoute",
+        name: "KernelRoute",
         package: "@opencode/ai/providers/openai-compatible",
         settings: openCodeOptions(baseUrl, keyless),
         models: buildModelsV2(rows),
@@ -112,7 +112,7 @@ function buildArgvV2(passthroughArgs, notes) {
     hasFlag(passthroughArgs, ["--continue", "-c"], { takesValue: false }) ||
     hasFlag(passthroughArgs, ["--session", "-s"]);
   if (resumesSession) {
-    notes.push("A resumed session may keep its earlier model over the OmniRoute default");
+    notes.push("A resumed session may keep its earlier model over the KernelRoute default");
   }
   return argv;
 }
@@ -154,7 +154,7 @@ export default defineAdapter({
         flag: "--server",
         action: "warn",
         message:
-          "--server attaches to a server that does not see the OmniRoute config; the launch will not route through OmniRoute",
+          "--server attaches to a server that does not see the KernelRoute config; the launch will not route through KernelRoute",
       },
     ],
   },

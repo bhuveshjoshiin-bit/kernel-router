@@ -2944,7 +2944,7 @@ export async function GET(
       return NextResponse.json({ error: sanitizeErrorMessage(message) }, { status });
     }
     // #4843 — dead host / DNS / TLS failure with no cached or local catalog to
-    // degrade to is an upstream outage, not an OmniRoute bug: answer 502.
+    // degrade to is an upstream outage, not a KernelRoute bug: answer 502.
     if (error instanceof SafeOutboundFetchError && error.code === "NETWORK_ERROR") {
       return NextResponse.json(
         {

@@ -155,7 +155,7 @@ export function recordBankedResetOutcome(outcome: BankedResetOutcome, sinks: Ban
  * settles, so two deciders running at the same time (two Claude walls, or the request-path
  * gate and the background job) could both pass the caps. Each decider reserves a slot in
  * the same synchronous step as its decision; summarizeBankedResetHistory() counts live
- * reservations exactly like success rows. OmniRoute runs as one Node process, so an
+ * reservations exactly like success rows. KernelRoute runs as one Node process, so an
  * in-memory map is shared by both paths. A reservation whose outcome is never recorded
  * (a shared in-flight claim, a crash) expires on its own, so it can only make the caps
  * stricter for a while, never looser.

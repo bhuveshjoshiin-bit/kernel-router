@@ -28,7 +28,7 @@ export const APIKEY_PROVIDERS_ENTERPRISE = {
     authHint:
       "Use your Azure AI Foundry key. Base URL can be https://<resource>.services.ai.azure.com/openai/v1/ or https://<resource>.openai.azure.com/openai/v1/.",
     apiHint:
-      "Foundry uses the OpenAI v1 surface with deployment names as models. KernelRouter normalizes root resource URLs to the v1 chat and /models endpoints.",
+      "Foundry uses the OpenAI v1 surface with deployment names as models. KernelRoute normalizes root resource URLs to the v1 chat and /models endpoints.",
     passthroughModels: true,
   },
   bedrock: {
@@ -44,7 +44,7 @@ export const APIKEY_PROVIDERS_ENTERPRISE = {
     freeNote:
       "New AWS Free Tier accounts get $100 in credits at signup and can earn up to $100 more over 6 months; eligible Bedrock usage draws from those credits, which expire (https://aws.amazon.com/free, checked 2026-12-07).",
     authHint:
-      "Use your Amazon Bedrock API key and configure the AWS region where your models are enabled (for example eu-west-2). KernelRouter calls Bedrock's native Converse API directly.",
+      "Use your Amazon Bedrock API key and configure the AWS region where your models are enabled (for example eu-west-2). KernelRoute calls Bedrock's native Converse API directly.",
     apiHint:
       "Native Bedrock integration: model discovery uses Bedrock foundation models and inference profiles, while chat uses the regional Bedrock Runtime Converse/ConverseStream APIs.",
     passthroughModels: true,
@@ -78,7 +78,7 @@ export const APIKEY_PROVIDERS_ENTERPRISE = {
     authHint:
       "Use your OCI Generative AI API key or IAM bearer token. Base URL can be https://inference.generativeai.<region>.oci.oraclecloud.com/openai/v1/.",
     apiHint:
-      "OCI exposes OpenAI-compatible chat and responses endpoints. Project ID is optional in KernelRouter but may be required for Responses and agentic workflows.",
+      "OCI exposes OpenAI-compatible chat and responses endpoints. Project ID is optional in KernelRoute but may be required for Responses and agentic workflows.",
     passthroughModels: true,
   },
   sap: {
@@ -111,7 +111,7 @@ export const APIKEY_PROVIDERS_ENTERPRISE = {
     authHint:
       "Use the bearer token that protects your Modal deployment, if enabled. Base URL should point to your OpenAI-compatible Modal app, for example https://<workspace>--<app>.modal.run/v1.",
     apiHint:
-      "Modal commonly serves user-hosted OpenAI-compatible apps on /v1. KernelRouter will probe /v1/models and route chat traffic to /v1/chat/completions.",
+      "Modal commonly serves user-hosted OpenAI-compatible apps on /v1. KernelRoute will probe /v1/models and route chat traffic to /v1/chat/completions.",
     hasFree: true,
     freeNote:
       "Starter includes $30/month of compute; a valid payment method is required (https://modal.com/pricing, checked 2026-12-07).",
@@ -235,7 +235,7 @@ export const APIKEY_PROVIDERS_ENTERPRISE = {
     textIcon: "CF",
     website: "https://docs.clarifai.com",
     authHint:
-      "Use your Clarifai PAT or app-specific API key. KernelRouter targets the OpenAI-compatible endpoint at https://api.clarifai.com/v2/ext/openai/v1 and authenticates with Authorization: Key <token>.",
+      "Use your Clarifai PAT or app-specific API key. KernelRoute targets the OpenAI-compatible endpoint at https://api.clarifai.com/v2/ext/openai/v1 and authenticates with Authorization: Key <token>.",
     apiHint:
       "Clarifai exposes OpenAI-compatible chat, responses and /models on /v2/ext/openai/v1. Public/community models typically require a PAT; app-scoped keys only work for resources inside that app.",
     passthroughModels: true,

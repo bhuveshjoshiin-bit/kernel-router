@@ -788,7 +788,7 @@ function ProvidersPageContent() {
               title={t("addFirstProvider") || "Add your first provider"}
               description={
                 t("addFirstProviderDesc") ||
-                "Connect an AI provider to start routing requests through KernelRouter. You can use free providers, API keys, or OAuth accounts."
+                "Connect an AI provider to start routing requests through KernelRoute. You can use free providers, API keys, or OAuth accounts."
               }
               actions={
                 <>

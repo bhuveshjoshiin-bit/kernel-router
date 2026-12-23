@@ -92,6 +92,59 @@ test("sidebar search and brand mark match the glass shell", () => {
   assert.match(read("src/shared/components/Header.tsx"), /className="kr-search-trigger hidden md:inline-flex"/);
 });
 
+test("ambient decorative bubble rings are removed from layout and CSS", () => {
+  const layout = read("src/app/layout.tsx");
+  const css = read("src/app/globals.css");
+  assert.doesNotMatch(layout, /kr-ambient__ring/);
+  assert.doesNotMatch(css, /\.kr-ambient__ring\b/);
+  assert.doesNotMatch(css, /@keyframes\s+kr-ring/);
+});
+
+test("visible product branding is KernelRoute with a standalone kernelroute CLI", () => {
+  const header = read("src/shared/components/Header.tsx");
+  assert.match(header, /kr-header-brand/);
+  assert.doesNotMatch(header, /ProductSwitcher/);
+  assert.match(header, /OmniRouteLogo/);
+  assert.match(header, /APP_CONFIG\.name/);
+
+  const logo = read("src/shared/components/OmniRouteLogo.tsx");
+  assert.match(logo, />\s*Kernel<span className="kr-lockup__accent">Route<\/span>/);
+  assert.match(logo, /by\s*\{APP_CONFIG\.author\}/);
+
+  assert.match(read("src/shared/constants/appConfig.ts"), /name:\s*"KernelRoute"/);
+  const en = JSON.parse(read("src/i18n/messages/en.json"));
+  assert.equal(en.sidebar.omniProxySection, "KernelProxy");
+
+  const pkg = JSON.parse(read("package.json"));
+  assert.equal(pkg.name, "kernelroute");
+  assert.deepEqual(Object.keys(pkg.bin).sort(), ["kernelroute", "kernelroute-reset-password"]);
+  assert.match(pkg.description, /Based on OmniRoute by Cheaper Inference/);
+  const program = read("bin/cli/program.mjs");
+  assert.match(program, /\.name\("kernelroute"\)/);
+  assert.match(program, /KERNELROUTE_API_KEY/);
+});
+
+test("CLI honors KERNELROUTE_* env names while keeping legacy aliases", async () => {
+  const { createProgram } = await import("../../bin/cli/program.mjs");
+  const saved = {
+    legacy: process.env.OMNIROUTE_API_KEY,
+    modern: process.env.KERNELROUTE_API_KEY,
+  };
+  try {
+    delete process.env.OMNIROUTE_API_KEY;
+    process.env.KERNELROUTE_API_KEY = "kr-test-key";
+    const program = createProgram();
+    const opt = program.options.find((o: { long?: string }) => o.long === "--api-key");
+    assert.equal(opt.envVar, "OMNIROUTE_API_KEY");
+    assert.equal(process.env.OMNIROUTE_API_KEY, "kr-test-key");
+  } finally {
+    if (saved.legacy === undefined) delete process.env.OMNIROUTE_API_KEY;
+    else process.env.OMNIROUTE_API_KEY = saved.legacy;
+    if (saved.modern === undefined) delete process.env.KERNELROUTE_API_KEY;
+    else process.env.KERNELROUTE_API_KEY = saved.modern;
+  }
+});
+
 test("light theme is the default with glass, 3D tilt and ambient motion", () => {
   assert.match(read("src/shared/constants/appConfig.ts"), /defaultTheme:\s*"light"/);
   const css = read("src/app/globals.css");

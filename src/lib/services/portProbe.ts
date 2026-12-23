@@ -240,7 +240,7 @@ export const PID_PROBES: ReadonlyArray<{
   args: (port: number) => string[];
   parse: (stdout: string, port: number) => number | null;
 }> = [
-  // #14722: listeners only, matching the win32/ss/netstat LISTEN filters and omniroute stop (#14605).
+  // #14722: listeners only, matching the win32/ss/netstat LISTEN filters and kernelroute stop (#14605).
   // A bare `lsof -ti :PORT` also returns every client connected to the port (for example a browser
   // tab on the dashboard, a Docker/VM port forward, or an SSH tunnel), which can cause the supervisor
   // to kill the client or track the wrong pid when adopting.

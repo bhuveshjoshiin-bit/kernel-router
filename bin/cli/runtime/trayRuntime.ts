@@ -84,7 +84,7 @@ export async function loadSystray(): Promise<SystrayConstructor | null> {
       installSystray();
     } catch (err) {
       persistTrayFailure("install", err);
-      console.warn("[omniroute] tray runtime install failed; run omniroute doctor for details");
+      console.warn("[omniroute] tray runtime install failed; run kernelroute doctor for details");
       return null;
     }
   }
@@ -98,7 +98,7 @@ export async function loadSystray(): Promise<SystrayConstructor | null> {
     return constructor;
   } catch (err) {
     persistTrayFailure("import", err);
-    console.warn("[omniroute] tray runtime import failed; run omniroute doctor for details");
+    console.warn("[omniroute] tray runtime import failed; run kernelroute doctor for details");
     return null;
   }
 }

@@ -51,7 +51,7 @@ const parseKiloConfig = (raw: string): Record<string, any> => {
 // "installed but not configured" instead of a 500 misread as "not installed".
 const readAuth = async () => readJsoncConfig(AUTH_PATH);
 
-// Check if the OmniRoute provider is in kilo.jsonc, the file Kilo builds its provider list from.
+// Check if the KernelRoute provider is in kilo.jsonc, the file Kilo builds its provider list from.
 const hasOmniRouteConfig = async () => {
   const text = await fs.readFile(KILO_CONFIG_PATH, "utf-8").catch(() => null);
   if (!text) return false;
@@ -60,7 +60,7 @@ const hasOmniRouteConfig = async () => {
   return typeof baseUrl === "string" && baseUrl.length > 0;
 };
 
-// Put the OmniRoute provider into kilo.jsonc, keeping its comments, other keys and the models
+// Put the KernelRoute provider into kilo.jsonc, keeping its comments, other keys and the models
 // already listed under the provider. An unparsable file is refused (409) before anything is written.
 const writeOmniRouteProvider = async (baseUrl: string, model: string) => {
   let text = "{}";
@@ -72,7 +72,7 @@ const writeOmniRouteProvider = async (baseUrl: string, model: string) => {
   const provider = {
     ...current,
     npm: "@ai-sdk/openai-compatible",
-    name: "OmniRoute",
+    name: "KernelRoute",
     options: { ...(current.options ?? {}), baseURL: baseUrl },
     models: { ...(current.models ?? {}), [model]: current.models?.[model] ?? { name: model } },
   };
@@ -155,7 +155,7 @@ export async function GET(request: Request) {
   }
 }
 
-// POST - Configure Kilo Code to use OmniRoute as OpenAI-compatible provider
+// POST - Configure Kilo Code to use KernelRoute as OpenAI-compatible provider
 export async function POST(request) {
   const authError = await requireCliToolsAuth(request);
   if (authError) return authError;
@@ -234,7 +234,7 @@ export async function POST(request) {
   }
 }
 
-// DELETE - Remove OmniRoute config from Kilo
+// DELETE - Remove KernelRoute config from Kilo
 export async function DELETE(request: Request) {
   const authError = await requireCliToolsAuth(request);
   if (authError) return authError;
@@ -271,7 +271,7 @@ export async function DELETE(request: Request) {
       return NextResponse.json({ success: true, message: "No settings file to reset" });
     }
 
-    // Remove OmniRoute provider
+    // Remove KernelRoute provider
     delete auth["openai-compatible"];
     delete auth["omniroute"];
 
@@ -304,7 +304,7 @@ export async function DELETE(request: Request) {
 
     return NextResponse.json({
       success: true,
-      message: "KernelRouter settings removed from Kilo Code",
+      message: "KernelRoute settings removed from Kilo Code",
     });
   } catch (error) {
     console.log("Error resetting kilo settings:", error);

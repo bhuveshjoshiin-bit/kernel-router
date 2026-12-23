@@ -1,5 +1,5 @@
 /**
- * Cloudflare Worker source emitter for the OmniRoute proxy relay.
+ * Cloudflare Worker source emitter for the KernelRoute proxy relay.
  *
  * Port of upstream decolua/9router PR #1360. The Worker plays the same role
  * the Vercel-relay edge function does (`src/app/api/settings/proxy/vercel-deploy/route.ts`):
@@ -21,7 +21,7 @@
  * The string template is fed to Cloudflare's PUT /accounts/{id}/workers/scripts/{name}
  * API with body_part=index.js (classic Service Worker).
  *
- * The OmniRoute variant intentionally diverges from the upstream PR:
+ * The KernelRoute variant intentionally diverges from the upstream PR:
  *  - The upstream worker had NO auth check, leaving the deployed workers.dev URL
  *    as an open SSRF proxy. We mirror Vercel's x-relay-auth scheme instead so the
  *    same buildVercelRelayHeaders helper (open-sse/utils/proxyDispatcher.ts) and
@@ -79,7 +79,7 @@ export function buildCloudflareWorkerUploadRequest(
 }
 
 export function buildCloudflareWorkerScript(): string {
-  return `// OmniRoute Cloudflare Worker proxy relay — generated at deploy time.
+  return `// KernelRoute Cloudflare Worker proxy relay — generated at deploy time.
 const resolveRelayTarget = ${resolveRelayTarget.toString()};
 
 const isPrivateHostname = ${isPrivateRelayHostname.toString()};

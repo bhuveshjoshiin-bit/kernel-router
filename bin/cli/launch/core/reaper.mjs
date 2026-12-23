@@ -3,7 +3,7 @@
 //
 // Spawned detached by core/gateway/local-reaper.mjs with its spec in OMNIROUTE_LAUNCH_REAPER_SPEC
 // (JSON, no secrets). It:
-//   1. (spawn mode) runs the gateway command (default `omniroute serve --headless --no-open
+//   1. (spawn mode) runs the gateway command (default `kernelroute serve --headless --no-open
 //      --port P`) as a detached child whose env adds OMNIROUTE_SERVER_HOST=127.0.0.1, and records
 //      its pids in gateway.json; (adopt mode) watches an existing launcher gateway whose reaper died,
 //   2. marks gateway.json ready once /api/monitoring/health answers,
@@ -11,7 +11,7 @@
 //      marks "stopping", stops the gateway (supervisor first, then the server), deletes
 //      gateway.json and exits.
 // It exits WITHOUT stopping when gateway.json says "kept" (or no longer belongs to it), and exits
-// after cleanup when its gateway goes away on its own (`omniroute stop`).
+// after cleanup when its gateway goes away on its own (`kernelroute stop`).
 //
 // Plain .mjs on purpose: runs under bare `node`, never imports .ts.
 

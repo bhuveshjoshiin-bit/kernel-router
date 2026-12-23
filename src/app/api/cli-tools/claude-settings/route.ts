@@ -65,7 +65,7 @@ export async function GET(request: Request) {
     const parsedSettings = z
       .object({ env: z.record(z.string(), z.unknown()).optional() })
       .safeParse(settings);
-    // Not just any base URL: the user's own provider URL is not OmniRoute (#22815).
+    // Not just any base URL: the user's own provider URL is not KernelRoute (#22815).
     const hasOmniRoute =
       parsedSettings.success && isClaudeSettingsConnectedToOmniRoute(parsedSettings.data);
 
@@ -173,7 +173,7 @@ export async function POST(request: Request) {
     // Write new settings
     await writeOwnerOnlyFile(settingsPath, JSON.stringify(newSettings, null, 2));
 
-    // Record the URL written here so every reader recognizes it as OmniRoute's (#22815).
+    // Record the URL written here so every reader recognizes it as KernelRoute's (#22815).
     // The settings are already written: a failure here costs only that recognition.
     try {
       recordClaudeGatewayUrl(env.ANTHROPIC_BASE_URL);

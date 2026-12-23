@@ -5,7 +5,7 @@ import { isRequireApiKeyValueEnabled } from "../../../src/shared/utils/requireAp
  * Resolve the bind host passed to the standalone Next.js server.
  *
  * HOSTNAME is a standard shell variable on Unix-like systems, so only the
- * dedicated OmniRoute variable is treated as configuration there. Windows
+ * dedicated KernelRoute variable is treated as configuration there. Windows
  * keeps the legacy HOSTNAME fallback for compatibility with existing .env
  * files, while still ignoring the OS-reported machine name.
  *

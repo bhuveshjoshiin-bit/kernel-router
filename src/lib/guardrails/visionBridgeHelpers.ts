@@ -52,7 +52,7 @@ export function isClaudeWireFormatModel(model: string | null | undefined): boole
  *   2. `VISION_BRIDGE_API_KEY` env var — operator-set, takes precedence over
  *      per-provider env vars. Used when the operator wants every vision-bridge
  *      call to go through a single OpenAI-compatible endpoint (e.g.,
- *      OmniRoute itself, OpenRouter, a Gemini-OpenAI-compat URL).
+ *      KernelRoute itself, OpenRouter, a Gemini-OpenAI-compat URL).
  *   3. Per-provider env var (`ANTHROPIC_API_KEY`, `GOOGLE_API_KEY`,
  *      `OPENAI_API_KEY`) based on the `provider/` prefix in the model id.
  *   4. `OPENAI_API_KEY` as final fallback when the prefix is unrecognized.
@@ -81,19 +81,19 @@ export function resolveProviderApiKey(model: string, explicitKey?: string): stri
  *
  * Priority:
  *   1. `VISION_BRIDGE_BASE_URL` env var — operator-set, e.g. point this at
- *      OmniRoute's own `/v1` so the vision model can be any provider
- *      registered in OmniRoute (`google/gemini-2.0-flash`,
+ *      KernelRoute's own `/v1` so the vision model can be any provider
+ *      registered in KernelRoute (`google/gemini-2.0-flash`,
  *      `openrouter/...`, etc.) instead of being limited to OpenAI/Anthropic.
  *   2. `OPENAI_API_URL` env var (legacy)
- *   3. OmniRoute self-loop (`http://localhost:20128/v1`) — auto-detected when
- *      the model uses a known OmniRoute-internal provider (e.g. `kr/`, `if/`,
+ *   3. KernelRoute self-loop (`http://localhost:20128/v1`) — auto-detected when
+ *      the model uses a known KernelRoute-internal provider (e.g. `kr/`, `if/`,
  *      `pol/`, `groq/`, etc.) instead of a direct OpenAI/Anthropic endpoint.
  *   4. `https://api.openai.com/v1` (fallback when the model is `openai/*` or
  *      unprefixed — works only when the operator actually has an OpenAI
  *      account and OPENAI_API_KEY set)
  *
  * @param model - Optional model identifier used to detect non-standard providers
- *                that require OmniRoute self-loop routing.
+ *                that require KernelRoute self-loop routing.
  */
 export function resolveVisionBridgeBaseUrl(model?: string): string {
   const explicit = (process.env.VISION_BRIDGE_BASE_URL || "").trim();
@@ -102,7 +102,7 @@ export function resolveVisionBridgeBaseUrl(model?: string): string {
   if (legacy) return legacy.replace(/\/+$/, "");
 
   // When the model has a non-standard provider prefix (not openai/ or
-  // anthropic/), it can only be resolved through OmniRoute's own router,
+  // anthropic/), it can only be resolved through KernelRoute's own router,
   // not through a direct OpenAI/Anthropic endpoint. Use the operator-configured
   // port via OMNIROUTE_PORT / PORT env vars, falling back to the default 20128.
   if (model && model.includes("/")) {
@@ -116,7 +116,7 @@ export function resolveVisionBridgeBaseUrl(model?: string): string {
   return "https://api.openai.com/v1";
 }
 
-/** True when `baseUrl` is this OmniRoute instance's own loopback listener. */
+/** True when `baseUrl` is this KernelRoute instance's own loopback listener. */
 function isOwnOmniRouteBaseUrl(baseUrl: string): boolean {
   let url: URL;
   try {
@@ -369,7 +369,7 @@ export interface VisionModelConfig {
   prompt: string;
   timeoutMs: number;
   maxImages: number;
-  /** Route catalog models through OmniRoute so provider connections remain authoritative. */
+  /** Route catalog models through KernelRoute so provider connections remain authoritative. */
   routeThroughOmniRoute?: boolean;
   /** Optional parent deadline/abort propagated by multi-step media bridges. */
   signal?: AbortSignal;
@@ -379,7 +379,7 @@ export interface VisionModelConfig {
   onModelUsed?: (model: string) => void;
   /**
    * Caller API-key scope. Model selection is limited to what the key may use,
-   * and the describe call goes through the OmniRoute self-loop carrying the key
+   * and the describe call goes through the KernelRoute self-loop carrying the key
    * id so the key's connection/model policy is enforced on the sub-request.
    */
   keyScope?: import("./visionBridgeKeyScope").VisionBridgeKeyScope;
@@ -500,7 +500,7 @@ export async function callVisionModel(
 }
 
 /**
- * Unwrap the detailed-log/diagnostics envelope that some OmniRoute paths attach
+ * Unwrap the detailed-log/diagnostics envelope that some KernelRoute paths attach
  * to provider responses (`{ _streamed, _format, summary: {...} }`). Returns the
  * inner `summary` object when present, otherwise the value unchanged.
  */
@@ -518,7 +518,7 @@ function unwrapVisionSummary(value: unknown): unknown {
  * Parse a vision-bridge response body that may be:
  *   1. Plain JSON (`{ choices: [...] }` / `{ content: [...] }`)
  *   2. An SSE stream of `data: {...}` lines (forceStream providers, or
- *      OmniRoute's self-loop when the `stream` default kicks in)
+ *      KernelRoute's self-loop when the `stream` default kicks in)
  *   3. The `{ _streamed, _format, summary }` diagnostics envelope
  *
  * For SSE input, aggregates `delta.content` / `delta.reasoning_content`
@@ -638,14 +638,14 @@ function parseSseVisionBody(rawBody: string): unknown {
 /**
  * Read a vision-model HTTP response body tolerantly: try `json()` first, then
  * fall back to text/SSE parsing. Some OpenAI-compatible backends (including
- * OmniRoute's own self-loop and forceStream providers) reply with a `data:`
+ * KernelRoute's own self-loop and forceStream providers) reply with a `data:`
  * SSE stream even for `stream: false`, which makes `response.json()` throw
  * `Unexpected token 'd'`.
  */
 async function readVisionResponseBody(response: Response): Promise<unknown> {
   try {
     // JSON path — also unwrap the { _streamed, summary } diagnostics envelope
-    // that some OmniRoute capture paths attach to provider responses.
+    // that some KernelRoute capture paths attach to provider responses.
     return unwrapVisionSummary(await response.json());
   } catch {
     // Not JSON — attempt SSE / envelope parsing from the raw text.
@@ -799,14 +799,14 @@ async function callVisionModelSingle(
     } else {
       // OpenAI-compatible path (default) — issue #2232: honor
       // VISION_BRIDGE_BASE_URL so the vision-bridge call can be routed through
-      // OmniRoute itself or any other OpenAI-compatible endpoint instead of
+      // KernelRoute itself or any other OpenAI-compatible endpoint instead of
       // hardcoded api.openai.com.
       const baseUrl = routeThroughOmniRoute
         ? `http://localhost:${getRuntimePorts().port}/v1`
         : resolveVisionBridgeBaseUrl(config.model);
 
-      // When routing through the OmniRoute self-loop (non-standard provider),
-      // keep the full provider-prefixed model ID so OmniRoute can resolve the
+      // When routing through the KernelRoute self-loop (non-standard provider),
+      // keep the full provider-prefixed model ID so KernelRoute can resolve the
       // correct provider backend. Only strip the prefix for direct OpenAI calls.
       const useFullModelId =
         routeThroughOmniRoute ||
@@ -816,12 +816,12 @@ async function callVisionModelSingle(
       const requestModel = useFullModelId ? config.model : modelName;
 
       // Build headers with optional recursion guard for self-loop calls.
-      // When routing through OmniRoute's own API, omit the vision-bridge
+      // When routing through KernelRoute's own API, omit the vision-bridge
       // guardrail on the sub-request to prevent infinite recursion.
-      // OmniRoute's own listener authenticates the self-loop bearer (the env key or the
+      // KernelRoute's own listener authenticates the self-loop bearer (the env key or the
       // per-process secret, both accepted by API-key validation). Any other endpoint —
       // api.openai.com, or another localhost server set as VISION_BRIDGE_BASE_URL — gets
-      // only the provider key and never an OmniRoute credential; with no provider key the
+      // only the provider key and never a KernelRoute credential; with no provider key the
       // header is omitted.
       // A bare-id call to our own listener keeps an operator VISION_BRIDGE_API_KEY.
       const selfLoopBearer =
@@ -831,7 +831,7 @@ async function callVisionModelSingle(
       const bearer = selfLoopBearer ?? resolvedApiKey;
       const headers: Record<string, string> = {
         "Content-Type": "application/json",
-        // Explicit JSON opt-in: without `Accept: application/json` OmniRoute's
+        // Explicit JSON opt-in: without `Accept: application/json` KernelRoute's
         // self-loop defaults to SSE (resolveStreamFlag's legacy default) and the
         // describe call would receive a `data:` stream that response.json() can't
         // parse (`Unexpected token 'd'`), failing the whole vision-bridge
@@ -877,7 +877,7 @@ async function callVisionModelSingle(
               role: "user",
               content: [
                 {
-                  // Global, not OpenCode-scoped: this is OmniRoute's own internal
+                  // Global, not OpenCode-scoped: this is KernelRoute's own internal
                   // describe self-loop (VisionBridgeGuardrail), called for every
                   // caller/provider when the target model lacks vision support —
                   // there is no client-identity signal at this layer to gate on

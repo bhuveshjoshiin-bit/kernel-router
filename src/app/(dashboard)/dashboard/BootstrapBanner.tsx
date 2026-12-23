@@ -6,7 +6,7 @@ import { Alert } from "@omniroute/ui-kit/alert";
 import Icon from "@/shared/components/Icon";
 
 /**
- * Shown when OmniRoute was started with auto-generated secrets (zero-config mode).
+ * Shown when KernelRoute was started with auto-generated secrets (zero-config mode).
  * The banner is dismissable and persists only for the current session.
  */
 export default function BootstrapBanner({ serverEnvPath }: { serverEnvPath?: string }) {

@@ -25,7 +25,7 @@ let resolvedCached = null;
  *   5. sql.js (bundled WASM, always available)
  *
  * #21001: the postinstall warm-up calls this with { allowInstall: false } so an
- * `npm install` of OmniRoute can never reach the network through step 3. Only
+ * `npm install` of KernelRoute can never reach the network through step 3. Only
  * an interactive CLI/startup resolution may install, and then only the exact
  * locked version above.
  *

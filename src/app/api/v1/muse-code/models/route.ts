@@ -94,7 +94,7 @@ export async function OPTIONS() {
 
 export async function GET(request: Request) {
   // Reuse the live-synced catalog's authorization, connection and model filters.
-  // Never send the caller's OmniRoute key to the upstream provider.
+  // Never send the caller's KernelRoute key to the upstream provider.
   const response = await getProviderModels(request, {
     params: Promise.resolve({ provider: "muse-code" }),
   });

@@ -25,7 +25,7 @@ const encoders = new Map<TokenizerEncoding, Tiktoken>();
  * Above this many characters the exact tokenizer is skipped in favor of the linear estimate.
  * js-tiktoken's pure-JS encoder runs synchronously on the event loop and is slow enough that a
  * few tens of KB of ordinary text already cost seconds on a loaded host — a 10 MB base64 image
- * payload blocked it for tens of seconds (OmniRoute worker wedge incident). Token counting feeds
+ * payload blocked it for tens of seconds (KernelRoute worker wedge incident). Token counting feeds
  * estimates and compression budgets, so an estimate on larger input keeps the loop responsive.
  */
 export const MAX_EXACT_TOKEN_COUNT_CHARS = 8_000;

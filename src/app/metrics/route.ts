@@ -40,7 +40,7 @@ export function GET(request: Request): Response {
       status: 401,
       headers: {
         ...noStore,
-        "WWW-Authenticate": 'Basic realm="KernelRouter metrics", charset="UTF-8"',
+        "WWW-Authenticate": 'Basic realm="KernelRoute metrics", charset="UTF-8"',
       },
     });
   }

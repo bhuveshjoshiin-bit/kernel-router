@@ -17,6 +17,7 @@ export interface BrowserMutationOriginVerdict {
 }
 
 const PUBLIC_BASE_URL_ENV = [
+  "KERNELROUTE_PUBLIC_BASE_URL",
   "OMNIROUTE_PUBLIC_BASE_URL",
   "NEXT_PUBLIC_BASE_URL",
   "NEXT_PUBLIC_APP_URL",

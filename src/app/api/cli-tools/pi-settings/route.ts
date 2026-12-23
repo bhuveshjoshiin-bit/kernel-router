@@ -36,7 +36,7 @@ import {
 /**
  * /api/cli-tools/pi-settings
  *
- * Manages the OmniRoute provider inside Pi Coding Agent's models.json
+ * Manages the KernelRoute provider inside Pi Coding Agent's models.json
  * (`~/.pi/agent/models.json`, overridable with `PI_CODING_AGENT_DIR`).
  *
  * Pi loads custom providers from `providers.<name>` in that file and never
@@ -86,7 +86,7 @@ function piRuntimeFields(runtime: PiRuntimeStatus, modelsPath: string) {
   };
 }
 
-/** The OmniRoute provider state the current models.json holds. */
+/** The KernelRoute provider state the current models.json holds. */
 function piProviderState({ config, error }: PiModelsRead) {
   const provider = readOmniRoutePiProvider(config);
   const { apiPort } = getRuntimePorts();
@@ -112,7 +112,7 @@ function piProviderState({ config, error }: PiModelsRead) {
   };
 }
 
-// GET — detect the pi binary and report the current OmniRoute provider state
+// GET — detect the pi binary and report the current KernelRoute provider state
 export async function GET(request: Request) {
   const authError = await requireCliToolsAuth(request);
   if (authError) return authError;
@@ -153,7 +153,7 @@ const catalogModelFields = (model: string) => {
   };
 };
 
-// POST — write the OmniRoute provider into Pi's models.json
+// POST — write the KernelRoute provider into Pi's models.json
 export async function POST(request: Request) {
   const authError = await requireCliToolsAuth(request);
   if (authError) return authError;
@@ -184,10 +184,10 @@ export async function POST(request: Request) {
     // hostCommand guidance from the returned body.
     const refusal = guardCliConfigWrite(getPiModelsPath(), {
       toolLabel: "Pi",
-      // There is no `omniroute setup-pi` yet — point at the generic connect
+      // There is no `kernelroute setup-pi` yet — point at the generic connect
       // flow plus the file the dashboard writes, so the operator is not sent
       // to a command that does not exist.
-      hostCommand: "omniroute connect http://localhost:20128",
+      hostCommand: "kernelroute connect http://localhost:20128",
     });
     if (refusal) return refusal;
 
@@ -237,7 +237,7 @@ export async function POST(request: Request) {
   }
 }
 
-// DELETE — remove only the OmniRoute-owned provider from Pi's models.json
+// DELETE — remove only the KernelRoute-owned provider from Pi's models.json
 export async function DELETE(request: Request) {
   const authError = await requireCliToolsAuth(request);
   if (authError) return authError;
@@ -246,7 +246,7 @@ export async function DELETE(request: Request) {
     const modelsPath = getPiModelsPath();
     const refusal = guardCliConfigWrite(modelsPath, {
       toolLabel: "Pi",
-      hostCommand: "omniroute connect http://localhost:20128",
+      hostCommand: "kernelroute connect http://localhost:20128",
     });
     if (refusal) return refusal;
 
@@ -263,7 +263,7 @@ export async function DELETE(request: Request) {
 
     return NextResponse.json({
       success: true,
-      message: removed ? "Pi KernelRouter settings removed" : "No KernelRouter provider to remove",
+      message: removed ? "Pi KernelRoute settings removed" : "No KernelRoute provider to remove",
     });
   } catch (err) {
     return NextResponse.json({ error: { message: sanitizeErrorMessage(err) } }, { status: 500 });

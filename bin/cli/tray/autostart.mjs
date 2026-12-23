@@ -14,8 +14,8 @@ import { fileURLToPath } from "node:url";
 import { resolveTrayPreference, saveTrayPreference } from "./preferences.mjs";
 
 const APP_LABEL = "com.omniroute.autostart";
-const WIN_REG_VALUE = "OmniRoute";
-const WIN_STARTUP_FILE = "OmniRoute.vbs";
+const WIN_REG_VALUE = "KernelRoute";
+const WIN_STARTUP_FILE = "KernelRoute.vbs";
 const LINUX_SERVICE_NAME = "omniroute.service";
 const LINUX_DESKTOP_NAME = "omniroute.desktop";
 const INSTALLED_CLI_SUFFIX =
@@ -130,7 +130,7 @@ export function buildLinuxSystemdUnitContent(cliPath) {
   const pathEnv = `${nodeBinDir}:${userLocalBin}:/usr/local/sbin:/usr/local/bin:/usr/bin:/bin`;
   const lines = [
     "[Unit]",
-    "Description=OmniRoute AI proxy router",
+    "Description=KernelRoute AI proxy router",
     "After=network-online.target graphical-session.target",
     "Wants=network-online.target",
     "",
@@ -165,7 +165,7 @@ export function buildLinuxDesktopContent(cliPath, { tray = true } = {}) {
     [
       "[Desktop Entry]",
       "Type=Application",
-      "Name=OmniRoute",
+      "Name=KernelRoute",
       "Comment=AI proxy router with auto fallback",
       `Exec=${buildServeExecLine(cliPath, { tray })}`,
       "Terminal=false",
@@ -232,8 +232,8 @@ export function enable(options = {}) {
     } catch {
       throw new Error(
         "Autostart was enabled, but the tray preference could not be saved. " +
-          "Use `omniroute autostart status` to inspect registration, fix access to " +
-          "tray-preferences.json, then retry `omniroute autostart enable` with the desired tray flag."
+          "Use `kernelroute autostart status` to inspect registration, fix access to " +
+          "tray-preferences.json, then retry `kernelroute autostart enable` with the desired tray flag."
       );
     }
   }
@@ -291,7 +291,7 @@ export function isLaunchdAgentLoaded(runList) {
  * managing under our agent label.
  *
  * `launchctl unload`/`load -w` for a user-domain agent sends SIGTERM to the
- * running process. When the running OmniRoute cli was itself spawned by the
+ * running process. When the running KernelRoute cli was itself spawned by the
  * autostart launchd agent (autostart was enabled, then the machine rebooted,
  * then the user clicked the tray "Disable Autostart" item), an unload would
  * kill the very process executing the click handler — the tray icon would
@@ -414,7 +414,7 @@ function quoteWindowsArg(value) {
 }
 
 /**
- * Builds the VBScript source that launches OmniRoute with WSH's Run method
+ * Builds the VBScript source that launches KernelRoute with WSH's Run method
  * using SW_HIDE (0) so no console window appears.
  *
  * 9Router uses the same pattern: a .vbs file in the Startup folder that calls
@@ -471,7 +471,7 @@ function enableWin({ tray }) {
 }
 
 /**
- * Swaps the CLI script in an OmniRoute.vbs written by buildWinVbsContent (any
+ * Swaps the CLI script in a KernelRoute.vbs written by buildWinVbsContent (any
  * release; older ones escaped every backslash) for `cliPath`, keeping the node
  * binary, every flag and the line endings as they are. Returns null for a VBS
  * this module did not write.

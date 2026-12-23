@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { emit } from "../output.mjs";
 
-// Local side of `omniroute sync import` (the upload lives in sync.mjs): reading and
+// Local side of `kernelroute sync import` (the upload lives in sync.mjs): reading and
 // sanity-checking the backup, and the dry run, which must never reach the server.
 
 const SQLITE_MAGIC = Buffer.from("SQLite format 3\0", "latin1");
@@ -22,7 +22,7 @@ function checkSqliteShape(buf) {
   ) {
     return (
       "the file is not a SQLite database. `sync import` restores a .sqlite backup " +
-      "(e.g. from `omniroute backup` or the dashboard); the JSON written by `sync bundle` " +
+      "(e.g. from `kernelroute backup` or the dashboard); the JSON written by `sync bundle` " +
       "cannot be imported here."
     );
   }
@@ -54,7 +54,7 @@ async function inspectBackupLocally(filePath) {
         .map((r) => r.name);
       const missing = IMPORT_REQUIRED_TABLES.filter((t) => !tables.includes(t));
       if (missing.length > 0) {
-        return { error: `not an OmniRoute database; missing tables: ${missing.join(", ")}` };
+        return { error: `not a KernelRoute database; missing tables: ${missing.join(", ")}` };
       }
       const count = (table) => db.prepare(`SELECT COUNT(*) AS cnt FROM ${table}`).get()?.cnt ?? 0;
       const schemaVersion = tables.includes("_omniroute_migrations")

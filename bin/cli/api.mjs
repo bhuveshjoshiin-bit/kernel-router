@@ -33,7 +33,7 @@ export function getBaseUrl(opts = {}) {
   if (envUrl) return stripTrailingSlash(envUrl);
 
   // Resolve from the active context (canonical store + legacy profile fallback).
-  // This is what makes "remote mode" work: `omniroute contexts use <remote>`
+  // This is what makes "remote mode" work: `kernelroute contexts use <remote>`
   // routes every command at the remote server's baseUrl.
   try {
     const ctx = resolveActiveContext(opts.context ?? process.env.OMNIROUTE_CONTEXT);
@@ -80,7 +80,7 @@ export async function buildHeaders(opts) {
   // Auth precedence: explicit key → active-context credential → ambient env key.
   //
   // The active context's scoped token MUST win over the ambient OMNIROUTE_API_KEY:
-  // `omniroute connect <remote>` saves the context's token, but users keep
+  // `kernelroute connect <remote>` saves the context's token, but users keep
   // OMNIROUTE_API_KEY in their shell. The global `--api-key` option is bound to
   // that env var (.env("OMNIROUTE_API_KEY")), so commands that spread
   // `optsWithGlobals()` into apiFetch carry opts.apiKey === the env value. If that

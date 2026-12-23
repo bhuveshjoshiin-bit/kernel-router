@@ -23,7 +23,7 @@ export const APIKEY_PROVIDERS_FRONTIER = {
     textIcon: "RK",
     website: "https://docs.reka.ai/chat/overview",
     authHint:
-      "Use your Reka API key. KernelRouter supports the OpenAI-compatible base URL https://api.reka.ai/v1 and sends both Authorization and X-Api-Key headers for compatibility.",
+      "Use your Reka API key. KernelRoute supports the OpenAI-compatible base URL https://api.reka.ai/v1 and sends both Authorization and X-Api-Key headers for compatibility.",
     apiHint: "Create a Reka API key and add credits before making requests.",
     hasFree: false,
     freeNote: "Reka requires prepaid credits for API requests.",
@@ -53,9 +53,9 @@ export const APIKEY_PROVIDERS_FRONTIER = {
     textIcon: "UD",
     website: "https://uncensored.com",
     authHint:
-      "Use your uncensored.com Developer API key (uai_sk_live_...). KernelRouter sends it as the X-api-key header to the OpenAI-compatible https://api.uncensored.com/api/v1 endpoint. The key never expires. This is the metered/credits surface; the un-metered subscription chat is the separate 'uc' provider.",
+      "Use your uncensored.com Developer API key (uai_sk_live_...). KernelRoute sends it as the X-api-key header to the OpenAI-compatible https://api.uncensored.com/api/v1 endpoint. The key never expires. This is the metered/credits surface; the un-metered subscription chat is the separate 'uc' provider.",
     apiHint:
-      "UC Direct is OpenAI-compatible on /api/v1. KernelRouter probes /api/v1/models (public) and routes chat traffic to /api/v1/chat/completions. Errors: 402 out of credits, 403 moderation/scope, 429 rate limit.",
+      "UC Direct is OpenAI-compatible on /api/v1. KernelRoute probes /api/v1/models (public) and routes chat traffic to /api/v1/chat/completions. Errors: 402 out of credits, 403 moderation/scope, 429 rate limit.",
     serviceKinds: ["llm"],
   },
   anthropic: {
@@ -161,7 +161,7 @@ export const APIKEY_PROVIDERS_FRONTIER = {
     textIcon: "PA",
     website: "https://www.perplexity.ai",
     authHint:
-      "Use your Perplexity API key. KernelRouter routes Agent API model IDs through Perplexity's Responses-compatible endpoint.",
+      "Use your Perplexity API key. KernelRoute routes Agent API model IDs through Perplexity's Responses-compatible endpoint.",
     apiHint:
       "Use Agent API model IDs with the pplx-agent/ prefix, for example pplx-agent/openai/gpt-5.6-sol or pplx-agent/anthropic/claude-opus-4-5.",
     passthroughModels: true,
@@ -288,7 +288,7 @@ export const APIKEY_PROVIDERS_FRONTIER = {
     textIcon: "NO",
     website: "https://portal.nousresearch.com/help",
     authHint:
-      "Use your Nous Portal API key. KernelRouter targets the official OpenAI-compatible inference endpoint at https://inference-api.nousresearch.com/v1.",
+      "Use your Nous Portal API key. KernelRoute targets the official OpenAI-compatible inference endpoint at https://inference-api.nousresearch.com/v1.",
     apiHint:
       "Use a Nous Portal API key for OpenAI-compatible requests. API keys use pay-as-you-go credits separately from the Hermes plan.",
     hasFree: false,

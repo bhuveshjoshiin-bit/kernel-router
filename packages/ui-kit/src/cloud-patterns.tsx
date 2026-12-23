@@ -119,10 +119,10 @@ export const defaultCloudConfiguratorLabels: CloudConfiguratorLabels = {
   summary: "Hosting summary",
   monthlyHosting: "Monthly hosting",
   perMonth: "/ month",
-  inclusions: ["Dedicated OmniRoute instance", "Managed HTTPS, updates, and monitoring", "Daily backups with recovery"],
+  inclusions: ["Dedicated KernelRoute instance", "Managed HTTPS, updates, and monitoring", "Daily backups with recovery"],
   inferenceNoteTitle: "Inference is billed separately.",
   inferenceNote: "Connect Cheaper Inference or bring your own provider keys after setup.",
-  unavailable: "Cloud setup is not available yet. Your self-hosted OmniRoute remains free to use.",
+  unavailable: "Cloud setup is not available yet. Your self-hosted KernelRoute remains free to use.",
   continue: "Review hosting",
   preparingQuote: "Preparing your quote…",
   finePrint: "No payment until you confirm at checkout.",
@@ -353,14 +353,14 @@ export interface CloudInstancePanelLabels {
   billingOwner: string;
 }
 const cloudInstanceStatuses: Record<string, string> = { ready: "Online", awaiting_payment: "Awaiting payment", provisioning: "Setting up", past_due: "Payment needs attention", suspended: "Service paused", deleting: "Ending service", failed: "Setup needs attention", terminated: "Service ended", unhealthy: "Checking gateway health" };
-const cloudSetupStages: Record<CloudSetupStage, { heading: string; description: string }> = { queued: { heading: "Setup queued", description: "Your hosting order is confirmed. Setup will begin shortly." }, starting: { heading: "Starting your gateway", description: "We’re allocating your resources and starting your instance." }, configuring: { heading: "Preparing your gateway", description: "We’re configuring OmniRoute and your secure connection." }, verifying: { heading: "Checking your secure endpoint", description: "OmniRoute is running. We’re checking HTTPS before opening access." } };
+const cloudSetupStages: Record<CloudSetupStage, { heading: string; description: string }> = { queued: { heading: "Setup queued", description: "Your hosting order is confirmed. Setup will begin shortly." }, starting: { heading: "Starting your gateway", description: "We’re allocating your resources and starting your instance." }, configuring: { heading: "Preparing your gateway", description: "We’re configuring KernelRoute and your secure connection." }, verifying: { heading: "Checking your secure endpoint", description: "KernelRoute is running. We’re checking HTTPS before opening access." } };
 export const defaultCloudInstancePanelLabels: CloudInstancePanelLabels = {
   eyebrow: "OMNIROUTE CLOUD",
   status: (status) => cloudInstanceStatuses[status] || "Updating",
   setupHeading: (stage) => cloudSetupStages[stage].heading,
   setupDescription: (stage) => `${cloudSetupStages[stage].description} You can leave this page; setup continues.`,
   readyHeading: "Your gateway is online",
-  readyDescription: "Open OmniRoute to manage your providers, API keys, and routing.",
+  readyDescription: "Open KernelRoute to manage your providers, API keys, and routing.",
   awaitingPaymentDescription: "Complete payment to start setting up your gateway.",
   otherDescription: "Your instance details and billing remain available below.",
   main: "Your gateway",
@@ -370,7 +370,7 @@ export const defaultCloudInstancePanelLabels: CloudInstancePanelLabels = {
   region: "Region",
   resources: "Resources",
   completePayment: "Complete payment",
-  open: "Open OmniRoute",
+  open: "Open KernelRoute",
   rename: "Rename instance",
   aside: "Providers and billing",
   connection: "Inference providers",
@@ -390,7 +390,7 @@ export const defaultCloudInstancePanelLabels: CloudInstancePanelLabels = {
   connectionUnavailable: "Available when your gateway is online. ",
   connectionBilling: "Inference is billed separately from hosting.",
   providersTitle: "Your providers",
-  providersDescription: "Add API keys, subscriptions, or OAuth accounts in OmniRoute.",
+  providersDescription: "Add API keys, subscriptions, or OAuth accounts in KernelRoute.",
   configureProviders: "Configure providers",
   hosting: "Hosting billing",
   monthlyHosting: "Monthly hosting",
@@ -500,7 +500,7 @@ export interface CloudBillingDetailsLabels {
   cancelHosting: string;
 }
 export const defaultCloudBillingDetailsLabels: CloudBillingDetailsLabels = {
-  product: "OmniRoute Cloud",
+  product: "KernelRoute Cloud",
   perMonth: "/ month",
   ends: (date) => `Ends ${date || "at the end of your paid period"}.`,
   renews: (date) => `Renews ${date}.`,

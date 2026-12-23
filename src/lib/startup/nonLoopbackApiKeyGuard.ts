@@ -3,7 +3,7 @@
 // API_HOST, LIVE_WS_HOST) while REQUIRE_API_KEY still defaults to `false`.
 // That combination puts the anonymous /v1 LLM proxy on the LAN/WAN with no
 // key required. This never hard-fails the boot (a reverse proxy in front of
-// OmniRoute may already be doing its own auth) — it only logs a loud warning
+// KernelRoute may already be doing its own auth) — it only logs a loud warning
 // so the operator notices the exposure instead of discovering it from traffic.
 
 import { getFeatureFlagOverride } from "@/lib/db/featureFlags";

@@ -22,6 +22,23 @@ test("the API-specific origin wins, then the public base URL, then null", () => 
   assert.equal(r({ NEXT_PUBLIC_BASE_URL: "http://localhost:20128" }), null);
 });
 
+test("KERNELROUTE public base URL aliases take precedence over legacy names", () => {
+  assert.equal(
+    r({
+      OMNIROUTE_PUBLIC_API_BASE_URL: "https://legacy-api.example.com",
+      KERNELROUTE_PUBLIC_API_BASE_URL: "https://kernel-api.example.com",
+    }),
+    "https://kernel-api.example.com"
+  );
+  assert.equal(
+    r({
+      OMNIROUTE_PUBLIC_BASE_URL: "https://legacy.example.com",
+      KERNELROUTE_PUBLIC_BASE_URL: "https://kernel.example.com",
+    }),
+    "https://kernel.example.com"
+  );
+});
+
 test("values are reduced to scheme, host and port; an invalid API origin yields null instead of falling back", () => {
   assert.equal(
     r({ OMNIROUTE_PUBLIC_API_BASE_URL: " HTTPS://API.Example.com:8443/v1/?x=1#f " }),
@@ -52,4 +69,15 @@ test("an invalid API origin is warned about once, by name, without its value", (
   resolvePublicApiBaseUrl(APP, quiet);
   resolvePublicApiBaseUrl({ OMNIROUTE_PUBLIC_API_BASE_URL: "https://api.example.com" }, quiet);
   assert.equal(warnings.length, 1);
+
+  // The KERNELROUTE alias reports its own name.
+  const kernelNotice = {
+    warned: false,
+    log: { warn: (f: Record<string, unknown>, m: string) => warnings.push([f, m]) },
+  };
+  assert.equal(
+    resolvePublicApiBaseUrl({ KERNELROUTE_PUBLIC_API_BASE_URL: "ftp://bad.example.com" }, kernelNotice),
+    null
+  );
+  assert.deepEqual(warnings[1][0], { variable: "KERNELROUTE_PUBLIC_API_BASE_URL" });
 });

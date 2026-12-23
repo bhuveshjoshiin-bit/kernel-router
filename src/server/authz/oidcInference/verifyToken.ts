@@ -64,7 +64,7 @@ function getJwksClient(jwksUri: string) {
 
 /**
  * Cheap structural pre-filter, same contract as looksLikeEntraJwt: keeps
- * static API keys free. OmniRoute's own HS256 tokens are excluded by
+ * static API keys free. KernelRoute's own HS256 tokens are excluded by
  * requiring an asymmetric alg.
  */
 export function looksLikeOidcJwt(token: string): boolean {

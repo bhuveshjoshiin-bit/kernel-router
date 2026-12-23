@@ -1,7 +1,7 @@
 /**
  * radar.ts — Radar client local DB module
  *
- * Provides local cache + settings storage for the OmniRoute Radar client.
+ * Provides local cache + settings storage for the KernelRoute Radar client.
  * Opt-out delegates removal of remote votes to the Radar feedback client.
  *
  * Tables (migration 136):

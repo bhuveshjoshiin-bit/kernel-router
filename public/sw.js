@@ -119,10 +119,10 @@ self.addEventListener("push", (event) => {
   try {
     data = event.data ? event.data.json() : {};
   } catch {
-    data = { title: "KernelRouter", body: event.data?.text() || "New notification" };
+    data = { title: "KernelRoute", body: event.data?.text() || "New notification" };
   }
 
-  const title = data.title || "KernelRouter";
+  const title = data.title || "KernelRoute";
   const options = {
     body: data.body || "",
     icon: data.icon || "/icon-512.png",

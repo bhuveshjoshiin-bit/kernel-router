@@ -4,7 +4,7 @@
  *
  * React Fizz's `$RC` reveal runtime gates the first boundary swap on
  * requestAnimationFrame unless the global `$RT` is already a number; rAF never
- * fires in a hidden/occluded tab, so "Loading OmniRoute..." stays forever.
+ * fires in a hidden/occluded tab, so "Loading KernelRoute..." stays forever.
  * Seeding `$RT` while hidden makes `$RC` take the setTimeout path instead.
  *
  * Upstream: https://github.com/facebook/react/issues/36741 and

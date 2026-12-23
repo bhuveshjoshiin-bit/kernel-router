@@ -1,5 +1,5 @@
 /**
- * Core-agnostic generation model: what OmniRoute owns (local listeners,
+ * Core-agnostic generation model: what KernelRoute owns (local listeners,
  * selector groups, node tags) — never how a protocol is translated.
  *
  * It doesn't model core payloads: each node carries its original definition

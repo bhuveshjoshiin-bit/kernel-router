@@ -10,7 +10,7 @@
  *     await fs.writeFile(file, JSON.stringify(data));
  *
  * A malformed file, a permission error or a directory where a file was expected
- * all looked like "absent", so the user's file was replaced by OmniRoute's few
+ * all looked like "absent", so the user's file was replaced by KernelRoute's few
  * keys (for `~/.codex/auth.json` that drops the ChatGPT OAuth tokens; for a
  * `models.yml` it drops every other provider) and the route still answered
  * `success: true`.

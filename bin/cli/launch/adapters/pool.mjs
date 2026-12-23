@@ -13,7 +13,7 @@ import {
 
 const VERSION_GATE = { args: ["--version"] };
 const STANDALONE_PREFIX = "POOLSIDE_STANDALONE_";
-const MODEL_HINT = "use omniroute launch pool --model <id>";
+const MODEL_HINT = "use kernelroute launch pool --model <id>";
 
 const PLATFORMS = ["darwin", "linux"];
 const PASSTHROUGH = [{ flag: "--model", aliases: ["-m"], action: "reject", message: MODEL_HINT }];
@@ -66,7 +66,7 @@ export default defineAdapter({
       );
     }
     if (ctx.view.rows.length === 0) {
-      throw new LaunchError("ModelNotFound", "No OmniRoute model matches the pool view.", {
+      throw new LaunchError("ModelNotFound", "No KernelRoute model matches the pool view.", {
         hint: "connect a provider with a tool-capable chat model, then retry",
       });
     }

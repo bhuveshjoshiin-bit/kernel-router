@@ -3,7 +3,7 @@ import type { EventDescription, WebhookEvent } from "./eventDescriptions";
 
 const UNKNOWN_EVENT_DESCRIPTION: EventDescription = {
   label: "Webhook Event",
-  description: "A KernelRouter webhook event was received.",
+  description: "A KernelRoute webhook event was received.",
   emoji: "🔔",
   exampleData: {},
 };

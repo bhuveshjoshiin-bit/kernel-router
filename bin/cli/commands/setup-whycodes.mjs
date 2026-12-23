@@ -1,12 +1,12 @@
 /**
- * omniroute setup-whycodes — configure WhyCodes for OmniRoute.
+ * kernelroute setup-whycodes — configure WhyCodes for KernelRoute.
  *
  * WhyCodes is a broad-purpose autonomous CLI agent. Custom OpenAI-compatible
  * providers live in config.toml under `[providers.<name>]` with `base_url`
  * (bare `/v1` is accepted) and `api_key`. The Chat Completions client posts
  * to `{base}/chat/completions`.
  *
- * This writes the WhyCodes side (not OmniRoute):
+ * This writes the WhyCodes side (not KernelRoute):
  *   [providers.omniroute] + optional [default_model]
  *
  * Remote-aware; `--dry-run` prints TOML without writing; the printed recipe
@@ -43,7 +43,7 @@ export function defaultConfigPath() {
  * `base_url` of `[providers.omniroute]` in a WhyCodes config.toml, `""` when the
  * provider exists without one, or `null` when the file or provider is missing.
  * WhyCodes takes a custom provider's base URL only from config.toml (no env
- * override), so `omniroute run whycodes` depends on this entry.
+ * override), so `kernelroute run whycodes` depends on this entry.
  */
 export async function readWhyCodesProviderBaseUrl(configPath = defaultConfigPath()) {
   if (!existsSync(configPath)) return null;
@@ -88,7 +88,7 @@ function tomlString(value) {
   return JSON.stringify(String(value));
 }
 
-/** Render the OmniRoute provider + optional default model as TOML (no merge). */
+/** Render the KernelRoute provider + optional default model as TOML (no merge). */
 export function buildWhyCodesToml({ baseUrl, model }) {
   const lines = [
     `[providers.${PROVIDER_ID}]`,
@@ -143,13 +143,13 @@ export async function runSetupWhyCodesCommand(opts = {}) {
 
   const guard = await guardHostConfigTarget(configPath, {
     toolLabel: "WhyCodes",
-    hostCommand: "omniroute setup-whycodes",
+    hostCommand: "kernelroute setup-whycodes",
     allowContainerWrite: Boolean(opts.allowContainerWrite ?? opts["allow-container-write"]),
     dryRun,
   });
   if (guard !== 0) return guard;
 
-  printHeading("OmniRoute → WhyCodes (openai-compatible)");
+  printHeading("KernelRoute → WhyCodes (openai-compatible)");
   printInfo(`base_url: ${baseUrl}   (with /v1 — WhyCodes posts /chat/completions)`);
 
   let model = opts.model;
@@ -199,7 +199,7 @@ export async function runSetupWhyCodesCommand(opts = {}) {
   printInfo("\nEquivalent WhyCodes CLI (API key stays in the env):");
   console.log(buildWhyCodesCliRecipe({ baseUrl, model }));
   printInfo(
-    'Then run:  whycodes generate "ping" --format json   (or: omniroute run whycodes --model <id>)'
+    'Then run:  whycodes generate "ping" --format json   (or: kernelroute run whycodes --model <id>)'
   );
   return 0;
 }
@@ -208,11 +208,11 @@ export function registerSetupWhyCodes(program) {
   program
     .command("setup-whycodes")
     .description(
-      "Configure WhyCodes for OmniRoute: write config.toml [providers.omniroute] + default model"
+      "Configure WhyCodes for KernelRoute: write config.toml [providers.omniroute] + default model"
     )
-    .option("--port <port>", "Local OmniRoute port (ignored when --remote is set)", "20128")
-    .option("--remote <url>", "Remote OmniRoute URL, e.g. http://192.168.0.15:20128")
-    .option("--api-key <key>", "OmniRoute API key (defaults to OMNIROUTE_API_KEY env var)")
+    .option("--port <port>", "Local KernelRoute port (ignored when --remote is set)", "20128")
+    .option("--remote <url>", "Remote KernelRoute URL, e.g. http://192.168.0.15:20128")
+    .option("--api-key <key>", "KernelRoute API key (defaults to OMNIROUTE_API_KEY env var)")
     .option("--model <id>", "Model id for WhyCodes (required unless picked interactively)")
     .option("--config-path <path>", "config.toml path (default: $WHYCODES_HOME or ~/.whycodes)")
     .option("--yes", "Non-interactive: do not prompt (requires --model)")

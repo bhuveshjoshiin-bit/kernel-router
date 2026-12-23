@@ -28,7 +28,7 @@ import {
  * Reads and writes through `/api/cli-tools/omp-settings`, the one place that
  * owns `~/.omp/agent/{models,config}.yml`: it refuses to overwrite an
  * unparsable file (409), backs both files up before writing, and only adds or
- * removes `modelRoles` values that point at OmniRoute — roles set to other
+ * removes `modelRoles` values that point at KernelRoute — roles set to other
  * providers and custom role keys stay untouched.
  */
 const OMP_SETTINGS_URL = "/api/cli-tools/omp-settings";
@@ -54,7 +54,7 @@ interface OmpSettingsState {
   installed: boolean;
   /** baseUrl already written to models.yml (kept on apply), when present. */
   providerBaseUrl: string | null;
-  /** OmniRoute-owned roles on disk, as `{ role: modelId }`. */
+  /** KernelRoute-owned roles on disk, as `{ role: modelId }`. */
   roles: Partial<Record<OmpRoleId, string>>;
 }
 

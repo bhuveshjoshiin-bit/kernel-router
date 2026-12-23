@@ -39,7 +39,7 @@ export function parseChatGptModels(payload: unknown) {
       name: m.display_name || m.slug,
       owned_by: "chatgpt",
       apiFormat: "responses",
-      // Endpoint capabilities use OmniRoute's modality vocabulary, not the upstream wire format.
+      // Endpoint capabilities use KernelRoute's modality vocabulary, not the upstream wire format.
       supportedEndpoints: ["chat"],
     }));
 }

@@ -1,7 +1,7 @@
 /**
  * Builds the command plan for standing up a k3s cluster.
  *
- * OmniRoute deliberately does NOT run these itself. Provisioning a cluster is a
+ * KernelRoute deliberately does NOT run these itself. Provisioning a cluster is a
  * privileged, host-level operation, and doing it from a long-running proxy would mean
  * shipping an SSH client, storing a private key, and executing privileged
  * commands on a remote box — a large security surface for a one-off task. So
@@ -133,7 +133,7 @@ function localSteps(input: ProvisionPlanInput): ProvisionStep[] {
       title: "Point kubectl at the cluster",
       rationale:
         "k3s writes its kubeconfig to /etc/rancher/k3s/k3s.yaml. Copying it to " +
-        "~/.kube/config lets plain `kubectl` — and OmniRoute — use it.",
+        "~/.kube/config lets plain `kubectl` — and KernelRoute — use it.",
       command: [
         "mkdir -p ~/.kube",
         "sudo cp /etc/rancher/k3s/k3s.yaml ~/.kube/config",
@@ -146,7 +146,7 @@ function localSteps(input: ProvisionPlanInput): ProvisionStep[] {
     {
       id: "verify",
       title: "Verify",
-      rationale: "Confirms the context works before OmniRoute tries to deploy into it.",
+      rationale: "Confirms the context works before KernelRoute tries to deploy into it.",
       command: "kubectl get nodes -o wide",
       location: "workstation",
       privileged: false,
@@ -236,7 +236,7 @@ function vpsSteps(input: ProvisionPlanInput): ProvisionStep[] {
 
 export function buildProvisionPlan(input: ProvisionPlanInput): ProvisionPlan {
   const warnings: string[] = [
-    "These commands are yours to run — OmniRoute never connects to the server itself.",
+    "These commands are yours to run — KernelRoute never connects to the server itself.",
     "Read each command before running it. `curl | sh` executes whatever the URL returns; " +
       "pin a k3s version if you want a reproducible install.",
   ];

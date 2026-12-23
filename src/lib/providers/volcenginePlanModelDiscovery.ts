@@ -52,7 +52,7 @@ const CODING_PLAN_REFERER =
   "https://console.volcengine.com/ark/region:cn-beijing/subscription/coding-plan";
 
 /**
- * Hit the Volcano console API directly via undici, BYPASSING OmniRoute's
+ * Hit the Volcano console API directly via undici, BYPASSING KernelRoute's
  * global fetch patch (open-sse/utils/proxyFetch.ts) which is built for LLM
  * provider traffic and reroutes/rewrites requests to console.volcengine.com.
  * Dynamic import so the build cannot extern/strip the dependency.

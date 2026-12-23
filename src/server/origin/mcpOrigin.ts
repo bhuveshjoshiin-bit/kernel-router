@@ -7,13 +7,13 @@ import { getPublicOriginCandidates, normalizeOrigin } from "./publicOrigin";
  *
  * The MCP Streamable HTTP transport spec (2025-11-25 and 2026-07-28) says servers
  * MUST validate the `Origin` header on every incoming connection and MUST answer
- * 403 when it is present and invalid. Before this guard, OmniRoute only checked
+ * 403 when it is present and invalid. Before this guard, KernelRoute only checked
  * `Origin` for cookie-authenticated dashboard writes, so a request carrying an API
  * key, the local CLI token, or no credential at all (`requireLogin=false` on
  * loopback) reached the transport whatever its `Origin` said.
  *
  * Verdict, applied to every caller and every method:
- *   - no `Origin` header → allowed. Non-browser MCP clients (the OmniRoute CLI, SDK
+ *   - no `Origin` header → allowed. Non-browser MCP clients (the KernelRoute CLI, SDK
  *     clients, IDE integrations) never send one, and the spec only constrains a
  *     present header.
  *   - `Origin` matches a public-origin candidate (`getPublicOriginCandidates`: the
@@ -45,8 +45,8 @@ const LOCALHOST_ORIGIN_HOSTNAMES: ReadonlySet<string> = new Set([
 
 const MCP_INVALID_ORIGIN_MESSAGE =
   "Invalid request origin for the MCP endpoint. Browser-based MCP clients must be served " +
-  "from localhost or from OmniRoute's public origin (set OMNIROUTE_PUBLIC_BASE_URL when " +
-  "OmniRoute runs behind a reverse proxy).";
+  "from localhost or from KernelRoute's public origin (set KERNELROUTE_PUBLIC_BASE_URL when " +
+  "KernelRoute runs behind a reverse proxy).";
 
 /** JSON-RPC server-error code the MCP SDKs use for transport-level rejections. */
 const JSON_RPC_TRANSPORT_ERROR_CODE = -32000;
@@ -95,7 +95,7 @@ export function validateMcpRequestOrigin(request: Request): McpOriginVerdict {
 
 /**
  * 403 body for a rejected MCP Origin: a JSON-RPC error response with a null `id`
- * (the spec allows a JSON-RPC error with no request id here), carrying OmniRoute's
+ * (the spec allows a JSON-RPC error with no request id here), carrying KernelRoute's
  * error code and correlation id under `error.data`.
  */
 export function buildMcpInvalidOriginBody(requestId: string): McpInvalidOriginBody {

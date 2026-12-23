@@ -47,7 +47,7 @@ export function resolveMaxUploadSizeBytes(env: NodeJS.ProcessEnv = process.env):
   return mb * 1024 * 1024;
 }
 
-// Required tables that must exist in a valid OmniRoute database
+// Required tables that must exist in a valid KernelRoute database
 const REQUIRED_TABLES = ["provider_connections", "provider_nodes", "combos", "api_keys"];
 
 const DRY_RUN_TRUE = /^(1|true|yes)$/i;
@@ -127,7 +127,7 @@ type CandidateSummary = ReturnType<typeof summarizeImportCandidate>;
 
 /**
  * Open the uploaded file read-only and validate it: SQLite integrity and the required
- * OmniRoute tables. Returns what a real import would load, or the 400 to send.
+ * KernelRoute tables. Returns what a real import would load, or the 400 to send.
  *
  * Uses the resilient driver factory (better-sqlite3 → node:sqlite → sql.js) rather than a
  * direct `better-sqlite3` import: in the packaged Electron app that native module is absent
@@ -146,7 +146,7 @@ async function inspectCandidate(tmpPath: string): Promise<CandidateSummary | Res
     const missingTables = REQUIRED_TABLES.filter((t) => !tables.includes(t));
     if (missingTables.length > 0) {
       return badRequest(
-        `Invalid KernelRouter database. Missing tables: ${missingTables.join(", ")}`
+        `Invalid KernelRoute database. Missing tables: ${missingTables.join(", ")}`
       );
     }
     return summarizeImportCandidate(testDb, tables);
@@ -217,7 +217,7 @@ async function replaceLiveDatabase(tmpPath: string, fileName: string): Promise<R
  * database.
  *
  * 🔒 Operator-only: dashboard session, the machine-bound local CLI credential (so
- *    `omniroute sync import` on the server host needs no API key), or login disabled. API
+ *    `kernelroute sync import` on the server host needs no API key), or login disabled. API
  *    keys of any scope and `oma_` access tokens get 403 — same boundary as the exports: a
  *    machine credential must not be able to replace the database. The dry run goes through
  *    the same guard.

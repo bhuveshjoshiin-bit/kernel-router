@@ -16,7 +16,7 @@ import { getPublicOriginCandidates, normalizeOrigin } from "./publicOrigin";
  *   - `Origin` admitted by the CORS allowlist (`resolveAllowedOrigin`:
  *     `CORS_ALLOW_ALL`, `CORS_ALLOWED_ORIGINS`, legacy `CORS_ORIGIN`, the runtime
  *     `corsOrigins` setting) → allowed.
- *   - `Origin` equals one of OmniRoute's own public origins
+ *   - `Origin` equals one of KernelRoute's own public origins
  *     (`getPublicOriginCandidates`: configured public base URL, a trusted proxy's
  *     forwarded origin, a direct loopback/LAN IP host) → allowed.
  *   - anything else, including `null` and non-http(s) origins → rejected.

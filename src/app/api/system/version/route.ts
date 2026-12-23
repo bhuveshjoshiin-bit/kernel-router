@@ -60,7 +60,7 @@ function getCurrentVersion(): string {
  * Shared restart step for both npm-mode update flows (source-checkout and global-install
  * below). #11885: this used to hardcode `pm2 restart omniroute` in each branch separately
  * and silently report "skipped" — reading like a completed update — whenever pm2 wasn't
- * the process manager. `restartRunningServer()` tries OmniRoute's own PID-file-managed
+ * the process manager. `restartRunningServer()` tries KernelRoute's own PID-file-managed
  * supervisor first, then pm2, and this wrapper turns its honest "restart-required" outcome
  * into an SSE step the dashboard renders as a warning instead of a false "done".
  */
@@ -178,8 +178,8 @@ export async function POST(req: NextRequest) {
       {
         success: false,
         error: configured
-          ? "Could not reach the configured KernelRouter update source"
-          : "No KernelRouter update source is configured. Set KERNELROUTER_RELEASE_REPO or KERNELROUTER_NPM_PACKAGE.",
+          ? "Could not reach the configured KernelRoute update source"
+          : "No KernelRoute update source is configured. Set KERNELROUTER_RELEASE_REPO or KERNELROUTER_NPM_PACKAGE.",
       },
       { status: 503 }
     );
@@ -399,14 +399,14 @@ export async function POST(req: NextRequest) {
     });
   }
 
-  // npm-mode updates must target an operator-configured KernelRouter package,
+  // npm-mode updates must target an operator-configured KernelRoute package,
   // never the upstream `omniroute` package on the public registry.
   const npmPackage = readKernelRouterNpmPackageFromEnv();
   if (!npmPackage) {
     return NextResponse.json(
       {
         success: false,
-        error: "KernelRouter npm updates require KERNELROUTER_NPM_PACKAGE to be configured.",
+        error: "KernelRoute npm updates require KERNELROUTER_NPM_PACKAGE to be configured.",
       },
       { status: 400 }
     );

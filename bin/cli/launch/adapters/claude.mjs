@@ -12,7 +12,7 @@
 // - 2.1.83 to 2.1.241: no picker file, one `ANTHROPIC_CUSTOM_MODEL_OPTION` row plus a warning.
 //   Below 2.1.83 the version gate refuses.
 // - Nothing is written under the user's HOME by the launcher. `/model` + Enter can persist an
-//   OmniRoute id into the user's settings.json (Claude does that, not us): we snapshot the key
+//   KernelRoute id into the user's settings.json (Claude does that, not us): we snapshot the key
 //   read-only (postExitChecks) and warn, never edit.
 
 import {
@@ -119,7 +119,7 @@ function rowDescription(row) {
   if (row.kind === "combo" || row.kind === "auto") parts.push(row.kind);
   const ctxText = contextLabel(row.contextTokens);
   if (ctxText) parts.push(ctxText);
-  return parts.length > 0 ? `${parts.join(", ")} via OmniRoute` : "via OmniRoute";
+  return parts.length > 0 ? `${parts.join(", ")} via KernelRoute` : "via KernelRoute";
 }
 
 /** Bare Claude model id the row mirrors (`anthropic/claude-sonnet-4-6` -> `claude-sonnet-4-6`),
@@ -159,7 +159,7 @@ function assertVersion(ctx, version) {
   if (!version || !semverLess(version, parseVersion(MIN_VERSION))) return;
   throw new LaunchError(
     "ToolVersionTooOld",
-    `Claude Code ${ctx.tool.version} is too old for omniroute launch (needs ${MIN_VERSION}+, ` +
+    `Claude Code ${ctx.tool.version} is too old for kernelroute launch (needs ${MIN_VERSION}+, ` +
       `${RECOMMENDED_VERSION}+ recommended)`,
     {
       hint: "Update with `claude update` or reinstall: curl -fsSL https://claude.ai/install.sh | bash",
@@ -171,7 +171,7 @@ function assertViewHasRows(ctx) {
   if (ctx.view.rows.length > 0) return;
   throw new LaunchError(
     "ModelNotFound",
-    `No OmniRoute model fits Claude Code (view ${ctx.view.name})`,
+    `No KernelRoute model fits Claude Code (view ${ctx.view.name})`,
     {
       hint: `Claude Code needs chat models with tool calling and at least ${MIN_CONTEXT_TOKENS} context tokens.`,
     }
@@ -189,7 +189,7 @@ function assertModelFits(model) {
   throw new LaunchError(
     "ModelUnsuitable",
     `${model.id} has a ${model.contextTokens} token context; Claude Code needs at least ${MIN_CONTEXT_TOKENS}`,
-    { hint: "Pick a model with a larger context window (omniroute launch claude --model <id>)." }
+    { hint: "Pick a model with a larger context window (kernelroute launch claude --model <id>)." }
   );
 }
 
@@ -281,7 +281,7 @@ function pickerModelList(ctx, { features, user, notes }) {
   settings.skipWebFetchPreflight = true;
   if (ctx.view.rows.length > rows.length) {
     notes.push(
-      `Picker shows the first ${rows.length} of ${ctx.view.rows.length} OmniRoute models.`
+      `Picker shows the first ${rows.length} of ${ctx.view.rows.length} KernelRoute models.`
     );
   }
   return { tempFiles: [settingsTempFile(settings)], injected: rows.length };
@@ -297,7 +297,7 @@ function fallbackModelList({ features, user, model, modelId, set, warnings }) {
     injected = 1;
   }
   warnings.push(
-    `Claude Code < ${RECOMMENDED_VERSION}: picker shows one OmniRoute model; upgrade for the full list`
+    `Claude Code < ${RECOMMENDED_VERSION}: picker shows one KernelRoute model; upgrade for the full list`
   );
   return { tempFiles: user ? [settingsTempFile(user)] : [], injected };
 }
@@ -328,7 +328,7 @@ function modelNote(modelId, settingsJson) {
   if (modelId) {
     return `Press s in /model to switch for this launch only; Enter saves the model to ${settingsJson}.`;
   }
-  return "No model chosen: Claude Code starts on its default; pick an OmniRoute model in /model.";
+  return "No model chosen: Claude Code starts on its default; pick a KernelRoute model in /model.";
 }
 
 function managedSettingsPreflight(platform) {
@@ -336,7 +336,7 @@ function managedSettingsPreflight(platform) {
     kind: "file-json-key",
     path: MANAGED_SETTINGS[platform],
     key: "availableModels",
-    why: "A managed availableModels allowlist still filters the OmniRoute picker rows.",
+    why: "A managed availableModels allowlist still filters the KernelRoute picker rows.",
     severity: "warn",
   };
 }
@@ -446,12 +446,12 @@ export default defineAdapter({
         takesValue: false,
         action: "warn",
         message:
-          "--bare changes how Claude Code reads credentials; the OmniRoute token may be ignored.",
+          "--bare changes how Claude Code reads credentials; the KernelRoute token may be ignored.",
       },
       {
         flag: "--setting-sources",
         action: "warn",
-        message: "--setting-sources may drop the launcher --settings file (OmniRoute picker rows).",
+        message: "--setting-sources may drop the launcher --settings file (KernelRoute picker rows).",
       },
     ],
   },

@@ -9,7 +9,7 @@
  *                                      account's OAuth token (the `$TOKEN$` placeholder)
  *   POST /v0/management/reset-quota  → lift the hub's local cooldown for one account
  *
- * OmniRoute answers the same contract from its own provider connections. `api-call` is
+ * KernelRoute answers the same contract from its own provider connections. `api-call` is
  * deliberately NOT a generic proxy: only the four (provider, method, URL) combinations those
  * clients use are allowed, every header is rebuilt from a per-provider allowlist, and the
  * access token is injected server-side. The caller never sees or supplies a token.
@@ -31,7 +31,7 @@ import { sanitizeErrorMessage } from "@omniroute/open-sse/utils/error.ts";
 
 type JsonRecord = Record<string, unknown>;
 
-/** OmniRoute OAuth providers exposed through the compat layer (not the `anthropic` API-key provider). */
+/** KernelRoute OAuth providers exposed through the compat layer (not the `anthropic` API-key provider). */
 const CLIPROXY_COMPAT_PROVIDERS = ["claude", "codex"] as const;
 type CliProxyCompatProvider = (typeof CLIPROXY_COMPAT_PROVIDERS)[number];
 
@@ -381,7 +381,7 @@ export async function executeCliProxyApiCall(
 }
 
 /**
- * `POST /v0/management/reset-quota`: lift OmniRoute's local cooldown for one account so
+ * `POST /v0/management/reset-quota`: lift KernelRoute's local cooldown for one account so
  * routing resumes (e.g. right after a Codex reset credit was redeemed). Uses the same
  * operator-driven release as the Cooldown Manager and the Codex cooldown route; terminal
  * states (banned / expired / credits_exhausted) are left alone.

@@ -50,7 +50,7 @@ export async function postWebhook(
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "User-Agent": "OmniRoute-Webhook/1.0",
+            "User-Agent": "KernelRoute-Webhook/1.0",
             ...headers,
           },
           body,

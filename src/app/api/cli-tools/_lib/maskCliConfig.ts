@@ -26,7 +26,7 @@ function maskValue(value: string): string {
  * masked. Base URLs, models and other settings are kept, and so are structured
  * values (a secret reference object has no key to hide). Used by the GET
  * handlers of the CLI tool settings routes, so the dashboard can still see that
- * OmniRoute is configured without the response carrying the key.
+ * KernelRoute is configured without the response carrying the key.
  */
 export function maskCliConfigSecrets<T>(value: T): T {
   if (Array.isArray(value)) return value.map((item) => maskCliConfigSecrets(item)) as T;

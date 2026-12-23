@@ -53,12 +53,12 @@ function emptyViewError(tool, view, providers) {
       "NoProviders",
       `no model from a provider you have a key for fits ${tool} (view ${view.name})`,
       {
-        hint: "add a provider key with `omniroute setup`, or pass --all-models to list every catalog model",
+        hint: "add a provider key with `kernelroute setup`, or pass --all-models to list every catalog model",
       }
     );
   }
   return new LaunchError("NoProviders", `no catalog model fits ${tool} (view ${view.name})`, {
-    hint: "connect a provider with tool calling and enough context, see `omniroute setup`",
+    hint: "connect a provider with tool calling and enough context, see `kernelroute setup`",
   });
 }
 
@@ -70,7 +70,7 @@ async function catalogRows(fetched) {
   trace("catalog fetch");
   if (rows.length === 0) {
     throw new LaunchError("NoProviders", "the gateway catalog is empty: no provider is connected", {
-      hint: "connect a provider with `omniroute setup`",
+      hint: "connect a provider with `kernelroute setup`",
     });
   }
   return rows;

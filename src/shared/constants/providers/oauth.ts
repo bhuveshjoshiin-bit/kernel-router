@@ -282,7 +282,7 @@ export const OAUTH_PROVIDERS = {
     subscriptionRisk: true,
     riskNoticeVariant: "oauth",
     authHint:
-      "Sign in with your Zed account (native-app sign-in). KernelRouter generates a one-time RSA keypair and opens zed.dev to authorize it — on a remote/headless install, copy the resulting 127.0.0.1 callback URL from your browser's address bar and paste it back here. Distinct from the 'Zed IDE' credential-import entry above: this proxies chat completions through Zed's own hosted model aggregator (cloud.zed.dev), fronting Anthropic/OpenAI/Google/xAI models under your Zed plan.",
+      "Sign in with your Zed account (native-app sign-in). KernelRoute generates a one-time RSA keypair and opens zed.dev to authorize it — on a remote/headless install, copy the resulting 127.0.0.1 callback URL from your browser's address bar and paste it back here. Distinct from the 'Zed IDE' credential-import entry above: this proxies chat completions through Zed's own hosted model aggregator (cloud.zed.dev), fronting Anthropic/OpenAI/Google/xAI models under your Zed plan.",
   },
   trae: {
     id: "trae",
@@ -313,7 +313,7 @@ export const OAUTH_PROVIDERS = {
     subscriptionRisk: true,
     riskNoticeVariant: "oauth",
     authHint:
-      "Sign in with the same Kimi account used by Kimi Code CLI. KernelRouter uses the CLI OAuth flow and Kimi Coding Plan endpoints.",
+      "Sign in with the same Kimi account used by Kimi Code CLI. KernelRoute uses the CLI OAuth flow and Kimi Coding Plan endpoints.",
   },
   kilocode: {
     id: "kilocode",
@@ -449,7 +449,7 @@ export const OAUTH_PROVIDERS = {
     // Tencent agent platform on its own host and account system, and a
     // CodeBuddy account does not work here.
     authHint:
-      "Tencent WorkBuddy (www.workbuddy.ai). Authorize the CLI device flow in the popup; KernelRouter then polls for the token and attaches the required X-Product: SaaS header. The model roster is served by the authenticated catalogue, so it is discovered live rather than listed here. WorkBuddy only accepts streaming requests, which KernelRouter accumulates back into a JSON response for non-streaming callers.",
+      "Tencent WorkBuddy (www.workbuddy.ai). Authorize the CLI device flow in the popup; KernelRoute then polls for the token and attaches the required X-Product: SaaS header. The model roster is served by the authenticated catalogue, so it is discovered live rather than listed here. WorkBuddy only accepts streaming requests, which KernelRoute accumulates back into a JSON response for non-streaming callers.",
   },
   "muse-code": {
     id: "muse-code",

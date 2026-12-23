@@ -1,8 +1,8 @@
 {
   "common": {
     "error": "エラー: {message}",
-    "serverOffline": "OmniRouteサーバーはオフラインです。起動: omniroute serve",
-    "authRequired": "認証が必要です。OMNIROUTE_API_KEYを設定するか実行してください: omniroute setup",
+    "serverOffline": "KernelRouteサーバーはオフラインです。起動: kernelroute serve",
+    "authRequired": "認証が必要です。OMNIROUTE_API_KEYを設定するか実行してください: kernelroute setup",
     "rateLimited": "リクエスト制限を超えました。{seconds}秒後に再試行してください。",
     "timeout": "{ms}ms後にリクエストがタイムアウトしました。",
     "success": "完了。",
@@ -14,10 +14,10 @@
     "jsonOpt": "JSON形式で出力",
     "yesOpt": "確認をスキップ",
     "positiveIntegerRequired": "制限は正の整数である必要があります。",
-    "starHint": "★ OmniRouteは無料です。役に立った場合は、スターを付けると他の人が見つけやすくなります: {url}"
+    "starHint": "★ KernelRouteは無料です。役に立った場合は、スターを付けると他の人が見つけやすくなります: {url}"
   },
   "setup": {
-    "title": "OmniRoute セットアップ",
+    "title": "KernelRoute セットアップ",
     "passwordPrompt": "管理者パスワード",
     "providerPrompt": "デフォルトプロバイダー（スキップする場合は空欄）",
     "done": "セットアップが完了しました",
@@ -32,19 +32,19 @@
     "opencode": "OpenCode 用の同梱 @omniroute/opencode-plugin をインストールして設定"
   },
   "doctor": {
-    "title": "OmniRoute 診断",
+    "title": "KernelRoute 診断",
     "dbOk": "データベース: 正常（{path}）",
-    "dbMissing": "データベース: 初期化されていません — `omniroute setup` を実行してください",
+    "dbMissing": "データベース: 初期化されていません — `kernelroute setup` を実行してください",
     "portOk": "ポート {port}: 使用可能",
     "portConflict": "ポート {port}: 別のプロセスが使用中",
     "encryptionOk": "暗号化キー: 設定済み",
-    "encryptionMissing": "暗号化キーがありません — `omniroute setup` を実行してください",
+    "encryptionMissing": "暗号化キーがありません — `kernelroute setup` を実行してください",
     "allGood": "すべてのチェックに合格しました。",
     "warnings": "警告が {count} 件あります — 上記を確認してください。"
   },
   "providers": {
     "title": "プロバイダー",
-    "noProviders": "プロバイダーが設定されていません。次を実行してください: omniroute setup",
+    "noProviders": "プロバイダーが設定されていません。次を実行してください: kernelroute setup",
     "testing": "{name} をテスト中...",
     "available": "利用可能なプロバイダー: {count} 件",
     "connected": "接続済み",
@@ -73,7 +73,7 @@
       "dryRunOpt": "書き込まずに変更内容を表示する",
       "confirmPrompt": "接続「{name}」（{id}）の API キーを置き換えますか？ [y/N]",
       "dryRunResult": "[dry-run] 「{name}」（{id}）のキーをローテーションします。変更は行われていません。",
-      "oauthHint": "OAuth 接続 — 実行: omniroute oauth {provider}",
+      "oauthHint": "OAuth 接続 — 実行: kernelroute oauth {provider}",
       "envVarEmpty": "環境変数 {var} が設定されていないか、空です。",
       "success": "「{name}」のキーをローテーションしました。確認するには `providers test {id}` を実行してください。",
       "testPassed": "ローテーション後のテストに合格しました。",
@@ -84,7 +84,7 @@
       "providerOpt": "プロバイダー名で絞り込む",
       "header": "ID         プロバイダー   名前                     有効期限の状態  テスト状態  クールダウン期限",
       "noData": "利用可能なプロバイダー接続データがありません。",
-      "requiresServer": "providers status を実行するには、OmniRoute サーバーが稼働している必要があります。"
+      "requiresServer": "providers status を実行するには、KernelRoute サーバーが稼働している必要があります。"
     }
   },
   "keys": {
@@ -92,8 +92,8 @@
     "addDescription": "プロバイダーの API キーを追加または更新する",
     "listDescription": "設定済みのすべての API キーを一覧表示する",
     "removeDescription": "プロバイダーの API キーを削除する",
-    "regenerateDescription": "OmniRoute API キーを再生成する",
-    "revokeDescription": "OmniRoute API キーを失効させる",
+    "regenerateDescription": "KernelRoute API キーを再生成する",
+    "revokeDescription": "KernelRoute API キーを失効させる",
     "revealDescription": "マスクされていない API キーの値を表示する",
     "usageDescription": "API キーの最近の使用状況を表示する",
     "usageLimitOpt": "最近のリクエスト数",
@@ -146,7 +146,7 @@
     "warning": "⚠ 復号された平文の API キーと OAuth トークンが表示／書き込みされます。画面、シェル履歴、および出力ファイルが他人に見られないようにしてください。",
     "confirmHeading": "⚠ 警告: 復号されたプロバイダー認証情報が平文でエクスポートされます",
     "confirmBody": "このコマンドは、選択した接続の apiKey、accessToken、refreshToken、および\nidToken を復号して表示／書き込みします。出力はシークレットとして扱ってください。",
-    "confirmFooter": "確認するには、次を実行してください:\n  omniroute auth export --force",
+    "confirmFooter": "確認するには、次を実行してください:\n  kernelroute auth export --force",
     "missingKey": "認証情報をエクスポートするには STORAGE_ENCRYPTION_KEY が必要です。",
     "notFound": "接続が見つかりません: {id}",
     "invalidFormat": "無効な形式: {format}。json または env を使用してください。"
@@ -238,10 +238,10 @@
     "reasoning": "推論エフォートレベル（low|medium|high）",
     "thinking": "拡張思考のトークン予算",
     "explain": "フォールバックツリーとコスト範囲をstderrに出力",
-    "noCombo": "一致するコンボが見つかりません。次のコマンドで設定してください: omniroute combo create"
+    "noCombo": "一致するコンボが見つかりません。次のコマンドで設定してください: kernelroute combo create"
   },
   "chat": {
-    "description": "OmniRoute に単発のチャットプロンプトを送信",
+    "description": "KernelRoute に単発のチャットプロンプトを送信",
     "file": "ファイルからプロンプトを読み込む",
     "stdin": "標準入力からプロンプトを読み込む",
     "system": "システムプロンプト",
@@ -260,8 +260,8 @@
     }
   },
   "serve": {
-    "description": "OmniRoute サーバーを起動（デフォルトのアクション）",
-    "starting": "ポート {port} で OmniRoute サーバーを起動しています...",
+    "description": "KernelRoute サーバーを起動（デフォルトのアクション）",
+    "starting": "ポート {port} で KernelRoute サーバーを起動しています...",
     "ready": "http://localhost:{port} で準備完了",
     "stopping": "サーバーを停止しています（PID {pid}）...",
     "stopped": "サーバーを停止しました。",
@@ -281,7 +281,7 @@
   },
   "backup": {
     "title": "バックアップ",
-    "description": "OmniRoute データのバックアップを作成",
+    "description": "KernelRoute データのバックアップを作成",
     "creating": "バックアップを作成しています...",
     "done": "バックアップを {path} に保存しました",
     "noFiles": "バックアップするファイルがありません（データベースが初期化されていません）",
@@ -293,7 +293,7 @@
     "noBackups": "バックアップが見つかりません。",
     "notFound": "バックアップが見つかりません: {name}",
     "confirmRestore": "現在のデータを {ts} のバックアップで上書きしますか？",
-    "createDescription": "OmniRoute データのバックアップを作成",
+    "createDescription": "KernelRoute データのバックアップを作成",
     "nameOpt": "カスタムバックアップ名",
     "cloudOpt": "バックアップをクラウドストレージにアップロード",
     "encryptOpt": "AES-256-GCM でバックアップを暗号化",
@@ -312,14 +312,14 @@
       "statusDescription": "現在のバックアップスケジュールの状態を表示",
       "cronOpt": "スケジュールの Cron 式（デフォルト: 毎日午前3時）",
       "enabled": "自動バックアップが有効です（Cron: {cron}）。",
-      "hint": "このスケジュールは omniroute serve の起動時に読み込まれます。",
+      "hint": "このスケジュールは kernelroute serve の起動時に読み込まれます。",
       "disabled": "自動バックアップが無効です。",
       "notConfigured": "バックアップスケジュールが設定されていません。"
     }
   },
   "health": {
     "description": "サーバーの稼働状態とコンポーネントの状態を確認",
-    "noServer": "サーバーが実行されていません。次のコマンドで起動してください: omniroute serve",
+    "noServer": "サーバーが実行されていません。次のコマンドで起動してください: kernelroute serve",
     "title": "稼働状態",
     "status": "ステータス: {status}",
     "uptime": "稼働時間: {uptime}",
@@ -328,21 +328,21 @@
   },
   "quota": {
     "description": "プロバイダーのクォータ使用量を表示",
-    "noServer": "サーバーが実行されていません。次のコマンドで起動してください: omniroute serve",
+    "noServer": "サーバーが実行されていません。次のコマンドで起動してください: kernelroute serve",
     "noData": "利用可能なクォータ情報がありません。"
   },
   "cache": {
     "description": "レスポンスキャッシュを管理",
-    "noServer": "サーバーが実行されていません。次のコマンドで起動してください: omniroute serve",
+    "noServer": "サーバーが実行されていません。次のコマンドで起動してください: kernelroute serve",
     "cleared": "キャッシュをクリアしました。",
     "clearFailed": "キャッシュのクリアに失敗しました。"
   },
   "redis": {
-    "description": "OmniRouteのキャッシュとクォータ追跡用に、ローカルRedisコンテナー（PodmanまたはDocker）をワンクリックで起動"
+    "description": "KernelRouteのキャッシュとクォータ追跡用に、ローカルRedisコンテナー（PodmanまたはDocker）をワンクリックで起動"
   },
   "test": {
     "description": "プロバイダー接続をテスト",
-    "noServer": "サーバーが実行されていません。次のコマンドで起動してください: omniroute serve",
+    "noServer": "サーバーが実行されていません。次のコマンドで起動してください: kernelroute serve",
     "testing": "{provider} / {model} をテストしています...",
     "passed": "接続に成功しました！",
     "failed": "接続に失敗しました: {error}",
@@ -354,7 +354,7 @@
     "saved": "結果を {path} に保存しました",
     "compareTitle": "モデル比較",
     "compareMinTwo": "--compare には少なくとも2つのモデルをカンマ区切りで指定する必要があります",
-    "noProviders": "プロバイダーが設定されていません。次のコマンドで追加してください: omniroute keys add"
+    "noProviders": "プロバイダーが設定されていません。次のコマンドで追加してください: kernelroute keys add"
   },
   "update": {
     "checking": "アップデートを確認しています...",
@@ -368,7 +368,7 @@
     "running": "MCP サーバーは実行中です（{transport}）",
     "stopped": "MCP サーバーを停止しました。",
     "restarted": "MCP サーバーを再起動しました。",
-    "stoppedHint": "有効にするには `omniroute mcp enable` を実行してください。",
+    "stoppedHint": "有効にするには `kernelroute mcp enable` を実行してください。",
     "enabled": "MCP サーバーを有効にしました。",
     "disabled": "MCP サーバーを無効にしました。",
     "enable": {
@@ -436,7 +436,7 @@
     }
   },
   "policy": {
-    "description": "OmniRouteの認可ポリシーを管理",
+    "description": "KernelRouteの認可ポリシーを管理",
     "list": {
       "description": "ポリシーを一覧表示",
       "kind": "種別（allow|deny|rate-limit|cost-cap）でフィルタリング",
@@ -473,7 +473,7 @@
     }
   },
   "compression": {
-    "description": "OmniRouteの圧縮パイプラインを設定および確認",
+    "description": "KernelRouteの圧縮パイプラインを設定および確認",
     "status": {
       "description": "現在の圧縮ステータスと設定を表示"
     },
@@ -527,18 +527,18 @@
     "confirmRotate": "トンネル {type} のURLを更新しますか？（新しいURLが生成されます）"
   },
   "stop": {
-    "description": "OmniRouteサーバーを停止",
+    "description": "KernelRouteサーバーを停止",
     "stopping": "サーバーを停止しています（PID {pid}）...",
     "stopped": "サーバーを停止しました。",
     "notRunning": "実行中のサーバーはありません。",
     "portFallback": "PIDファイルが見つからないため、ポートベースでの停止を試行しています..."
   },
   "restart": {
-    "description": "OmniRouteサーバーを再起動",
-    "restarting": "OmniRouteサーバーを再起動しています..."
+    "description": "KernelRouteサーバーを再起動",
+    "restarting": "KernelRouteサーバーを再起動しています..."
   },
   "dashboard": {
-    "description": "ブラウザーでOmniRouteダッシュボードを開く",
+    "description": "ブラウザーでKernelRouteダッシュボードを開く",
     "opening": "{url} でダッシュボードを開いています",
     "urlOnly": "ブラウザーを開かずにダッシュボードURLを出力",
     "tui": "対話型TUIダッシュボードを開く（ターミナルUI、7タブ）"
@@ -546,7 +546,7 @@
   "models": {
     "description": "利用可能なモデルを一覧表示（サーバーが必要）",
     "search": "ID、名前、プロバイダー、または説明でモデルを絞り込む",
-    "noServer": "サーバーが実行されていません。次のコマンドで起動してください: omniroute serve",
+    "noServer": "サーバーが実行されていません。次のコマンドで起動してください: kernelroute serve",
     "noModels": "モデルが見つかりません。"
   },
   "audit": {
@@ -578,7 +578,7 @@
     }
   },
   "skills": {
-    "description": "OmniRouteスキルを管理（sandbox、builtin、custom、hybrid、skillssh）",
+    "description": "KernelRouteスキルを管理（sandbox、builtin、custom、hybrid、skillssh）",
     "list": {
       "description": "インストール済みのスキルを一覧表示",
       "type": "タイプで絞り込む（sandbox|custom|builtin|hybrid|skillssh）",
@@ -651,7 +651,7 @@
     }
   },
   "memory": {
-    "description": "OmniRouteの会話メモリ（FTS5 + vector）を管理",
+    "description": "KernelRouteの会話メモリ（FTS5 + vector）を管理",
     "search": {
       "description": "セマンティッククエリでメモリエントリを検索",
       "type": "メモリタイプでフィルタリング（user|feedback|project|reference）",
@@ -809,7 +809,7 @@
     }
   },
   "webhooks": {
-    "description": "OmniRouteのWebhookを管理",
+    "description": "KernelRouteのWebhookを管理",
     "events": {
       "description": "利用可能なすべてのWebhookイベントタイプを一覧表示"
     },
@@ -841,14 +841,14 @@
     }
   },
   "program": {
-    "description": "OmniRoute — 自動フォールバック付きスマートAIルーター",
+    "description": "KernelRoute — 自動フォールバック付きスマートAIルーター",
     "version": "バージョンを表示して終了",
     "output": "出力形式 (table, json, jsonl, csv)",
     "quiet": "重要でない出力を抑制",
     "no_color": "カラー出力を無効化",
     "timeout": "HTTPリクエストタイムアウト（ミリ秒）",
-    "api_key": "OmniRouteサーバーのAPIキー",
-    "base_url": "OmniRouteサーバーのベースURL",
+    "api_key": "KernelRouteサーバーのAPIキー",
+    "base_url": "KernelRouteサーバーのベースURL",
     "context": "このコマンドで使用するサーバーコンテキスト/プロファイル",
     "lang": "CLI表示言語を設定（OMNIROUTE_LANGを上書き）"
   },
@@ -1124,7 +1124,7 @@
     }
   },
   "openapi": {
-    "description": "OmniRoute OpenAPI 仕様にアクセスしてテスト",
+    "description": "KernelRoute OpenAPI 仕様にアクセスしてテスト",
     "dump": {
       "description": "OpenAPI 仕様を stdout またはファイルに出力",
       "format": "出力形式: yaml|json（デフォルト: yaml）",
@@ -1194,7 +1194,7 @@
     }
   },
   "open": {
-    "description": "特定のOmniRouteダッシュボードページをブラウザーで開く",
+    "description": "特定のKernelRouteダッシュボードページをブラウザーで開く",
     "url": "URLのみを表示し、ブラウザーは開かない"
   },
   "telemetry": {
@@ -1211,7 +1211,7 @@
     }
   },
   "sync": {
-    "description": "OmniRouteインスタンス間で設定を同期",
+    "description": "KernelRouteインスタンス間で設定を同期",
     "push": {
       "description": "設定をクラウドまたはリモートインスタンスにプッシュ"
     },
@@ -1240,7 +1240,7 @@
   },
   "config": {
     "connection": {
-      "allowContainerWriteOpt": "OmniRouteコンテナ内で実行され、ターゲットがホストからマウントされていない場合でも構成を書き込みます",
+      "allowContainerWriteOpt": "KernelRouteコンテナ内で実行され、ターゲットがホストからマウントされていない場合でも構成を書き込みます",
       "unknownTool": "不明なツール: {tool}。サポート: {tools}。",
       "unreadable": "{path}: {reason}を読み取れませんでした。何も変わりませんでした。ファイルを修正するか、手動で編集します。",
       "failed": "クライアント構成を更新できませんでした: {reason}"
@@ -1249,12 +1249,12 @@
       "description": "サーバーのコンテキスト/プロファイルを管理（add、use、list、show、remove、rename、export、import）"
     },
     "disconnect": {
-      "description": "OmniRouteを実行せずにクライアントを独自のプロバイダーに戻す (クロード コード、 Codex)",
-      "alreadyDisconnected": "{tool}はOmniRouteに接続されていません。何も変えることはありません。",
-      "done": "{tool} OmniRouteから切断しました。更新: {files}",
-      "noBaseline": "OmniRouteより前のバックアップが見つからなかったため、 OmniRoute設定は復元されずに削除されました。",
-      "direct": "{tool} 、独自のサインイン キーまたはプロバイダー キーを直接使用するようになりました。そのリクエストはOmniRouteの予算、主要なポリシー、リクエスト ログをスキップし、プロバイダー アカウントに請求されます。",
-      "reconnectHint": "元に戻すには、omniroute config reconnect {tool}を実行します。"
+      "description": "KernelRouteを実行せずにクライアントを独自のプロバイダーに戻す (クロード コード、 Codex)",
+      "alreadyDisconnected": "{tool}はKernelRouteに接続されていません。何も変えることはありません。",
+      "done": "{tool} KernelRouteから切断しました。更新: {files}",
+      "noBaseline": "KernelRouteより前のバックアップが見つからなかったため、 KernelRoute設定は復元されずに削除されました。",
+      "direct": "{tool} 、独自のサインイン キーまたはプロバイダー キーを直接使用するようになりました。そのリクエストはKernelRouteの予算、主要なポリシー、リクエスト ログをスキップし、プロバイダー アカウントに請求されます。",
+      "reconnectHint": "元に戻すには、kernelroute config reconnect {tool}を実行します。"
     },
     "lang": {
       "description": "CLIの表示言語を管理",
@@ -1264,18 +1264,18 @@
       "listTitle": "利用可能な言語",
       "current": "言語: {code}（{name}）",
       "saved": "言語を {code}（{name}）に設定しました。",
-      "noCode": "言語コードが必要です。利用可能なコードを確認するには 'omniroute config lang list' を実行してください。",
-      "unknown": "不明な言語コード: {code}。利用可能なコードを確認するには 'omniroute config lang list' を実行してください。",
+      "noCode": "言語コードが必要です。利用可能なコードを確認するには 'kernelroute config lang list' を実行してください。",
+      "unknown": "不明な言語コード: {code}。利用可能なコードを確認するには 'kernelroute config lang list' を実行してください。",
       "alreadySet": "言語はすでに {code} に設定されています。",
       "envHint": "ヒント: 環境変数に OMNIROUTE_LANG={code} を設定することもできます。"
     },
     "reconnect": {
-      "description": "接続中に保存された設定を使用して、クライアントをOmniRouteに戻します ( OmniRouteが停止した状態でも動作します)。",
-      "alreadyConnected": "{tool}はすでにOmniRouteに接続されています。何も変えることはありません。",
-      "noSnapshot": "OmniRouteに接続されている{tool}のバックアップが見つかりませんでした。ダッシュボード (CLIコード) から、またはomniroute config set {toolId}を使用して再度接続します。",
-      "done": "{createdAt}に保存された設定を使用して{tool}をOmniRouteに再接続しました。更新: {files}",
-      "missingKey": "{tool}に保存されたOmniRouteキーが見つかりませんでした。使用する前に、 OPENAI_API_KEY OmniRoute APIキーに設定します。",
-      "startHint": "クライアントを使用する前にOmniRoute開始します。クライアントのリクエストは、ゲートウェイに到達できるまで失敗します。"
+      "description": "接続中に保存された設定を使用して、クライアントをKernelRouteに戻します ( KernelRouteが停止した状態でも動作します)。",
+      "alreadyConnected": "{tool}はすでにKernelRouteに接続されています。何も変えることはありません。",
+      "noSnapshot": "KernelRouteに接続されている{tool}のバックアップが見つかりませんでした。ダッシュボード (CLIコード) から、またはkernelroute config set {toolId}を使用して再度接続します。",
+      "done": "{createdAt}に保存された設定を使用して{tool}をKernelRouteに再接続しました。更新: {files}",
+      "missingKey": "{tool}に保存されたKernelRouteキーが見つかりませんでした。使用する前に、 OPENAI_API_KEY KernelRoute APIキーに設定します。",
+      "startHint": "クライアントを使用する前にKernelRoute開始します。クライアントのリクエストは、ゲートウェイに到達できるまで失敗します。"
     }
   },
   "completion": {
@@ -1292,7 +1292,7 @@
     "filter": "レベル（error,warn,info）でフィルタリング — カンマ区切り",
     "lines": "取得する行数",
     "timeout": "接続タイムアウト（ミリ秒）",
-    "baseUrl": "OmniRoute API のベース URL",
+    "baseUrl": "KernelRoute API のベース URL",
     "requestId": "リクエスト ID でフィルタリング",
     "apiKey": "API キーでフィルタリング",
     "combo": "コンボ名でフィルタリング",
@@ -1308,10 +1308,10 @@
     "description": "システムトレイアイコンを制御します",
     "show": "トレイアイコンを表示します（サーバーが --tray オプション付きで実行されている場合）",
     "hide": "トレイアイコンを非表示にします",
-    "quit": "トレイから OmniRoute を終了します"
+    "quit": "トレイから KernelRoute を終了します"
   },
   "autostart": {
-    "description": "起動時の OmniRoute の自動起動を管理します（Linux: systemd ユーザーサービス）",
+    "description": "起動時の KernelRoute の自動起動を管理します（Linux: systemd ユーザーサービス）",
     "enable": "起動時の自動起動を有効にします",
     "disable": "起動時の自動起動を無効にします",
     "toggle": "起動時の自動起動を切り替えます",
@@ -1351,21 +1351,21 @@
     "scaffold": "新しいプラグインのボイラープレートを生成"
   },
   "launch": {
-    "description": "OmniRouteを対象にAIコーディングツールを起動: omniroute launch <tool>（ツール名が指定されていない場合はClaude Code）",
+    "description": "KernelRouteを対象にAIコーディングツールを起動: kernelroute launch <tool>（ツール名が指定されていない場合はClaude Code）",
     "token": "Claudeクライアントが送信するトークン（ANTHROPIC_AUTH_TOKEN）",
-    "notRunning": "ポート{port}でOmniRouteに接続できません。'omniroute serve'で起動してください。",
+    "notRunning": "ポート{port}でKernelRouteに接続できません。'kernelroute serve'で起動してください。",
     "notFound": "'claude' CLIがPATHに見つかりません。",
     "toolsHelp": "コーディング ツールを起動します (ゲートウェイ、接続されているプロバイダーからのモデル リストを自動起動します): オムニルート起動<tool> [オプション] [-- toolArgs...] オムニルート起動--listリスト 起動可能なツール オムニルート起動<tool> --helpツール起動のオプション (--model、 --all-models、...) ツール名を指定しないと、起動は上記のオプションでクロード コードを開始します (非推奨)。",
     "gatewayDescription": "オムニルートの起動が開始されたゲートウェイを検査または制御する"
   },
   "run": {
-    "description": "OmniRoute経由でサポート対象のCLIを起動"
+    "description": "KernelRoute経由でサポート対象のCLIを起動"
   },
   "setupClaude": {
-    "description": "OmniRouteモデルカタログから~/.claude/profiles用のClaude Codeプロファイルを生成"
+    "description": "KernelRouteモデルカタログから~/.claude/profiles用のClaude Codeプロファイルを生成"
   },
   "connect": {
-    "description": "リモートOmniRouteサーバーに接続してリモートモードに移行"
+    "description": "リモートKernelRouteサーバーに接続してリモートモードに移行"
   },
   "tokens": {
     "description": "スコープ付きCLIアクセストークンを管理（リモートモード）"
@@ -1374,10 +1374,10 @@
     "description": "アクティブなサーバーからプロバイダーとモデルを選択し、サポート対象のローカルCLIを設定"
   },
   "launchCodex": {
-    "description": "OmniRouteを参照するCodex CLIを起動（ローカルまたはリモートVPS）"
+    "description": "KernelRouteを参照するCodex CLIを起動（ローカルまたはリモートVPS）"
   },
   "setupCodex": {
-    "description": "OmniRouteのライブモデルカタログから~/.codexプロファイルファイルを生成"
+    "description": "KernelRouteのライブモデルカタログから~/.codexプロファイルファイルを生成"
   },
   "packs": {
     "description": "オプションのランタイムパック（ML／ブラウザー自動化）を管理",
@@ -1390,7 +1390,7 @@
     "errUnknown": "不明なパック：{name}",
     "errNoIndex": "パックインデックスが見つかりません。パックのペイロードを格納したディレクトリを--source <dir>で指定してください（デスクトップバンドルではアプリの隣に同梱されています）",
     "installed": "パック「{name}」を{dir}にインストールし、検証しました",
-    "restartHint": "ランタイムがパックを認識するように、OmniRouteサーバー（またはデスクトップアプリ）を再起動してください",
+    "restartHint": "ランタイムがパックを認識するように、KernelRouteサーバー（またはデスクトップアプリ）を再起動してください",
     "removed": "パック「{name}」を削除しました",
     "notInstalled": "パック「{name}」はインストールされていません",
     "verifyOk": "インストール済みのすべてのパックを検証しました",
@@ -1398,7 +1398,7 @@
     "noneInstalled": "オプションパックはインストールされていません"
   },
   "uninstall": {
-    "description": "OmniRouteをアンインストールします: PM2プロセスを停止し、グローバル npm パッケージを削除します。",
+    "description": "KernelRouteをアンインストールします: PM2プロセスを停止し、グローバル npm パッケージを削除します。",
     "full": "クライアント構成のバックアップをデータ ディレクトリからコピーした後、データ ディレクトリも消去します。",
     "yes": "--fullを使用して何も尋ねずにデータ ディレクトリを消去する",
     "needsYes": "--full {dataDir}を消去します。 --yesを使用してコマンドを再度実行して確認します。",

@@ -4,7 +4,7 @@
  * A published-image container cannot replace itself, and mounting `/var/run/docker.sock` would
  * hand the container root on the host. Instead the operator either runs the compose command
  * shown in the dashboard (`docker-image` mode), or sets `DOCKER_UPDATE_TRIGGER_FILE` and runs a
- * host-side watcher (`docker-trigger` mode): OmniRoute only writes a small JSON request file
+ * host-side watcher (`docker-trigger` mode): KernelRoute only writes a small JSON request file
  * inside DATA_DIR and the host does `docker compose pull` + `up -d --force-recreate`.
  *
  * No shell is ever invoked here, and the trigger path is confined to DATA_DIR (lexically and

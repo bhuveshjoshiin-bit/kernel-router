@@ -1,8 +1,8 @@
 {
   "common": {
     "error": "Virhe: {message}",
-    "serverOffline": "OmniRoute-palvelin on offline. Käynnistä komennolla: omniroute serve",
-    "authRequired": "Todennus vaaditaan. Aseta OMNIROUTE_API_KEY tai suorita: omniroute setup",
+    "serverOffline": "KernelRoute-palvelin on offline. Käynnistä komennolla: kernelroute serve",
+    "authRequired": "Todennus vaaditaan. Aseta OMNIROUTE_API_KEY tai suorita: kernelroute setup",
     "rateLimited": "Pyyntöraja ylitetty. Yritä uudelleen {seconds}s kuluttua.",
     "timeout": "Pyyntö aikakatkaistiin {ms}ms jälkeen.",
     "success": "Valmis.",
@@ -14,10 +14,10 @@
     "jsonOpt": "Tulosta JSON-muodossa",
     "yesOpt": "Ohita vahvistuspyyntö",
     "positiveIntegerRequired": "Rajan on oltava positiivinen kokonaisluku.",
-    "starHint": "★ OmniRoute on ilmainen. Jos se auttoi, tähti auttaa muita löytämään sen: {url}"
+    "starHint": "★ KernelRoute on ilmainen. Jos se auttoi, tähti auttaa muita löytämään sen: {url}"
   },
   "setup": {
-    "title": "OmniRoute-asennus",
+    "title": "KernelRoute-asennus",
     "passwordPrompt": "Ylläpitäjän salasana",
     "providerPrompt": "Oletuspalveluntarjoaja (jätä tyhjäksi ohittaaksesi)",
     "done": "Asennus valmis",
@@ -32,19 +32,19 @@
     "opencode": "Asenna ja määritä mukana toimitettu @omniroute/opencode-plugin OpenCodea varten"
   },
   "doctor": {
-    "title": "OmniRoute Doctor",
+    "title": "KernelRoute Doctor",
     "dbOk": "Tietokanta: OK ({path})",
-    "dbMissing": "Tietokantaa ei ole alustettu — suorita `omniroute setup`",
+    "dbMissing": "Tietokantaa ei ole alustettu — suorita `kernelroute setup`",
     "portOk": "Portti {port}: käytettävissä",
     "portConflict": "Portti {port}: toisen prosessin käytössä",
     "encryptionOk": "Salausavain: määritetty",
-    "encryptionMissing": "Salausavain puuttuu — suorita `omniroute setup`",
+    "encryptionMissing": "Salausavain puuttuu — suorita `kernelroute setup`",
     "allGood": "Kaikki tarkistukset läpäisty.",
     "warnings": "{count} varoitus(ta) — katso yllä."
   },
   "providers": {
     "title": "Palveluntarjoajat",
-    "noProviders": "Palveluntarjoajia ei ole määritetty. Suorita: omniroute setup",
+    "noProviders": "Palveluntarjoajia ei ole määritetty. Suorita: kernelroute setup",
     "testing": "Testataan palveluntarjoajaa {name}...",
     "available": "{count} palveluntarjoaja(a) käytettävissä",
     "connected": "Yhdistetty",
@@ -73,7 +73,7 @@
       "dryRunOpt": "Näytä tehtävät muutokset tallentamatta niitä",
       "confirmPrompt": "Korvataanko yhteyden \"{name}\" ({id}) API-avain? [y/N]",
       "dryRunResult": "[dry-run] Yhteyden \"{name}\" ({id}) avain vaihdettaisiin. Muutoksia ei tehty.",
-      "oauthHint": "OAuth-yhteys — suorita: omniroute oauth {provider}",
+      "oauthHint": "OAuth-yhteys — suorita: kernelroute oauth {provider}",
       "envVarEmpty": "Ympäristömuuttujaa {var} ei ole asetettu tai se on tyhjä.",
       "success": "Yhteyden \"{name}\" avain vaihdettu. Vahvista suorittamalla `providers test {id}`.",
       "testPassed": "Avaimen vaihdon jälkeinen testi onnistui.",
@@ -84,7 +84,7 @@
       "providerOpt": "Suodata palveluntarjoajan nimen mukaan",
       "header": "Tunnus     Palveluntarjoaja Nimi                     Vanhenemisen tila Testin tila   Jäähyaika päättyy",
       "noData": "Palveluntarjoajayhteyksien tietoja ei ole saatavilla.",
-      "requiresServer": "providers status edellyttää, että OmniRoute-palvelin on käynnissä."
+      "requiresServer": "providers status edellyttää, että KernelRoute-palvelin on käynnissä."
     }
   },
   "keys": {
@@ -92,8 +92,8 @@
     "addDescription": "Lisää tai päivitä palveluntarjoajan API-avain",
     "listDescription": "Luettele kaikki määritetyt API-avaimet",
     "removeDescription": "Poista palveluntarjoajan API-avain",
-    "regenerateDescription": "Luo OmniRoute-API-avain uudelleen",
-    "revokeDescription": "Kumoa OmniRoute-API-avain",
+    "regenerateDescription": "Luo KernelRoute-API-avain uudelleen",
+    "revokeDescription": "Kumoa KernelRoute-API-avain",
     "revealDescription": "Näytä peittämätön API-avaimen arvo",
     "usageDescription": "Näytä API-avaimen viimeaikainen käyttö",
     "usageLimitOpt": "Viimeisimpien pyyntöjen määrä",
@@ -146,7 +146,7 @@
     "warning": "⚠ Tämä tulostaa/kirjoittaa SALAAMATTOMAT API-avaimet ja OAuth-tunnukset selväkielisinä. Varmista, että näyttösi, komentotulkkisi historia ja mahdolliset tulostiedostot pysyvät yksityisinä.",
     "confirmHeading": "⚠ VAROITUS: tämä vie palveluntarjoajan SALAAMATTOMAT tunnistetiedot selväkielisinä",
     "confirmBody": "Tämä komento purkaa valittujen yhteyksien apiKey-, accessToken-, refreshToken- ja\nidToken-arvojen salauksen ja tulostaa/kirjoittaa ne. Käsittele tulostetta salaisuutena.",
-    "confirmFooter": "Vahvista suorittamalla:\n  omniroute auth export --force",
+    "confirmFooter": "Vahvista suorittamalla:\n  kernelroute auth export --force",
     "missingKey": "STORAGE_ENCRYPTION_KEY vaaditaan tunnistetietojen vientiin.",
     "notFound": "Yhteyttä ei löytynyt: {id}",
     "invalidFormat": "Virheellinen muoto: {format}. Käytä muotoa json tai env."
@@ -238,7 +238,7 @@
     "reasoning": "Päättelyn vaativuustaso (low|medium|high)",
     "thinking": "Laajennetun päättelyn token-budjetti",
     "explain": "Tulosta varapolkujen puu ja kustannusväli stderr-virtaan",
-    "noCombo": "Vastaavaa yhdistelmää ei löytynyt. Määritä sellainen komennolla: omniroute combo create"
+    "noCombo": "Vastaavaa yhdistelmää ei löytynyt. Määritä sellainen komennolla: kernelroute combo create"
   },
   "chat": {
     "description": "Lähetä kertaluonteinen keskustelukehote OmniRoutelle",
@@ -260,8 +260,8 @@
     }
   },
   "serve": {
-    "description": "Käynnistä OmniRoute-palvelin (oletustoiminto)",
-    "starting": "Käynnistetään OmniRoute-palvelin portissa {port}...",
+    "description": "Käynnistä KernelRoute-palvelin (oletustoiminto)",
+    "starting": "Käynnistetään KernelRoute-palvelin portissa {port}...",
     "ready": "Valmis osoitteessa http://localhost:{port}",
     "stopping": "Pysäytetään palvelinta (PID {pid})...",
     "stopped": "Palvelin pysäytetty.",
@@ -281,7 +281,7 @@
   },
   "backup": {
     "title": "Varmuuskopiointi",
-    "description": "Luo OmniRoute-tiedoista varmuuskopio",
+    "description": "Luo KernelRoute-tiedoista varmuuskopio",
     "creating": "Luodaan varmuuskopiota...",
     "done": "Varmuuskopio tallennettu polkuun {path}",
     "noFiles": "Ei varmuuskopioitavia tiedostoja (tietokantaa ei ole alustettu)",
@@ -293,7 +293,7 @@
     "noBackups": "Varmuuskopioita ei löytynyt.",
     "notFound": "Varmuuskopiota ei löytynyt: {name}",
     "confirmRestore": "Korvataanko nykyiset tiedot varmuuskopiolla ajankohdalta {ts}?",
-    "createDescription": "Luo varmuuskopio OmniRoute-tiedoista",
+    "createDescription": "Luo varmuuskopio KernelRoute-tiedoista",
     "nameOpt": "Mukautettu varmuuskopion nimi",
     "cloudOpt": "Lataa varmuuskopio pilvitallennustilaan",
     "encryptOpt": "Salaa varmuuskopio AES-256-GCM-salauksella",
@@ -312,14 +312,14 @@
       "statusDescription": "Näytä varmuuskopiointiaikataulun nykyinen tila",
       "cronOpt": "Aikataulun cron-lauseke (oletus: päivittäin klo 3)",
       "enabled": "Automaattinen varmuuskopiointi käytössä (cron: {cron}).",
-      "hint": "omniroute serve lukee aikataulun käynnistyksen yhteydessä.",
+      "hint": "kernelroute serve lukee aikataulun käynnistyksen yhteydessä.",
       "disabled": "Automaattinen varmuuskopiointi poistettu käytöstä.",
       "notConfigured": "Varmuuskopiointiaikataulua ei ole määritetty."
     }
   },
   "health": {
     "description": "Tarkista palvelimen kunto ja komponenttien tila",
-    "noServer": "Palvelin ei ole käynnissä. Käynnistä komennolla: omniroute serve",
+    "noServer": "Palvelin ei ole käynnissä. Käynnistä komennolla: kernelroute serve",
     "title": "Kunto",
     "status": "Tila: {status}",
     "uptime": "Käyttöaika: {uptime}",
@@ -328,21 +328,21 @@
   },
   "quota": {
     "description": "Näytä palveluntarjoajan kiintiön käyttö",
-    "noServer": "Palvelin ei ole käynnissä. Käynnistä komennolla: omniroute serve",
+    "noServer": "Palvelin ei ole käynnissä. Käynnistä komennolla: kernelroute serve",
     "noData": "Kiintiötietoja ei ole saatavilla."
   },
   "cache": {
     "description": "Hallitse vastausvälimuistia",
-    "noServer": "Palvelin ei ole käynnissä. Käynnistä komennolla: omniroute serve",
+    "noServer": "Palvelin ei ole käynnissä. Käynnistä komennolla: kernelroute serve",
     "cleared": "Välimuisti tyhjennetty.",
     "clearFailed": "Välimuistin tyhjentäminen epäonnistui."
   },
   "redis": {
-    "description": "Käynnistä paikallinen Redis-säiliö yhdellä napsautuksella (Podman tai Docker) OmniRoute-välimuistia ja kiintiöiden seurantaa varten"
+    "description": "Käynnistä paikallinen Redis-säiliö yhdellä napsautuksella (Podman tai Docker) KernelRoute-välimuistia ja kiintiöiden seurantaa varten"
   },
   "test": {
     "description": "Testaa yhteys palveluntarjoajaan",
-    "noServer": "Palvelin ei ole käynnissä. Käynnistä komennolla: omniroute serve",
+    "noServer": "Palvelin ei ole käynnissä. Käynnistä komennolla: kernelroute serve",
     "testing": "Testataan: {provider} / {model}...",
     "passed": "Yhteys onnistui!",
     "failed": "Yhteys epäonnistui: {error}",
@@ -354,7 +354,7 @@
     "saved": "Tulokset tallennettu polkuun {path}",
     "compareTitle": "Mallien vertailu",
     "compareMinTwo": "Valitsin --compare vaatii vähintään kaksi mallia (pilkuilla eroteltuina)",
-    "noProviders": "Palveluntarjoajia ei ole määritetty. Lisää palveluntarjoaja komennolla: omniroute keys add"
+    "noProviders": "Palveluntarjoajia ei ole määritetty. Lisää palveluntarjoaja komennolla: kernelroute keys add"
   },
   "update": {
     "checking": "Tarkistetaan päivityksiä...",
@@ -368,7 +368,7 @@
     "running": "MCP-palvelin on käynnissä ({transport})",
     "stopped": "MCP-palvelin pysäytetty.",
     "restarted": "MCP-palvelin käynnistetty uudelleen.",
-    "stoppedHint": "Ota se käyttöön komennolla `omniroute mcp enable`.",
+    "stoppedHint": "Ota se käyttöön komennolla `kernelroute mcp enable`.",
     "enabled": "MCP-palvelin otettu käyttöön.",
     "disabled": "MCP-palvelin poistettu käytöstä.",
     "enable": {
@@ -436,7 +436,7 @@
     }
   },
   "policy": {
-    "description": "Hallinnoi OmniRoute-valtuutuskäytäntöjä",
+    "description": "Hallinnoi KernelRoute-valtuutuskäytäntöjä",
     "list": {
       "description": "Luettele käytännöt",
       "kind": "Suodata tyypin mukaan (allow|deny|rate-limit|cost-cap)",
@@ -473,7 +473,7 @@
     }
   },
   "compression": {
-    "description": "Määritä OmniRoute-pakkausputken asetukset ja tarkastele sitä",
+    "description": "Määritä KernelRoute-pakkausputken asetukset ja tarkastele sitä",
     "status": {
       "description": "Näytä pakkauksen nykyinen tila ja asetukset"
     },
@@ -527,18 +527,18 @@
     "confirmRotate": "Vaihdetaanko tunnelin {type} URL-osoite? (uusi URL-osoite luodaan)"
   },
   "stop": {
-    "description": "Pysäytä OmniRoute-palvelin",
+    "description": "Pysäytä KernelRoute-palvelin",
     "stopping": "Pysäytetään palvelinta (PID {pid})...",
     "stopped": "Palvelin pysäytetty.",
     "notRunning": "Palvelin ei ole käynnissä.",
     "portFallback": "PID-tiedostoa ei löytynyt, yritetään pysäyttää portin perusteella..."
   },
   "restart": {
-    "description": "Käynnistä OmniRoute-palvelin uudelleen",
-    "restarting": "Käynnistetään OmniRoute-palvelinta uudelleen..."
+    "description": "Käynnistä KernelRoute-palvelin uudelleen",
+    "restarting": "Käynnistetään KernelRoute-palvelinta uudelleen..."
   },
   "dashboard": {
-    "description": "Avaa OmniRoute-hallintapaneeli selaimessa",
+    "description": "Avaa KernelRoute-hallintapaneeli selaimessa",
     "opening": "Avataan hallintapaneeli osoitteessa {url}",
     "urlOnly": "Tulosta hallintapaneelin URL-osoite avaamatta selainta",
     "tui": "Avaa interaktiivinen TUI-hallintapaneeli (päätelaitteen käyttöliittymä, 7 välilehteä)"
@@ -546,7 +546,7 @@
   "models": {
     "description": "Luettele saatavilla olevat mallit (vaatii palvelimen)",
     "search": "Suodata malleja tunnuksen, nimen, palveluntarjoajan tai kuvauksen perusteella",
-    "noServer": "Palvelin ei ole käynnissä. Käynnistä komennolla: omniroute serve",
+    "noServer": "Palvelin ei ole käynnissä. Käynnistä komennolla: kernelroute serve",
     "noModels": "Malleja ei löytynyt."
   },
   "audit": {
@@ -578,7 +578,7 @@
     }
   },
   "skills": {
-    "description": "Hallinnoi OmniRoute-taitoja (sandbox, builtin, custom, hybrid, skillssh)",
+    "description": "Hallinnoi KernelRoute-taitoja (sandbox, builtin, custom, hybrid, skillssh)",
     "list": {
       "description": "Luettele asennetut taidot",
       "type": "Suodata tyypin perusteella (sandbox|custom|builtin|hybrid|skillssh)",
@@ -809,7 +809,7 @@
     }
   },
   "webhooks": {
-    "description": "Hallitse OmniRoute-webhookeja",
+    "description": "Hallitse KernelRoute-webhookeja",
     "events": {
       "description": "Listaa kaikki käytettävissä olevat webhook-tapahtumatyypit"
     },
@@ -841,14 +841,14 @@
     }
   },
   "program": {
-    "description": "OmniRoute — Älykäs AI-reititin automaattisella fallbackilla",
+    "description": "KernelRoute — Älykäs AI-reititin automaattisella fallbackilla",
     "version": "Tulosta versio ja poistu",
     "output": "Tulostusmuoto (table, json, jsonl, csv)",
     "quiet": "Piilota epäolennaiset tulosteet",
     "no_color": "Poista väritulostus käytöstä",
     "timeout": "HTTP-pyyntöjen aikakatkaisu millisekunteina",
-    "api_key": "API-avain OmniRoute-palvelimelle",
-    "base_url": "OmniRoute-palvelimen perus-URL",
+    "api_key": "API-avain KernelRoute-palvelimelle",
+    "base_url": "KernelRoute-palvelimen perus-URL",
     "context": "Palvelimen konteksti/profiili tälle komennolle",
     "lang": "Aseta CLI-näyttökieli (ohittaa OMNIROUTE_LANG)"
   },
@@ -970,13 +970,13 @@
       "notRequired": "Tutka ei tällä hetkellä vaadi GitHub -tähteä.",
       "forgotten": "Tutkatähtien valtuutus poistettu.",
       "not_starred": "Emme löytäneet tähteäsi vielä. Merkitse arkisto tähdellä ja tarkista sitten uudelleen.",
-      "recheckHint": "Vieraile https://github.com/cheaper-inference/OmniRoute, ja suorita sitten omniroute radar star --recheck.",
+      "recheckHint": "Vieraile https://github.com/cheaper-inference/OmniRoute, ja suorita sitten kernelroute radar star --recheck.",
       "expired": "GitHub -valtuutus vanhentunut. Suorita komento uudelleen.",
       "denied": "GitHub -lupa evättiin.",
       "tryLater": "Tutkatähtivahvistus ei ole tilapäisesti käytettävissä. Yritä myöhemmin uudelleen.",
       "tokenInvalid": "Valtuuta GitHub uudelleen omniroute-tutkatähdellä.",
       "notConfigured": "GitHub -kirjautumista ei ole määritetty paikallisessa palvelimessa.",
-      "loginRequired": "Suorita omniroute radar star valtuuttamaan GitHub.",
+      "loginRequired": "Suorita kernelroute radar star valtuuttamaan GitHub.",
       "conflictingOptions": "Valitse vain yksi seuraavista: --status, --forget tai --recheck.",
       "error": "Tutka-tähtilukituksen avausta ei voitu suorittaa loppuun."
     }
@@ -1124,7 +1124,7 @@
     }
   },
   "openapi": {
-    "description": "Käytä ja testaa OmniRoute OpenAPI -määritystä",
+    "description": "Käytä ja testaa KernelRoute OpenAPI -määritystä",
     "dump": {
       "description": "Tulosta OpenAPI-määritys vakiotulosteeseen tai tiedostoon",
       "format": "Tulostusmuoto: yaml|json (oletus: yaml)",
@@ -1194,7 +1194,7 @@
     }
   },
   "open": {
-    "description": "Avaa tietty OmniRoute-hallintapaneelin sivu selaimessa",
+    "description": "Avaa tietty KernelRoute-hallintapaneelin sivu selaimessa",
     "url": "Tulosta vain URL, älä avaa selainta"
   },
   "telemetry": {
@@ -1211,7 +1211,7 @@
     }
   },
   "sync": {
-    "description": "Synkronoi määritykset OmniRoute-instanssien välillä",
+    "description": "Synkronoi määritykset KernelRoute-instanssien välillä",
     "push": {
       "description": "Lähetä määritykset pilveen tai etäinstanssiin"
     },
@@ -1240,7 +1240,7 @@
   },
   "config": {
     "connection": {
-      "allowContainerWriteOpt": "Kirjoita asetus vaikka OmniRoute toimii säilössä ja kohdetta ei ole asennettu isännästä",
+      "allowContainerWriteOpt": "Kirjoita asetus vaikka KernelRoute toimii säilössä ja kohdetta ei ole asennettu isännästä",
       "unknownTool": "Tuntematon työkalu: {tool}. Tuettu: {tools}.",
       "unreadable": "Ei voitu lukea {path}: {reason}. Mitään ei muutettu. Korjaa tiedosto tai muokkaa sitä käsin.",
       "failed": "Asiakaskokoonpanoa ei voitu päivittää: {reason}"
@@ -1249,12 +1249,12 @@
       "description": "Hallitse palvelinkonteksteja/profiileja (add, use, list, show, remove, rename, export, import)"
     },
     "disconnect": {
-      "description": "Osoita asiakas takaisin omalle palveluntarjoajalle ilman OmniRoute suorittamista (Claude Code, Codex)",
-      "alreadyDisconnected": "{tool} ei ole yhdistetty OmniRoute. Ei mitään muutettavaa.",
-      "done": "{tool} irrotettu OmniRoute:stä. Päivitetty: {files}",
-      "noBaseline": "Varmuuskopiota ennen OmniRoute ei löytynyt, joten OmniRoute asetukset poistettiin mieluummin kuin palautettiin.",
-      "direct": "{tool} käyttää nyt suoraan omaa kirjautumis- tai palveluntarjoajaavaimesi. Sen pyynnöt ohittavat OmniRoute:n budjetit, keskeiset käytännöt ja pyyntölokit, ja ne laskutetaan palveluntarjoajaltasi.",
-      "reconnectHint": "Vaihda takaisin suorittamalla: omniroute config reconnect {tool}"
+      "description": "Osoita asiakas takaisin omalle palveluntarjoajalle ilman KernelRoute suorittamista (Claude Code, Codex)",
+      "alreadyDisconnected": "{tool} ei ole yhdistetty KernelRoute. Ei mitään muutettavaa.",
+      "done": "{tool} irrotettu KernelRoute:stä. Päivitetty: {files}",
+      "noBaseline": "Varmuuskopiota ennen KernelRoute ei löytynyt, joten KernelRoute asetukset poistettiin mieluummin kuin palautettiin.",
+      "direct": "{tool} käyttää nyt suoraan omaa kirjautumis- tai palveluntarjoajaavaimesi. Sen pyynnöt ohittavat KernelRoute:n budjetit, keskeiset käytännöt ja pyyntölokit, ja ne laskutetaan palveluntarjoajaltasi.",
+      "reconnectHint": "Vaihda takaisin suorittamalla: kernelroute config reconnect {tool}"
     },
     "lang": {
       "description": "Hallitse CLI:n näyttökieltä",
@@ -1264,18 +1264,18 @@
       "listTitle": "Saatavilla olevat kielet",
       "current": "Kieli: {code} ({name})",
       "saved": "Kieleksi asetettiin {code} ({name}).",
-      "noCode": "Kielikoodi vaaditaan. Näet saatavilla olevat koodit suorittamalla komennon 'omniroute config lang list'.",
-      "unknown": "Tuntematon kielikoodi: {code}. Näet saatavilla olevat koodit suorittamalla komennon 'omniroute config lang list'.",
+      "noCode": "Kielikoodi vaaditaan. Näet saatavilla olevat koodit suorittamalla komennon 'kernelroute config lang list'.",
+      "unknown": "Tuntematon kielikoodi: {code}. Näet saatavilla olevat koodit suorittamalla komennon 'kernelroute config lang list'.",
       "alreadySet": "Kieleksi on jo asetettu {code}.",
       "envHint": "Vinkki: voit myös asettaa ympäristössäsi muuttujan OMNIROUTE_LANG={code}."
     },
     "reconnect": {
-      "description": "Osoita asiakas takaisin OmniRoute asetuksilla, jotka on tallennettu sen ollessa yhteydessä (toimii OmniRoute pysäytettynä)",
-      "alreadyConnected": "{tool} on jo yhdistetty OmniRoute:hen. Ei mitään muutettavaa.",
-      "noSnapshot": "OmniRoute :hen yhdistetyn {tool} varmuuskopiota ei löytynyt. Yhdistä se uudelleen kojelaudasta (CLI Code) tai käyttämällä: omniroute config set {toolId}",
-      "done": "Yhdistetty {tool} uudelleen OmniRoute :hen {createdAt}:hen tallennetuilla asetuksilla. Päivitetty: {files}",
-      "missingKey": "{tool} lle ei löytynyt tallennettua OmniRoute avainta. Aseta OPENAI_API_KEY OmniRoute API -näppäimeen ennen sen käyttöä.",
-      "startHint": "Käynnistä OmniRoute ennen asiakkaan käyttöä: sen pyynnöt epäonnistuvat, kunnes yhdyskäytävä on tavoitettavissa."
+      "description": "Osoita asiakas takaisin KernelRoute asetuksilla, jotka on tallennettu sen ollessa yhteydessä (toimii KernelRoute pysäytettynä)",
+      "alreadyConnected": "{tool} on jo yhdistetty KernelRoute:hen. Ei mitään muutettavaa.",
+      "noSnapshot": "KernelRoute :hen yhdistetyn {tool} varmuuskopiota ei löytynyt. Yhdistä se uudelleen kojelaudasta (CLI Code) tai käyttämällä: kernelroute config set {toolId}",
+      "done": "Yhdistetty {tool} uudelleen KernelRoute :hen {createdAt}:hen tallennetuilla asetuksilla. Päivitetty: {files}",
+      "missingKey": "{tool} lle ei löytynyt tallennettua KernelRoute avainta. Aseta OPENAI_API_KEY KernelRoute API -näppäimeen ennen sen käyttöä.",
+      "startHint": "Käynnistä KernelRoute ennen asiakkaan käyttöä: sen pyynnöt epäonnistuvat, kunnes yhdyskäytävä on tavoitettavissa."
     }
   },
   "completion": {
@@ -1292,7 +1292,7 @@
     "filter": "Suodata tason mukaan (error,warn,info) — pilkuilla eroteltuina",
     "lines": "Haettavien rivien määrä",
     "timeout": "Yhteyden aikakatkaisu millisekunteina",
-    "baseUrl": "OmniRoute API:n perus-URL-osoite",
+    "baseUrl": "KernelRoute API:n perus-URL-osoite",
     "requestId": "Suodata pyynnön tunnuksen mukaan",
     "apiKey": "Suodata API-avaimen mukaan",
     "combo": "Suodata yhdistelmän nimen mukaan",
@@ -1308,7 +1308,7 @@
     "description": "Hallitse ilmaisinalueen kuvaketta",
     "show": "Näytä ilmaisinalueen kuvake (jos palvelin on käynnissä valitsimella --tray)",
     "hide": "Piilota ilmaisinalueen kuvake",
-    "quit": "Sulje OmniRoute ilmaisinalueen kautta"
+    "quit": "Sulje KernelRoute ilmaisinalueen kautta"
   },
   "autostart": {
     "description": "Hallitse OmniRouten automaattista käynnistystä järjestelmän käynnistyessä (Linux: käyttäjän systemd-palvelu)",
@@ -1351,11 +1351,11 @@
     "scaffold": "Luo uuden liitännäisen perusrakenne"
   },
   "launch": {
-    "description": "Käynnistä OmniRouteen kohdistettu tekoälykoodaustyökalu: omniroute launch <tool> (Claude Code, kun työkalua ei ole määritetty)",
+    "description": "Käynnistä OmniRouteen kohdistettu tekoälykoodaustyökalu: kernelroute launch <tool> (Claude Code, kun työkalua ei ole määritetty)",
     "token": "Tunnus, joka Claude-asiakasohjelman tulee lähettää (ANTHROPIC_AUTH_TOKEN)",
-    "notRunning": "OmniRoute ei ole tavoitettavissa portissa {port}. Käynnistä se komennolla 'omniroute serve'.",
+    "notRunning": "KernelRoute ei ole tavoitettavissa portissa {port}. Käynnistä se komennolla 'kernelroute serve'.",
     "notFound": "'claude'-CLI:tä ei löytynyt PATH-ympäristömuuttujasta.",
-    "toolsHelp": "Käynnistä koodaustyökalu (käynnistää yhdyskäytävän automaattisesti, malliluettelo liitetyiltä palveluntarjoajilta): omniroute launch <tool> [valinnat] [-- toolArgs...] omniroute launch --list luettelo käynnistettävät työkalut omniroute launch <tool> --help asetukset työkalun käynnistykselle (--model, --all-models asetukset edellä olevan työkalun kanssa, aloita koodi , ...) (poistettu käytöstä).",
+    "toolsHelp": "Käynnistä koodaustyökalu (käynnistää yhdyskäytävän automaattisesti, malliluettelo liitetyiltä palveluntarjoajilta): kernelroute launch <tool> [valinnat] [-- toolArgs...] kernelroute launch --list luettelo käynnistettävät työkalut kernelroute launch <tool> --help asetukset työkalun käynnistykselle (--model, --all-models asetukset edellä olevan työkalun kanssa, aloita koodi , ...) (poistettu käytöstä).",
     "gatewayDescription": "Tarkasta tai ohjaa yhdyskäytävää, jonka omniroute-käynnistys aloitti"
   },
   "run": {
@@ -1365,7 +1365,7 @@
     "description": "Luo ~/.claude/profiles Claude Code -profiilit OmniRouten malliluettelosta"
   },
   "connect": {
-    "description": "Yhdistä OmniRoute-etäpalvelimeen ja siirry etätilaan"
+    "description": "Yhdistä KernelRoute-etäpalvelimeen ja siirry etätilaan"
   },
   "tokens": {
     "description": "Hallitse rajattuja CLI-käyttötunnuksia (etätila)"
@@ -1390,7 +1390,7 @@
     "errUnknown": "tuntematon paketti: {name}",
     "errNoIndex": "paketti-indeksiä ei löytynyt; anna --source <dir>, joka sisältää paketin sisällön (työpöytäsovelluspaketit sisältävät sen sovelluksen vieressä)",
     "installed": "paketti \"{name}\" on asennettu ja tarkistettu hakemistossa {dir}",
-    "restartHint": "käynnistä OmniRoute-palvelin (tai työpöytäsovellus) uudelleen, jotta ajoympäristö ottaa paketin käyttöön",
+    "restartHint": "käynnistä KernelRoute-palvelin (tai työpöytäsovellus) uudelleen, jotta ajoympäristö ottaa paketin käyttöön",
     "removed": "paketti \"{name}\" poistettu",
     "notInstalled": "pakettia \"{name}\" ei ollut asennettu",
     "verifyOk": "kaikki asennetut paketit tarkistettu",
@@ -1398,7 +1398,7 @@
     "noneInstalled": "valinnaisia paketteja ei ole asennettu"
   },
   "uninstall": {
-    "description": "Poista OmniRoute: pysäytä PM2 -prosessi ja poista yleinen npm-paketti",
+    "description": "Poista KernelRoute: pysäytä PM2 -prosessi ja poista yleinen npm-paketti",
     "full": "Tyhjennä myös tietohakemisto sen jälkeen, kun olet kopioinut asiakkaan asetusten varmuuskopiot siitä",
     "yes": "Tyhjennä tietohakemisto --full :lla kysymättä",
     "needsYes": "--full poistaa {dataDir}. Suorita komento uudelleen --yes :llä vahvistaaksesi.",

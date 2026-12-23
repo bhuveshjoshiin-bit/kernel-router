@@ -22,21 +22,21 @@ import {
 
 /**
  * Where each guide tool's config lands, and the host command that writes the
- * same thing when OmniRoute itself runs in a container.
+ * same thing when KernelRoute itself runs in a container.
  */
 const GUIDE_TOOL_TARGETS: Record<string, { resolve: () => string; hostCommand: string }> = {
   continue: {
     resolve: () => path.join(os.homedir(), ".continue", "config.json"),
-    hostCommand: "omniroute setup-continue",
+    hostCommand: "kernelroute setup-continue",
   },
   opencode: {
     resolve: () => getOpenCodeConfigPath(),
-    hostCommand: "omniroute setup-opencode",
+    hostCommand: "kernelroute setup-opencode",
   },
   hermes: {
     resolve: () =>
       getCliPrimaryConfigPath("hermes") || path.join(os.homedir(), ".hermes", "config.yaml"),
-    hostCommand: "omniroute config set hermes",
+    hostCommand: "kernelroute config set hermes",
   },
 };
 
@@ -157,7 +157,7 @@ async function saveContinueConfig({ baseUrl, apiKey, model }) {
   const existingConfig: Record<string, any> =
     (await readExistingConfig(configPath, parseContinueConfig)) ?? {};
 
-  // Build the OmniRoute model entry
+  // Build the KernelRoute model entry
   const normalizedBaseUrl = String(baseUrl || "")
     .trim()
     .replace(/\/+$/, "");
@@ -180,7 +180,7 @@ async function saveContinueConfig({ baseUrl, apiKey, model }) {
       .toLowerCase();
   }
 
-  // Check if OmniRoute entry already exists and update it, or add new
+  // Check if KernelRoute entry already exists and update it, or add new
   const existingIdx = models.findIndex(
     (m) =>
       m &&
@@ -271,7 +271,7 @@ async function saveOpenCodeConfig({
  * Save Hermes config to ~/.hermes/config.yaml
  *
  * Hermes stores its primary routing settings in YAML. Preserve any existing
- * keys, but make sure the OmniRoute provider entry is present and selected.
+ * keys, but make sure the KernelRoute provider entry is present and selected.
  */
 async function saveHermesConfig({ baseUrl, apiKey, model }) {
   const configPath =

@@ -1,8 +1,8 @@
 {
   "common": {
     "error": "خطأ: {message}",
-    "serverOffline": "خادم OmniRoute غير متصل. ابدأ بالأمر: omniroute serve",
-    "authRequired": "المصادقة مطلوبة. عيّن OMNIROUTE_API_KEY أو شغّل: omniroute setup",
+    "serverOffline": "خادم KernelRoute غير متصل. ابدأ بالأمر: kernelroute serve",
+    "authRequired": "المصادقة مطلوبة. عيّن OMNIROUTE_API_KEY أو شغّل: kernelroute setup",
     "rateLimited": "تم تجاوز حد الطلبات. أعد المحاولة بعد {seconds} ثانية.",
     "timeout": "انتهت مهلة الطلب بعد {ms}ms.",
     "success": "تم.",
@@ -14,10 +14,10 @@
     "jsonOpt": "إخراج بتنسيق JSON",
     "yesOpt": "تخطي رسالة التأكيد",
     "positiveIntegerRequired": "يجب أن يكون الحد عددًا صحيحًا موجبًا.",
-    "starHint": "★ OmniRoute مجاني. إذا كان ذلك مفيدًا، فإن النجم يساعد الآخرين في العثور عليه: {url}"
+    "starHint": "★ KernelRoute مجاني. إذا كان ذلك مفيدًا، فإن النجم يساعد الآخرين في العثور عليه: {url}"
   },
   "setup": {
-    "title": "إعداد OmniRoute",
+    "title": "إعداد KernelRoute",
     "passwordPrompt": "كلمة مرور المسؤول",
     "providerPrompt": "المزوّد الافتراضي (اتركه فارغًا للتخطي)",
     "done": "اكتمل الإعداد",
@@ -32,19 +32,19 @@
     "opencode": "ثبّت وعيّن إعدادات @omniroute/opencode-plugin المضمّنة لـ OpenCode"
   },
   "doctor": {
-    "title": "أداة تشخيص OmniRoute",
+    "title": "أداة تشخيص KernelRoute",
     "dbOk": "قاعدة البيانات: سليمة ({path})",
-    "dbMissing": "قاعدة البيانات: غير مهيأة — شغّل `omniroute setup`",
+    "dbMissing": "قاعدة البيانات: غير مهيأة — شغّل `kernelroute setup`",
     "portOk": "المنفذ {port}: متاح",
     "portConflict": "المنفذ {port}: مستخدم بواسطة عملية أخرى",
     "encryptionOk": "مفتاح التشفير: تم تكوينه",
-    "encryptionMissing": "مفتاح التشفير مفقود — شغّل `omniroute setup`",
+    "encryptionMissing": "مفتاح التشفير مفقود — شغّل `kernelroute setup`",
     "allGood": "نجحت جميع عمليات التحقق.",
     "warnings": "{count} تحذير — انظر أعلاه."
   },
   "providers": {
     "title": "المزوّدون",
-    "noProviders": "لم يتم تكوين أي مزوّدين. شغّل: omniroute setup",
+    "noProviders": "لم يتم تكوين أي مزوّدين. شغّل: kernelroute setup",
     "testing": "جارٍ اختبار {name}...",
     "available": "عدد المزوّدين المتاحين: {count}",
     "connected": "متصل",
@@ -73,7 +73,7 @@
       "dryRunOpt": "عرض ما سيتغير دون كتابة",
       "confirmPrompt": "استبدال مفتاح API للاتصال \"{name}\" ({id})؟ [y/N]",
       "dryRunResult": "[dry-run] سيتم تدوير مفتاح \"{name}\" ({id}). لم تُجرَ أي تغييرات.",
-      "oauthHint": "اتصال OAuth — شغّل: omniroute oauth {provider}",
+      "oauthHint": "اتصال OAuth — شغّل: kernelroute oauth {provider}",
       "envVarEmpty": "متغير البيئة {var} غير معيّن أو فارغ.",
       "success": "تم تدوير مفتاح \"{name}\". شغّل `providers test {id}` للتحقق.",
       "testPassed": "نجح اختبار ما بعد التدوير.",
@@ -84,7 +84,7 @@
       "providerOpt": "التصفية حسب اسم موفّر الخدمة",
       "header": "المعرّف     موفّر الخدمة   الاسم                     حالة الانتهاء  حالة الاختبار  انتهاء فترة الانتظار",
       "noData": "لا تتوفر بيانات لاتصالات موفّري الخدمة.",
-      "requiresServer": "يتطلب providers status أن يكون خادم OmniRoute قيد التشغيل."
+      "requiresServer": "يتطلب providers status أن يكون خادم KernelRoute قيد التشغيل."
     }
   },
   "keys": {
@@ -92,8 +92,8 @@
     "addDescription": "إضافة مفتاح API لموفّر خدمة أو تحديثه",
     "listDescription": "عرض جميع مفاتيح API المهيّأة",
     "removeDescription": "إزالة مفتاح API لموفّر خدمة",
-    "regenerateDescription": "إعادة إنشاء مفتاح API خاص بـ OmniRoute",
-    "revokeDescription": "إلغاء مفتاح API خاص بـ OmniRoute",
+    "regenerateDescription": "إعادة إنشاء مفتاح API خاص بـ KernelRoute",
+    "revokeDescription": "إلغاء مفتاح API خاص بـ KernelRoute",
     "revealDescription": "إظهار قيمة مفتاح API غير المحجوبة",
     "usageDescription": "عرض الاستخدام الأخير لمفتاح API",
     "usageLimitOpt": "عدد الطلبات الأخيرة",
@@ -146,7 +146,7 @@
     "warning": "⚠ يؤدي هذا إلى طباعة/كتابة مفاتيح API ورموز OAuth بعد فك تشفيرها بنص صريح. تأكد من الحفاظ على خصوصية شاشتك وسجل الصدفة وأي ملف مخرجات.",
     "confirmHeading": "⚠ تحذير: يؤدي هذا إلى تصدير بيانات اعتماد المزوّد بعد فك تشفيرها بنص صريح",
     "confirmBody": "يفك هذا الأمر تشفير apiKey وaccessToken وrefreshToken و\nidToken ويطبعها/يكتبها للاتصال (أو الاتصالات) المحدد. تعامل مع المخرجات باعتبارها سرًا.",
-    "confirmFooter": "للتأكيد، شغّل:\n  omniroute auth export --force",
+    "confirmFooter": "للتأكيد، شغّل:\n  kernelroute auth export --force",
     "missingKey": "يلزم STORAGE_ENCRYPTION_KEY لتصدير بيانات الاعتماد.",
     "notFound": "لم يتم العثور على الاتصال: {id}",
     "invalidFormat": "تنسيق غير صالح: {format}. استخدم json أو env."
@@ -238,10 +238,10 @@
     "reasoning": "مستوى جهد الاستدلال (low|medium|high)",
     "thinking": "ميزانية الرموز للتفكير الممتد",
     "explain": "طباعة شجرة الخيارات الاحتياطية ونطاق التكلفة إلى stderr",
-    "noCombo": "لم يتم العثور على تركيبة مطابقة. اضبط واحدة باستخدام: omniroute combo create"
+    "noCombo": "لم يتم العثور على تركيبة مطابقة. اضبط واحدة باستخدام: kernelroute combo create"
   },
   "chat": {
-    "description": "أرسل مطالبة دردشة لمرة واحدة إلى OmniRoute",
+    "description": "أرسل مطالبة دردشة لمرة واحدة إلى KernelRoute",
     "file": "اقرأ المطالبة من ملف",
     "stdin": "اقرأ المطالبة من stdin",
     "system": "مطالبة النظام",
@@ -260,8 +260,8 @@
     }
   },
   "serve": {
-    "description": "بدء تشغيل خادم OmniRoute (الإجراء الافتراضي)",
-    "starting": "جارٍ بدء تشغيل خادم OmniRoute على المنفذ {port}...",
+    "description": "بدء تشغيل خادم KernelRoute (الإجراء الافتراضي)",
+    "starting": "جارٍ بدء تشغيل خادم KernelRoute على المنفذ {port}...",
     "ready": "جاهز على http://localhost:{port}",
     "stopping": "جارٍ إيقاف الخادم (PID {pid})...",
     "stopped": "تم إيقاف الخادم.",
@@ -281,7 +281,7 @@
   },
   "backup": {
     "title": "نسخة احتياطية",
-    "description": "إنشاء نسخة احتياطية من بيانات OmniRoute",
+    "description": "إنشاء نسخة احتياطية من بيانات KernelRoute",
     "creating": "جارٍ إنشاء النسخة الاحتياطية...",
     "done": "حُفظت النسخة الاحتياطية في {path}",
     "noFiles": "لا توجد ملفات لنسخها احتياطيًا (لم تتم تهيئة قاعدة البيانات)",
@@ -293,7 +293,7 @@
     "noBackups": "لم يتم العثور على نسخ احتياطية.",
     "notFound": "لم يتم العثور على النسخة الاحتياطية: {name}",
     "confirmRestore": "هل تريد استبدال البيانات الحالية بالنسخة الاحتياطية المنشأة في {ts}؟",
-    "createDescription": "إنشاء نسخة احتياطية من بيانات OmniRoute",
+    "createDescription": "إنشاء نسخة احتياطية من بيانات KernelRoute",
     "nameOpt": "اسم مخصص للنسخة الاحتياطية",
     "cloudOpt": "رفع النسخة الاحتياطية إلى التخزين السحابي",
     "encryptOpt": "تشفير النسخة الاحتياطية باستخدام AES-256-GCM",
@@ -312,14 +312,14 @@
       "statusDescription": "عرض حالة جدول النسخ الاحتياطي الحالية",
       "cronOpt": "تعبير Cron للجدولة (الافتراضي: يوميًا في الساعة 3 صباحًا)",
       "enabled": "تم تمكين النسخ الاحتياطي التلقائي (Cron: {cron}).",
-      "hint": "تتم قراءة الجدول بواسطة omniroute serve عند بدء التشغيل.",
+      "hint": "تتم قراءة الجدول بواسطة kernelroute serve عند بدء التشغيل.",
       "disabled": "تم تعطيل النسخ الاحتياطي التلقائي.",
       "notConfigured": "لم تتم تهيئة جدول للنسخ الاحتياطي."
     }
   },
   "health": {
     "description": "التحقق من سلامة الخادم وحالة المكونات",
-    "noServer": "الخادم لا يعمل. ابدأ تشغيله باستخدام: omniroute serve",
+    "noServer": "الخادم لا يعمل. ابدأ تشغيله باستخدام: kernelroute serve",
     "title": "السلامة",
     "status": "الحالة: {status}",
     "uptime": "مدة التشغيل: {uptime}",
@@ -328,21 +328,21 @@
   },
   "quota": {
     "description": "عرض استخدام الحصة لدى مزود الخدمة",
-    "noServer": "الخادم لا يعمل. ابدأ تشغيله باستخدام: omniroute serve",
+    "noServer": "الخادم لا يعمل. ابدأ تشغيله باستخدام: kernelroute serve",
     "noData": "لا تتوفر معلومات عن الحصة."
   },
   "cache": {
     "description": "إدارة ذاكرة التخزين المؤقت للاستجابات",
-    "noServer": "الخادم لا يعمل. ابدأ تشغيله باستخدام: omniroute serve",
+    "noServer": "الخادم لا يعمل. ابدأ تشغيله باستخدام: kernelroute serve",
     "cleared": "تم مسح ذاكرة التخزين المؤقت.",
     "clearFailed": "فشل مسح ذاكرة التخزين المؤقت."
   },
   "redis": {
-    "description": "تشغيل حاوية Redis محلية بضغطة واحدة (Podman أو Docker) لتخزين التخزين المؤقت وتتبع الحصة في OmniRoute"
+    "description": "تشغيل حاوية Redis محلية بضغطة واحدة (Podman أو Docker) لتخزين التخزين المؤقت وتتبع الحصة في KernelRoute"
   },
   "test": {
     "description": "اختبار الاتصال بمزود الخدمة",
-    "noServer": "الخادم لا يعمل. شغّله باستخدام: omniroute serve",
+    "noServer": "الخادم لا يعمل. شغّله باستخدام: kernelroute serve",
     "testing": "جارٍ اختبار {provider} / {model}...",
     "passed": "تم الاتصال بنجاح!",
     "failed": "فشل الاتصال: {error}",
@@ -354,7 +354,7 @@
     "saved": "تم حفظ النتائج في {path}",
     "compareTitle": "مقارنة النماذج",
     "compareMinTwo": "يلزم نموذجان على الأقل لاستخدام --compare (مفصولان بفواصل)",
-    "noProviders": "لم يتم إعداد أي مزوّدين. أضف مزوّدًا باستخدام: omniroute keys add"
+    "noProviders": "لم يتم إعداد أي مزوّدين. أضف مزوّدًا باستخدام: kernelroute keys add"
   },
   "update": {
     "checking": "جارٍ التحقق من وجود تحديثات...",
@@ -368,7 +368,7 @@
     "running": "خادم MCP قيد التشغيل ({transport})",
     "stopped": "تم إيقاف خادم MCP.",
     "restarted": "تمت إعادة تشغيل خادم MCP.",
-    "stoppedHint": "شغّل `omniroute mcp enable` لتفعيله.",
+    "stoppedHint": "شغّل `kernelroute mcp enable` لتفعيله.",
     "enabled": "تم تفعيل خادم MCP.",
     "disabled": "تم تعطيل خادم MCP.",
     "enable": {
@@ -436,7 +436,7 @@
     }
   },
   "policy": {
-    "description": "إدارة سياسات التخويل في OmniRoute",
+    "description": "إدارة سياسات التخويل في KernelRoute",
     "list": {
       "description": "عرض السياسات",
       "kind": "التصفية حسب النوع (allow|deny|rate-limit|cost-cap)",
@@ -473,7 +473,7 @@
     }
   },
   "compression": {
-    "description": "تهيئة مسار الضغط في OmniRoute وفحصه",
+    "description": "تهيئة مسار الضغط في KernelRoute وفحصه",
     "status": {
       "description": "عرض حالة الضغط وإعداداته الحالية"
     },
@@ -527,18 +527,18 @@
     "confirmRotate": "هل تريد تبديل عنوان URL للنفق {type}؟ (سيتم إنشاء عنوان URL جديد)"
   },
   "stop": {
-    "description": "إيقاف خادم OmniRoute",
+    "description": "إيقاف خادم KernelRoute",
     "stopping": "جارٍ إيقاف الخادم (PID {pid})...",
     "stopped": "تم إيقاف الخادم.",
     "notRunning": "لا يوجد خادم قيد التشغيل.",
     "portFallback": "لم يتم العثور على ملف PID، جارٍ محاولة الإيقاف استنادًا إلى المنفذ..."
   },
   "restart": {
-    "description": "إعادة تشغيل خادم OmniRoute",
-    "restarting": "جارٍ إعادة تشغيل خادم OmniRoute..."
+    "description": "إعادة تشغيل خادم KernelRoute",
+    "restarting": "جارٍ إعادة تشغيل خادم KernelRoute..."
   },
   "dashboard": {
-    "description": "فتح لوحة معلومات OmniRoute في متصفح",
+    "description": "فتح لوحة معلومات KernelRoute في متصفح",
     "opening": "جارٍ فتح لوحة المعلومات على {url}",
     "urlOnly": "طباعة عنوان URL للوحة المعلومات دون فتح المتصفح",
     "tui": "فتح لوحة معلومات TUI التفاعلية (واجهة طرفية، 7 علامات تبويب)"
@@ -546,7 +546,7 @@
   "models": {
     "description": "عرض النماذج المتاحة (يتطلب الخادم)",
     "search": "تصفية النماذج حسب المعرّف أو الاسم أو المزوّد أو الوصف",
-    "noServer": "الخادم لا يعمل. ابدأ باستخدام: omniroute serve",
+    "noServer": "الخادم لا يعمل. ابدأ باستخدام: kernelroute serve",
     "noModels": "لم يتم العثور على نماذج."
   },
   "audit": {
@@ -578,7 +578,7 @@
     }
   },
   "skills": {
-    "description": "إدارة مهارات OmniRoute (sandbox، builtin، custom، hybrid، skillssh)",
+    "description": "إدارة مهارات KernelRoute (sandbox، builtin، custom، hybrid، skillssh)",
     "list": {
       "description": "عرض قائمة المهارات المثبّتة",
       "type": "التصفية حسب النوع (sandbox|custom|builtin|hybrid|skillssh)",
@@ -651,7 +651,7 @@
     }
   },
   "memory": {
-    "description": "إدارة الذاكرة الحوارية في OmniRoute ‏(FTS5 + vector)",
+    "description": "إدارة الذاكرة الحوارية في KernelRoute ‏(FTS5 + vector)",
     "search": {
       "description": "البحث في إدخالات الذاكرة باستخدام استعلام دلالي",
       "type": "تصفية حسب نوع الذاكرة (user|feedback|project|reference)",
@@ -809,7 +809,7 @@
     }
   },
   "webhooks": {
-    "description": "إدارة خطافات الويب في OmniRoute",
+    "description": "إدارة خطافات الويب في KernelRoute",
     "events": {
       "description": "عرض جميع أنواع أحداث خطافات الويب المتاحة"
     },
@@ -841,14 +841,14 @@
     }
   },
   "program": {
-    "description": "OmniRoute — جهاز توجيه الذكاء الاصطناعي مع التبديل التلقائي",
+    "description": "KernelRoute — جهاز توجيه الذكاء الاصطناعي مع التبديل التلقائي",
     "version": "عرض الإصدار والخروج",
     "output": "تنسيق الإخراج (table, json, jsonl, csv)",
     "quiet": "إخفاء المخرجات غير الأساسية",
     "no_color": "تعطيل الإخراج الملوّن",
     "timeout": "مهلة طلب HTTP بالميلي ثانية",
-    "api_key": "مفتاح API لخادم OmniRoute",
-    "base_url": "عنوان URL الأساسي لخادم OmniRoute",
+    "api_key": "مفتاح API لخادم KernelRoute",
+    "base_url": "عنوان URL الأساسي لخادم KernelRoute",
     "context": "سياق/ملف تعريف الخادم المستخدم في هذا الأمر",
     "lang": "تعيين لغة عرض CLI (يتجاوز OMNIROUTE_LANG)"
   },
@@ -1124,7 +1124,7 @@
     }
   },
   "openapi": {
-    "description": "الوصول إلى مواصفات OmniRoute OpenAPI واختبارها",
+    "description": "الوصول إلى مواصفات KernelRoute OpenAPI واختبارها",
     "dump": {
       "description": "تفريغ مواصفات OpenAPI إلى stdout أو ملف",
       "format": "تنسيق الإخراج: yaml|json (الافتراضي: yaml)",
@@ -1194,7 +1194,7 @@
     }
   },
   "open": {
-    "description": "فتح صفحة محددة من لوحة معلومات OmniRoute في المتصفح",
+    "description": "فتح صفحة محددة من لوحة معلومات KernelRoute في المتصفح",
     "url": "طباعة عنوان URL فقط، دون فتح المتصفح"
   },
   "telemetry": {
@@ -1211,7 +1211,7 @@
     }
   },
   "sync": {
-    "description": "مزامنة الإعدادات بين مثيلات OmniRoute",
+    "description": "مزامنة الإعدادات بين مثيلات KernelRoute",
     "push": {
       "description": "دفع الإعدادات إلى السحابة أو إلى مثيل بعيد"
     },
@@ -1240,7 +1240,7 @@
   },
   "config": {
     "connection": {
-      "allowContainerWriteOpt": "اكتب التكوين حتى عند تشغيل OmniRoute في حاوية ولم يتم تثبيت الهدف من المضيف",
+      "allowContainerWriteOpt": "اكتب التكوين حتى عند تشغيل KernelRoute في حاوية ولم يتم تثبيت الهدف من المضيف",
       "unknownTool": "أداة غير معروفة: {tool}. المدعومة: {tools}.",
       "unreadable": "لا يمكن قراءة {path}: {reason}. لم يتغير شيء. قم بإصلاح الملف أو تحريره يدويًا.",
       "failed": "تعذر تحديث تكوين العميل: {reason}"
@@ -1249,12 +1249,12 @@
       "description": "إدارة سياقات/ملفات تعريف الخادم (إضافة، استخدام، عرض القائمة، عرض التفاصيل، إزالة، إعادة تسمية، تصدير، استيراد)"
     },
     "disconnect": {
-      "description": "قم بتوجيه العميل مرة أخرى إلى مزود الخدمة الخاص به دون تشغيل OmniRoute (Claude Code, Codex)",
-      "alreadyDisconnected": "{tool} غير متصل بـ OmniRoute. لا شيء للتغيير.",
-      "done": "تم قطع اتصال {tool} عن OmniRoute. تم التحديث: {files}",
-      "noBaseline": "لم يتم العثور على نسخة احتياطية قبل العثور على OmniRoute ، لذا تمت إزالة إعدادات OmniRoute بدلاً من استعادتها.",
-      "direct": "يستخدم {tool} الآن تسجيل الدخول الخاص بك أو مفتاح الموفر مباشرةً. تتجاوز طلباتها ميزانيات OmniRoute والسياسات الرئيسية وسجلات الطلبات، ويتم إرسال فاتورة بها إلى حساب المزود الخاص بك.",
-      "reconnectHint": "للتبديل مرة أخرى، قم بتشغيل: omniroute config reconnect {tool}"
+      "description": "قم بتوجيه العميل مرة أخرى إلى مزود الخدمة الخاص به دون تشغيل KernelRoute (Claude Code, Codex)",
+      "alreadyDisconnected": "{tool} غير متصل بـ KernelRoute. لا شيء للتغيير.",
+      "done": "تم قطع اتصال {tool} عن KernelRoute. تم التحديث: {files}",
+      "noBaseline": "لم يتم العثور على نسخة احتياطية قبل العثور على KernelRoute ، لذا تمت إزالة إعدادات KernelRoute بدلاً من استعادتها.",
+      "direct": "يستخدم {tool} الآن تسجيل الدخول الخاص بك أو مفتاح الموفر مباشرةً. تتجاوز طلباتها ميزانيات KernelRoute والسياسات الرئيسية وسجلات الطلبات، ويتم إرسال فاتورة بها إلى حساب المزود الخاص بك.",
+      "reconnectHint": "للتبديل مرة أخرى، قم بتشغيل: kernelroute config reconnect {tool}"
     },
     "lang": {
       "description": "إدارة لغة عرض CLI",
@@ -1264,18 +1264,18 @@
       "listTitle": "اللغات المتاحة",
       "current": "اللغة: {code} ({name})",
       "saved": "تم تعيين اللغة إلى {code} ({name}).",
-      "noCode": "رمز اللغة مطلوب. شغّل 'omniroute config lang list' لعرض الرموز المتاحة.",
-      "unknown": "رمز لغة غير معروف: {code}. شغّل 'omniroute config lang list' لعرض الرموز المتاحة.",
+      "noCode": "رمز اللغة مطلوب. شغّل 'kernelroute config lang list' لعرض الرموز المتاحة.",
+      "unknown": "رمز لغة غير معروف: {code}. شغّل 'kernelroute config lang list' لعرض الرموز المتاحة.",
       "alreadySet": "اللغة معيّنة بالفعل إلى {code}.",
       "envHint": "تلميح: يمكنك أيضًا تعيين OMNIROUTE_LANG={code} في بيئتك."
     },
     "reconnect": {
-      "description": "قم بتوجيه العميل مرة أخرى إلى OmniRoute مع حفظ الإعدادات أثناء اتصاله (يعمل مع توقف OmniRoute )",
-      "alreadyConnected": "{tool} متصل بالفعل بـ OmniRoute. لا شيء للتغيير.",
-      "noSnapshot": "لم يتم العثور على نسخة احتياطية لـ {tool} المتصلة بـ OmniRoute. قم بتوصيله مرة أخرى من لوحة المعلومات (رمز CLI ) أو باستخدام: omniroute config set {toolId}",
-      "done": "تمت إعادة توصيل {tool} بـ OmniRoute مع الإعدادات المحفوظة على {createdAt}. تم التحديث: {files}",
-      "missingKey": "لم يتم العثور على مفتاح OmniRoute محفوظ لـ {tool}. اضبط OPENAI_API_KEY على مفتاح OmniRoute API الخاص بك قبل استخدامه.",
-      "startHint": "ابدأ OmniRoute قبل استخدام العميل: تفشل طلباته حتى يمكن الوصول إلى البوابة."
+      "description": "قم بتوجيه العميل مرة أخرى إلى KernelRoute مع حفظ الإعدادات أثناء اتصاله (يعمل مع توقف KernelRoute )",
+      "alreadyConnected": "{tool} متصل بالفعل بـ KernelRoute. لا شيء للتغيير.",
+      "noSnapshot": "لم يتم العثور على نسخة احتياطية لـ {tool} المتصلة بـ KernelRoute. قم بتوصيله مرة أخرى من لوحة المعلومات (رمز CLI ) أو باستخدام: kernelroute config set {toolId}",
+      "done": "تمت إعادة توصيل {tool} بـ KernelRoute مع الإعدادات المحفوظة على {createdAt}. تم التحديث: {files}",
+      "missingKey": "لم يتم العثور على مفتاح KernelRoute محفوظ لـ {tool}. اضبط OPENAI_API_KEY على مفتاح KernelRoute API الخاص بك قبل استخدامه.",
+      "startHint": "ابدأ KernelRoute قبل استخدام العميل: تفشل طلباته حتى يمكن الوصول إلى البوابة."
     }
   },
   "completion": {
@@ -1292,7 +1292,7 @@
     "filter": "التصفية حسب المستوى (error,warn,info) — مفصولة بفواصل",
     "lines": "عدد الأسطر المطلوب جلبها",
     "timeout": "مهلة الاتصال بالمللي ثانية",
-    "baseUrl": "عنوان URL الأساسي لواجهة OmniRoute API",
+    "baseUrl": "عنوان URL الأساسي لواجهة KernelRoute API",
     "requestId": "التصفية حسب معرّف الطلب",
     "apiKey": "التصفية حسب مفتاح API",
     "combo": "التصفية حسب اسم التركيبة",
@@ -1308,10 +1308,10 @@
     "description": "التحكم في أيقونة علبة النظام",
     "show": "إظهار أيقونة علبة النظام (إذا كان الخادم يعمل مع --tray)",
     "hide": "إخفاء أيقونة علبة النظام",
-    "quit": "إنهاء OmniRoute عبر علبة النظام"
+    "quit": "إنهاء KernelRoute عبر علبة النظام"
   },
   "autostart": {
-    "description": "إدارة التشغيل التلقائي لـ OmniRoute عند الإقلاع (Linux: خدمة مستخدم systemd)",
+    "description": "إدارة التشغيل التلقائي لـ KernelRoute عند الإقلاع (Linux: خدمة مستخدم systemd)",
     "enable": "تمكين التشغيل التلقائي عند الإقلاع",
     "disable": "تعطيل التشغيل التلقائي عند الإقلاع",
     "toggle": "تبديل حالة التشغيل التلقائي عند الإقلاع",
@@ -1351,21 +1351,21 @@
     "scaffold": "إنشاء هيكل أولي لإضافة جديدة"
   },
   "launch": {
-    "description": "شغّل أداة برمجة بالذكاء الاصطناعي موجّهة إلى OmniRoute: omniroute launch <tool> (Claude Code عند عدم تحديد أداة)",
+    "description": "شغّل أداة برمجة بالذكاء الاصطناعي موجّهة إلى KernelRoute: kernelroute launch <tool> (Claude Code عند عدم تحديد أداة)",
     "token": "الرمز المميز الذي يجب أن يرسله عميل Claude ‏(ANTHROPIC_AUTH_TOKEN)",
-    "notRunning": "يتعذر الوصول إلى OmniRoute على {port}. شغّله باستخدام 'omniroute serve'.",
+    "notRunning": "يتعذر الوصول إلى KernelRoute على {port}. شغّله باستخدام 'kernelroute serve'.",
     "notFound": "لم يتم العثور على واجهة CLI المسماة 'claude' في PATH.",
     "toolsHelp": "إطلاق أداة ترميز (بدء تشغيل البوابة تلقائيًا، قائمة النماذج من موفري الخدمة المتصلين): omniroute Launch <tool> [options] [-- toolArgs...] omniroute Launch --list list أدوات قابلة للتشغيل omniroute إطلاق <tool> خيارات --help لإطلاق الأداة (--model، --all-models، ...) بدون اسم أداة، يبدأ التشغيل Claude Code بالخيارات المذكورة أعلاه (مهملة).",
     "gatewayDescription": "قم بفحص البوابة التي بدأ منها الإطلاق الشامل أو التحكم فيها"
   },
   "run": {
-    "description": "تشغيل هدف CLI مدعوم عبر OmniRoute"
+    "description": "تشغيل هدف CLI مدعوم عبر KernelRoute"
   },
   "setupClaude": {
-    "description": "إنشاء ملفات تعريف Claude Code في ~/.claude/profiles من كتالوج نماذج OmniRoute"
+    "description": "إنشاء ملفات تعريف Claude Code في ~/.claude/profiles من كتالوج نماذج KernelRoute"
   },
   "connect": {
-    "description": "الاتصال بخادم OmniRoute بعيد والدخول إلى الوضع البعيد"
+    "description": "الاتصال بخادم KernelRoute بعيد والدخول إلى الوضع البعيد"
   },
   "tokens": {
     "description": "إدارة رموز وصول CLI محددة النطاق (الوضع البعيد)"
@@ -1374,10 +1374,10 @@
     "description": "اختيار موفّر ونموذج من الخادم النشط وتهيئة CLI محلية مدعومة"
   },
   "launchCodex": {
-    "description": "تشغيل Codex CLI موجّهًا إلى OmniRoute (محليًا أو على VPS بعيد)"
+    "description": "تشغيل Codex CLI موجّهًا إلى KernelRoute (محليًا أو على VPS بعيد)"
   },
   "setupCodex": {
-    "description": "إنشاء ملفات تعريف في ~/.codex من كتالوج نماذج OmniRoute المباشر"
+    "description": "إنشاء ملفات تعريف في ~/.codex من كتالوج نماذج KernelRoute المباشر"
   },
   "packs": {
     "description": "إدارة حزم وقت التشغيل الاختيارية (ML / أتمتة المتصفح)",
@@ -1390,7 +1390,7 @@
     "errUnknown": "حزمة غير معروفة: {name}",
     "errNoIndex": "لم يتم العثور على فهرس الحزم؛ مرّر --source <dir> الذي يحتوي على محتويات الحزمة (تتضمنه حزم سطح المكتب بجوار التطبيق)",
     "installed": "تم تثبيت الحزمة \"{name}\" والتحقق منها في {dir}",
-    "restartHint": "أعد تشغيل خادم OmniRoute (أو تطبيق سطح المكتب) ليتمكن وقت التشغيل من التعرّف على الحزمة",
+    "restartHint": "أعد تشغيل خادم KernelRoute (أو تطبيق سطح المكتب) ليتمكن وقت التشغيل من التعرّف على الحزمة",
     "removed": "تمت إزالة الحزمة \"{name}\"",
     "notInstalled": "لم تكن الحزمة \"{name}\" مثبّتة",
     "verifyOk": "تم التحقق من جميع الحزم المثبّتة",
@@ -1398,7 +1398,7 @@
     "noneInstalled": "لا توجد حزم اختيارية مثبّتة"
   },
   "uninstall": {
-    "description": "إلغاء تثبيت OmniRoute: أوقف عملية PM2 وأزل حزمة npm العالمية",
+    "description": "إلغاء تثبيت KernelRoute: أوقف عملية PM2 وأزل حزمة npm العالمية",
     "full": "قم أيضًا بمسح دليل البيانات، بعد نسخ النسخ الاحتياطية لتكوين العميل منه",
     "yes": "امسح دليل البيانات باستخدام --full دون أن يطلب ذلك",
     "needsYes": "--full يمحو {dataDir}. قم بتشغيل الأمر مرة أخرى باستخدام --yes للتأكيد.",

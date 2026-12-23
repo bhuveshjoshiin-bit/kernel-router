@@ -30,13 +30,13 @@ export const defaultCloudAuthHandoffLabels: CloudAuthHandoffLabels = {
   accountVerified: "Account verified",
   account: "Your account",
   eyebrow: "Secure sign-in",
-  openingTitle: "Opening your OmniRoute",
+  openingTitle: "Opening your KernelRoute",
   delayedTitle: "Taking longer than expected",
   errorTitle: "We couldn’t open your gateway",
   openingDescription: "You’re signed in. We’re connecting you to your gateway.",
   delayedDescription: "Start a fresh sign-in if your gateway hasn’t opened. Your account and instance are unchanged.",
   errorDescription: "Return to Cloud to check your instance and start sign-in again.",
-  continue: "Continue to OmniRoute",
+  continue: "Continue to KernelRoute",
   retry: "Try sign-in again",
   back: "Back to Cloud",
   security: "Your credentials stay with Cheaper Inference.",
@@ -62,7 +62,7 @@ export function CloudAuthHandoff({ hostname, state = "opening", retryHref, backH
     <div className="ci-cloud-auth__visual" aria-hidden="true">
       <div className="ci-cloud-auth__account"><ShieldCheck size={23} /><span>Cheaper Inference</span><small>{failed ? labels.account : <><Check size={11} />{labels.accountVerified}</>}</small></div>
       <div className="ci-cloud-auth__wire"><span /><ArrowRight size={15} /></div>
-      <div className="ci-cloud-auth__gateway"><BrandLoader variant="orbit" size={130} paused={!opening} /><span><Cloud size={15} />OmniRoute</span></div>
+      <div className="ci-cloud-auth__gateway"><BrandLoader variant="orbit" size={130} paused={!opening} /><span><Cloud size={15} />KernelRoute</span></div>
     </div>
     <div className="ci-cloud-auth__body">
       <p className="ci-cloud-auth__eyebrow"><LockKeyhole size={12} />{labels.eyebrow}</p>

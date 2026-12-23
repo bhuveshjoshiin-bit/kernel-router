@@ -15,7 +15,7 @@ export interface BifrostFastPathGate {
  *
  * The fast-path answers BEFORE `handleChat()`, which is the only place that runs
  * `enforceApiKeyPolicy()` (allowedModels, budget, schedule, rate limit) on the normal
- * path. Without this gate a disabled or over-budget OmniRoute key would be served by
+ * path. Without this gate a disabled or over-budget KernelRoute key would be served by
  * the sidecar with the server's own `BIFROST_API_KEY` credential.
  *
  * Two routing rewrites live inside `handleChat()` and are not replicated by the
@@ -47,7 +47,7 @@ export async function gateBifrostFastPath(
   }
 
   const model = typeof body.model === "string" ? body.model : null;
-  // The sidecar does not run OmniRoute combos: leave them to the native pipeline, which
+  // The sidecar does not run KernelRoute combos: leave them to the native pipeline, which
   // routes the combo and applies the full policy (combo grants, resolved-model checks).
   if (model && (await requestedModelResolvesToCombo(model))) {
     return { rejection: null, allow: false };
@@ -56,7 +56,7 @@ export async function gateBifrostFastPath(
   const keyPolicy = await enforceApiKeyPolicy(
     request,
     model,
-    // The sidecar receives the requested model as-is; OmniRoute combos are not run there.
+    // The sidecar receives the requested model as-is; KernelRoute combos are not run there.
     { directModelDispatch: true, comboRouting: "none" }
   );
   if (keyPolicy.rejection) {

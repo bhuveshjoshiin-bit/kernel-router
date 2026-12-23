@@ -3,7 +3,7 @@
  * `modelRoles.<role>` in `~/.omp/agent/config.yml`
  * (https://github.com/can1357/oh-my-pi/blob/main/docs/models.md).
  *
- * OmniRoute only ever writes these official keys; custom role keys a user added
+ * KernelRoute only ever writes these official keys; custom role keys a user added
  * by hand are left untouched. Keep the list in this one place so omp schema
  * drift is a one-line change.
  */
