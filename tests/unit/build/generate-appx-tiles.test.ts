@@ -5,9 +5,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import sharp from "sharp";
 
 import { APPX_TILES, generateAppxTiles } from "../../../scripts/build/generate-appx-tiles.mjs";
+import { readPng } from "../../../scripts/build/pngImage.mjs";
 
 const source = fileURLToPath(new URL("../../../electron/assets/icon.png", import.meta.url));
 const expectedTiles = [
@@ -20,6 +20,12 @@ const expectedTiles = [
 async function sha256(url: URL): Promise<string> {
   const bytes = await readFile(url);
   return createHash("sha256").update(bytes).digest("hex");
+}
+
+async function dimensions(urlOrPath: URL | string) {
+  const bytes = await readFile(urlOrPath);
+  const png = readPng(bytes);
+  return { width: png.width, height: png.height };
 }
 
 test("generateAppxTiles writes the four Store tile sizes from the app icon", async (t) => {
@@ -42,10 +48,9 @@ test("generateAppxTiles writes the four Store tile sizes from the app icon", asy
   const written = (await readdir(outputDir)).sort();
   assert.deepEqual(written, expectedTiles.map(([name]) => name).sort());
   for (const [name, width, height] of expectedTiles) {
-    const metadata = await sharp(join(outputDir, name)).metadata();
-    assert.equal(metadata.format, "png", name);
-    assert.equal(metadata.width, width, name);
-    assert.equal(metadata.height, height, name);
+    const actual = await dimensions(join(outputDir, name));
+    assert.equal(actual.width, width, name);
+    assert.equal(actual.height, height, name);
   }
 });
 
@@ -59,9 +64,8 @@ test("committed AppX tiles match APPX_TILES", async () => {
     const width = Number(tile[1]);
     const height = Number(tile[2]);
     const file = new URL(`../../../electron/assets/appx/${name}`, import.meta.url);
-    const metadata = await sharp(await readFile(file)).metadata();
-    assert.equal(metadata.format, "png", name);
-    assert.equal(metadata.width, width, name);
-    assert.equal(metadata.height, height, name);
+    const actual = await dimensions(file);
+    assert.equal(actual.width, width, name);
+    assert.equal(actual.height, height, name);
   }
 });

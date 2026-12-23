@@ -35,6 +35,10 @@ if (-not (Test-Path "electron\node_modules")) {
     }
 }
 
+Write-Host "Staging private OpenCode runtime for Windows x64..."
+node scripts/build/prepare-opencode-runtime.mjs --platform win32 --arch x64
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
 Write-Host "Building Next.js standalone and Windows installers..."
 npm run build
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

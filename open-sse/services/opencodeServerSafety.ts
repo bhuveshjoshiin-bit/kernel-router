@@ -1,6 +1,7 @@
 // Safety helpers of the opencode server executor: what the spawned CLI may
 // inherit, which hosts count as local, and which URLs may be forwarded to it.
 // Kept apart from the executor so the rules are small and unit-testable.
+import { join } from "node:path";
 
 // The spawned `opencode serve` must not inherit OmniRoute's own environment:
 // JWT_SECRET, API_KEY_SECRET, STORAGE_ENCRYPTION_KEY and every provider key would
@@ -39,7 +40,10 @@ const SERVER_ENV_ALLOWLIST = [
   "SSL_CERT_FILE",
 ];
 
-export function buildServerEnv(source: NodeJS.ProcessEnv = process.env): NodeJS.ProcessEnv {
+export function buildServerEnv(
+  source: NodeJS.ProcessEnv = process.env,
+  options: { dataDir?: string } = {}
+): NodeJS.ProcessEnv {
   const env: NodeJS.ProcessEnv = {};
   for (const key of SERVER_ENV_ALLOWLIST) {
     const value = source[key];
@@ -48,7 +52,36 @@ export function buildServerEnv(source: NodeJS.ProcessEnv = process.env): NodeJS.
   for (const [key, value] of Object.entries(source)) {
     if (key.startsWith("OPENCODE_") && typeof value === "string") env[key] = value;
   }
+  if (options.dataDir) {
+    // Keep KernelRouter's spawned OpenCode isolated from the user's own
+    // OpenCode config/data, so both servers can run independently.
+    const base = join(options.dataDir, "opencode", "home");
+    env.XDG_CONFIG_HOME = join(base, "config");
+    env.XDG_DATA_HOME = join(base, "data");
+    env.XDG_CACHE_HOME = join(base, "cache");
+    env.XDG_STATE_HOME = join(base, "state");
+    delete env.OPENCODE_CONFIG;
+    delete env.OPENCODE_CONFIG_DIR;
+  }
   return env;
+}
+
+/** Private config/data/cache/state roots under KernelRouter's data dir. */
+export function opencodePrivateHome(dataDir: string): {
+  base: string;
+  config: string;
+  data: string;
+  cache: string;
+  state: string;
+} {
+  const base = join(dataDir, "opencode", "home");
+  return {
+    base,
+    config: join(base, "config"),
+    data: join(base, "data"),
+    cache: join(base, "cache"),
+    state: join(base, "state"),
+  };
 }
 
 export function isLoopbackHost(hostname: string): boolean {

@@ -21,4 +21,5 @@ KernelRouter by Y#U — based on OmniRoute by Cheaper Inference (MIT). Upstream 
 
 - Do not commit keystores, signing passwords, API keys or tokens.
 - Android release APKs remain unsigned until signed with an operator-controlled release key; debug builds use a local debug key only.
+- OpenCode `opencode-server` is listed in the dashboard **No Auth** section and uses KernelRouter's private, isolated OpenCode v1.19.6 runtime: desktop builds bundle the SHA-256-verified official asset (or auto-download it in the background at startup) under the KernelRouter data directory, preferred over any system OpenCode install. `OPENCODE_SERVER_BIN` remains the explicit override; Android/Termux never downloads or runs OpenCode.
 - No KernelRouter auto-update feed is configured in source; desktop downloads/updates stay disabled until KernelRouter release/npm/Docker repository settings are supplied.

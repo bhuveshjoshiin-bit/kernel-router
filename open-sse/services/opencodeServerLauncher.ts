@@ -13,14 +13,14 @@
 // shell, and the child gets a minimal environment (buildServerEnv).
 import { spawn } from "node:child_process";
 import { closeSync, existsSync, mkdirSync, openSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 
 import {
   probeOpencodeServerHealth,
   resolveOpencodeServerUrl,
   type OpencodeServerHealth,
 } from "./opencodeServerEndpoint.ts";
-import { buildServerEnv, isLoopbackHost } from "./opencodeServerSafety.ts";
+import { buildServerEnv, isLoopbackHost, opencodePrivateHome } from "./opencodeServerSafety.ts";
 import { readOpencodeServerSettings } from "./opencodeServerSettings.ts";
 import { firstExistingPath, opencodeBinaryCandidates } from "./opencodeServerWire.ts";
 
@@ -62,10 +62,16 @@ export function resolveOpencodeBinary(
   return firstExistingPath(candidates, existsSync) ?? fallback;
 }
 
+function opencodeDataDir(env: Record<string, string | undefined> = process.env): string {
+  const configured = String(env.DATA_DIR || "").trim();
+  if (configured) return resolve(configured);
+  return join(env.HOME || env.USERPROFILE || "", ".omniroute");
+}
+
 function openServerLogs(): { stdoutFd: number | null; stderrFd: number | null } {
   const logDir =
     process.env.OMNIROUTE_LOG_DIR ||
-    join(process.env.HOME || process.env.USERPROFILE || "", ".omniroute", "logs");
+    join(opencodeDataDir(), "logs");
   try {
     mkdirSync(logDir, { recursive: true });
   } catch {
@@ -155,8 +161,21 @@ async function spawnServer(url: string): Promise<OpencodeServerStatus> {
       `[opencode-server] ${url} is not a loopback URL; start that server where it runs`
     );
   }
+  const explicitBins = String(
+    process.env.OPENCODE_SERVER_BIN || process.env.CLI_OPENCODE_BIN || ""
+  ).trim();
+  if (process.platform === "android" && !explicitBins) {
+    throw new Error(
+      "[opencode-server] OpenCode is desktop/server-only and is not downloaded or run on Android"
+    );
+  }
   const { stdoutFd, stderrFd } = openServerLogs();
   const binary = resolveOpencodeBinary();
+  const dataDir = opencodeDataDir();
+  const privateHome = opencodePrivateHome(dataDir);
+  for (const dir of [privateHome.config, privateHome.data, privateHome.cache, privateHome.state]) {
+    mkdirSync(dir, { recursive: true, mode: 0o700 });
+  }
   const serveArgs = [
     "serve",
     "--port",
@@ -180,7 +199,7 @@ async function spawnServer(url: string): Promise<OpencodeServerStatus> {
       windowsHide: true,
       windowsVerbatimArguments: viaShim,
       stdio: ["ignore", stdoutFd, stderrFd],
-      env: buildServerEnv(),
+      env: buildServerEnv(process.env, { dataDir }),
     }
   );
   // spawn() reports a missing or non-executable binary asynchronously, and a

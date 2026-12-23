@@ -138,7 +138,7 @@ test("start spawns the env binary with `serve --port --hostname` and stop termin
   fs.writeFileSync(
     script,
     [
-      "#!/usr/bin/env node",
+      `#!${process.execPath}`,
       'import http from "node:http";',
       "const argv = process.argv.slice(2);",
       'const port = Number(argv[argv.indexOf("--port") + 1]);',

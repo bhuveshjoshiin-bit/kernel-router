@@ -531,6 +531,28 @@ test("opencode-server: the spawned server gets a minimal environment, not proces
   });
 });
 
+test("opencode-server: private data-dir mode isolates XDG dirs from the user's OpenCode", () => {
+  const env = buildServerEnv(
+    {
+      PATH: "/usr/bin",
+      HOME: "/home/op",
+      OPENCODE_CONFIG: "/home/op/opencode.json",
+      OPENCODE_CONFIG_DIR: "/home/op/.config/opencode",
+      OPENCODE_SERVER_URL: "http://127.0.0.1:4096",
+      SECRET_TOKEN: "do-not-pass",
+    },
+    { dataDir: "/srv/kr-data" }
+  );
+  assert.equal(env.OPENCODE_CONFIG, undefined);
+  assert.equal(env.OPENCODE_CONFIG_DIR, undefined);
+  assert.equal(env.OPENCODE_SERVER_URL, "http://127.0.0.1:4096");
+  assert.equal(env.SECRET_TOKEN, undefined);
+  assert.equal(env.XDG_CONFIG_HOME, "/srv/kr-data/opencode/home/config");
+  assert.equal(env.XDG_DATA_HOME, "/srv/kr-data/opencode/home/data");
+  assert.equal(env.XDG_CACHE_HOME, "/srv/kr-data/opencode/home/cache");
+  assert.equal(env.XDG_STATE_HOME, "/srv/kr-data/opencode/home/state");
+});
+
 test("opencode-server: the CLI binary is not a settings key", async () => {
   const { updateSettingsSchema } = await import("../../src/shared/validation/settingsSchemas.ts");
   const parsed = updateSettingsSchema.safeParse({

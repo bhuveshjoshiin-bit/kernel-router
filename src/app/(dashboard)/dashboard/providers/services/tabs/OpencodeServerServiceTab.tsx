@@ -10,8 +10,9 @@ import { useServiceStatus } from "../hooks/useServiceStatus";
 
 const NAME = "opencode-server";
 
-// Start/Stop only: the opencode CLI is installed and updated by the operator, so
-// the install/update/restart buttons of ServiceLifecycleButtons do not apply.
+// Start/Stop only: KernelRouter Desktop bundles/auto-installs its private pinned
+// OpenCode v1.19.6 runtime, while non-desktop hosts use OPENCODE_SERVER_BIN or a
+// system install. The executor never starts the server itself (Hard Rules #15/#17).
 // The executor never starts the server itself (the request path must not reach
 // spawn, Hard Rules #15/#17); this tab, backed by the local-only
 // /api/services/opencode-server/* routes, is the in-app way to launch it.

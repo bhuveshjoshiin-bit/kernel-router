@@ -28,9 +28,10 @@ function frameData(frame: string): unknown {
   return JSON.parse(frame.slice("data: ".length, -2));
 }
 
-test("opencodeBinaryCandidates: POSIX install locations, then the bare command", () => {
+test("opencodeBinaryCandidates: private runtime before POSIX install locations, then the bare command", () => {
   const { candidates, fallback } = opencodeBinaryCandidates("linux", { HOME: "/home/op" });
   assert.deepEqual(candidates, [
+    "/home/op/.omniroute/opencode/runtime/1.19.6/bin/opencode",
     "/home/op/.bun/bin/opencode",
     "/usr/local/bin/opencode",
     "/opt/homebrew/bin/opencode",
@@ -38,13 +39,30 @@ test("opencodeBinaryCandidates: POSIX install locations, then the bare command",
   assert.equal(fallback, "opencode");
 });
 
+test("opencodeBinaryCandidates: DATA_DIR private runtime wins and Android keeps the same pure lookup", () => {
+  const linux = opencodeBinaryCandidates("linux", {
+    HOME: "/home/op",
+    DATA_DIR: "/data/kr",
+  });
+  assert.equal(
+    linux.candidates[0],
+    "/data/kr/opencode/runtime/1.19.6/bin/opencode"
+  );
+  const android = opencodeBinaryCandidates("android", { HOME: "/data/home" });
+  assert.equal(
+    android.candidates[0],
+    "/data/home/.omniroute/opencode/runtime/1.19.6/bin/opencode"
+  );
+  assert.equal(android.fallback, "opencode");
+});
+
 test("opencodeBinaryCandidates: Windows skips LOCALAPPDATA when unset", () => {
   const withLocal = opencodeBinaryCandidates("win32", { USERPROFILE: "U", LOCALAPPDATA: "L" });
-  assert.equal(withLocal.candidates.length, 4);
+  assert.equal(withLocal.candidates.length, 5);
   assert.match(withLocal.candidates[0], /opencode\.exe$/);
   assert.equal(withLocal.fallback, "opencode.cmd");
   const withoutLocal = opencodeBinaryCandidates("win32", { USERPROFILE: "U" });
-  assert.equal(withoutLocal.candidates.length, 3);
+  assert.equal(withoutLocal.candidates.length, 4);
 });
 
 test("firstExistingPath: returns the first hit and survives a throwing probe", () => {

@@ -99,6 +99,25 @@ an installed pack. It reads local files; it does not download missing archives.
 Restart the application after installation. If the release has no matching
 asset, the optional pack is not available through that release's assets.
 
+## Private OpenCode runtime
+
+KernelRouter Desktop ships and manages its **own** OpenCode v1.19.6 runtime for the
+`opencode-server` provider (dashboard **No Auth** section). It never reuses a system
+OpenCode installation, so the operator can keep a separate personal OpenCode server.
+
+- Build time: `scripts/build/prepare-opencode-runtime.mjs` downloads only the host/target
+  official GitHub release asset, verifies the pinned SHA-256 digest, and stages
+  `.build/opencode-runtime/<version>/` for Electron `extraResources` (`opencode-runtime/`).
+  The Windows and Linux packaging scripts run this step automatically.
+- App startup: `electron/main.js` copies the bundled runtime into
+  `<DATA_DIR>/opencode/runtime/1.19.6/`. If no bundled asset exists (for example a source
+  run), it downloads the same pinned, SHA-256-verified asset in the background. Set
+  `KERNELROUTER_SKIP_OPENCODE_DOWNLOAD=1` to opt out.
+- Isolation: the launcher sets private `XDG_CONFIG_HOME`/`XDG_DATA_HOME`/`XDG_CACHE_HOME`/
+  `XDG_STATE_HOME` roots under `<DATA_DIR>/opencode/home/`, and lookup prefers the private
+  runtime before any system install. `OPENCODE_SERVER_BIN` remains the explicit override.
+- Unsupported targets: Android/Termux and the Android APK never download or run OpenCode.
+
 ## Directory Layout
 
 ```

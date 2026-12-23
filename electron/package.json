@@ -60,6 +60,9 @@
       "remoteServerPromptPreload.js",
       "remoteServerPromptRenderer.js",
       "lib/resolveServerEntry.js",
+      "lib/opencodeArchive.js",
+      "lib/opencodeRuntimeManifest.js",
+      "lib/opencodeRuntime.js",
       "lib/resolveNodeHelper.js",
       "lib/windowLifecycle.js",
       "lib/resolveRemoteServerUrl.js",
@@ -98,6 +101,13 @@
         "filter": [
           "icon.png",
           "tray-icon.png"
+        ]
+      },
+      {
+        "from": "../.build/opencode-runtime",
+        "to": "opencode-runtime",
+        "filter": [
+          "**/*"
         ]
       }
     ],

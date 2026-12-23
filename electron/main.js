@@ -38,6 +38,7 @@ const { autoUpdater } = storeEdition ? {} : require("electron-updater");
 const { hasEncryptedCredentials } = require("./sqlite-inspection");
 const { killProcessTree } = require("./processTree");
 const { resolveServerEntry } = require("./lib/resolveServerEntry");
+const { ensureOpencodeRuntime } = require("./lib/opencodeRuntime");
 const { resolveDarwinHelperExecutable } = require("./lib/resolveNodeHelper");
 const { resolveRemoteServerUrl, isValidHttpUrl } = require("./lib/resolveRemoteServerUrl");
 const {
@@ -1453,6 +1454,39 @@ app.whenReady().then(async () => {
       "KernelRouter by Y#U. Based on OmniRoute, created by Diego Souza (https://github.com/diegosouzapw).",
     authors: ["Y#U", "Diego Souza (upstream OmniRoute) https://github.com/diegosouzapw"],
   });
+
+  // Provision KernelRouter's own private OpenCode v1.19.6 runtime (never the
+  // user's system OpenCode). Bundled desktop builds copy the verified asset from
+  // resources; installs without it download the pinned official release once and
+  // verify SHA-256. Android/Termux is skipped by the provisioner.
+  if (process.env.KERNELROUTER_SKIP_OPENCODE_DOWNLOAD !== "1") {
+    // Non-blocking: bundled runtimes copy synchronously before the first await,
+    // while an unbundled install downloads in the background so startup is not
+    // delayed by network latency.
+    void ensureOpencodeRuntime({
+      dataDir: resolveDataDir(null, process.env),
+      resourcesPath: process.resourcesPath,
+      download: true,
+      log: (line) => console.log(line),
+    })
+      .then((runtimeResult) => {
+        if (runtimeResult.installed) {
+          console.log(
+            `[Electron] OpenCode private runtime ready (${runtimeResult.source}): ${runtimeResult.binaryPath}`
+          );
+        } else if (runtimeResult.supported) {
+          console.warn(
+            `[Electron] OpenCode private runtime not installed: ${runtimeResult.reason}`
+          );
+        }
+      })
+      .catch((error) => {
+        console.warn(
+          "[Electron] Could not provision private OpenCode runtime:",
+          error instanceof Error ? error.message : String(error)
+        );
+      });
+  }
 
   // Headless mode check: supports running without any UI windows or tray icons
   const isHeadless =

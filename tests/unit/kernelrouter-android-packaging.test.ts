@@ -58,7 +58,15 @@ test("KernelRouter Android packaging files exist", () => {
     path.join(ANDROID_ROOT, "app", "src", "main", "res", "values", "colors.xml"),
     path.join(ANDROID_ROOT, "app", "src", "main", "res", "values", "themes.xml"),
     NETWORK_SECURITY_PATH,
-    path.join(ANDROID_ROOT, "app", "src", "main", "res", "drawable", "ic_launcher_foreground.xml"),
+    path.join(
+      ANDROID_ROOT,
+      "app",
+      "src",
+      "main",
+      "res",
+      "drawable-nodpi",
+      "ic_launcher_foreground.png"
+    ),
     path.join(ANDROID_ROOT, "app", "src", "main", "res", "drawable", "ic_launcher_background.xml"),
     path.join(ANDROID_ROOT, "app", "src", "main", "res", "mipmap-anydpi-v26", "ic_launcher.xml"),
     path.join(
@@ -70,6 +78,13 @@ test("KernelRouter Android packaging files exist", () => {
       "mipmap-anydpi-v26",
       "ic_launcher_round.xml"
     ),
+    path.join(ANDROID_ROOT, "app", "src", "main", "res", "mipmap-mdpi", "ic_launcher.png"),
+    path.join(ANDROID_ROOT, "app", "src", "main", "res", "mipmap-hdpi", "ic_launcher.png"),
+    path.join(ANDROID_ROOT, "app", "src", "main", "res", "mipmap-xhdpi", "ic_launcher.png"),
+    path.join(ANDROID_ROOT, "app", "src", "main", "res", "mipmap-xxhdpi", "ic_launcher.png"),
+    path.join(ANDROID_ROOT, "app", "src", "main", "res", "mipmap-xxxhdpi", "ic_launcher.png"),
+    path.join(ANDROID_ROOT, "app", "src", "main", "res", "mipmap-mdpi", "ic_launcher_round.png"),
+    path.join(ANDROID_ROOT, "app", "src", "main", "res", "mipmap-xxxhdpi", "ic_launcher_round.png"),
     README_PATH,
     BUILD_SCRIPT_PATH,
   ];
@@ -223,6 +238,20 @@ test("Gradle project is minimal, uses framework-only Java 17 config, and ignores
   );
   assert.match(adaptiveIcon, /@drawable\/ic_launcher_background/);
   assert.match(adaptiveIcon, /@drawable\/ic_launcher_foreground/);
+
+  const colors = read(
+    path.join(ANDROID_ROOT, "app", "src", "main", "res", "values", "colors.xml")
+  );
+  assert.match(colors, /<color name="brand_background">#000004<\/color>/);
+  assert.match(colors, /<color name="ic_launcher_background">#000004<\/color>/);
+  const background = read(
+    path.join(ANDROID_ROOT, "app", "src", "main", "res", "drawable", "ic_launcher_background.xml")
+  );
+  assert.doesNotMatch(
+    background,
+    /M0,54L54,0L108,54L54,108Z/,
+    "launcher background must not keep the old diamond placeholder"
+  );
 });
 
 test("README documents setup, prerequisites, build commands, signing, attribution, and build status", () => {

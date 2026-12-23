@@ -3,6 +3,23 @@
  * Pure data literal; re-exported by the providers.ts barrel. No behavior change.
  */
 export const NOAUTH_PROVIDERS = {
+  "opencode-server": {
+    id: "opencode-server",
+    serviceKinds: ["llm"],
+    alias: "ocs",
+    name: "OpenCode CLI Server",
+    icon: "terminal",
+    color: "#F59E0B",
+    textIcon: "OC",
+    website: "https://opencode.ai/docs/server/",
+    noAuth: true,
+    hasFree: false,
+    authHint:
+      "No API key required. Routes through KernelRouter's private OpenCode v1.19.6 headless server (`opencode serve`), which uses its own isolated config and credential. KernelRouter Desktop bundles/auto-installs the pinned runtime; elsewhere set OPENCODE_SERVER_BIN or run `opencode serve` yourself. The server is started from Providers > Services > OpenCode or this provider page (loopback URLs only); chat requests never start it.",
+    notice: {
+      text: "Uses KernelRouter's private OpenCode runtime and isolated data directory, separate from any system OpenCode installation. Start the server from the dashboard; requests never spawn processes.",
+    },
+  },
   rosebud: {
     id: "rosebud",
     alias: "rosebud",

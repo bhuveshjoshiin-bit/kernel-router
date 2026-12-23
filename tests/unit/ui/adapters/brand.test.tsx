@@ -9,18 +9,20 @@ const { default: OmniRouteLogo, OmniRouteLockup } =
 afterEach(() => cleanup());
 
 describe("brand wrappers → kit ProductIcon / ProductLockup", () => {
-  it("OmniRouteLogo keeps the size/className API and renders the kit product glyph", () => {
+  it("OmniRouteLogo keeps the size/className API and renders the supplied KernelRouter logo", () => {
     const { container } = render(<OmniRouteLogo size={22} className="x" />);
-    const svg = container.querySelector("svg")!;
-    expect(svg.classList.contains("ci-keak-product-icon")).toBe(true);
-    expect(svg.classList.contains("x")).toBe(true);
-    expect(svg.getAttribute("width")).toBe("22");
+    const img = container.querySelector('img[data-brand="kernelrouter"]') as HTMLImageElement;
+    expect(img).not.toBeNull();
+    expect(img.getAttribute("src")).toBe("/brand/kernelrouter-logo.png");
+    expect(img.classList.contains("ci-keak-product-icon")).toBe(true);
+    expect(img.classList.contains("x")).toBe(true);
+    expect(img.getAttribute("width")).toBe("22");
     // The kit rule `.ci-keak-product-icon { width: 2em; height: 2em }` (@layer components) beats
-    // SVG presentation attributes in a browser, so the size must also travel as inline style.
-    expect(svg.style.width).toBe("22px");
-    expect(svg.style.height).toBe("22px");
-    expect(svg.getAttribute("aria-hidden")).toBe("true");
-    expect(container.querySelector("image, [href^='/brand/']")).toBeNull();
+    // width/height attributes in a browser, so the size must also travel as inline style.
+    expect(img.style.width).toBe("22px");
+    expect(img.style.height).toBe("22px");
+    expect(img.getAttribute("aria-hidden")).toBe("true");
+    expect(container.querySelector("svg")).toBeNull();
   });
 
   it("OmniRouteLockup renders the KernelRouter by Y#U lockup with one accessible name", () => {

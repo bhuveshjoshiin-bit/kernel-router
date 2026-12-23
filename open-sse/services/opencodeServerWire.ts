@@ -111,6 +111,43 @@ function isReasoningType(type: unknown): boolean {
  * Mirrors executors/auggie.ts; the explicit OPENCODE_SERVER_BIN override is
  * handled by the caller.
  */
+export const OPENCODE_PRIVATE_RUNTIME_VERSION = "1.19.6";
+
+/**
+ * KernelRouter's own private OpenCode runtime locations, in lookup order. These
+ * come BEFORE any system/PATH OpenCode install so the user can keep an
+ * independent OpenCode server of their own.
+ */
+export function opencodePrivateRuntimeCandidates(
+  platform: string,
+  env: Record<string, string | undefined>
+): string[] {
+  const isWin = platform === "win32";
+  const join = isWin ? win32.join : posix.join;
+  const home = env.HOME || env.USERPROFILE || "";
+  const explicitDir = String(env.KERNELROUTER_OPENCODE_RUNTIME_DIR || "").trim();
+  const dataDirs = [
+    String(env.DATA_DIR || "").trim(),
+    explicitDir,
+    isWin && env.APPDATA ? join(env.APPDATA, "omniroute") : "",
+    home ? join(home, ".omniroute") : "",
+  ].filter(Boolean);
+  const binary = isWin ? "opencode.exe" : "opencode";
+  const candidates: string[] = [];
+  const seen = new Set<string>();
+  const add = (candidate: string) => {
+    if (candidate && !seen.has(candidate)) {
+      seen.add(candidate);
+      candidates.push(candidate);
+    }
+  };
+  if (explicitDir) add(join(explicitDir, "bin", binary));
+  for (const dataDir of dataDirs) {
+    add(join(dataDir, "opencode", "runtime", OPENCODE_PRIVATE_RUNTIME_VERSION, "bin", binary));
+  }
+  return candidates;
+}
+
 export function opencodeBinaryCandidates(
   platform: string,
   env: Record<string, string | undefined>
@@ -123,6 +160,7 @@ export function opencodeBinaryCandidates(
     const localAppData = env.LOCALAPPDATA || "";
     return {
       candidates: [
+        ...opencodePrivateRuntimeCandidates(platform, env),
         localAppData ? win32.join(localAppData, "opencode", "bin", "opencode.exe") : "",
         win32.join(home, "AppData", "Roaming", "npm", "opencode.cmd"),
         win32.join(
@@ -142,6 +180,7 @@ export function opencodeBinaryCandidates(
   }
   return {
     candidates: [
+      ...opencodePrivateRuntimeCandidates(platform, env),
       posix.join(home, ".bun", "bin", "opencode"),
       "/usr/local/bin/opencode",
       "/opt/homebrew/bin/opencode",

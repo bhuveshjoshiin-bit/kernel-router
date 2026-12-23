@@ -18,6 +18,13 @@ done
 
 cd "$REPO_ROOT"
 
+HOST_ARCH="$(uname -m)"
+case "$HOST_ARCH" in
+  x86_64|amd64) ARCH="x64" ;;
+  aarch64|arm64) ARCH="arm64" ;;
+  *) echo "ERROR: unsupported Linux build architecture: ${HOST_ARCH}" >&2; exit 1 ;;
+esac
+
 if [ ! -d node_modules ]; then
   echo "Installing root dependencies..."
   npm ci --ignore-scripts
@@ -27,6 +34,9 @@ if [ ! -d electron/node_modules ]; then
   echo "Installing Electron build dependencies..."
   (cd electron && npm ci --ignore-scripts)
 fi
+
+echo "Staging private OpenCode runtime for Linux ${ARCH}..."
+node scripts/build/prepare-opencode-runtime.mjs --platform linux --arch "${ARCH}"
 
 echo "Building Next.js standalone and Linux installers (AppImage + DEB)..."
 npm run build

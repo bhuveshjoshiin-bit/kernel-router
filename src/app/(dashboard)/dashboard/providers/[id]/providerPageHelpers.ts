@@ -388,6 +388,7 @@ export const DEFAULT_PROVIDER_BASE_URLS: Record<string, string> = {
   kimi: "https://api.moonshot.ai/v1",
   moonshot: "https://api.moonshot.ai/v1",
   agnes: "https://apihub.agnes-ai.com/v1",
+  "opencode-server": "http://127.0.0.1:4096",
 };
 
 export function getLocalProviderMetadata(providerId?: string | null) {

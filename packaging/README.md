@@ -48,6 +48,19 @@ ANDROID_HOME=/path/to/android-sdk bash scripts/build/build-kernelrouter-android.
 
 The direct path compiles resources with `aapt2`, Java with `javac --release 17`, dex with `d8`, signs debug builds with the local debug keystore, verifies the signature with `apksigner`, and writes the APK to `dist/`.
 
+## Private OpenCode runtime
+
+KernelRouter Desktop bundles its own pinned OpenCode v1.19.6 runtime for the
+`opencode-server` provider (dashboard **No Auth** section), independent from any system
+OpenCode install. The Windows/Linux build scripts run
+`node scripts/build/prepare-opencode-runtime.mjs` before Electron packaging; it downloads
+only the requested official release asset, verifies the pinned SHA-256 digest, and stages
+`.build/opencode-runtime/<version>/` for Electron `extraResources`. At startup the app
+copies the bundled runtime into `<DATA_DIR>/opencode/runtime/1.19.6/`, or downloads the
+verified official asset in the background if it was not bundled. Set
+`KERNELROUTER_SKIP_OPENCODE_DOWNLOAD=1` to disable the startup download. Android/Termux
+and the Android APK never download or run OpenCode.
+
 ## Version management
 
 The root `package.json` version (`3.8.56`) is the single source of truth for KernelRouter releases. `electron/package.json` uses the same version. The Android direct build derives `versionName` from root `package.json` and computes `versionCode` as `major * 100000 + minor * 1000 + patch` (`3.8.56` → `308056`); update `packaging/android/app/build.gradle` to match when bumping versions.
