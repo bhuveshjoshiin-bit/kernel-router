@@ -1,0 +1,64 @@
+name: KernelRouter standalone artifact
+
+on:
+  push:
+    branches: [ci/standalone-artifact]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build standalone dist
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    env:
+      JWT_SECRET: ci-build-secret-with-sufficient-length-for-validation
+      API_KEY_SECRET: ci-build-api-key-secret-0000000000000000000000000000
+      NODE_OPTIONS: "--max-old-space-size=10240"
+      OMNIROUTE_BUILD_MEMORY_MB: "10240"
+      OMNIROUTE_USE_TURBOPACK: "0"
+    steps:
+      - name: Expand virtual memory
+        run: |
+          sudo swapoff -a || true
+          sudo rm -f /mnt/swapfile /swapfile
+          sudo fallocate -l 10G /mnt/swapfile || sudo dd if=/dev/zero of=/mnt/swapfile bs=1M count=10240
+          sudo chmod 600 /mnt/swapfile
+          sudo mkswap /mnt/swapfile
+          sudo swapon /mnt/swapfile
+          free -h
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Install dependencies
+        env:
+          ONNXRUNTIME_NODE_INSTALL: skip
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Build release bundle
+        run: npm run build:release
+
+      - name: Archive dist
+        run: |
+          set -euo pipefail
+          tar -czf kernelrouter-dist.tar.gz dist
+          ls -lh kernelrouter-dist.tar.gz
+
+      - name: Upload dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kernelrouter-dist
+          path: kernelrouter-dist.tar.gz
+          retention-days: 3
+          if-no-files-found: error
