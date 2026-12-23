@@ -249,6 +249,8 @@ test("#16460 missing Playwright package or Chromium binary is a 503 host error",
     const result = classifyCfBrowserStartFailure(new Error(message));
     assert.equal(result.status, 503);
     assert.match(result.message, /playwright.*chromium/i);
+    assert.match(result.message, /KernelRoute/);
+    assert.ok(!result.message.includes("OmniRoute"));
     assert.ok(!result.message.includes("/home/node"), "no local executable path leaks");
   }
 

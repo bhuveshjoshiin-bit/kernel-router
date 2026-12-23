@@ -67,7 +67,7 @@ export async function loadSqliteRuntime({ allowInstall = true } = {}) {
         return resolvedCached;
       }
     } catch (err) {
-      console.warn(`[omniroute] runtime install failed: ${err.message}`);
+      console.warn(`[kernelroute] runtime install failed: ${err.message}`);
     }
   }
 
@@ -111,7 +111,7 @@ async function tryLoadRuntimeInstalled() {
       const expected = platformBinaryLabel();
       if (!magic || (magic !== expected && magic !== "macho-le" && magic !== "macho-fat")) {
         console.warn(
-          `[omniroute] runtime sqlite binary magic mismatch (${magic} ≠ ${expected}) — skipping`
+          `[kernelroute] runtime sqlite binary magic mismatch (${magic} ≠ ${expected}) — skipping`
         );
         return null;
       }

@@ -61,6 +61,9 @@ function freeTierSummary(overrides: Partial<Record<string, unknown>> = {}) {
     realTokens: 135_411_000,
     usedThisMonth: 1_338_098,
     remaining: 134_072_902,
+    connectedProviders: ["groq"],
+    connectedRealTokens: 135_411_000,
+    connectedRemaining: 134_072_902,
     modelCount: 416,
     poolCount: 36,
     catalogUpdatedAt: "2026-12-22T00:00:00.000Z",
@@ -157,7 +160,7 @@ describe("HomeTokenStatsCards", () => {
     expect(available?.textContent).toContain("134.07M");
     expect(available?.textContent).toContain("1.34M used of 135.41M free tokens / month");
     expect(available?.textContent).toContain(
-      "Free-tier monthly allowance across available providers"
+      "Free-tier monthly allowance across your connected providers"
     );
     expect(available?.querySelector("[title='134,072,902']")).not.toBeNull();
     expect(available?.querySelector("[role='progressbar']")).not.toBeNull();
@@ -179,13 +182,71 @@ describe("HomeTokenStatsCards", () => {
     expect(milestone?.querySelector("[role='progressbar']")).not.toBeNull();
   });
 
+  it("shows zero available tokens until at least one provider is connected", async () => {
+    vi.stubGlobal(
+      "fetch",
+      routedFetch({
+        "/api/free-tier/summary": async () =>
+          jsonResponse(
+            freeTierSummary({
+              usedThisMonth: 0,
+              remaining: 0,
+              connectedProviders: [],
+              connectedRealTokens: 0,
+              connectedRemaining: 0,
+            })
+          ),
+      })
+    );
+
+    const element = await render();
+    const available = element.querySelector("[data-testid='token-stat-available']");
+    expect(available?.textContent).toContain("Total available tokens");
+    expect(available?.textContent).toContain("0");
+    expect(available?.textContent).toContain("Add a provider to see your available tokens.");
+    expect(available?.querySelector("[role='progressbar']")).toBeNull();
+  });
+
+  it("shows zero without the add-provider prompt when connected providers have no token allowance", async () => {
+    vi.stubGlobal(
+      "fetch",
+      routedFetch({
+        "/api/free-tier/summary": async () =>
+          jsonResponse(
+            freeTierSummary({
+              usedThisMonth: 0,
+              remaining: 0,
+              connectedProviders: ["duckduckgo-web", "cloudflare-playground"],
+              connectedRealTokens: 0,
+              connectedRemaining: 0,
+            })
+          ),
+      })
+    );
+
+    const element = await render();
+    const available = element.querySelector("[data-testid='token-stat-available']");
+    expect(available?.textContent).toContain("Total available tokens");
+    expect(available?.textContent).toContain("0");
+    expect(available?.textContent).not.toContain("Add a provider");
+    expect(available?.textContent).toContain("Documented free tokens available per month");
+    expect(available?.querySelector("[role='progressbar']")).toBeNull();
+  });
+
   it("falls back to the documented monthly allowance when remaining is withheld", async () => {
     vi.stubGlobal(
       "fetch",
       routedFetch({
         "/api/free-tier/summary": async () =>
           jsonResponse(
-            freeTierSummary({ remaining: null, usedThisMonth: null, realTokens: 90_000_000 })
+            freeTierSummary({
+              remaining: null,
+              usedThisMonth: null,
+              realTokens: 90_000_000,
+              connectedProviders: null,
+              connectedRealTokens: null,
+              connectedRemaining: null,
+            })
           ),
       })
     );

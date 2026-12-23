@@ -223,7 +223,7 @@ export function npmInstallRuntime(pkgs, opts = {}) {
   }
 
   if (!opts.silent) {
-    process.stdout.write(`[omniroute][runtime] ${displayCmd}\n`);
+    process.stdout.write(`[kernelroute][runtime] ${displayCmd}\n`);
   }
   // #14355: `stdio: "ignore"` in silent mode was swallowing npm's own error
   // output on failure too, leaving only a generic "install failed" message
@@ -444,7 +444,7 @@ export function ensureBetterSqliteRuntime({
     }
     return { betterSqlite: true };
   } catch (err) {
-    if (!silent) console.error(`[omniroute][runtime] ${err.message}`);
+    if (!silent) console.error(`[kernelroute][runtime] ${err.message}`);
     return { betterSqlite: false };
   }
 }
@@ -489,7 +489,7 @@ export function prepareInstalledKeytar({
     if (result.status !== 0 || !probe(root)) throw new Error("keytar binding did not load");
     return true;
   } catch (err) {
-    if (!silent) console.error(`[omniroute][runtime] ${err.message}`);
+    if (!silent) console.error(`[kernelroute][runtime] ${err.message}`);
     return false;
   }
 }

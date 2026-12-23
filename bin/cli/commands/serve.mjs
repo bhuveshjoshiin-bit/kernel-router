@@ -291,15 +291,16 @@ export async function runServe(opts = {}) {
   // server owns the fallback order when the preferred native driver is absent.
   if (!process.versions.bun && !probeBetterSqlite(APP_DIR)) {
     console.warn(
-      "[omniroute] better-sqlite3 could not open an in-memory database. " +
+      "[kernelroute] better-sqlite3 could not open an in-memory database. " +
         "The server will try its SQLite fallbacks. Run: kernelroute runtime repair"
     );
   }
   if (process.platform === "android" || isTermux()) {
     try {
       fixPlaywrightAndroid({ rootDir: ROOT });
+      if (APP_DIR !== ROOT) fixPlaywrightAndroid({ rootDir: APP_DIR });
     } catch (err) {
-      console.warn(`[omniroute] Playwright Android patch failed: ${err.message}`);
+      console.warn(`[kernelroute] Playwright Android patch failed: ${err.message}`);
     }
   }
 
@@ -719,7 +720,7 @@ async function maybeStartTray(port, apiPort, supervisor) {
   } catch (err) {
     // tray is optional — do not fail the server, but surface why it failed so
     // "--tray shows nothing" is diagnosable instead of silent (#4605).
-    process.stderr.write(`[omniroute][tray] failed to start: ${err?.message ?? String(err)}\n`);
+    process.stderr.write(`[kernelroute][tray] failed to start: ${err?.message ?? String(err)}\n`);
     return false;
   }
 }

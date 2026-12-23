@@ -2354,8 +2354,9 @@
     "tokenStatsAvailable": "Total available tokens",
     "tokenStatsAvailableRemaining": "{used} used of {total} free tokens / month",
     "tokenStatsAvailableMonthly": "Documented free tokens available per month",
-    "tokenStatsAvailableNote": "Free-tier monthly allowance across available providers",
-    "tokenStatsAvailableFailed": "Unable to load available tokens."
+    "tokenStatsAvailableNote": "Free-tier monthly allowance across your connected providers",
+    "tokenStatsAvailableFailed": "Unable to load available tokens.",
+    "tokenStatsAvailableNoProviders": "Add a provider to see your available tokens."
   },
   "analytics": {
     "cachedInputTokens": "Alamomin Shigarwa da Aka Adana a Ma’ajiya",

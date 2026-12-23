@@ -40,6 +40,12 @@ export interface FreeTierSummary extends Omit<FreeModelTotals, "perModel"> {
   perModel: FreeTierSummaryRow[];
   usedThisMonth: number | null;
   remaining: number | null;
+  /** Active provider IDs connected in this instance; null when unauthenticated. */
+  connectedProviders: string[] | null;
+  /** Free-tier catalog allowance for those connected providers; null when unauthenticated. */
+  connectedRealTokens: number | null;
+  /** configured allowance minus local usage this month; null when unauthenticated. */
+  connectedRemaining: number | null;
   catalogUpdatedAt: string | null;
   catalogSource: "baseline" | "radar-overlay";
   noCredentialProviders: string[];

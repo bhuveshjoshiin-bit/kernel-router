@@ -4,7 +4,12 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { FREE_CATALOG_CURATED_AT } from "@omniroute/open-sse/config/freeModelCatalog.data.ts";
-import { computeFreeModelTotals } from "@omniroute/open-sse/config/freeModelCatalog.ts";
+import {
+  computeFreeModelTotals,
+  computePublicFreeHeadline,
+} from "@omniroute/open-sse/config/freeModelCatalog.ts";
+import { FREE_MODEL_BUDGETS } from "@omniroute/open-sse/config/freeModelCatalog.data.ts";
+import { computeConnectedAllowance } from "../../src/app/api/free-tier/summary/connectedAllowance.ts";
 
 // The route answers from the shipped catalog when the Radar overlay is off. Since the November
 // 2026 re-audit the steady figure is ~90M, so the old ">= 1B" floor no longer describes it: the
@@ -47,6 +52,26 @@ test("summary surfaces the uncapped providers and the deposit-unlock boost", asy
   assert.ok(body.boostMonthlyTokens >= 24_000_000);
   // the boost is reported, not folded into steady
   assert.ok(body.boostMonthlyTokens < body.steadyRecurringTokens);
+});
+
+test("summary scopes available free tokens to connected providers", async () => {
+  const res = await GET(new Request("http://localhost/api/free-tier/summary"));
+  const body = await res.json();
+  assert.deepEqual(body.connectedProviders, []);
+  assert.equal(body.connectedRealTokens, 0);
+  assert.equal(body.connectedRemaining, 0);
+});
+
+test("connected allowance counts only catalog rows from connected providers", () => {
+  const groqExpected = computePublicFreeHeadline({
+    entries: FREE_MODEL_BUDGETS.filter((entry) => entry.provider === "groq"),
+  }).steadyRecurringTokens;
+  assert.ok(groqExpected > 0);
+  const allowance = computeConnectedAllowance(FREE_MODEL_BUDGETS, ["groq"], 1_000_000);
+  assert.equal(allowance.connectedRealTokens, groqExpected);
+  assert.equal(allowance.connectedRemaining, groqExpected - 1_000_000);
+  const empty = computeConnectedAllowance(FREE_MODEL_BUDGETS, [], 0);
+  assert.deepEqual(empty, { connectedRealTokens: 0, connectedRemaining: 0 });
 });
 
 test("GET /api/free-tier/summary excludeTosAvoid filters models", async () => {

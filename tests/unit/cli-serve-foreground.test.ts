@@ -159,10 +159,11 @@ test("serve explains SQLite fallback and still starts when the binding and Termu
     nodeVersion: "23.0.0",
   });
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stderr, /Native SQLite repair: omniroute runtime repair/);
+  assert.match(result.stderr, /Native SQLite repair: kernelroute runtime repair/);
   assert.match(
     result.stderr,
-    /better-sqlite3 could not open an in-memory database\. The server will try its SQLite fallbacks\. Run: omniroute runtime repair/
+    /better-sqlite3 could not open an in-memory database\. The server will try its SQLite fallbacks\. Run: kernelroute runtime repair/
   );
   assert.match(result.stderr, /Playwright Android patch failed: fixture Android patch failure/);
+  assert.doesNotMatch(result.stderr, /\[omniroute\]/);
 });

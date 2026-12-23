@@ -11,10 +11,12 @@ import type { RadarFeedRowSum } from "@/lib/radar/feedSchema";
 import { getRadarCatalog } from "@/lib/radar";
 import { getActivePromotionsSummary } from "@/lib/radar/promotions";
 import { sumUsageTokensThisMonth } from "@/lib/db/usageSummary";
+import { readActiveCatalogConnections } from "@/lib/db/providers";
 import type { FreeTierSummary } from "@/shared/types/freeTierSummary";
 import { isAuthenticated } from "@/shared/utils/apiAuth";
 import { listNoCredentialProviders } from "@/shared/utils/providerCredentialRequirement";
 
+import { computeConnectedAllowance } from "./connectedAllowance";
 import {
   computeBudgetTotals,
   hasKnownGates,
@@ -130,6 +132,28 @@ function usageFields(
   return { usedThisMonth, remaining: Math.max(0, steadyRecurringTokens - usedThisMonth) };
 }
 
+/** Operator-specific provider set + allowance; withheld from unauthenticated callers. */
+function connectedFields(
+  authed: boolean,
+  entries: BudgetEntry[],
+  usedThisMonth: number
+): Pick<FreeTierSummary, "connectedProviders" | "connectedRealTokens" | "connectedRemaining"> {
+  if (!authed) {
+    return { connectedProviders: null, connectedRealTokens: null, connectedRemaining: null };
+  }
+  const connectedProviders = [
+    ...new Set(
+      readActiveCatalogConnections()
+        .map((connection) => String(connection.provider ?? ""))
+        .filter(Boolean)
+    ),
+  ].sort();
+  return {
+    connectedProviders,
+    ...computeConnectedAllowance(entries, connectedProviders, usedThisMonth),
+  };
+}
+
 export async function GET(req: Request): Promise<Response> {
   const url = new URL(req.url);
   const excludeTosAvoid = url.searchParams.get("excludeTosAvoid") === "1";
@@ -143,6 +167,7 @@ export async function GET(req: Request): Promise<Response> {
   const { overlay, servedEntries } = resolveServedCatalog(catalog);
   const totals = computeBudgetTotals(servedEntries, excludeTosAvoid);
   const servedAt = new Date();
+  const usage = usageFields(authed, totals.steadyRecurringTokens);
 
   const body: FreeTierSummary = {
     ...totals,
@@ -151,7 +176,8 @@ export async function GET(req: Request): Promise<Response> {
       inRelease: RELEASE_BY_KEY.has(`${row.provider}:${row.modelId}`),
       routable: Object.hasOwn(REGISTRY, row.provider),
     })),
-    ...usageFields(authed, totals.steadyRecurringTokens),
+    ...usage,
+    ...connectedFields(authed, totals.perModel, usage.usedThisMonth ?? 0),
     ...describeSource(overlay, servedAt),
     // Computed here, not in the component: deriving it client-side would pull
     // the whole provider REGISTRY into the browser bundle.

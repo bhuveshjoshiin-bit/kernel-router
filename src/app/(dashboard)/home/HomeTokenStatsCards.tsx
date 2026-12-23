@@ -119,16 +119,37 @@ export default function HomeTokenStatsCards() {
   }, [revision]);
 
   const placeholder = "--";
-  const availableRemaining = summary?.remaining ?? null;
-  const availableUsed = summary?.usedThisMonth ?? null;
-  const availableTotal = summary
-    ? availableRemaining !== null && availableUsed !== null
-      ? availableRemaining + availableUsed
-      : summary.realTokens
+  const connectedKnown =
+    summary !== null && summary.connectedProviders !== null && summary.connectedRealTokens !== null;
+  const connectedAllowance = connectedKnown ? summary.connectedRealTokens! : null;
+  const connectedRemaining = connectedKnown
+    ? (summary.connectedRemaining ?? summary.connectedRealTokens!)
     : null;
-  const availableValue = summary ? (availableRemaining ?? summary.realTokens) : null;
+  const connectedUsed =
+    connectedKnown && connectedAllowance !== null && connectedRemaining !== null
+      ? Math.max(0, connectedAllowance - connectedRemaining)
+      : null;
+  const noConnectedProviders = connectedKnown && (summary.connectedProviders?.length ?? 0) === 0;
+  const availableRemaining = connectedKnown ? connectedRemaining : (summary?.remaining ?? null);
+  const availableUsed = connectedKnown ? connectedUsed : (summary?.usedThisMonth ?? null);
+  const availableTotal = connectedKnown
+    ? connectedAllowance
+    : summary
+      ? availableRemaining !== null && availableUsed !== null
+        ? availableRemaining + availableUsed
+        : summary.realTokens
+      : null;
+  const availableValue = connectedKnown
+    ? connectedRemaining
+    : summary
+      ? (availableRemaining ?? summary.realTokens)
+      : null;
   const availablePercent =
-    summary && availableTotal !== null && availableTotal > 0 && availableValue !== null
+    !noConnectedProviders &&
+    summary &&
+    availableTotal !== null &&
+    availableTotal > 0 &&
+    availableValue !== null
       ? Math.min(100, Math.max(0, (availableValue / availableTotal) * 100))
       : null;
 
@@ -170,12 +191,17 @@ export default function HomeTokenStatsCards() {
             <div className="text-xs font-semibold text-text-main">{t("tokenStatsAvailable")}</div>
             <div className="text-2xs leading-4 text-text-muted">
               {summary
-                ? availableRemaining !== null && availableUsed !== null && availableTotal !== null
-                  ? t("tokenStatsAvailableRemaining", {
-                      used: formatKernelTokens(availableUsed),
-                      total: formatKernelTokens(availableTotal),
-                    })
-                  : t("tokenStatsAvailableMonthly")
+                ? noConnectedProviders
+                  ? t("tokenStatsAvailableNoProviders")
+                  : availableRemaining !== null &&
+                      availableUsed !== null &&
+                      availableTotal !== null &&
+                      availableTotal > 0
+                    ? t("tokenStatsAvailableRemaining", {
+                        used: formatKernelTokens(availableUsed),
+                        total: formatKernelTokens(availableTotal),
+                      })
+                    : t("tokenStatsAvailableMonthly")
                 : summaryLoading
                   ? t("tokenStatsLoading")
                   : t("tokenStatsAvailableFailed")}
