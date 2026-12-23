@@ -16,8 +16,8 @@ jobs:
     env:
       JWT_SECRET: ci-build-secret-with-sufficient-length-for-validation
       API_KEY_SECRET: ci-build-api-key-secret-0000000000000000000000000000
-      NODE_OPTIONS: "--max-old-space-size=6144"
-      OMNIROUTE_BUILD_MEMORY_MB: "6144"
+      NODE_OPTIONS: "--max-old-space-size=10240"
+      OMNIROUTE_BUILD_MEMORY_MB: "10240"
       OMNIROUTE_USE_TURBOPACK: "0"
     steps:
       - name: Free runner disk space
@@ -30,7 +30,7 @@ jobs:
         run: |
           sudo swapoff -a || true
           sudo rm -f /mnt/swapfile /swapfile
-          sudo fallocate -l 5G /mnt/swapfile || sudo dd if=/dev/zero of=/mnt/swapfile bs=1M count=5120
+          sudo fallocate -l 6G /mnt/swapfile || sudo dd if=/dev/zero of=/mnt/swapfile bs=1M count=6144
           sudo chmod 600 /mnt/swapfile
           sudo mkswap /mnt/swapfile
           sudo swapon /mnt/swapfile
