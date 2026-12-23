@@ -71,6 +71,21 @@ test("serve resolves dist/server.js and falls back to the original app path", (t
   assert.equal(installedAppDir(root), join(root, "dist"));
 });
 
+test("serve uses KERNELROUTE_APP_DIR override when it holds a server bundle", (t) => {
+  const root = mkdtempSync(join(tmpdir(), "omniroute-serve-root-"));
+  const external = mkdtempSync(join(tmpdir(), "kernelroute-app-dir-"));
+  t.after(() => {
+    rmSync(root, { recursive: true, force: true });
+    rmSync(external, { recursive: true, force: true });
+  });
+  writeFileSync(join(external, "server-ws.mjs"), "");
+  assert.equal(installedAppDir(root, { KERNELROUTE_APP_DIR: external }), external);
+  assert.equal(
+    installedAppDir(root, { KERNELROUTE_APP_DIR: join(external, "missing") }),
+    join(root, "app")
+  );
+});
+
 test("serve uses the same app resolution as the packaged native probe", () => {
   const serveSource = readFileSync(
     join(import.meta.dirname, "../../bin/cli/commands/serve.mjs"),

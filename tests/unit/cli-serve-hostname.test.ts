@@ -13,6 +13,17 @@ test("serve hostname: Linux honors OMNIROUTE_SERVER_HOST when HOSTNAME is set", 
   );
 });
 
+test("serve hostname: KERNELROUTE_SERVER_HOST takes precedence over legacy OMNIROUTE_SERVER_HOST", () => {
+  assert.equal(
+    resolveServerHost(
+      { KERNELROUTE_SERVER_HOST: "127.0.0.2", OMNIROUTE_SERVER_HOST: "127.0.0.1" },
+      "linux",
+      "localhost-live"
+    ),
+    "127.0.0.2"
+  );
+});
+
 test("serve hostname: OMNIROUTE_SERVER_HOST overrides the Windows legacy HOSTNAME", () => {
   assert.equal(
     resolveServerHost(
@@ -60,7 +71,7 @@ test("exposure warning: fires when bound to all interfaces with no API-key requi
   const warning = resolveExposureWarning({}, "0.0.0.0");
   assert.ok(warning, "a warning must be returned for the shipped default posture");
   assert.match(warning, /REQUIRE_API_KEY/);
-  assert.match(warning, /OMNIROUTE_SERVER_HOST/);
+  assert.match(warning, /KERNELROUTE_SERVER_HOST/);
 });
 
 test("exposure warning: silent when REQUIRE_API_KEY is enabled", () => {

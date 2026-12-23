@@ -12,7 +12,7 @@ import {
   rmSync,
   realpathSync,
 } from "node:fs";
-import { basename, dirname, join, sep } from "node:path";
+import { basename, dirname, join, resolve, sep } from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
@@ -270,7 +270,14 @@ export function probeBetterSqlite(appDir, spawn = spawnSync, nativeBinding = "")
   }
 }
 
-export function installedAppDir(root = PACKAGE_ROOT) {
+export function installedAppDir(root = PACKAGE_ROOT, env = process.env) {
+  const override = typeof env.KERNELROUTE_APP_DIR === "string" ? env.KERNELROUTE_APP_DIR.trim() : "";
+  if (override) {
+    const appDir = resolve(override);
+    if (existsSync(join(appDir, "server.js")) || existsSync(join(appDir, "server-ws.mjs"))) {
+      return appDir;
+    }
+  }
   return existsSync(join(root, "dist", "server.js")) ? join(root, "dist") : join(root, "app");
 }
 

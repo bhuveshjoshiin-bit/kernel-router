@@ -231,12 +231,11 @@ export async function runServe(opts = {}) {
   const noOpen = opts.open === false || serveHeadless;
 
   console.log(`
-\x1b[36m   ____                  _ ____              _
-   / __ \\                (_) __ \\            | |
-  | |  | |_ __ ___  _ __ _| |__) |___  _   _| |_ ___
-  | |  | | '_ \` _ \\| '_ \\ |  _  // _ \\| | | | __/ _ \\
-  | |__| | | | | | | | | | | | \\ \\ (_) | |_| | ||  __/
-   \\____/|_| |_| |_|_| |_|_|_|  \\_\\___/ \\__,_|\\__\\___|
+\x1b[36m   _  __                    _  ____             _       
+  | |/ /___ _ __ _ __   ___ | ||  _ \\ _   _  ___| |_ ___
+  | ' // _ \\ '__| '_ \\ / _ \\| || |_) | | | |/ _ \\ __/ _ \\
+  | . \\  __/ |  | | | |  __/| ||  _ <| |_| |  __/ ||  __/
+  |_|\\_\\___|_|  |_| |_|\\___||_||_| \\_\\\\__,_|\\___|\\__\\___|
 \x1b[0m`);
   console.log(`\x1b[2m  v${_pkg.version}\x1b[0m\n`);
 
@@ -274,16 +273,16 @@ export async function runServe(opts = {}) {
       console.error(
         "  \x1b[33m⚠ mise detected:\x1b[0m If you installed via `npm install -g kernelroute`,"
       );
-      console.error("    try: \x1b[36mnpx omniroute@latest\x1b[0m  (downloads a fresh copy)");
-      console.error("    or:  \x1b[36mmise exec -- npx omniroute\x1b[0m");
+      console.error("    try: \x1b[36mnpx kernelroute@latest\x1b[0m  (downloads a fresh copy)");
+      console.error("    or:  \x1b[36mmise exec -- npx kernelroute\x1b[0m");
     } else if (isNvm) {
       console.error(
         "  \x1b[33m⚠ nvm detected:\x1b[0m Try reinstalling after loading the correct Node version:"
       );
       console.error("    \x1b[36mnvm use --lts && npm install -g kernelroute\x1b[0m");
     } else {
-      console.error("  Try: \x1b[36mnpm install -g omniroute\x1b[0m  (reinstall)");
-      console.error("  Or:  \x1b[36mnpx omniroute@latest\x1b[0m");
+      console.error("  Try: \x1b[36mnpm install -g kernelroute\x1b[0m  (reinstall)");
+      console.error("  Or:  \x1b[36mnpx kernelroute@latest\x1b[0m");
     }
     process.exit(1);
   }
