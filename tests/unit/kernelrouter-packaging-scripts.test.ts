@@ -81,13 +81,15 @@ test("dark kit cards share the frosted glass surface and keep inset panels flat"
 test("sidebar search and brand mark match the glass shell", () => {
   const css = read("src/app/globals.css");
   assert.match(css, /\.kr-sidebar-search\s*\{[^}]*background-color: var\(--ci-sidebar-bg\)/s);
-  assert.match(css, /\.kr-sidebar-search \.ci-input-shell\s*\{/);
+  assert.match(css, /:is\(\.kr-sidebar-search \.ci-input-shell, \.kr-search-trigger\)\s*\{/);
+  assert.match(css, /html\[data-theme="dark"\] :is\(\.kr-sidebar-search \.ci-input-shell, \.kr-search-trigger\)\s*\{[^}]*rgb\(78 112 255 \/ 0\.16\)/s);
   assert.match(css, /\.ci-input-shell \.ci-input\s*\{[^}]*background: transparent/s);
   assert.match(css, /\.kr-mark\s*\{[^}]*border-radius: 28%/s);
   const sidebar = read("src/shared/components/Sidebar.tsx");
   assert.match(sidebar, /className="kr-sidebar-search sticky/);
   assert.match(sidebar, /className="kr-mark size-6 object-contain"/);
   assert.match(read("src/shared/components/OmniRouteLogo.tsx"), /className="kr-mark size-6 object-contain"/);
+  assert.match(read("src/shared/components/Header.tsx"), /className="kr-search-trigger hidden md:inline-flex"/);
 });
 
 test("light theme is the default with glass, 3D tilt and ambient motion", () => {

@@ -299,7 +299,7 @@ export default function Header({ onOpenCommandPalette }: HeaderProps) {
             icon="search"
             onClick={onOpenCommandPalette}
             title={t("quickNavigationTitle")}
-            className="hidden md:inline-flex"
+            className="kr-search-trigger hidden md:inline-flex"
           >
             <span className="text-xs">{t("quickNavigation")}</span>
             <KbdGroup className="hidden lg:inline-flex">
