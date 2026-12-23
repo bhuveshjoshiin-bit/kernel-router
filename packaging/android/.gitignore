@@ -1,0 +1,14 @@
+# Gradle and Android build outputs
+.gradle/
+local.properties
+**/build/
+*.iml
+.idea/
+captures/
+
+# Never commit mobile artifacts or signing material
+*.apk
+*.aab
+*.jks
+*.keystore
+key.properties

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KernelRouter</string>
+    <string name="setup_title">KernelRouter</string>
+    <string name="setup_byline">by Y#U</string>
+    <string name="setup_description">Connect to a KernelRouter server you run yourself. This app is a WebView client only — it does not embed a server and it does not ship API keys or tokens.</string>
+    <string name="server_url_label">Server URL</string>
+    <string name="server_url_hint">http://10.0.2.2:20128</string>
+    <string name="default_server_url">http://10.0.2.2:20128</string>
+    <string name="server_url_note">Emulator: http://10.0.2.2:20128 reaches port 20128 on the development computer. http://127.0.0.1:20128 targets the device itself (use adb reverse tcp:20128 tcp:20128 over USB). Physical device on LAN: use HTTPS, or add the LAN IP to res/xml/network_security_config.xml for local HTTP.</string>
+    <string name="connect_button">Connect</string>
+    <string name="setup_error_invalid_url">Enter a valid http:// or https:// server URL without credentials, query, or fragment.</string>
+    <string name="setup_security_note">Authentication stays on the KernelRouter server login page. This app does not store or inject credentials.</string>
+    <string name="web_view_description">KernelRouter dashboard</string>
+    <string name="error_title">Cannot reach KernelRouter</string>
+    <string name="error_message_default">Check that the KernelRouter server is running and reachable from this device.</string>
+    <string name="error_message_with_url">Check that the KernelRouter server is running and reachable from this device.\n\nServer: %1$s</string>
+    <string name="retry_button">Retry</string>
+    <string name="change_server_button">Change server URL</string>
+    <string name="server_settings_menu">Server settings</string>
+    <string name="external_link_unavailable">No app is available to open this link.</string>
+    <string name="file_chooser_unavailable">No app is available to choose a file.</string>
+</resources>

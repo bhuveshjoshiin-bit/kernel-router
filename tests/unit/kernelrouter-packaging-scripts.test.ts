@@ -1,0 +1,79 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+
+const REPO_ROOT = path.join(import.meta.dirname, "..", "..");
+const read = (rel: string) => fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
+
+test("desktop packaging wrappers exist and target their native build hosts", () => {
+  const windows = path.join(REPO_ROOT, "scripts/build/build-kernelrouter-windows.ps1");
+  const linux = path.join(REPO_ROOT, "scripts/build/build-kernelrouter-linux.sh");
+  assert.ok(fs.existsSync(windows), "Windows build script exists");
+  assert.ok(fs.existsSync(linux), "Linux build script exists");
+  assert.notEqual(fs.statSync(linux).mode & 0o111, 0, "Linux build script is executable");
+
+  const winScript = read("scripts/build/build-kernelrouter-windows.ps1");
+  assert.match(winScript, /Windows_NT/);
+  assert.match(winScript, /npm ci --ignore-scripts/);
+  assert.match(winScript, /npm run build/);
+  assert.match(winScript, /electron-builder --win --publish never/);
+  assert.match(winScript, /Without producing a Windows \.exe/i);
+
+  const linuxScript = read("scripts/build/build-kernelrouter-linux.sh");
+  assert.match(linuxScript, /uname -s/);
+  assert.match(linuxScript, /npm ci --ignore-scripts/);
+  assert.match(linuxScript, /electron-builder --linux --publish never/);
+  assert.match(linuxScript, /AppImage/);
+  assert.match(linuxScript, /\.deb/);
+  assert.match(linuxScript, /without producing an AppImage or DEB/i);
+
+  assert.doesNotMatch(winScript, /New-Item[^\n]*\.exe/, "must not fabricate .exe files");
+  assert.doesNotMatch(linuxScript, /\btouch\b[^\n]*\.(AppImage|deb)/, "must not fabricate Linux artifacts");
+});
+
+test("packaging documentation covers dependencies, versioning, release notes and honest status", () => {
+  const guide = read("packaging/README.md");
+  for (const needle of [
+    "build-kernelrouter-windows.ps1",
+    "build-kernelrouter-linux.sh",
+    "build-kernelrouter-android.sh",
+    "JDK 17",
+    "Android SDK Platform 34",
+    "Version management",
+    "Dependency documentation",
+    "Release notes",
+    "3.8.56",
+    "308056",
+  ]) {
+    assert.ok(guide.includes(needle), `packaging/README.md mentions ${needle}`);
+  }
+
+  const notes = read("packaging/RELEASE_NOTES.md");
+  assert.match(notes, /KernelRouter 3\.8\.56/);
+  assert.match(notes, /actually built and verified/i);
+  assert.match(notes, /no Windows build host/i);
+  assert.match(notes, /no Linux build host/i);
+  assert.match(notes, /by Y#U/);
+  assert.match(notes, /MIT/);
+  assert.match(notes, /OmniRoute/);
+
+  const androidGradle = read("packaging/android/app/build.gradle");
+  assert.match(androidGradle, /versionName "3\.8\.56"/);
+  assert.match(androidGradle, /versionCode 308056/);
+});
+
+test("dark kit cards share the subtle glass surface without backdrop-filter", () => {
+  const css = read("src/app/globals.css");
+  const cardBlock = css.slice(
+    css.indexOf('html[data-theme="dark"] :is(.ci-card, .ci-dialog, .ci-popover, .ci-sheet) {'),
+    css.indexOf("/* Nested inset panels")
+  );
+  assert.match(cardBlock, /background-image: linear-gradient/);
+  assert.match(cardBlock, /box-shadow:/);
+  assert.doesNotMatch(cardBlock, /backdrop-filter/);
+  assert.match(
+    css,
+    /html\[data-theme="dark"\] \.ci-card\[data-surface="inset"\] \{\s*background-image: none;/
+  );
+});

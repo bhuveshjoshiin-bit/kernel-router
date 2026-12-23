@@ -1,0 +1,35 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.kernelrouter.android"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.kernelrouter.android"
+        minSdk 26
+        targetSdk 34
+        versionCode 308056
+        versionName "3.8.56"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        buildConfig false
+    }
+}
+
+// Intentionally no third-party or AndroidX dependencies: the client uses only the
+// platform WebView, SharedPreferences, and framework Material theme.
