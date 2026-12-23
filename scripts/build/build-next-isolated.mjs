@@ -17,6 +17,7 @@ import {
   syncStandaloneExtraModules as _syncExtraModules,
 } from "./assembleStandalone.mjs";
 import { verifyColocatedStandaloneWorkers } from "./colocate-standalone.mjs";
+import { isTurbopackNativeSupported } from "../dev/nextBundlerSupport.mjs";
 import {
   isBackendOnlyBuild,
   isContributorBuild,
@@ -143,7 +144,12 @@ function runNextBuild() {
     const nextBin = path.join(projectRoot, "node_modules", "next", "dist", "bin", "next");
     const buildEnv = resolveNextBuildEnv(process.env);
     const memoryBytes = getEffectiveBuildMemoryBytes();
-    const bundlerFlag = resolveNextBuildBundlerFlag(process.env, memoryBytes);
+    const runtime = {
+      platform: process.platform,
+      arch: process.arch,
+      versions: process.versions,
+    };
+    const bundlerFlag = resolveNextBuildBundlerFlag(process.env, memoryBytes, runtime);
     const memoryWarning = getLowMemoryBuildWarning(process.env, memoryBytes);
     if (memoryWarning) console.warn(memoryWarning);
     ensureWindowsBuildProfileDirs(buildEnv);
@@ -183,8 +189,14 @@ function runNextBuild() {
 
 export function resolveNextBuildBundlerFlag(
   baseEnv = process.env,
-  memoryBytes = getEffectiveBuildMemoryBytes()
+  memoryBytes = getEffectiveBuildMemoryBytes(),
+  runtime = null
 ) {
+  // Turbopack requires native SWC bindings; Android/Termux and Bun only have
+  // the WASM fallback, so force Webpack regardless of CPU/memory heuristics.
+  if (runtime && !isTurbopackNativeSupported(runtime)) {
+    return "--webpack";
+  }
   // A blank value is common when Compose forwards an unset shell variable.
   // Treat it like an absent opt-in instead of accidentally forcing Turbopack
   // on a RAM-constrained host. Keep "0" and all NONEMPTY overrides authoritative.

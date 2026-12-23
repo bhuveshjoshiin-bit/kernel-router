@@ -404,6 +404,16 @@ const nextConfig = {
     if (!dev && process.env.OMNIROUTE_WEBPACK_BUILD_CACHE !== "1") {
       config.cache = false;
     }
+    if (dev && process.env.OMNIROUTE_LOW_MEMORY_DEV === "1") {
+      // Next installs its fork of EvalSourceMapDevToolPlugin in dev; keeping it
+      // roughly doubles the heap for large server compiles. Android/Termux
+      // cannot hold that alongside the app runtime, so drop dev-only source
+      // maps and the persistent cache (runtime behavior is unchanged).
+      config.cache = false;
+      config.plugins = (config.plugins || []).filter(
+        (plugin) => plugin?.constructor?.name !== "EvalSourceMapDevToolPlugin"
+      );
+    }
     config.ignoreWarnings = [
       ...(config.ignoreWarnings || []),
       isNextIntlExtractorDynamicImportWarning,

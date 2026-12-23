@@ -20,6 +20,12 @@ import { getMainServerTimeoutConfig } from "./main-server-timeouts.mjs";
 import { createSystemdNotifier } from "./systemd-notify.mjs";
 import { attachRequestStreamGuards, installProcessCrashGuard } from "./httpClientAbortGuard.mjs";
 import { listenWithRetry } from "./listen-with-retry.mjs";
+import {
+  isTurbopackNativeSupported,
+  shouldForceChokidarPolling,
+  shouldUseLowMemoryDevConfig,
+  shouldUseTurbopackDev,
+} from "./nextBundlerSupport.mjs";
 
 const { maybeHandleDisallowedMethod } = methodGuard;
 const { wrapRequestListenerWithHeadResponseGuard } = headResponseGuard;
@@ -112,10 +118,38 @@ const hostname = process.env.HOST || "0.0.0.0";
 process.env.OMNIROUTE_BOUND_HOST = hostname;
 // Turbopack by default in dev (matches the Next 16 CLI default and the production
 // build default in build-next-isolated.mjs); OMNIROUTE_USE_TURBOPACK=0 is the
-// webpack escape hatch. Under Bun, Turbopack native V8 bindings are unavailable,
-// so Bun automatically disables Turbopack and uses Webpack.
-const isBun = Boolean(process.versions.bun);
-const useTurbopack = dev && mergedEnv.OMNIROUTE_USE_TURBOPACK !== "0" && !isBun;
+// webpack escape hatch. Under Bun and on platforms without a native `@next/swc-*`
+// package (notably Android/Termux), Turbopack native bindings are unavailable,
+// so automatically fall back to Webpack.
+const useTurbopack = dev && shouldUseTurbopackDev(mergedEnv);
+if (dev && !useTurbopack && mergedEnv.OMNIROUTE_USE_TURBOPACK !== "0") {
+  console.warn(
+    `[Next] Turbopack native bindings are unavailable on ${process.platform}/${process.arch}; using Webpack.`
+  );
+}
+if (dev && !isTurbopackNativeSupported() && mergedEnv.OMNIROUTE_USE_TURBOPACK === "1") {
+  console.warn(
+    "[Next] OMNIROUTE_USE_TURBOPACK=1 cannot enable Turbopack on this platform; continuing with Webpack."
+  );
+}
+// Chokidar watches the whole docs tree (including generated docs/i18n mirrors)
+// for fumadocs-mdx hot reload. Android/Termux has a low inotify watch limit, so
+// native watches abort with ENOSPC; poll instead, at a slower interval to avoid
+// hammering the device. An explicit CHOKIDAR_USEPOLLING/CHOKIDAR_INTERVAL wins.
+if (dev && shouldForceChokidarPolling(mergedEnv)) {
+  process.env.CHOKIDAR_USEPOLLING = "1";
+  process.env.CHOKIDAR_INTERVAL ||= "5000";
+  console.warn(
+    "[Next] Android/Termux inotify limit detected; polling docs for file changes."
+  );
+}
+// Source maps and the persistent webpack cache push the first dev compile past
+// low-memory Android limits. Keep the runtime behavior identical; just skip
+// those dev-only diagnostics/caches.
+if (dev && shouldUseLowMemoryDevConfig(mergedEnv)) {
+  process.env.OMNIROUTE_LOW_MEMORY_DEV = "1";
+  console.warn("[Next] Low-memory dev mode: disabling webpack source maps and persistent cache.");
+}
 process.env.OMNIROUTE_WS_BRIDGE_SECRET ||= randomUUID();
 // Per-process secret used to prove the trusted peer-IP stamp came from this
 // server (read by the authz middleware in the same process). See peer-stamp.mjs.
