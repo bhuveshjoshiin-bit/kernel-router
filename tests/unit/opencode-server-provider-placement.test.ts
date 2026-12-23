@@ -23,4 +23,5 @@ test("opencode-server lives in the dashboard No Auth section without an API key"
 
   const registry = (REGISTRY as Record<string, Record<string, unknown>>)["opencode-server"];
   assert.equal(registry.authType, "none");
+  assert.equal(registry.authHeader, "none");
 });

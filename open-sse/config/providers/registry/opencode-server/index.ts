@@ -21,6 +21,7 @@ export const opencode_serverProvider: RegistryEntry = {
   baseUrl: "http://127.0.0.1:4096",
   modelsUrl: "http://127.0.0.1:4096/config/providers",
   authType: "none",
+  authHeader: "none",
   defaultContextLength: 200_000,
   models: [
     // The free lineup is served through the opencode server's own catalog
