@@ -15,7 +15,7 @@
     "complete": "Viimeistele kirjautuminen",
     "expires": "Tämä yritys vanhenee 10 minuutin kuluttua.",
     "startOver": "Aloita alusta",
-    "connectionError": "Yhteyttä OmniRouteen ei voitu muodostaa.",
+    "connectionError": "Yhteyttä KernelRouteen ei voitu muodostaa.",
     "startError": "Kirjautumista ei voitu aloittaa.",
     "callbackError": "Liitä tämän kirjautumisyrityksen koko takaisinkutsu-URL. Jos pääsy evättiin, aloita uudelleen ja salli pääsy.",
     "completeError": "Kirjautumista ei voitu viimeistellä.",
@@ -23,9 +23,9 @@
     "incomplete": "Kirjautuminen peruutettiin tai takaisinkutsu on puutteellinen. Aloita uudelleen ChatGPT-asetuksissa.",
     "returnToTab": "ChatGPT on yhdistetty. Voit palata alkuperäiseen välilehteen.",
     "failed": "Kirjautuminen epäonnistui. Aloita uudelleen hallintapaneelistasi.",
-    "unreachable": "OmniRouteen ei saada yhteyttä. Aloita kirjautuminen uudelleen.",
+    "unreachable": "KernelRouteen ei saada yhteyttä. Aloita kirjautuminen uudelleen.",
     "back": "Takaisin ChatGPT:hen",
-    "continueToDashboard": "Jatka OmniRouteen",
+    "continueToDashboard": "Jatka KernelRouteen",
     "confirmDashboard": "Jatka vain, jos tämä on KernelRoute-hallintapaneelisi:",
     "invalidCallback": "Virheellinen ChatGPT-takaisinkutsu. Aloita kirjautuminen uudelleen."
   },
@@ -725,7 +725,7 @@
     "showConfiguredOnly": "Näytä vain määritetyt",
     "showFreeOnly": "Vain ilmainen",
     "addFirstProvider": "Lisää ensimmäinen palveluntarjoajasi",
-    "addFirstProviderDesc": "Yhdistä AI-palveluntarjoaja aloittaaksesi pyyntöjen reitittämisen OmniRouten kautta. Voit käyttää ilmaisia ​​palveluntarjoajia, API-avaimia tai OAuth-tilejä.",
+    "addFirstProviderDesc": "Yhdistä AI-palveluntarjoaja aloittaaksesi pyyntöjen reitittämisen KernelRouten kautta. Voit käyttää ilmaisia ​​palveluntarjoajia, API-avaimia tai OAuth-tilejä.",
     "learnMore": "Lue lisää",
     "includeDomains": "Sisällytä verkkotunnukset",
     "promptCache": "Kehotevälimuisti",
@@ -1368,7 +1368,7 @@
   "featureFlagBatchAndFileAutoCleanupEnabledDescription": "Anna automaattisen puhdistuksen poistaa OMNIROUTE_BATCH_RETENTION_DAYS-arvoa vanhemmat päättyneet (valmistuneet/epäonnistuneet/peruutetut/vanhentuneet) Batch API -työt sekä niiden rivikohtaiset tarkistuspisteet ja tyhjentää niiden ladattujen tiedostojen BLOB-sisältö, joiden oma expires_at-ajankohta on ohitettu. Oletusarvoisesti poissa käytöstä: jokainen nykyinen asennus säilyttää nämä tiedot täsmälleen kuten ennenkin, kunnes ylläpitäjä ottaa toiminnon käyttöön. Ylläpitäjän käynnistämään DELETE /api/v1/batches/delete-completed -reittiin tällä ei ole vaikutusta — se on erillinen, ehdoton julkinen API-sopimus.",
   "featureFlagXaiOauthLiveModelDiscoveryDescription": "Nouda ajantasainen xAI-malliluettelo xai-oauth-yhteyksille osoitteesta https://api.x.ai/v1/models käyttämällä OAuth-haltijatunnusta jäädytetyn staattisen alkuluettelon sijaan. Oletusarvoisesti poissa käytöstä: xai-oauth käyttää edelleen muuttumatonta staattista alkuluetteloa. Jos määrityksessä tapahtuu virhe, mallien haku käyttää alkuluetteloa varavaihtoehtona.",
   "featureFlagDbHealthcheckStartupDeferredEnabledDescription": "Suorita tietokannan eheyden ja kunnon tarkistus käynnistyksen yhteydessä vasta sen jälkeen, kun palvelin on alkanut vastaanottaa pyyntöjä, sen sijaan että käynnistys estettäisiin tarkistuksen valmistumiseen asti. Oletusarvoisesti poissa käytöstä: käynnistys odottaa tarkistuksen valmistumista aivan kuten ennen tätä muutosta, joten vioittunut tietokanta havaitaan edelleen ennen ensimmäisen pyynnön käsittelyä.",
-  "featureFlagCatalogMirrorRefinementsEnabledDescription": "Tarkenna claude/-löytämistä ja toiminnallisten yhdyskäytävien peilauksia polussa /v1/models. Oletusarvoisesti pois käytöstä: molemmat peilausajot toimivat täsmälleen kuten ennen. Käytössä: claude/-löytämisen peilaukset kattavat myös luettelossa olevat päättelypanoksen variantit (-low/-medium/-high/-xhigh), ohittavat sisäänrakennetut auto/*-tunnukset, joita pyyntöpolku ei voi muodostaa, sekä jo luettelossa olevan aliaksen; toiminnallisten yhdyskäytävien peilaukset ohittavat yhdistelmät ja OmniRouten muodostamat tunnukset (claude/, no-think/), hakevat omistajan kentästä owned_by, eivät koskaan käytä omistajaa omana yhdyskäytävänään, ohittavat blockedProviders-asetuksessa käytöstä poistetut yhdyskäytävät sekä mallit, jotka eivät kuulu yhdyskäytävän ensisijaiseen reaaliaikaiseen luetteloon.",
+  "featureFlagCatalogMirrorRefinementsEnabledDescription": "Tarkenna claude/-löytämistä ja toiminnallisten yhdyskäytävien peilauksia polussa /v1/models. Oletusarvoisesti pois käytöstä: molemmat peilausajot toimivat täsmälleen kuten ennen. Käytössä: claude/-löytämisen peilaukset kattavat myös luettelossa olevat päättelypanoksen variantit (-low/-medium/-high/-xhigh), ohittavat sisäänrakennetut auto/*-tunnukset, joita pyyntöpolku ei voi muodostaa, sekä jo luettelossa olevan aliaksen; toiminnallisten yhdyskäytävien peilaukset ohittavat yhdistelmät ja KernelRouten muodostamat tunnukset (claude/, no-think/), hakevat omistajan kentästä owned_by, eivät koskaan käytä omistajaa omana yhdyskäytävänään, ohittavat blockedProviders-asetuksessa käytöstä poistetut yhdyskäytävät sekä mallit, jotka eivät kuulu yhdyskäytävän ensisijaiseen reaaliaikaiseen luetteloon.",
   "featureFlagOpencodePublishedCatalogRoutingEnabledDescription": "Salli OpenCode Zen- ja OpenCode Go -mallien, joilla ei ole eksplisiittistä rekisteripäätepistettä, määrittää pyyntökäyttöliittymänsä (Responses palvelulle @ai-sdk/openai, Messages palvelulle @ai-sdk/anthropic) julkaistun models.opencode.ai-luettelon perusteella. Luettelo luetaan taustalla 6 tunnin välein. Oletusarvoisesti pois käytöstä: päätepiste määräytyy rekisterin heuristiikan perusteella täsmälleen kuten ennenkin, eikä luetteloa koskaan noudeta.",
   "featureFlagOpencodeV2ClientFingerprintEnabledDescription": "Lähetä OpenCode v2 CLI -asiakasohjelman sormenjälki OpenCode Zen/Go -pyynnöissä: opencode/latest/<2.x>/cli User-Agent ja x-opencode-client cli sekä ilmaistason pyynnöissä v2-istunto-otsakkeet, v2 CLI:n read/shell-työkaluskeemat eikä tool_choice \"none\". Oletuksena pois käytöstä: jokaisen OpenCode-pyynnön nykyinen identiteetti, otsakkeet ja runko säilyvät muuttumattomina.",
   "featureFlagComboEmptyPoolNoEligibleTargetsEnabledDescription": "Kun automaattisen yhdistelmän ehdokasjoukko on tyhjä jo ennen työkalukutsujen esisuodatusta (jokainen kohde ohitetaan jäähyaikojen, lukitusten tai ehtymisen vuoksi), vastaa virheellä 503 no_eligible_targets vanhan 400-virheen ”Mikään kohde ei tue työkalukutsuja” capability_mismatch sijaan. Oletusarvoisesti pois käytöstä: tyhjä joukko säilyttää vanhan 400-virheen.",
@@ -1655,11 +1655,11 @@
     "trafficInspectorSubtitle": "Tarkastele sovellustesi pyyntö- ja vastausliikennettä",
     "trafficInspectorPurpose": "Näe tarkalleen, mitä sovelluksesi lähettää tekoälypalveluntarjoajille ja vastaanottaa niiltä. Toimii kaikkien OpenAI-yhteensopivien asiakasohjelmien kanssa.",
     "cliCode": "CLI-koodi",
-    "cliCodeSubtitle": "OmniRouteen osoittavat koodityökalut",
+    "cliCodeSubtitle": "KernelRouteen osoittavat koodityökalut",
     "cliAgents": "CLI-agentit",
     "cliAgentsSubtitle": "Autonomiset CLI-agentit",
     "acpAgents": "ACP-agentit",
-    "acpAgentsSubtitle": "OmniRouten käynnistämät CLI:t",
+    "acpAgentsSubtitle": "KernelRouten käynnistämät CLI:t",
     "skipToContent": "Siirry sisältöön",
     "mainNavigation": "Päänavigointi",
     "unpinSection": "Poista osion kiinnitys",
@@ -1973,7 +1973,7 @@
     "cliTools": "CLI-työkalut",
     "cliToolsDescription": "Määritä CLI-työkalut",
     "home": "Kotiin",
-    "homeDescription": "Tervetuloa OmniRouteen",
+    "homeDescription": "Tervetuloa KernelRouteen",
     "endpoint": "Päätepisteet",
     "endpointDescription": "Hallitse välityspalvelimen päätepisteitä sekä MCP-, A2A- ja API-päätepisteitä",
     "mcp": "MCP",
@@ -2350,7 +2350,12 @@
     "systemMetricsHost": "VPS / Host",
     "systemMetricsCpuCount": "{count} vCPUs • {platform}",
     "systemMetricsProcessCpu": "KernelRoute (process)",
-    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)"
+    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)",
+    "tokenStatsAvailable": "Total available tokens",
+    "tokenStatsAvailableRemaining": "{used} used of {total} free tokens / month",
+    "tokenStatsAvailableMonthly": "Documented free tokens available per month",
+    "tokenStatsAvailableNote": "Free-tier monthly allowance across available providers",
+    "tokenStatsAvailableFailed": "Unable to load available tokens."
   },
   "analytics": {
     "cachedInputTokens": "Välimuistissa olevat syötetunnisteet",
@@ -2685,7 +2690,7 @@
     "direct": "suora",
     "routeUnableToLoad": "Reitin selitystä ei voitu ladata",
     "routeNoRequestLogs": "Pyyntölokeja ei ole saatavilla",
-    "routeNoRequestLogsDescription": "Lähetä ensin liikennettä OmniRouten kautta. Reittiselitykset luodaan tallennetuista rakenteisista kutsulokeista.",
+    "routeNoRequestLogsDescription": "Lähetä ensin liikennettä KernelRouten kautta. Reittiselitykset luodaan tallennetuista rakenteisista kutsulokeista.",
     "routeDecisionSummary": "Päätöksen yhteenveto",
     "routeConfidence": "{confidence} luottamus",
     "routeScore": "Reitin pistemäärä",
@@ -2775,7 +2780,7 @@
     "fullAccess": "Täysi pääsy",
     "keyManagement": "API-avainten hallinta",
     "keyManagementDesc": "Luo ja hallitse API-avaimia päätepisteesi pyyntöjen todentamiseksi",
-    "requestFlowAria": "Sovelluksesi lähettää pyynnöt API-avaimella OmniRouteen",
+    "requestFlowAria": "Sovelluksesi lähettää pyynnöt API-avaimella KernelRouteen",
     "requestFlowYourApp": "Sovelluksesi",
     "requestFlowApiKey": "API-avain",
     "requestFlowOmniRoute": "KernelRoute",
@@ -3222,7 +3227,7 @@
     "imagePromptPlaceholder": "Seesteinen maisema vuorilla auringonlaskun aikaan...",
     "videoPromptPlaceholder": "Timelapse-video kukan puhkeamisesta kukkaan...",
     "musicPromptPlaceholder": "Menevää elektronista musiikkia syntetisaattoritaustoilla...",
-    "speechTextPlaceholder": "Hei! Tervetuloa OmniRouteen, älykkääseen tekoälyporttiisi...",
+    "speechTextPlaceholder": "Hei! Tervetuloa KernelRouteen, älykkääseen tekoälyporttiisi...",
     "transcriptionPlaceholder": "Lataa äänitiedosto litteroitavaksi...",
     "noImagesReturned": "Kuvia ei palautettu. Palveluntarjoaja on saattanut hyväksyä pyynnön, mutta palautti tyhjää dataa.",
     "generatedImageAlt": "Luotu kuva {index}",
@@ -3465,7 +3470,7 @@
     "ompRolesWillUpdate": "{count} rooli(t) päivitetään",
     "ompNoModels": "Ei aktiivisia KernelRoute -malleja, joista valita. Yhdistä ensin palveluntarjoaja.",
     "ompNotInstalled": "Oh My Pi -konfiguraatiota ei löydy osoitteesta {path}.",
-    "ompSaveDescription": "Kirjoittaa omniroute-palveluntarjoajan numeroon ~/.omp/agent/models.yml ja vain OmniRouten omistamat modelRoles arvot muodossa ~/.omp/agent/config.yml (aikaleimatut varmuuskopiot säilytetään; jäsentämätöntä tiedostoa ei koskaan korvata). Muihin palveluntarjoajiin viittaavat roolit jätetään koskemattomiksi. Projektin oma .omp/config.yml ohittaa nämä silti projektin sisällä.",
+    "ompSaveDescription": "Kirjoittaa omniroute-palveluntarjoajan numeroon ~/.omp/agent/models.yml ja vain KernelRouten omistamat modelRoles arvot muodossa ~/.omp/agent/config.yml (aikaleimatut varmuuskopiot säilytetään; jäsentämätöntä tiedostoa ei koskaan korvata). Muihin palveluntarjoajiin viittaavat roolit jätetään koskemattomiksi. Projektin oma .omp/config.yml ohittaa nämä silti projektin sisällä.",
     "title": "CLI-työkalut",
     "classifierCompatTitle": "Automaattisen käyttöoikeusluokittelijan yhteensopivuus",
     "classifierCompatDescription": "Oikosulje Claude Coden <code>--permission-mode auto</code> -tietoturvaluokittelija synteettisellä sallivalla vastauksella, jotta varareitit eivät epäonnistu suljettu-tilaan. Oletuksena pois päältä.",
@@ -3580,13 +3585,13 @@
       "xhigh": "X-korkea"
     },
     "howItWorks": "Miten se toimii:",
-    "antigravityHowWorksDesc": "Antigravity lähettää pyyntöjä Googlen päätepisteeseen. MITM sieppaa ja ohjaa ne OmniRouteen.",
-    "antigravityStep1": "1. Käynnistä MITM reitittääksesi pyynnöt OmniRouten kautta.",
+    "antigravityHowWorksDesc": "Antigravity lähettää pyyntöjä Googlen päätepisteeseen. MITM sieppaa ja ohjaa ne KernelRouteen.",
+    "antigravityStep1": "1. Käynnistä MITM reitittääksesi pyynnöt KernelRouten kautta.",
     "antigravityStep2Prefix": "2. Lisää",
     "antigravityStep2Suffix": "hosts-tiedostoon muodossa 127.0.0.1.",
     "antigravityStep3": "3. Avaa Antigravity ja pyynnöt välitetään.",
-    "mitmHowWorksDesc": "{toolName} lähettää pyynnöt palveluntarjoajansa päätepisteeseen. MITM sieppaa ne ja ohjaa ne uudelleen OmniRouteen.",
-    "mitmStep1": "1. Käynnistä MITM reitittääksesi pyynnöt OmniRouten kautta.",
+    "mitmHowWorksDesc": "{toolName} lähettää pyynnöt palveluntarjoajansa päätepisteeseen. MITM sieppaa ne ja ohjaa ne uudelleen KernelRouteen.",
+    "mitmStep1": "1. Käynnistä MITM reitittääksesi pyynnöt KernelRouten kautta.",
     "mitmStep2Prefix": "2. Lisää",
     "mitmStep2Suffix": "hosts-tiedostoosi osoitteella 127.0.0.1.",
     "mitmStep3": "3. Avaa {toolName}, niin pyynnöt välitetään välityspalvelimen kautta.",
@@ -3679,17 +3684,17 @@
       "openclaw": "Käytä, kun haluat Open Claw -tyyppisen koodausagentin, mutta reititetyn KernelRoute-käytäntöjen kautta.",
       "cline": "Käytä, kun määrität koodausagentteja editorien sisällä ja haluat ohjatun asennuksen KernelRoute-malleilla.",
       "kilo": "Käytä, kun työnkulkusi riippuu Kilo Code -komennoista ja nopeista iteratiivisista muokkauksista.",
-      "cursor": "Käytä koodattaessa Cursorissa ja tarvitset mukautettuja OpenAI-yhteensopivia malleja OmniRouten kautta.",
+      "cursor": "Käytä koodattaessa Cursorissa ja tarvitset mukautettuja OpenAI-yhteensopivia malleja KernelRouten kautta.",
       "continue": "Käytä, kun käytät Continuea IDE:issä ja tarvitset kannettavan JSON-pohjaisen palveluntarjoajan määrityksen.",
       "opencode": "Käytä, kun haluat käyttää päätealustaisia ​​agentteja ja komentosarjottua automaatiota OpenCoden kautta.",
-      "kiro": "Käytä integroitaessa Kiroa ja ohjattaessa mallin reititystä keskitetysti OmniRoutesta.",
-      "windsurf": "Käytä, kun haluat tekoälylähtöisen IDE:n, jonka Codeium/Windsurf-mallit reititetään OmniRouten kautta.",
-      "antigravity": "Käytä, kun Antigravity/Kiro-liikenne on siepattava MITM:n kautta ja ohjattava OmniRouteen.",
+      "kiro": "Käytä integroitaessa Kiroa ja ohjattaessa mallin reititystä keskitetysti KernelRoutesta.",
+      "windsurf": "Käytä, kun haluat tekoälylähtöisen IDE:n, jonka Codeium/Windsurf-mallit reititetään KernelRouten kautta.",
+      "antigravity": "Käytä, kun Antigravity/Kiro-liikenne on siepattava MITM:n kautta ja ohjattava KernelRouteen.",
       "copilot": "Käytä, kun haluat Copilot-chat-tyylisen UX:n ja pakota KernelRoute-avaimia ja reitityssääntöjä.",
       "amp": "Use when you want Amp CLI routed through KernelRoute with stable shorthand aliases and OpenAI-compatible setup.",
       "hermes": "Käytä, kun tarvitset kevyen pääte-alkuperäisen AI-avustajan nopeisiin tehtäviin.",
-      "hermes-agent": "Käytä, kun tarvitset Hermes Agentia (Nousresearch) oletus-, delegointi-, visio- ja apumallien reitittämiseen OmniRouten kautta.",
-      "whycodes": "Käytä, kun haluat WhyCodesin monikäyttöiseksi autonomiseksi CLI-agentiksi (TUI, nimetyt agentit, muisti, swarm), joka on suunnattu OmniRouteen.",
+      "hermes-agent": "Käytä, kun tarvitset Hermes Agentia (Nousresearch) oletus-, delegointi-, visio- ja apumallien reitittämiseen KernelRouten kautta.",
+      "whycodes": "Käytä, kun haluat WhyCodesin monikäyttöiseksi autonomiseksi CLI-agentiksi (TUI, nimetyt agentit, muisti, swarm), joka on suunnattu KernelRouteen.",
       "mistral-vibe": "Käytä, kun haluat, Mistral Vibe CLI (`vibe` / `vibe-acp`) reititetään KernelRoute:n paikallisen päätepisteen kautta.",
       "custom": "Käytä mukautettuihin työkalutoteutuksiin tai yleisiin OpenAI-yhteensopiviin kokoonpanoihin."
     },
@@ -3731,7 +3736,7 @@
       "prime-agent": "Prime Agent — itseään kehittävä RLM-koodauskehys, joka tukee OpenAI-yhteensopivia palveluntarjoajia",
       "warp": "Warp AI -terminaali mukautetun palveluntarjoajan tuella",
       "agent-deck": "Agent Deck -moniagenttiorkestraattori",
-      "5dive": "5dive — itse isännöity koodausagenttien laivue; yksi auth-profiili ohjaa ne kaikki OmniRouteen",
+      "5dive": "5dive — itse isännöity koodausagenttien laivue; yksi auth-profiili ohjaa ne kaikki KernelRouteen",
       "whycodes": "Autonominen WhyCodes-CLI-agentti OpenAI-yhteensopivalla perus-URL:lla",
       "mistral-vibe": "Mistral Vibe CLI & vibe-acp koodausagentti — mukautettu palveluntarjoaja ~/:n kautta.vibe/config.toml",
       "zed": "Zed-koodieditori — sisäänrakennettu agentti OpenAI-yhteensopivan palveluntarjoajan kautta"
@@ -3995,12 +4000,12 @@
     "hermesSelectBeforePreview": "Valitse mallit rooleille tai varmista, että roolit on ladattu, ennen esikatselua.",
     "hermesPreviewFailed": "Esikatselun luominen epäonnistui",
     "hermesSavedTo": "Tallennettu polkuun {path}",
-    "hermesFirstSetupTitle": "Määritetty ensimmäisen kerran OmniRouten kautta {date}",
+    "hermesFirstSetupTitle": "Määritetty ensimmäisen kerran KernelRouten kautta {date}",
     "hermesSinceSetup": "{time} määrityksestä",
     "hermesConfiguredRoles": "{configured}/{total} roolia",
     "hermesQuickApply": "Käytä samaa mallia nopeasti kaikkiin rooleihin:",
     "hermesApplyModelToAll": "Käytä mallia {model} jokaiseen rooliin",
-    "hermesViaOmniRoute": "{provider} (OmniRouten kautta)",
+    "hermesViaOmniRoute": "{provider} (KernelRouten kautta)",
     "hermesNotOmniRoute": "{provider} (ei KernelRoute)",
     "hermesRemovePendingRole": "Poista tämä rooli odottavista muutoksista",
     "hermesApply": "Käytä Hermes-agenttiin",
@@ -6299,7 +6304,7 @@
       "loadFailed": "Ei voitu ladata ilmaisia tarjoajia.",
       "alreadyConfigured": "Kaikki kelpoiset ilmaiset tarjoajat on jo määritetty.",
       "reviewProviderSite": "Tarkista palveluntarjoajan sivusto ja ehdot",
-      "confirmation": "Olen tarkastellut näitä kolmannen osapuolen tarjoajia ja haluan OmniRouten luovan valitut yhteydet.",
+      "confirmation": "Olen tarkastellut näitä kolmannen osapuolen tarjoajia ja haluan KernelRouten luovan valitut yhteydet.",
       "setupSelected": "Aseta valitut tarjoajat",
       "settingUp": "Asetetaan...",
       "setupFailed": "Valittuja tarjoajia ei voitu määrittää. Mikään olemassa oleva ei muuttunut.",
@@ -6350,7 +6355,7 @@
     "showFreeOnly": "Vain ilmainen",
     "addProvider": "Lisää palveluntarjoaja",
     "addFirstProvider": "Lisää ensimmäinen palveluntarjoajasi",
-    "addFirstProviderDesc": "Yhdistä AI-palveluntarjoaja aloittaaksesi pyyntöjen reitittämisen OmniRouten kautta. Voit käyttää ilmaisia ​​palveluntarjoajia, API-avaimia tai OAuth-tilejä.",
+    "addFirstProviderDesc": "Yhdistä AI-palveluntarjoaja aloittaaksesi pyyntöjen reitittämisen KernelRouten kautta. Voit käyttää ilmaisia ​​palveluntarjoajia, API-avaimia tai OAuth-tilejä.",
     "learnMore": "Lue lisää",
     "importFromFile": "Tuo tiedostosta",
     "importFromFileTitle": "Tuo tarjoajat tiedostosta",
@@ -6971,11 +6976,11 @@
     "paramFiltersResetSuccess": "Parametrisuodattimen määritykset palautettu oletuksiin",
     "paramFiltersResetError": "Parametrisuodattimen määritysten palauttaminen oletuksiin epäonnistui: {error}",
     "interceptionSectionTitle": "Verkkotyökalujen sieppaus",
-    "interceptionSectionHint": "Reititä tämän tarjoajan natiivit web_search- / web_fetch-työkalukutsut OmniRouten omien haku- ja noutopäätepisteiden kautta sen sijaan, että tarjoaja suorittaisi ne natiivisti. Oletuksena pois päältä — nykyinen toiminta säilyy muuttumattomana.",
+    "interceptionSectionHint": "Reititä tämän tarjoajan natiivit web_search- / web_fetch-työkalukutsut KernelRouten omien haku- ja noutopäätepisteiden kautta sen sijaan, että tarjoaja suorittaisi ne natiivisti. Oletuksena pois päältä — nykyinen toiminta säilyy muuttumattomana.",
     "interceptSearchLabel": "Sieppaa web_search",
-    "interceptSearchHint": "Uudelleenkirjoita natiivit web_search-työkalukutsut OmniRouten osoitteeseen /v1/search.",
+    "interceptSearchHint": "Uudelleenkirjoita natiivit web_search-työkalukutsut KernelRouten osoitteeseen /v1/search.",
     "interceptFetchLabel": "Sieppaa web_fetch",
-    "interceptFetchHint": "Uudelleenkirjoita natiivit web_fetch-työkalukutsut OmniRouten osoitteeseen /v1/web/fetch.",
+    "interceptFetchHint": "Uudelleenkirjoita natiivit web_fetch-työkalukutsut KernelRouten osoitteeseen /v1/web/fetch.",
     "interceptionLoadError": "Sieppausasetusten lataaminen epäonnistui: {error}",
     "interceptionSaveError": "Sieppausasetusten tallentaminen epäonnistui: {error}",
     "ccAliasSectionTitle": "Näytä Claude Codessa (claude/…)",
@@ -7259,7 +7264,7 @@
     "codexImportTabUpload": "Lataa tiedosto",
     "codexImportTabPaste": "Liitä JSON",
     "codexImportFileLabel": "Valitse auth.json",
-    "codexImportFileHint": "Valitse Codexista tai OmniRoutesta viety auth.json-tiedosto.",
+    "codexImportFileHint": "Valitse Codexista tai KernelRoutesta viety auth.json-tiedosto.",
     "codexImportPasteLabel": "Liitä JSON-sisältö",
     "codexImportEmailLabel": "Tilin sähköpostiosoite",
     "codexImportEmailHint": "Havaittu automaattisesti tiedostosta; muokkaa tarvittaessa.",
@@ -7524,7 +7529,7 @@
     "chatgptPlanLinked": "Tilaus yhdistetty",
     "chatgptPlanNotAuthorized": "Tilausta ei ole valtuutettu",
     "chatgptPlanBadgeHint": "Tämän rekisteröinnin tilauskäytön käyttöoikeus, ei Plus-/Pro-taso tai jäljellä oleva käyttökiintiö.",
-    "chatgptLocalUsage": "OmniRouten kirjaama käyttö",
+    "chatgptLocalUsage": "KernelRouten kirjaama käyttö",
     "chatgptLocalUsageDescription": "Tämä yhteys · viimeiset 30 UTC-kalenteripäivää, tämä päivä mukaan lukien. Perustuu vain säilytettyyn paikalliseen pyyntöhistoriaan.",
     "chatgptLocalUsageCaveat": "Ei koko tilisi ChatGPT-käyttö tai jäljellä oleva käyttökiintiö. Tokenien määrät voivat sisältää arvioita; poistettua tai yhdistettyä historiaa ei kohdisteta tähän yhteyteen.",
     "chatgptUsageRequests": "Pyynnöt",
@@ -7879,7 +7884,7 @@
       "nscale": "Osta krediittejä ja luo API-avain Nscale-konsolissa.",
       "nube": "Yhdistä Nube.sh API-avaimella.",
       "nvidia": "NVIDIA Developer Program tarjoaa prototyyppien kehittämistä varten pääsyn ylläpidettyihin NIM-päätepisteisiin. Kokeiluehtoja sovelletaan.",
-      "oci": "OCI tarjoaa OpenAI-yhteensopivat chat- ja responses-päätepisteet. Project ID on valinnainen OmniRoutessa, mutta sitä saatetaan vaatia Responses- ja agenttityönkuluissa.",
+      "oci": "OCI tarjoaa OpenAI-yhteensopivat chat- ja responses-päätepisteet. Project ID on valinnainen KernelRoutessa, mutta sitä saatetaan vaatia Responses- ja agenttityönkuluissa.",
       "ollama-cloud": "Yhdistä Ollama Cloud API-avaimella.",
       "openadapter": "OpenAdapter tarjoaa OpenAI-yhteensopivan chat completions -päätepisteen osoitteessa https://api.openadapter.in/v1/chat/completions ja kokoaa yli 70 avoimen lähdekoodin mallia (DeepSeek, Qwen, Kimi, MiniMax, GLM, Llama, Mistral, …). KernelRoute käyttää OpenAI-protokollaa.",
       "openai": "Yhdistä OpenAI API-avaimella.",
@@ -8033,10 +8038,10 @@
     "bulkAddFormatHintCloudflare": "Yksi avain riviä kohden. Muoto: nimi|accountId|apiKey (Cloudflare-tilin tunnus + API-tunniste).",
     "lmarenaWebCookieHint": "Avaa arena.ai, kirjaudu sisään ja kopioi sitten koko Cookie-otsake Network-pyynnöstä. Sisällytä arena-auth-prod-v1.0 ja arena-auth-prod-v1.1 (ja mahdolliset muut osat), mieluiten cf_clearance-arvon kanssa. Älä liitä pelkkää tyhjää arena-auth-prod-v1-evästettä. Valinnainen: providerSpecificData.recaptchaV3Token, jos create-evaluation palauttaa edelleen virheen 403.",
     "kimiOfficialSupporterBadge": "Perustajaystävä",
-    "kimiOfficialSupporterTooltip": "Kimi (Moonshot AI) on OmniRouten perustajan avoimen lähdekoodin ystävä",
+    "kimiOfficialSupporterTooltip": "Kimi (Moonshot AI) on KernelRouten perustajan avoimen lähdekoodin ystävä",
     "cheaperInferenceSupporterBadge": "Avoimen lähdekoodin ystävä",
-    "cheaperInferenceSupporterTooltip": "Cheaper Inference tukee OmniRoutea avoimen lähdekoodin ystävänä",
-    "kimiPartnerLinkNote": "Kumppanilinkki — tukee OmniRoutea ilman lisäkustannuksia sinulle",
+    "cheaperInferenceSupporterTooltip": "Cheaper Inference tukee KernelRoutea avoimen lähdekoodin ystävänä",
+    "kimiPartnerLinkNote": "Kumppanilinkki — tukee KernelRoutea ilman lisäkustannuksia sinulle",
     "codexQuotaPools": "Codex-kiintiöpoolit",
     "codexPoolAvailable": "Käytettävissä",
     "codexPoolPartiallyLimited": "Osittain rajoitettu",
@@ -8237,8 +8242,8 @@
   "settings": {
     "proxyTraffic": {
       "persistenceIncomplete": "Osaa liikenteestä ei voitu tallentaa tässä prosessissa. Tallennetut summat ovat puutteellisia; tarkista palvelimen diagnostiikka.",
-      "title": "OmniRouten hyötykuormaliikenne",
-      "description": "Lähetettäväksi annetut lataussisällöt ja OmniRouten lukemat vastaanotetut tavut. Ei verkkoyhteyden liikennettä eikä palveluntarjoajan laskutusta. Kokonaissumma sisältää erikseen merkityn suoran ja kohdistamattoman liikenteen.",
+      "title": "KernelRouten hyötykuormaliikenne",
+      "description": "Lähetettäväksi annetut lataussisällöt ja KernelRouten lukemat vastaanotetut tavut. Ei verkkoyhteyden liikennettä eikä palveluntarjoajan laskutusta. Kokonaissumma sisältää erikseen merkityn suoran ja kohdistamattoman liikenteen.",
       "coverageNote": "Kertyneet summat mittauksen alusta lähtien. Tuntemattoman kokoiset lähetykset (virrat, FormData, Request-sisällöt) eivät sisälly tavusummiin. Lukemattomat tai keskeneräiset vastaanotot ovat puutteellisia; epäonnistunut lähetys ei todista sisällön toimitusta. Siirtokerroksen sisäisiä uudelleenohjauksia/uusintayrityksiä ja mittauksen ohittavia siirtoja ei mitata erikseen.",
       "refresh": "Päivitä",
       "overall": "Yhteensä (kaikki havaitut reitit)",
@@ -9538,7 +9543,7 @@
     "routingClientCacheControlAlwaysLabel": "Säilytä aina",
     "routingClientCacheControlAlwaysDesc": "Välitä asiakkaan toimittamat cache_control-otsakkeet aina sellaisenaan ylävirran tarjoajille.",
     "routingClientCacheControlNeverLabel": "Älä koskaan säilytä",
-    "routingClientCacheControlNeverDesc": "Poista aina asiakkaan cache_control-otsakkeet ja anna OmniRouten hallita välimuistia silloin, kun palveluntarjoajan natiivit työnkulut tukevat sitä.",
+    "routingClientCacheControlNeverDesc": "Poista aina asiakkaan cache_control-otsakkeet ja anna KernelRouten hallita välimuistia silloin, kun palveluntarjoajan natiivit työnkulut tukevat sitä.",
     "routingZeroConfigTitle": "Automaattinen reititys ilman määrityksiä",
     "routingZeroConfigDesc": "Ota käyttöön automaattinen palveluntarjoajan valinta käyttämällä auto/-etuliitettä. Kun tämä on käytössä, pyynnöt osoitteisiin auto, auto/coding, auto/fast jne. reititetään dynaamisesti kaikkien yhdistettyjen palveluntarjoajien välillä.",
     "routingDefaultAutoVariant": "Automaattinen oletusversio",
@@ -11065,7 +11070,7 @@
     "version": "Versio",
     "versionHint": "Kirjoita ”latest” tai tietty versio (esimerkiksi 1.2.3).",
     "servicePort": "Portti",
-    "servicePortHint": "OmniRouten ja 9Routerin on käytettävä eri portteja. 9Routerin oletusportti on 20130.",
+    "servicePortHint": "KernelRouten ja 9Routerin on käytettävä eri portteja. 9Routerin oletusportti on 20130.",
     "installationFailed": "Asennus epäonnistui (HTTP {status})",
     "installationSucceeded": "9Router asennettiin onnistuneesti. Käynnistetään…",
     "networkInstallFailed": "Verkkovirhe — asennuksen päätepistettä ei tavoitettu",
@@ -11083,7 +11088,7 @@
     "providerExposure": "Palveluntarjoajan näkyvyys",
     "providerExposureDescription": "Tuo 9Router-mallit näkyviin reitityskohteena etuliitteen <prefix>9router/</prefix> alla.",
     "providerExposureLabel": "Tuo näkyviin muodossa <prefix>9router/…</prefix>",
-    "providerExposureHint": "Kun tämä on käytössä, löydetyt mallit näkyvät palveluntarjoajan valitsimissa OmniRoutessa.",
+    "providerExposureHint": "Kun tämä on käytössä, löydetyt mallit näkyvät palveluntarjoajan valitsimissa KernelRoutessa.",
     "providerExposureUpdateFailed": "Päivitys epäonnistui (HTTP {status})",
     "providerExposureNetworkFailed": "Verkkovirhe — palveluntarjoajan näkyvyysasetusta ei voitu päivittää",
     "webUi": "9Router-verkkokäyttöliittymä",
@@ -11174,9 +11179,9 @@
     "testBench": "Testipenkki",
     "liveMonitor": "Reaaliaikainen valvonta",
     "modeDescriptionPlayground": "Liitä mikä tahansa API-pyynnön runko ja katso, kuinka KernelRoute kääntää sen toimittajamuotojen välillä (OpenAI ↔ Claude ↔ Gemini ↔ Responses API)",
-    "modeDescriptionChatTester": "Lähetä todellisia chat-pyyntöjä OmniRouten kautta ja tarkasta koko meno-paluu: syöttö, käännetty pyyntö, palveluntarjoajan vastaus ja käännetty tulos.",
+    "modeDescriptionChatTester": "Lähetä todellisia chat-pyyntöjä KernelRouten kautta ja tarkasta koko meno-paluu: syöttö, käännetty pyyntö, palveluntarjoajan vastaus ja käännetty tulos.",
     "modeDescriptionTestBench": "Suorita ennalta määritettyjä skenaarioita ja vertaile toimittajien ja mallien yhteensopivuutta.",
-    "modeDescriptionLiveMonitor": "Katso käännöstapahtumia reaaliajassa, kun pyynnöt kulkevat OmniRouten kautta.",
+    "modeDescriptionLiveMonitor": "Katso käännöstapahtumia reaaliajassa, kun pyynnöt kulkevat KernelRouten kautta.",
     "modeDescriptionFallback": "Tee virheenkorjaus, testaa ja visualisoi, kuinka KernelRoute kääntää API-pyynnöt palveluntarjoajien välillä.",
     "recentTranslations": "Viimeaikaiset käännökset",
     "noTranslations": "Ei vielä käännöksiä",
@@ -11194,7 +11199,7 @@
     "notAvailableSymbol": "—",
     "liveAutoRefreshing": "Live - automaattinen päivitys",
     "paused": "Keskeytetty",
-    "eventsAppearHint": "Käännöstapahtumat näkyvät täällä, kun pyynnöt kulkevat OmniRouten kautta. Käytä mitä tahansa näistä menetelmistä tapahtumien luomiseen:",
+    "eventsAppearHint": "Käännöstapahtumat näkyvät täällä, kun pyynnöt kulkevat KernelRouten kautta. Käytä mitä tahansa näistä menetelmistä tapahtumien luomiseen:",
     "chatTesterTab": "Chat Tester -välilehti",
     "testBenchTab": "Testipenkki-välilehti",
     "externalApiCalls": "Ulkoiset API-kutsut",
@@ -11361,12 +11366,12 @@
     "eventSourcesLabel": "Tapahtuman lähteet:",
     "eventSourceTranslatorPage": "• Kääntäjäsivu (Chat Tester, Test Bench)",
     "eventSourceMainPipeline": "• Pääpyyntöputkisto (CLI/IDE/API-liikenne)",
-    "liveMonitorDescriptionPrefix": "Näyttää käännöstapahtumat, kun API-kutsut kulkevat OmniRouten kautta. Tapahtumat tulevat muistin puskurista (palautuu uudelleenkäynnistyksen yhteydessä). Käytä",
+    "liveMonitorDescriptionPrefix": "Näyttää käännöstapahtumat, kun API-kutsut kulkevat KernelRouten kautta. Tapahtumat tulevat muistin puskurista (palautuu uudelleenkäynnistyksen yhteydessä). Käytä",
     "liveMonitorDescriptionSuffix": "tai ulkoisia API-kutsuja tapahtumien luomiseksi.",
     "streamTransformer": "Suoratoistomuunnin",
     "modeDescriptionStreamTransformer": "Suorita chatin loppuunsaattamisen SSE-suorat Responses-muuntajan kautta.",
     "streamTransformerTitle": "Vastaukset Stream Transformer",
-    "streamTransformerDescription": "Liitä keskustelun loppuunsaattamisen SSE-virta, suorita se OmniRouten vastausmuuntajan läpi ja tarkasta lähetetyt vastaukset.*-tapahtumat ennen kuin liität asiakkaan.",
+    "streamTransformerDescription": "Liitä keskustelun loppuunsaattamisen SSE-virta, suorita se KernelRouten vastausmuuntajan läpi ja tarkasta lähetetyt vastaukset.*-tapahtumat ennen kuin liität asiakkaan.",
     "loadTextSample": "Lataa tekstinäyte",
     "loadToolSample": "Lataa työkalukutsunäyte",
     "transformToResponses": "Muunna vastauksiksi",
@@ -11409,7 +11414,7 @@
     "simpleAppUsesLabel": "Sovellukseni käyttää",
     "simpleAppUsesHint": "API-muoto, jota sovelluksesi käyttää (esim. Anthropic SDK = claude).",
     "simpleSendToLabel": "Lähetä kohteeseen",
-    "simpleSendToHint": "Minne pyyntö todellisuudessa lähetetään (OmniRouteen yhdistetty palveluntarjoaja).",
+    "simpleSendToHint": "Minne pyyntö todellisuudessa lähetetään (KernelRouteen yhdistetty palveluntarjoaja).",
     "simpleStartWithLabel": "Aloita tästä",
     "simpleStartWithExamplePlaceholder": "Valitse valmis esimerkki",
     "simpleStartWithCustomOption": "Liitä pyyntösi (edistynyt)",
@@ -11562,7 +11567,7 @@
     "define": "Määritä",
     "defineStepDescription": "Luo testitapauksia, joissa on syöttökehotteita ja odotettuja tulosehtoja käyttämällä strategioita, kuten sisältää, regex tai tarkka vastaavuus.",
     "run": "Juokse",
-    "runStepDescription": "Suorita testitapauksia LLM-päätepisteitäsi vastaan OmniRouten kautta. Jokainen tapaus lähetetään todellisena API-pyyntönä.",
+    "runStepDescription": "Suorita testitapauksia LLM-päätepisteitäsi vastaan KernelRouten kautta. Jokainen tapaus lähetetään todellisena API-pyyntönä.",
     "evaluate": "Arvioi",
     "evaluateStepDescription": "Vastauksia verrataan odotettuihin kriteereihin. Katso kunkin tapauksen hyväksyntä/hylkäys viivemittareiden ja yksityiskohtaisen palautteen avulla.",
     "evalsStrategyContainsLabel": "Sisältää",
@@ -11623,14 +11628,14 @@
     "noResultsYet": "Ei tuloksia vielä",
     "testCasesCount": "Testitapaukset ({count})",
     "noTestCasesDefined": "Testitapauksia ei ole määritelty",
-    "runEvalHint": "Napsauta \"Suorita Eval\" suorittaaksesi kaikki tapaukset LLM-päätepisteellesi. Jokainen testi lähettää oikean pyynnön OmniRouten kautta.",
+    "runEvalHint": "Napsauta \"Suorita Eval\" suorittaaksesi kaikki tapaukset LLM-päätepisteellesi. Jokainen testi lähettää oikean pyynnön KernelRouten kautta.",
     "notifyNoTestCases": "Tälle sarjalle ei ole määritetty testitapauksia",
     "notifyAllCasesPassed": "Kaikki {total} tapausta ohitettu ✅",
     "notifySomeCasesFailed": "{passed}/{total} hyväksytty, {failed} epäonnistui",
     "notifyEvalRunFailed": "Eval-juoksu epäonnistui",
     "notifyEvalTitle": "Arvosana: {name}",
     "modelEvals": "Mallin arvioinnit",
-    "evalsHeroDescription": "Testaa ja vahvista LLM-päätepisteesi suorittamalla ennalta määritettyjä arviointipaketteja. Jokainen sarja sisältää testitapauksia, jotka lähettävät todellisia kehotteita OmniRouten kautta ja vertaavat vastauksia odotettuihin kriteereihin – auttaen sinua havaitsemaan regressioita, vertailla malleja ja varmistamaan vastausten laadun eri tarjoajien välillä.",
+    "evalsHeroDescription": "Testaa ja vahvista LLM-päätepisteesi suorittamalla ennalta määritettyjä arviointipaketteja. Jokainen sarja sisältää testitapauksia, jotka lähettävät todellisia kehotteita KernelRouten kautta ja vertaavat vastauksia odotettuihin kriteereihin – auttaen sinua havaitsemaan regressioita, vertailla malleja ja varmistamaan vastausten laadun eri tarjoajien välillä.",
     "qualityValidation": "Laadun validointi",
     "modelComparison": "Mallin vertailu",
     "regressionDetection": "Regression havaitseminen",
@@ -12219,7 +12224,7 @@
     "waitingForQoderAuthorization": "Odotetaan Qoder-valtuutusta...",
     "exchangingCodeForTokens": "Vaihdetaan koodia tokeneihin...",
     "nodeIncompatibleTitle": "Yhteensopimaton Node.js-versio",
-    "nodeIncompatibleDesc": "Käytössä on Node.js {version}, joka ei täytä OmniRouten tuetun ja turvallisen suoritusympäristön käytäntöä. Käytä tietoturvakorjauksilla päivitettyä Node.js 20.x- tai 22.x LTS -versiota.",
+    "nodeIncompatibleDesc": "Käytössä on Node.js {version}, joka ei täytä KernelRouten tuetun ja turvallisen suoritusympäristön käytäntöä. Käytä tietoturvakorjauksilla päivitettyä Node.js 20.x- tai 22.x LTS -versiota.",
     "nodeIncompatibleFixLabel": "Korjaus: asenna tietoturvakorjauksilla päivitetty Node.js 22 LTS -versio",
     "nodeIncompatibleHint": "KernelRoute vaatii Node.js-version 22.22.2+ (22.x LTS) tai 24.0.0+ (24.x LTS). Node 24 LTS on suositeltava.",
     "resetViaAppDataTitle": "Nollaa sovellustietojen kautta",
@@ -12362,7 +12367,7 @@
     "flowProviderGithubCopilot": "GitHub Copilot",
     "interactiveDiagram": "Interaktiivinen kaavio näkyy työpöydällä",
     "ctaTitle": "Oletko valmis yksinkertaistamaan tekoäly-infrastruktuuriasi?",
-    "ctaDescription": "Liity kehittäjien joukkoon, jotka virtaviivaistavat tekoälyintegraatiotaan OmniRouten avulla. Avoin lähdekoodi ja ilmainen aloittaa.",
+    "ctaDescription": "Liity kehittäjien joukkoon, jotka virtaviivaistavat tekoälyintegraatiotaan KernelRouten avulla. Avoin lähdekoodi ja ilmainen aloittaa.",
     "startFree": "Aloita ilmaiseksi",
     "readDocumentation": "Lue dokumentaatio",
     "company": "Yritys",
@@ -12419,7 +12424,7 @@
     "quickStartStep4Prefix": "Osoita IDE- tai API-asiakkaasi",
     "quickStartStep4Suffix": "Käytä esimerkiksi palveluntarjoajan etuliitettä",
     "deploySetupTitle": "Asennusopas",
-    "deploySetupText": "Vaiheittainen asennus, ympäristön määritys ja ensimmäinen läpikäynti OmniRoutelle.",
+    "deploySetupText": "Vaiheittainen asennus, ympäristön määritys ja ensimmäinen läpikäynti KernelRoutelle.",
     "deployElectronTitle": "Electron-työpöytäsovellus",
     "deployElectronText": "Suorita KernelRoute alkuperäisenä työpöytäsovelluksena Windowsissa, macOS:ssä ja Linuxissa.",
     "deployDockerTitle": "Docker",
@@ -12477,15 +12482,15 @@
     "clientClaudeBullet1Middle": "(Claude) tai",
     "clientClaudeBullet1Suffix": "(Antigravity) etuliite.",
     "clientWindsurfTitle": "Purjelautailu",
-    "clientWindsurfBullet1": "Käytä OmniRoutea OpenAI-yhteensopivana perus-URL-osoitteena ja säilytä nimenomaiset tarjoajan etuliitteet determinististä reititystä varten.",
+    "clientWindsurfBullet1": "Käytä KernelRoutea OpenAI-yhteensopivana perus-URL-osoitteena ja säilytä nimenomaiset tarjoajan etuliitteet determinististä reititystä varten.",
     "clientWindsurfBullet2": "Osoita mallit hakemistoon \"/v1/chat/completions\" yleistä liikennettä varten ja säilytä \"/v1/responses\" Codex-tyylisille virroille.",
     "clientWindsurfBullet3": "Käytä Dashboard -> CLI Tools -työkalua saadaksesi valmiin Windsurf-määritysoppaan.",
     "clientClineTitle": "Cline",
     "clientClineBullet1": "Cline toimii parhaiten eksplisiittisten tarjoajan/mallien etuliitteiden kanssa, joten reitittimen ei koskaan tarvitse arvata taustajärjestelmää.",
-    "clientClineBullet2": "Käytä `/v1/chat/completions' yleisissä malleissa ja käytä samaa OmniRouten perus-URL-osoitetta uudelleen eri tileillä.",
+    "clientClineBullet2": "Käytä `/v1/chat/completions' yleisissä malleissa ja käytä samaa KernelRouten perus-URL-osoitetta uudelleen eri tileillä.",
     "clientClineBullet3": "Käytä Providers-hallintapaneelia OAuth/API-avaimen vahvistamiseen ennen Cline-ajonaikaisten ongelmien virheenkorjausta.",
     "clientKimiTitle": "Kimi koodaus",
-    "clientKimiBullet1": "Käytä OmniRoutea vakaana perus-URL-osoitteena, kun kierrät tilejä tai palveluntarjoajan yhdistelmiä alla.",
+    "clientKimiBullet1": "Käytä KernelRoutea vakaana perus-URL-osoitteena, kun kierrät tilejä tai palveluntarjoajan yhdistelmiä alla.",
     "clientKimiBullet2": "Valitse etuliitteisiä malleja koodausvirroissa, jotta varmistus ja kirjausketju pysyvät selkeänä.",
     "clientKimiBullet3": "Käytä `/v1/responses', kun haluat natiivi Responses-tyylisen reitityksen työkaluja käyttäville asiakkaille.",
     "protocolsTitle": "Protokollat: MCP & A2A",
@@ -12600,7 +12605,7 @@
     "featuredQuickStartTitle": "Pika Aloitus",
     "featuredQuickStartDescription": "Käynnistä KernelRoute 3 minuutissa",
     "featuredAutoComboTitle": "Auto-Combo Opas",
-    "featuredAutoComboDescription": "Anna OmniRouten valita paras tekoäly sinulle",
+    "featuredAutoComboDescription": "Anna KernelRouten valita paras tekoäly sinulle",
     "featuredProvidersTitle": "Palveluntarjoajien Opas",
     "featuredProvidersDescription": "Yhdistä AI-toimittajat minuuteissa",
     "nonTechUsersTitle": "Ei-teknisille käyttäjille",
@@ -12665,7 +12670,7 @@
     "privacySection3Text": "KernelRoute ei kerää telemetria-, analytiikka- tai virheraportteja. Tietoja ei lähetetä meille tai millekään kolmannelle osapuolelle. Käyttömallisi, API-kutsusi ja kokoonpanosi pysyvät täysin yksityisinä.",
     "privacyRadarStarSent": "<strong>Tutkatähtien lukituksen avaus (vain jos päätät avata lukituksen).</strong> Radar voi pyytää GitHub tähteä KernelRoute tietovarastoon ennen kuin se lähettää live-syötteitä. Jos päätät avata lukituksen, KernelRoute pyytää sinua valtuuttamaan sen osoitteessa github.com; se ei vaadi ylimääräisiä käyttöoikeuksia (ei OAuth alueita), joten valtuutus antaa vain lukuoikeuden julkisiin tietoihin. KernelRoute lähettää valtuutuksen kerran osoitteeseen radar.omniroute.online tarkistaakseen tähtesi. Palvelimemme kysyy sen avulla GitHub ltä tiliäsi ID, käyttäjätunnustasi ja sitä, merkitsitkö arkiston tähdellä, ja sitten hylkää sen: ohjelmistomme ei tallenna tai kirjaa sitä. Jos merkitsit tähdellä, palvelimemme palauttaa allekirjoitetun passin, joka sisältää GitHub -tilisi ID ja käyttäjätunnuksesi, tietovaraston sekä sen myöntämis- ja vanhentumisajat. Passi on voimassa 30 päivää. Palvelimemme ei säilytä siitä kopiota. KernelRoute lähettää passin pyynnön otsikossa jokaisen tutka-syötepyynnön yhteydessä, eikä ohjelmistomme tallenna sitä. Isännöintipalveluntarjoajamme Vercel säilyttää vakiopyyntölokeja (pyyntömenetelmä, polku, kyselyparametrit, tilakoodi, aika, käyttäjäagentti ja alue) jopa 1 päivän ajan; lupa tai passi eivät ole osa näitä lokeja. Vercel voi myös käsitellä IP -osoitettasi palvelun toimittamiseksi ja suojaamiseksi oman tietosuojakäytäntönsä mukaisesti. GitHub käsittelee valtuutuksen oman tietosuojalausuntonsa mukaisesti.",
     "privacySection4Title": "4. Kolmannen osapuolen tekoälypalveluntarjoajat",
-    "privacySection4Text": "Kun soitat API-kutsuja OmniRouten kautta, pyyntösi välitetään määrittämillesi tekoälypalveluntarjoajille (esimerkiksi OpenAI, Anthropic, Google). Näillä palveluntarjoajilla on omat tietosuojakäytäntönsä, jotka säätelevät, kuinka he käsittelevät tietojasi. Tarkista:",
+    "privacySection4Text": "Kun soitat API-kutsuja KernelRouten kautta, pyyntösi välitetään määrittämillesi tekoälypalveluntarjoajille (esimerkiksi OpenAI, Anthropic, Google). Näillä palveluntarjoajilla on omat tietosuojakäytäntönsä, jotka säätelevät, kuinka he käsittelevät tietojasi. Tarkista:",
     "privacyOpenAiPolicy": "OpenAI:n tietosuojakäytäntö",
     "privacyAnthropicPolicy": "Antrooppinen tietosuojakäytäntö",
     "privacyGooglePolicy": "Googlen tietosuojakäytäntö",
@@ -12681,10 +12686,10 @@
     "termsSection1Text": "KernelRoute on paikallinen ensimmäinen AI API -välityspalvelin, joka toimii kokonaan koneessasi. Se reitittää pyynnöt useille tekoälypalveluntarjoajille kuormituksen tasapainottamisen, vikasietoisuuden ja käytön seurannan avulla.",
     "termsSection2Title": "2. Käyttäjän velvollisuudet",
     "termsResponsibilityApiKeys": "Olet yksin vastuussa omien API-avainten ja valtuustietojen hallinnasta kolmannen osapuolen AI-palveluntarjoajille (OpenAI, Anthropic, Google jne.).",
-    "termsResponsibilityCompliance": "Sinun on noudatettava jokaisen tekoälyn palveluntarjoajan, jonka API:ta käytät OmniRouten kautta, käyttöehtoja.",
+    "termsResponsibilityCompliance": "Sinun on noudatettava jokaisen tekoälyn palveluntarjoajan, jonka API:ta käytät KernelRouten kautta, käyttöehtoja.",
     "termsResponsibilitySecurity": "Olet vastuussa paikallisen KernelRoute-asennuksesi turvallisuudesta, mukaan lukien salasanan asettamisesta ja verkkoon pääsyn rajoittamisesta.",
     "termsSection3Title": "3. Kuinka se toimii",
-    "termsSection3Text": "KernelRoute toimii välittäjänä. OmniRouteen lähetetyt API-kutsut käännetään ja välitetään määritetyille tekoälypalveluntarjoajille. KernelRoute ei muuta pyyntöjesi tai vastaustesi sisältöä tarvittavan protokollan käännöksen lisäksi.",
+    "termsSection3Text": "KernelRoute toimii välittäjänä. KernelRouteen lähetetyt API-kutsut käännetään ja välitetään määritetyille tekoälypalveluntarjoajille. KernelRoute ei muuta pyyntöjesi tai vastaustesi sisältöä tarvittavan protokollan käännöksen lisäksi.",
     "termsSection4Title": "4. Tietojen käsittely",
     "termsDataStoredLocally": "Kaikki tiedot tallennetaan paikallisesti koneellesi SQLite-tietokantaan.",
     "termsNoTransmission": "KernelRoute ei lähetä mitään tietoja ulkoisille palvelimille, ellet ota pilvisynkronointiominaisuuksia erikseen käyttöön.",
@@ -12739,12 +12744,12 @@
     "cliToolsRedirectCta": "Cli Tools Redirect Cta",
     "comparisonTitle": "CLI-työkalut vs. agenttikohteet – mitä eroa on?",
     "comparisonCliToolsLabel": "CLI Tools -sivu",
-    "comparisonCliToolsTitle": "IDE lähettää pyyntöjä OmniRouten kautta",
-    "comparisonCliToolsDesc": "Määritä Claude Code, Codex, Cursor ja muut IDE:t käyttämään OmniRoutea API-perus-URL-osoitteena. KernelRoute toimii välityspalvelimena, joka reitittää pyyntöjä määrittämillesi palveluntarjoajille.",
+    "comparisonCliToolsTitle": "IDE lähettää pyyntöjä KernelRouten kautta",
+    "comparisonCliToolsDesc": "Määritä Claude Code, Codex, Cursor ja muut IDE:t käyttämään KernelRoutea API-perus-URL-osoitteena. KernelRoute toimii välityspalvelimena, joka reitittää pyyntöjä määrittämillesi palveluntarjoajille.",
     "comparisonAgentsLabel": "Tämä sivu (Agent Targets)",
     "comparisonAgentsTitle": "KernelRoute lähettää pyynnöt paikallisiin CLI-työkaluihin",
     "comparisonAgentsDesc": "KernelRoute voi luoda paikallisia CLI-binaareja (claude, codex, goose) suorituksen taustaohjelmina. CLI-työkalu käsittelee pyynnön käyttämällä omaa todennustaan ​​ja palauttaa tuloksen.",
-    "comparisonSummary": "Lyhyesti: CLI Tools = määrität työkalut osoittamaan OmniRoutea. Agent Targets = KernelRoute käyttää työkaluja päätepisteinä.",
+    "comparisonSummary": "Lyhyesti: CLI Tools = määrität työkalut osoittamaan KernelRoutea. Agent Targets = KernelRoute käyttää työkaluja päätepisteinä.",
     "agentUseCaseHint": "Voidaan käyttää suorituskohteena ACP-protokollan kautta",
     "flowDiagramClient": "Asiakassovellus",
     "flowDiagramClientDesc": "SDK, API tai ylempi palvelu",
@@ -12767,19 +12772,19 @@
     "browseAllSkillsOnGithub": "Selaa kaikkia taitoja GitHubissa",
     "apiSkills": "API-taidot",
     "cliSkills": "CLI-taidot",
-    "apiSkillsSubtitle": "{count} taitoa — hallitse OmniRoutea REST / HTTP -rajapinnan kautta",
-    "cliSkillsSubtitle": "{count} taitoa — hallitse OmniRoutea omniroute-terminaalibinäärin kautta",
+    "apiSkillsSubtitle": "{count} taitoa — hallitse KernelRoutea REST / HTTP -rajapinnan kautta",
+    "cliSkillsSubtitle": "{count} taitoa — hallitse KernelRoutea omniroute-terminaalibinäärin kautta",
     "howToUseStep1": "Napsauta <bold>{copyUrl}</bold> sen taidon kohdalla, jonka haluat agenttisi tietävän.",
     "howToUseStep2": "Sano tekoälyagentissasi (Claude, Cursor, Cline…):",
     "howToUseStep2Code": "Käytä taitoa osoitteessa [pasted-url]",
-    "howToUseStep3": "Agentti hakee tiedoston SKILL.md ja oppii OmniRouten API:n tai CLI:n — manuaalisia dokumentteja ei tarvita."
+    "howToUseStep3": "Agentti hakee tiedoston SKILL.md ja oppii KernelRouten API:n tai CLI:n — manuaalisia dokumentteja ei tarvita."
   },
   "cloudAgents": {
     "title": "Pilviagentit",
     "description": "Hallitse autonomisia koodausagentteja (Jules, Devin, Codex Cloud)",
     "loading": "Ladataan tehtäviä...",
     "aboutTitle": "Tietoja Cloud Agentsista",
-    "aboutDescription": "Pilviagentit ovat AI-koodausavustajia, jotka voivat suorittaa tehtäviä itsenäisesti. Ne toimivat eri tavalla kuin paikalliset CLI-agentit – olet vuorovaikutuksessa heidän kanssaan OmniRouten API:n kautta.",
+    "aboutDescription": "Pilviagentit ovat AI-koodausavustajia, jotka voivat suorittaa tehtäviä itsenäisesti. Ne toimivat eri tavalla kuin paikalliset CLI-agentit – olet vuorovaikutuksessa heidän kanssaan KernelRouten API:n kautta.",
     "howItWorksTitle": "Miten se toimii:",
     "howItWorksDesc": "Luo tehtävä → Agentti analysoi ja ehdottaa suunnitelmaa → Sinä hyväksyt → Agentti suorittaa → Palautetut tulokset",
     "newTaskTitle": "Luo uusi tehtävä",
@@ -12808,7 +12813,7 @@
     "settingsTitle": "Pilviagenttien asetukset",
     "settingsDesc": "Määritä pilviagenttien paikalliset asetukset.",
     "settingEnableAgents": "Ota pilviagentit käyttöön",
-    "settingEnableAgentsDesc": "Salli OmniRouten orkestroida autonomisia koodausagentteja.",
+    "settingEnableAgentsDesc": "Salli KernelRouten orkestroida autonomisia koodausagentteja.",
     "settingAutoPR": "Luo PR automaattisesti",
     "settingAutoPRDesc": "Kun tehtävä on valmis, luo automaattisesti Pull Request muutoksista.",
     "settingRequireApproval": "Vaadi suunnitelman hyväksyntä",
@@ -12974,7 +12979,7 @@
     "tableProvider": "Palveluntarjoaja",
     "tableModel": "Malli",
     "performanceTitle": "Suorituskyky",
-    "semanticCacheSectionDesc": "OmniRouten oma deterministinen vastausvälimuisti. Kun se on käytössä, toistuvat suoratoistamattomat temperature=0-pyynnöt voidaan käsitellä paikallisesti ottamatta yhteyttä ylävirran palveluntarjoajaan.",
+    "semanticCacheSectionDesc": "KernelRouten oma deterministinen vastausvälimuisti. Kun se on käytössä, toistuvat suoratoistamattomat temperature=0-pyynnöt voidaan käsitellä paikallisesti ottamatta yhteyttä ylävirran palveluntarjoajaan.",
     "semanticCacheDisabledDesc": "Semanttinen välimuisti on poistettu käytöstä. KernelRoute ohittaa paikallisen vastausten uudelleenkäytön, kunnes otat sen uudelleen käyttöön asetuksissa.",
     "semanticEntriesDesc": "SQLiteen tallennetut pysyvät semanttisen välimuistin tietueet. Palveluntarjoajan puoleisen kehotevälimuistin toimintaa ei näytetä tässä.",
     "searchEntries": "Hae merkintöjä...",
@@ -13109,10 +13114,10 @@
     "googleLoopbackTunnelLabel": "Tai siirrä hallintapaneelin portti SSH:n yli ja lataa KernelRoute uudelleen tunnelin kautta:",
     "googleLoopbackTunnelNote": "Korvaa {userPlaceholder} SSH-käyttäjänimelläsi, pidä terminaali auki, avaa sitten {localUrl} ja yhdistä uudelleen sieltä.",
     "googleLoopbackHeadlessAlt": "Täysin päänsärkijäkäyttöön ilman paikallista palautetta, <a>määritä omat Google OAuth -tunnuksesi</a> sekä julkinen perus-URL.",
-    "remoteAccessInfo": "Etäkäyttö: Koska käytät OmniRoutea etänä, valtuutuksen jälkeen näet virhesivun (paikallista isäntäkonetta ei löydy). Tämä on normaalia – kopioi koko URL-osoite selaimesi osoitepalkista ja liitä se alle.",
+    "remoteAccessInfo": "Etäkäyttö: Koska käytät KernelRoutea etänä, valtuutuksen jälkeen näet virhesivun (paikallista isäntäkonetta ei löydy). Tämä on normaalia – kopioi koko URL-osoite selaimesi osoitepalkista ja liitä se alle.",
     "loopbackMismatchTitle": "Sisäänkirjautuminen ei voi valmistua tästä osoitteesta",
     "loopbackMismatchWhatHappened": "Mitä tapahtuu",
-    "loopbackMismatchExplanation": "Kun hyväksyt kirjautumisen, {providerName} lähettää selaimen aina takaisin osoitteeseen <code>{redirectUri}</code>. Tämä osoite osoittaa tämän selaimen ajavaan tietokoneeseen, ei KernelRoute-palvelimelle — joten valtuutuskoodi ei koskaan saavuta OmniRoutea ja palveluntarjoaja epäonnistuu kirjautumisessa näyttämättä virhettä.",
+    "loopbackMismatchExplanation": "Kun hyväksyt kirjautumisen, {providerName} lähettää selaimen aina takaisin osoitteeseen <code>{redirectUri}</code>. Tämä osoite osoittaa tämän selaimen ajavaan tietokoneeseen, ei KernelRoute-palvelimelle — joten valtuutuskoodi ei koskaan saavuta KernelRoutea ja palveluntarjoaja epäonnistuu kirjautumisessa näyttämättä virhettä.",
     "loopbackMismatchHowToFix": "Kuinka korjata se",
     "loopbackMismatchStep1": "Tällä tietokoneella avaa terminaali ja käynnistä SSH-tunneli KernelRoute-palvelimelle:",
     "loopbackMismatchStep1Note": "Korvaa {userPlaceholder} SSH-käyttäjänimelläsi. Pidä tämä terminaali auki, kunnes yhteys näkyy aktiivisena — molemmat portit ovat tarpeen: toinen palvelee hallintapaneelia, toinen vastaanottaa palautteen.",
@@ -13680,7 +13685,7 @@
     "embedding": "Upotus",
     "imageSample": "Futuristinen kaupunki auringonlaskussa, elokuvallinen valaistus",
     "image": "Kuva",
-    "ttsSample": "Hei OmniRoutesta. Tämä on tekstistä puheeksi -testi.",
+    "ttsSample": "Hei KernelRoutesta. Tämä on tekstistä puheeksi -testi.",
     "selectTtsModel": "Valitse ensin tekstistä puheeksi -malli.",
     "defaultTtsVoice": "Palveluntarjoajan oletusarvo",
     "invalidTtsModelId": "Anna kelvollinen ylävirran tekstistä puheeksi -malli ID.",
@@ -14472,7 +14477,7 @@
   },
   "plugins": {
     "title": "Lisäosat",
-    "description": "Asenna ja hallitse OmniRouten toimintoja laajentavia lisäosia",
+    "description": "Asenna ja hallitse KernelRouten toimintoja laajentavia lisäosia",
     "loading": "Ladataan lisäosia...",
     "scanning": "Etsitään...",
     "scanForPlugins": "Etsi lisäosia",
@@ -14509,7 +14514,7 @@
     "installedTab": "Asennettu",
     "marketplaceTab": "Kauppapaikka",
     "marketplaceUrlLabel": "Mukautettu Marketplace-URL-osoite",
-    "marketplaceUrlPlaceholder": "Jätä tyhjäksi käyttääksesi virallista Omniroute-rekisteriä",
+    "marketplaceUrlPlaceholder": "Jätä tyhjäksi käyttääksesi virallista KernelRoute-rekisteriä",
     "saveMarketplaceUrl": "Tallenna ja lataa uudelleen",
     "marketplaceUrlSaved": "Marketplace-URL-osoite päivitetty",
     "marketplaceEmpty": "Marketplacesta ei löytynyt liitännäisiä.",
@@ -14770,7 +14775,7 @@
     "upstreamCaTesting": "Testataan…",
     "removeMapping": "Poista määritys",
     "mappingSourcePlaceholder": "esim. gemini-3.6-flash-medium tai * kaikille määrittämättömille",
-    "mappingWildcardHint": "Käytä lähteenä merkkiä *, jos haluat reitittää kaikki mallit, joille ei ole nimenomaista määritystä, OmniRouten kautta valittuun kohteeseen. Tarkat lähdeosumat ovat aina etusijalla merkkiin * nähden.",
+    "mappingWildcardHint": "Käytä lähteenä merkkiä *, jos haluat reitittää kaikki mallit, joille ei ole nimenomaista määritystä, KernelRouten kautta valittuun kohteeseen. Tarkat lähdeosumat ovat aina etusijalla merkkiin * nähden.",
     "wizardDetectingModels": "Tunnistetaan malleja siepatusta liikenteestä...",
     "wizardDetectedModels": "Siepatusta liikenteestä löytyi {count, plural, one {# malli} other {# mallia}}. Valitse lisättävät mallit:",
     "wizardSelectedModels": "{count, plural, one {# malli valittu} other {# mallia valittu}}. Yhdistät ne KernelRoute-malleihin seuraavassa näkymässä.",
@@ -14816,7 +14821,7 @@
   },
   "relay": {
     "title": "Serverless-välityspalvelimet",
-    "description": "Luo julkisia API-päätepisteitä, jotka välittävät pyynnöt OmniRouteen nopeusrajoituksilla ja pääsynhallinnalla",
+    "description": "Luo julkisia API-päätepisteitä, jotka välittävät pyynnöt KernelRouteen nopeusrajoituksilla ja pääsynhallinnalla",
     "created": "Välitystoken luotu",
     "createFailed": "Tokenin luominen epäonnistui",
     "toggleFailed": "Tokenin tilan vaihtaminen epäonnistui",
@@ -15013,13 +15018,13 @@
     "concept": {
       "code": {
         "title": "CLI-koodi",
-        "phrase": "Koodityökalut, jotka osoitat OmniRouteen",
+        "phrase": "Koodityökalut, jotka osoitat KernelRouteen",
         "flow": "Sinä → CLI-koodi → KernelRoute → Palveluntarjoaja",
         "seeOther": "Katso →"
       },
       "agent": {
         "title": "CLI-agentit",
-        "phrase": "Laajakäyttöiset autonomiset CLI-agentit, jotka osoitat OmniRouteen",
+        "phrase": "Laajakäyttöiset autonomiset CLI-agentit, jotka osoitat KernelRouteen",
         "flow": "Sinä → CLI-agentti → KernelRoute → Palveluntarjoaja",
         "seeOther": "Katso →"
       },
@@ -15032,7 +15037,7 @@
       }
     },
     "comparison": {
-      "title": "Ymmärrä OmniRouten 3 CLI-tyyppiä",
+      "title": "Ymmärrä KernelRouten 3 CLI-tyyppiä",
       "thisPage": "Tämä sivu",
       "open": "Avaa →",
       "code": {
@@ -15089,7 +15094,7 @@
     }
   },
   "cliCode": {
-    "pageSubtitle": "Koodityökalut, jotka osoittavat OmniRouteen",
+    "pageSubtitle": "Koodityökalut, jotka osoittavat KernelRouteen",
     "searchPlaceholder": "Etsi CLI…",
     "filterDetectionLabel": "Tunnistus",
     "filterBaseUrlLabel": "Perus-URL",
@@ -15202,15 +15207,15 @@
       },
       "omni-cli-tools": {
         "name": "CLI-työkalut",
-        "description": "Hallitse API:n kautta julkaistuja CLI-työkalujen integraatioita. Listaa, määritä ja kutsu CLI-työkalulaajennuksia, jotka laajentavat OmniRouten automaatiopintaa."
+        "description": "Hallitse API:n kautta julkaistuja CLI-työkalujen integraatioita. Listaa, määritä ja kutsu CLI-työkalulaajennuksia, jotka laajentavat KernelRouten automaatiopintaa."
       },
       "omni-tunnels": {
         "name": "Tunnelit",
-        "description": "Luo ja hallitse suojattuja tunneleita (ngrok, Cloudflare Tunnel, mukautettu) OmniRouten tuomiseksi internetiin tai pääsyn jakamiseksi etäagenttien ja CI-putkien kanssa."
+        "description": "Luo ja hallitse suojattuja tunneleita (ngrok, Cloudflare Tunnel, mukautettu) KernelRouten tuomiseksi internetiin tai pääsyn jakamiseksi etäagenttien ja CI-putkien kanssa."
       },
       "omni-sync-cloud": {
         "name": "Pilvisynkronointi",
-        "description": "Synkronoi OmniRouten määritykset, tarjoajayhteydet ja asetukset pilvitallennustilaan ja sieltä pois. Hallitse cloud worker -todennusta ja etävarmuuskopiointikohteita."
+        "description": "Synkronoi KernelRouten määritykset, tarjoajayhteydet ja asetukset pilvitallennustilaan ja sieltä pois. Hallitse cloud worker -todennusta ja etävarmuuskopiointikohteita."
       },
       "omni-db-backups": {
         "name": "Tietokanta ja varmuuskopiot",
@@ -15222,11 +15227,11 @@
       },
       "omni-mcp": {
         "name": "MCP-palvelin",
-        "description": "Yhdistä OmniRouten MCP-palvelimeen (110 työkalua, 3 siirtotietä: SSE/stdio/HTTP). Kattaa reitityksen, välimuistin, pakkauksen, muistin, taidot, tarjoajat ja auditointityökalut 33 käyttöoikeusalueella."
+        "description": "Yhdistä KernelRouten MCP-palvelimeen (110 työkalua, 3 siirtotietä: SSE/stdio/HTTP). Kattaa reitityksen, välimuistin, pakkauksen, muistin, taidot, tarjoajat ja auditointityökalut 33 käyttöoikeusalueella."
       },
       "omni-agents-a2a": {
         "name": "Agentit ja A2A-protokolla",
-        "description": "Vuorovaikuta OmniRouten kanssa JSON-RPC 2.0 agent-to-agent -protokollan kautta. 6 sisäänrakennettua A2A-taitoa: smart-routing, quota-management, provider-discovery, cost-analysis, health-report, list-capabilities."
+        "description": "Vuorovaikuta KernelRouten kanssa JSON-RPC 2.0 agent-to-agent -protokollan kautta. 6 sisäänrakennettua A2A-taitoa: smart-routing, quota-management, provider-discovery, cost-analysis, health-report, list-capabilities."
       },
       "omni-version-manager": {
         "name": "Versionhallinta",
@@ -15318,11 +15323,11 @@
       },
       "cli-skill-collector": {
         "name": "CLI: Agenttitaitojen kerääjä",
-        "description": "Tunnista asennetut CLI-koodaustyökalut (Claude Code, Codex, Cursor, Copilot, Cline ja muita), etsi GitHubista vastaavia agenttitaitoja ja asenna ne tunnistettuihin työkaluihin OmniRouten sisäänrakennettujen API-rajapintojen kautta."
+        "description": "Tunnista asennetut CLI-koodaustyökalut (Claude Code, Codex, Cursor, Copilot, Cline ja muita), etsi GitHubista vastaavia agenttitaitoja ja asenna ne tunnistettuihin työkaluihin KernelRouten sisäänrakennettujen API-rajapintojen kautta."
       },
       "config-codex-cli": {
         "name": "Määritys: Codex CLI",
-        "description": "Vaiheittainen agenttityönkulku OpenAI Codex CLI:n määrittämiseen millä tahansa koneella (Linux, macOS, Windows) käyttämään OmniRoutea OpenAI-yhteensopivana taustajärjestelmänä. Tunnistaa käyttöjärjestelmän ja komentotulkin, kirjoittaa config.toml-tiedoston ja 7 nimettyä profiilia, asettaa ympäristömuuttujat ja varmistaa asennuksen."
+        "description": "Vaiheittainen agenttityönkulku OpenAI Codex CLI:n määrittämiseen millä tahansa koneella (Linux, macOS, Windows) käyttämään KernelRoutea OpenAI-yhteensopivana taustajärjestelmänä. Tunnistaa käyttöjärjestelmän ja komentotulkin, kirjoittaa config.toml-tiedoston ja 7 nimettyä profiilia, asettaa ympäristömuuttujat ja varmistaa asennuksen."
       },
       "omni-github-skills": {
         "name": "GitHub-taitojen löytäminen",
@@ -15330,11 +15335,11 @@
       }
     },
     "pageTitle": "Agenttitaidot",
-    "pageSubtitle": "Opeta agenttisi käyttämään OmniRoutea — 23 API-aluetta + 21 CLI-perhettä",
+    "pageSubtitle": "Opeta agenttisi käyttämään KernelRoutea — 23 API-aluetta + 21 CLI-perhettä",
     "conceptCard": {
       "agent": {
         "title": "Agenttitaidot — Lähtevä",
-        "description": "Agenttitaidot ovat koneluettavia SKILL.md-dokumentteja, joita ulkoiset tekoälyagentit (Claude Code, Cursor, Copilot…) noutavat GitHubista oppiakseen käyttämään OmniRoutea RESTin tai CLI:n kautta. Agentti lukee ne, KernelRoute ei suorita niitä.",
+        "description": "Agenttitaidot ovat koneluettavia SKILL.md-dokumentteja, joita ulkoiset tekoälyagentit (Claude Code, Cursor, Copilot…) noutavat GitHubista oppiakseen käyttämään KernelRoutea RESTin tai CLI:n kautta. Agentti lukee ne, KernelRoute ei suorita niitä.",
         "crossLinkLabel": "Ymmärrä ero →"
       },
       "omni": {
@@ -15347,12 +15352,12 @@
         "colOmni": "Omni Skills",
         "whatIs": {
           "label": "Mikä se on",
-          "agent": "Koneluettava SKILL.md, joka opettaa ulkoisen agentin käyttämään OmniRoutea",
+          "agent": "Koneluettava SKILL.md, joka opettaa ulkoisen agentin käyttämään KernelRoutea",
           "omni": "Suoritettavia työkaluja, jotka KernelRoute lisää työkaluina LLM-pyyntöihin"
         },
         "direction": {
           "label": "Suunta",
-          "agent": "Lähtevä — ulkoinen agentti oppii ohjaamaan OmniRoutea",
+          "agent": "Lähtevä — ulkoinen agentti oppii ohjaamaan KernelRoutea",
           "omni": "Saapuva — KernelRoute antaa työkaluja sen läpi kulkeville malleille"
         },
         "executor": {
@@ -15367,7 +15372,7 @@
         },
         "tagline": {
           "label": "Iskulause",
-          "agent": "Opeta agenttisi käyttämään OmniRoutea",
+          "agent": "Opeta agenttisi käyttämään KernelRoutea",
           "omni": "Anna suoritettavia työkaluja KernelRoute-malleille"
         }
       }
@@ -15539,7 +15544,7 @@
     "rank": "Sijoitus",
     "name": "Nimi",
     "score": "Pisteet",
-    "leaderboardEmpty": "Tällä laajuudella ei ole vielä merkintöjä. Aloita OmniRouten käyttö näkyäksesi tulostaulukossa!",
+    "leaderboardEmpty": "Tällä laajuudella ei ole vielä merkintöjä. Aloita KernelRouten käyttö näkyäksesi tulostaulukossa!",
     "profileLoadFailed": "Profiilitietojen lataaminen epäonnistui",
     "levelTitles": {
       "beginner": "Aloittelija",
@@ -15559,7 +15564,7 @@
     "dayStreak": "{count} päivän putki",
     "levelProgress": "Taso {current} → {next}",
     "totalXpEarned": "Yhteensä {count} XP ansaittu",
-    "maintainStreak": "Jatka OmniRouten käyttöä joka päivä ylläpitääksesi putkeasi!",
+    "maintainStreak": "Jatka KernelRouten käyttöä joka päivä ylläpitääksesi putkeasi!",
     "badgesTitle": "Merkit ({earned}/{total})",
     "noBadges": "Merkkejä ei ole vielä saatavilla.",
     "hiddenBadge": "Piilotettu saavutus",
@@ -15589,22 +15594,22 @@
       "first-token": {
         "name": "Ensimmäinen tokeni",
         "description": "Teit ensimmäisen API-pyyntösi",
-        "criteria": "Tee ensimmäinen API-pyyntösi OmniRouten kautta."
+        "criteria": "Tee ensimmäinen API-pyyntösi KernelRouten kautta."
       },
       "token-consumer": {
         "name": "Token-kuluttaja",
         "description": "Teit 1 000 API-pyyntöä",
-        "criteria": "Tee 1 000 API-pyyntöä OmniRouten kautta."
+        "criteria": "Tee 1 000 API-pyyntöä KernelRouten kautta."
       },
       "token-machine": {
         "name": "Token-kone",
         "description": "Teit 10 000 API-pyyntöä",
-        "criteria": "Tee 10 000 API-pyyntöä OmniRouten kautta."
+        "criteria": "Tee 10 000 API-pyyntöä KernelRouten kautta."
       },
       "token-whale": {
         "name": "Token-valas",
         "description": "Teit 100 000 API-pyyntöä",
-        "criteria": "Tee 100 000 API-pyyntöä OmniRouten kautta."
+        "criteria": "Tee 100 000 API-pyyntöä KernelRouten kautta."
       },
       "generous": {
         "name": "Antelias",
@@ -15654,22 +15659,22 @@
       "daily-user": {
         "name": "Päivittäinen käyttäjä",
         "description": "Aktiivinen 3 peräkkäisenä päivänä",
-        "criteria": "Käytä OmniRoutea 3 peräkkäisenä päivänä."
+        "criteria": "Käytä KernelRoutea 3 peräkkäisenä päivänä."
       },
       "weekly-warrior": {
         "name": "Viikkosoturi",
         "description": "Aktiivinen 7 peräkkäisenä päivänä",
-        "criteria": "Käytä OmniRoutea 7 peräkkäisenä päivänä."
+        "criteria": "Käytä KernelRoutea 7 peräkkäisenä päivänä."
       },
       "monthly-master": {
         "name": "Kuukausimestari",
         "description": "Aktiivinen 30 peräkkäisenä päivänä",
-        "criteria": "Käytä OmniRoutea 30 peräkkäisenä päivänä."
+        "criteria": "Käytä KernelRoutea 30 peräkkäisenä päivänä."
       },
       "unstoppable": {
         "name": "Pysäyttämätön",
         "description": "Aktiivinen 365 peräkkäisenä päivänä",
-        "criteria": "Käytä OmniRoutea 365 peräkkäisenä päivänä."
+        "criteria": "Käytä KernelRoutea 365 peräkkäisenä päivänä."
       },
       "early-adopter": {
         "name": "Aikainen omaksuja",
@@ -15684,7 +15689,7 @@
       "contributor": {
         "name": "Avustaja",
         "description": "Yhdisti 1 pull-pyynnön",
-        "criteria": "Saa 1 pull-pyyntö yhdistetyksi OmniRouteen."
+        "criteria": "Saa 1 pull-pyyntö yhdistetyksi KernelRouteen."
       },
       "community-leader": {
         "name": "Yhteisöjohtaja",
@@ -16133,7 +16138,7 @@
       },
       "CATALOG_MIRROR_REFINEMENTS_ENABLED": {
         "label": "Katalogipeilauksen tarkennukset",
-        "description": "Tarkenna reitin /v1/models claude/-löytämis- ja toiminnallisten yhdyskäytävien peilauksia. Oletuksena pois käytöstä: molemmat peilauskerrat toimivat täsmälleen kuten ennenkin. Käytössä: claude/-löytämispeilaukset kattavat myös luetteloidut reasoning-effort-vaihtoehdot (-low/-medium/-high/-xhigh), ohittavat sisäänrakennetut auto/*-tunnisteet, joita pyyntöpolku ei voi muodostaa, sekä ohittavat jo luetteloidun aliaksen; toiminnallisten yhdyskäytävien peilaukset ohittavat yhdistelmät ja OmniRouten syntetisoimat tunnisteet (claude/, no-think/), hakevat omistajan kentästä owned_by, eivät koskaan käytä omistajaa omana yhdyskäytävänään sekä ohittavat kohdassa blockedProviders poistetut yhdyskäytävät ja mallit, jotka ovat yhdyskäytävän auktoritatiivisen live-katalogin ulkopuolella."
+        "description": "Tarkenna reitin /v1/models claude/-löytämis- ja toiminnallisten yhdyskäytävien peilauksia. Oletuksena pois käytöstä: molemmat peilauskerrat toimivat täsmälleen kuten ennenkin. Käytössä: claude/-löytämispeilaukset kattavat myös luetteloidut reasoning-effort-vaihtoehdot (-low/-medium/-high/-xhigh), ohittavat sisäänrakennetut auto/*-tunnisteet, joita pyyntöpolku ei voi muodostaa, sekä ohittavat jo luetteloidun aliaksen; toiminnallisten yhdyskäytävien peilaukset ohittavat yhdistelmät ja KernelRouten syntetisoimat tunnisteet (claude/, no-think/), hakevat omistajan kentästä owned_by, eivät koskaan käytä omistajaa omana yhdyskäytävänään sekä ohittavat kohdassa blockedProviders poistetut yhdyskäytävät ja mallit, jotka ovat yhdyskäytävän auktoritatiivisen live-katalogin ulkopuolella."
       },
       "MINIMAX_M31_FORCE_ADAPTIVE_THINKING": {
         "label": "MiniMax M3.1 Flash pakotettu mukautuva ajattelu",
@@ -16809,8 +16814,8 @@
     "testFailed": "Testi epäonnistui"
   },
   "kimiSponsorBanner": {
-    "foundingFriendTitle": "Kimi (Moonshot AI) on OmniRouten perustava avoimen lähdekoodin ystävä",
-    "description": "Uudet käyttäjät saavat 15% lisää API-saldoa ensimmäisestä latauksesta. Käytä Kimi K3:a OmniRoutessa virallisen Kimi API:n kautta.",
+    "foundingFriendTitle": "Kimi (Moonshot AI) on KernelRouten perustava avoimen lähdekoodin ystävä",
+    "description": "Uudet käyttäjät saavat 15% lisää API-saldoa ensimmäisestä latauksesta. Käytä Kimi K3:a KernelRoutessa virallisen Kimi API:n kautta.",
     "cta": "Hanki Kimi API-avain",
     "partnerLinkNote": "Kumppanilinkki",
     "dismissAriaLabel": "Sulje"
@@ -16869,7 +16874,7 @@
     "capThinking": "Ajattelu",
     "catalogTab": "Luettelo",
     "freeCreditsTab": "Ilmaiset krediitit",
-    "freeCreditsSubtitle": "Radar-seurattujen palveluntarjoajien suosittelulinkit — niiden käyttäminen ei maksa sinulle ylimääräistä ja auttaa tukemaan OmniRoutea.",
+    "freeCreditsSubtitle": "Radar-seurattujen palveluntarjoajien suosittelulinkit — niiden käyttäminen ei maksa sinulle ylimääräistä ja auttaa tukemaan KernelRoutea.",
     "fixedLinksEmpty": "Suosittelulinkkejä ei ole vielä saatavilla. Tarkista päivitykset synkronoimalla Radar.",
     "requiredActionLabel": "Toimi näin:",
     "claimButton": "Lunasta krediitit",
@@ -17176,7 +17181,7 @@
   },
   "featureFlagCapabilityFilterEnabledDescription": "Hylkää pyynnöt ennen lähettämistä, kun kohdemallilta puuttuu vaadittuja ominaisuuksia (näkö, työkalut, jäsennelty ulostulo, kontekstikkelu). Suojaa suorat yhden tarjoajan pyynnöt, jotka ohittavat yhdistelmäkerroksen yhteensopivuussuodattimen.",
   "featureFlagUsageLimitIgnoreUnpricedDescription": "Laske hinnattomien mallien käyttö $0:ksi avainkohtaisissa USD-käyttökiintiöissä sen sijaan, että kiintiö katsottaisiin ylittyneeksi. Oletusarvoisesti poissa käytöstä: hinnoittelematon malli tai reititysalias voi piilottaa todellisen kulutuksen, joten kiintiö epäonnistuu suljettu-tilaan.",
-  "featureFlagDisableContextWindowChecksDescription": "Ohita OmniRouten paikallinen konteksti-ikkunan ja syötetokenien enimmäismäärän tarkistus suorissa yhden mallin pyynnöissä. Ylävirran palveluntarjoajat valvovat edelleen todellisia rajojaan. Kehotteen pakkaus ja tulostetokenien enimmäismäärät pysyvät käytössä.",
+  "featureFlagDisableContextWindowChecksDescription": "Ohita KernelRouten paikallinen konteksti-ikkunan ja syötetokenien enimmäismäärän tarkistus suorissa yhden mallin pyynnöissä. Ylävirran palveluntarjoajat valvovat edelleen todellisia rajojaan. Kehotteen pakkaus ja tulostetokenien enimmäismäärät pysyvät käytössä.",
   "featureFlagSearchStatsHideDeletedConnectionsDescription": "Hakutilastot ja viimeisimmät haut huomioivat vain palveluntarjoajat, joilla on edelleen aktiivinen yhteys (avaimettomat palveluntarjoajat, kuten duckduckgo-free, huomioidaan aina). Pois käytöstä -asetus säilyttää jokaisen tallennetun hakurivin, jolla on palveluntarjoajan tunnus.",
   "publicSystem": {
     "notFound": {
@@ -17656,7 +17661,7 @@
     "title": "Palveluntarjoajan Altistus",
     "description": "Altista CLIProxyAPI-mallit reitityskohteena <prefix>cliproxyapi/</prefix>-etuliitteen alla.",
     "label": "Altista <prefix>cliproxyapi/...</prefix>",
-    "hint": "Kun käytössä, löydetyt mallit näkyvät tarjoajien valinnoissa OmniRoutessa.",
+    "hint": "Kun käytössä, löydetyt mallit näkyvät tarjoajien valinnoissa KernelRoutessa.",
     "updateFailed": "Päivitys epäonnistui (HTTP {status})",
     "networkError": "Verkkovirhe — ei voitu päivittää tarjoajan altistusasetusta"
   },
@@ -17807,7 +17812,7 @@
     "exportDone": "{count} tiliä viety.",
     "exportFailed": "Vienti epäonnistui.",
     "chooseFile": "Valitse siirtotiedosto",
-    "invalidFile": "Tämä ei ole OmniRouten palveluntarjoajien siirtotiedosto.",
+    "invalidFile": "Tämä ei ole KernelRouten palveluntarjoajien siirtotiedosto.",
     "previewButton": "Esikatsele",
     "previewFailed": "Siirtotiedostoa ei voitu lukea.",
     "summary": "Tiedostossa on {connections} tiliä ja {nodes} palveluntarjoajasolmua. Mitään ei poisteta.",
@@ -17910,9 +17915,9 @@
     "title": "Claude-tilit",
     "description": "Todennista Dario kytkemällä se Claude Pro/Max-tilauksesi. Laskutus tapahtuu tilauksesi kautta. Vaaditaan vähintään yksi tili ennen kuin Dario voi ohjata pyyntöjä (siihen asti /health-raportti näyttää heikentyneen tilan).",
     "noAccounts": "Tilejä ei ole vielä määritetty.",
-    "importTitle": "Tuo OmniRoutesta",
+    "importTitle": "Tuo KernelRoutesta",
     "importDescription": "Käytä olemassa olevan KernelRoute Claude-yhteyksen OAuth-tokensija kirjauduttaisiin uudelleen – ohittaa selainhyväksymisvaiheen kokonaan.",
-    "importPendingTooltip": "Aktivoituu, kun Claude-yhteys on olemassa OmniRoutessa.",
+    "importPendingTooltip": "Aktivoituu, kun Claude-yhteys on olemassa KernelRoutessa.",
     "btnImport": "Tuo",
     "btnImporting": "Tuodaan…",
     "aliasPlaceholder": "alias (valinnainen)",

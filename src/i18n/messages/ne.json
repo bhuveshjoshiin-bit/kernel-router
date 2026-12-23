@@ -2350,7 +2350,12 @@
     "systemMetricsHost": "VPS / Host",
     "systemMetricsCpuCount": "{count} vCPUs • {platform}",
     "systemMetricsProcessCpu": "KernelRoute (process)",
-    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)"
+    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)",
+    "tokenStatsAvailable": "Total available tokens",
+    "tokenStatsAvailableRemaining": "{used} used of {total} free tokens / month",
+    "tokenStatsAvailableMonthly": "Documented free tokens available per month",
+    "tokenStatsAvailableNote": "Free-tier monthly allowance across available providers",
+    "tokenStatsAvailableFailed": "Unable to load available tokens."
   },
   "analytics": {
     "cachedInputTokens": "क्यास गरिएका इनपुट टोकनहरू",
@@ -14509,7 +14514,7 @@
     "installedTab": "इन्स्टल गरिएका",
     "marketplaceTab": "मार्केटप्लेस",
     "marketplaceUrlLabel": "कस्टम मार्केटप्लेस URL",
-    "marketplaceUrlPlaceholder": "आधिकारिक Omniroute रजिस्ट्रीका लागि खाली छोड्नुहोस्",
+    "marketplaceUrlPlaceholder": "आधिकारिक KernelRoute रजिस्ट्रीका लागि खाली छोड्नुहोस्",
     "saveMarketplaceUrl": "सुरक्षित गरी पुनः लोड गर्नुहोस्",
     "marketplaceUrlSaved": "मार्केटप्लेस URL अद्यावधिक गरियो",
     "marketplaceEmpty": "मार्केटप्लेसमा कुनै प्लगइन फेला परेन।",

@@ -2350,7 +2350,12 @@
     "systemMetricsHost": "VPS / Host",
     "systemMetricsCpuCount": "{count} vCPUs • {platform}",
     "systemMetricsProcessCpu": "KernelRoute (process)",
-    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)"
+    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)",
+    "tokenStatsAvailable": "Total available tokens",
+    "tokenStatsAvailableRemaining": "{used} used of {total} free tokens / month",
+    "tokenStatsAvailableMonthly": "Documented free tokens available per month",
+    "tokenStatsAvailableNote": "Free-tier monthly allowance across available providers",
+    "tokenStatsAvailableFailed": "Unable to load available tokens."
   },
   "analytics": {
     "cachedInputTokens": "ថូខិនបញ្ចូលដែលបានរក្សាទុកក្នុងឃ្លាំងសម្ងាត់",
@@ -14509,7 +14514,7 @@
     "installedTab": "បានដំឡើង",
     "marketplaceTab": "ទីផ្សារ",
     "marketplaceUrlLabel": "URL ទីផ្សារផ្ទាល់ខ្លួន",
-    "marketplaceUrlPlaceholder": "ទុកឱ្យទទេសម្រាប់បញ្ជីកម្មវិធីផ្លូវការរបស់ Omniroute",
+    "marketplaceUrlPlaceholder": "ទុកឱ្យទទេសម្រាប់បញ្ជីកម្មវិធីផ្លូវការរបស់ KernelRoute",
     "saveMarketplaceUrl": "រក្សាទុក និងផ្ទុកឡើងវិញ",
     "marketplaceUrlSaved": "បានធ្វើបច្ចុប្បន្នភាព URL ទីផ្សារ",
     "marketplaceEmpty": "រកមិនឃើញកម្មវិធីជំនួយនៅក្នុងទីផ្សារទេ។",

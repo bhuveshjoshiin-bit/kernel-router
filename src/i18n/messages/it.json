@@ -2350,7 +2350,12 @@
     "systemMetricsHost": "VPS / Host",
     "systemMetricsCpuCount": "{count} vCPUs • {platform}",
     "systemMetricsProcessCpu": "KernelRoute (process)",
-    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)"
+    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)",
+    "tokenStatsAvailable": "Total available tokens",
+    "tokenStatsAvailableRemaining": "{used} used of {total} free tokens / month",
+    "tokenStatsAvailableMonthly": "Documented free tokens available per month",
+    "tokenStatsAvailableNote": "Free-tier monthly allowance across available providers",
+    "tokenStatsAvailableFailed": "Unable to load available tokens."
   },
   "analytics": {
     "cachedInputTokens": "Token di input memorizzati nella cache",
@@ -14509,7 +14514,7 @@
     "installedTab": "Installato",
     "marketplaceTab": "Marketplace",
     "marketplaceUrlLabel": "URL del marketplace personalizzato",
-    "marketplaceUrlPlaceholder": "Lascia vuoto per il registro ufficiale di Omniroute",
+    "marketplaceUrlPlaceholder": "Lascia vuoto per il registro ufficiale di KernelRoute",
     "saveMarketplaceUrl": "Salva e ricarica",
     "marketplaceUrlSaved": "URL del marketplace aggiornato",
     "marketplaceEmpty": "Nessun plugin trovato nel marketplace.",

@@ -2350,7 +2350,12 @@
     "systemMetricsHost": "VPS / Host",
     "systemMetricsCpuCount": "{count} vCPUs • {platform}",
     "systemMetricsProcessCpu": "KernelRoute (process)",
-    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)"
+    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)",
+    "tokenStatsAvailable": "Total available tokens",
+    "tokenStatsAvailableRemaining": "{used} used of {total} free tokens / month",
+    "tokenStatsAvailableMonthly": "Documented free tokens available per month",
+    "tokenStatsAvailableNote": "Free-tier monthly allowance across available providers",
+    "tokenStatsAvailableFailed": "Unable to load available tokens."
   },
   "analytics": {
     "cachedInputTokens": "Cachelagrede inputtokens",
@@ -6971,11 +6976,11 @@
     "paramFiltersResetSuccess": "Konfiguration for parameterfilter nulstillet til standardværdier",
     "paramFiltersResetError": "Kunne ikke nulstille konfiguration for parameterfilter: {error}",
     "interceptionSectionTitle": "Interception af webværktøj",
-    "interceptionSectionHint": "Route denne udbyders oprindelige web_search / web_fetch-værktøjskald gennem OmniRoutes egne søge- og hentnings-endpoints i stedet for at lade udbyderen køre dem oprindeligt. Deaktiveret som standard — eksisterende adfærd er uændret.",
+    "interceptionSectionHint": "Route denne udbyders oprindelige web_search / web_fetch-værktøjskald gennem KernelRoutes egne søge- og hentnings-endpoints i stedet for at lade udbyderen køre dem oprindeligt. Deaktiveret som standard — eksisterende adfærd er uændret.",
     "interceptSearchLabel": "Opsnap web_search",
-    "interceptSearchHint": "Omskriv oprindelige web_search-værktøjskald til OmniRoutes /v1/search.",
+    "interceptSearchHint": "Omskriv oprindelige web_search-værktøjskald til KernelRoutes /v1/search.",
     "interceptFetchLabel": "Opsnap web_fetch",
-    "interceptFetchHint": "Omskriv oprindelige web_fetch-værktøjskald til OmniRoutes /v1/web/fetch.",
+    "interceptFetchHint": "Omskriv oprindelige web_fetch-værktøjskald til KernelRoutes /v1/web/fetch.",
     "interceptionLoadError": "Kunne ikke indlæse indstillinger for opsnapning: {error}",
     "interceptionSaveError": "Kunne ikke gemme indstillinger for opsnapning: {error}",
     "ccAliasSectionTitle": "Vis i Claude Code (claude/…)",
@@ -8033,7 +8038,7 @@
     "bulkAddFormatHintCloudflare": "Én nøgle pr. linje. Format: name|accountId|apiKey (Cloudflare-konto-id + API-token).",
     "lmarenaWebCookieHint": "Åbn arena.ai, log ind, og kopiér derefter den fulde Cookie-header fra en netværksanmodning. Inkluder arena-auth-prod-v1.0 og arena-auth-prod-v1.1 (og yderligere bidder, hvis de findes), helst med cf_clearance. Indsæt ikke kun den tomme arena-auth-prod-v1-cookie. Valgfrit: providerSpecificData.recaptchaV3Token hvis create-evaluation stadig returnerer 403.",
     "kimiOfficialSupporterBadge": "Grundlæggende ven",
-    "kimiOfficialSupporterTooltip": "Kimi (Moonshot AI) er OmniRoutes grundlæggende open source-ven",
+    "kimiOfficialSupporterTooltip": "Kimi (Moonshot AI) er KernelRoutes grundlæggende open source-ven",
     "cheaperInferenceSupporterBadge": "Open source-ven",
     "cheaperInferenceSupporterTooltip": "Cheaper Inference støtter KernelRoute som open source-ven",
     "kimiPartnerLinkNote": "Partnerlink — understøtter KernelRoute uden ekstra omkostninger for dig",
@@ -11366,7 +11371,7 @@
     "streamTransformer": "Stream transformer",
     "modeDescriptionStreamTransformer": "Kør chatafslutninger SSE-streams gennem Responses-transformeren.",
     "streamTransformerTitle": "Svar Stream Transformer",
-    "streamTransformerDescription": "Indsæt en SSE-stream for chatafslutninger, kør den gennem OmniRoutes Responses-transformer, og inspicér de udsendte respons.*-hændelser, før du forbinder en klient.",
+    "streamTransformerDescription": "Indsæt en SSE-stream for chatafslutninger, kør den gennem KernelRoutes Responses-transformer, og inspicér de udsendte respons.*-hændelser, før du forbinder en klient.",
     "loadTextSample": "Indlæs teksteksempel",
     "loadToolSample": "Indlæs værktøj-opkald prøve",
     "transformToResponses": "Transformer til svar",
@@ -12219,7 +12224,7 @@
     "waitingForQoderAuthorization": "Venter på Qoder-godkendelse...",
     "exchangingCodeForTokens": "Udveksler kode til tokens...",
     "nodeIncompatibleTitle": "Inkompatibel Node.js-version",
-    "nodeIncompatibleDesc": "Du kører Node.js {version}, som ikke er omfattet af OmniRoutes politik for understøttede, sikre runtime-miljøer. Brug en sikkerhedsopdateret Node.js 20.x- eller 22.x LTS-version.",
+    "nodeIncompatibleDesc": "Du kører Node.js {version}, som ikke er omfattet af KernelRoutes politik for understøttede, sikre runtime-miljøer. Brug en sikkerhedsopdateret Node.js 20.x- eller 22.x LTS-version.",
     "nodeIncompatibleFixLabel": "Løsning: installér en sikkerhedsopdateret Node.js 22 LTS-version",
     "nodeIncompatibleHint": "KernelRoute kræver Node.js 22.22.2+ (22.x LTS) eller 24.0.0+ (24.x LTS). Node 24 LTS anbefales.",
     "resetViaAppDataTitle": "Nulstil via App Data",
@@ -12772,14 +12777,14 @@
     "howToUseStep1": "Klik på <bold>{copyUrl}</bold> på den færdighed, du vil have din agent til at kende til.",
     "howToUseStep2": "I din AI-agent (Claude, Cursor, Cline…), sig:",
     "howToUseStep2Code": "Brug færdigheden på [pasted-url]",
-    "howToUseStep3": "Agenten henter SKILL.md og lærer OmniRoutes API eller CLI — ingen manuel dokumentation nødvendig."
+    "howToUseStep3": "Agenten henter SKILL.md og lærer KernelRoutes API eller CLI — ingen manuel dokumentation nødvendig."
   },
   "cloudAgents": {
     "title": "Cloud-agenter",
     "description": "Administrer autonome kodningsagenter (Jules, Devin, Codex Cloud)",
     "loading": "Indlæser opgaver...",
     "aboutTitle": "Om Cloud-agenter",
-    "aboutDescription": "Cloud-agenter er eksterne AI-kodningsassistenter, der kan udføre opgaver selvstændigt. De arbejder anderledes end lokale CLI-agenter - du interagerer med dem gennem OmniRoutes API.",
+    "aboutDescription": "Cloud-agenter er eksterne AI-kodningsassistenter, der kan udføre opgaver selvstændigt. De arbejder anderledes end lokale CLI-agenter - du interagerer med dem gennem KernelRoutes API.",
     "howItWorksTitle": "Sådan fungerer det:",
     "howItWorksDesc": "Opret en opgave → Agent analyserer og foreslår en plan → Du godkender → Agent udfører → Resultater returneret",
     "newTaskTitle": "Opret ny opgave",
@@ -12974,7 +12979,7 @@
     "tableProvider": "Udbyder",
     "tableModel": "Model",
     "performanceTitle": "Ydeevne",
-    "semanticCacheSectionDesc": "OmniRoutes egen deterministiske svarcache. Når den er aktiveret, kan gentagne ikke-streamende anmodninger med temperature=0 besvares lokalt uden at kontakte upstream-udbyderen.",
+    "semanticCacheSectionDesc": "KernelRoutes egen deterministiske svarcache. Når den er aktiveret, kan gentagne ikke-streamende anmodninger med temperature=0 besvares lokalt uden at kontakte upstream-udbyderen.",
     "semanticCacheDisabledDesc": "Den semantiske cache er deaktiveret. KernelRoute springer lokal genbrug af svar over, indtil du aktiverer den igen under Indstillinger.",
     "semanticEntriesDesc": "Semantiske cacheposter, der aktuelt er gemt i SQLite. Cacheaktivitet for prompts hos udbyderen vises ikke her.",
     "searchEntries": "Søg i poster...",
@@ -14509,7 +14514,7 @@
     "installedTab": "Installeret",
     "marketplaceTab": "Markedsplads",
     "marketplaceUrlLabel": "Brugerdefineret Marketplace-URL",
-    "marketplaceUrlPlaceholder": "Efterlad tom for det officielle Omniroute-register",
+    "marketplaceUrlPlaceholder": "Efterlad tom for det officielle KernelRoute-register",
     "saveMarketplaceUrl": "Gem & genindlæs",
     "marketplaceUrlSaved": "Marketplace-URL opdateret",
     "marketplaceEmpty": "Ingen plugins fundet i marketplace.",
@@ -15202,7 +15207,7 @@
       },
       "omni-cli-tools": {
         "name": "CLI-værktøjer",
-        "description": "Administrer CLI-værktøjsintegrationer, der er eksponeret via API'et. List, konfigurer og kald CLI-værktøjsplugins, der udvider OmniRoutes automatiseringsflade."
+        "description": "Administrer CLI-værktøjsintegrationer, der er eksponeret via API'et. List, konfigurer og kald CLI-værktøjsplugins, der udvider KernelRoutes automatiseringsflade."
       },
       "omni-tunnels": {
         "name": "Tunneler",
@@ -15318,7 +15323,7 @@
       },
       "cli-skill-collector": {
         "name": "CLI: Indsamler af agentfærdigheder",
-        "description": "Registrer installerede CLI-kodningsværktøjer (Claude Code, Codex, Cursor, Copilot, Cline med flere), søg på GitHub efter matchende agent-skills, og installer dem i de registrerede værktøjer via OmniRoutes indbyggede API'er."
+        "description": "Registrer installerede CLI-kodningsværktøjer (Claude Code, Codex, Cursor, Copilot, Cline med flere), søg på GitHub efter matchende agent-skills, og installer dem i de registrerede værktøjer via KernelRoutes indbyggede API'er."
       },
       "config-codex-cli": {
         "name": "Konfiguration: Codex CLI",
@@ -15821,7 +15826,7 @@
       },
       "DISABLE_CONTEXT_WINDOW_CHECKS": {
         "label": "Deaktivér kontrol af kontekstvindue",
-        "description": "Spring OmniRoutes lokale kontrol af kontekstvindue og maksimalt antal inputtokens over for direkte anmodninger til en enkelt model. Opstrømsudbydere håndhæver stadig deres faktiske grænser. Promptkomprimering og grænser for outputtokens forbliver aktive."
+        "description": "Spring KernelRoutes lokale kontrol af kontekstvindue og maksimalt antal inputtokens over for direkte anmodninger til en enkelt model. Opstrømsudbydere håndhæver stadig deres faktiske grænser. Promptkomprimering og grænser for outputtokens forbliver aktive."
       },
       "RESPONSES_PASSTHROUGH_DROP_COMMENTARY": {
         "description": "Fjern interne outputelementer fra kommentarfase fra Responses API-passthrough-streams, før de videresendes til klienter. Deaktivér dette flag for at modtage rå upstream-kommentarer."
@@ -16809,7 +16814,7 @@
     "testFailed": "Testet mislykkedes"
   },
   "kimiSponsorBanner": {
-    "foundingFriendTitle": "Kimi (Moonshot AI) er OmniRoutes stiftende open source-ven",
+    "foundingFriendTitle": "Kimi (Moonshot AI) er KernelRoutes stiftende open source-ven",
     "description": "Nye brugere får 15% ekstra API-kredit ved første optankning. Brug Kimi K3 i KernelRoute via det officielle Kimi API.",
     "cta": "Få en Kimi API-nøgle",
     "partnerLinkNote": "Partnerlink",

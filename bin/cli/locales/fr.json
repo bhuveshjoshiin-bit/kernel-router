@@ -1356,7 +1356,7 @@
     "notRunning": "KernelRoute n’est pas accessible sur {port}. Démarrez-le avec 'kernelroute serve'.",
     "notFound": "La CLI 'claude' est introuvable dans PATH.",
     "toolsHelp": "Lancez un outil de codage (démarrage automatique de la passerelle, liste des modèles de vos fournisseurs connectés) : kernelroute launch <tool> [options] [-- toolArgs...] kernelroute launch --list list launchable tools kernelroute launch <tool> --help options pour un lancement d'outil (--model, --all-models, ...) Sans nom d'outil, launch démarre Claude Code avec les options ci-dessus (obsolète).",
-    "gatewayDescription": "Inspecter ou contrôler la passerelle démarrée par le lancement d'Omniroute"
+    "gatewayDescription": "Inspecter ou contrôler la passerelle démarrée par le lancement d'KernelRoute"
   },
   "run": {
     "description": "Lancer une cible CLI prise en charge via KernelRoute"

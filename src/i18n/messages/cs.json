@@ -2350,7 +2350,12 @@
     "systemMetricsHost": "VPS / Host",
     "systemMetricsCpuCount": "{count} vCPUs • {platform}",
     "systemMetricsProcessCpu": "KernelRoute (process)",
-    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)"
+    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)",
+    "tokenStatsAvailable": "Total available tokens",
+    "tokenStatsAvailableRemaining": "{used} used of {total} free tokens / month",
+    "tokenStatsAvailableMonthly": "Documented free tokens available per month",
+    "tokenStatsAvailableNote": "Free-tier monthly allowance across available providers",
+    "tokenStatsAvailableFailed": "Unable to load available tokens."
   },
   "analytics": {
     "cachedInputTokens": "Vstupní tokeny uložené v mezipaměti",
@@ -14509,7 +14514,7 @@
     "installedTab": "Nainstalováno",
     "marketplaceTab": "Tržiště",
     "marketplaceUrlLabel": "Vlastní URL pro Marketplace",
-    "marketplaceUrlPlaceholder": "Ponechte prázdné pro oficiální registr Omniroute",
+    "marketplaceUrlPlaceholder": "Ponechte prázdné pro oficiální registr KernelRoute",
     "saveMarketplaceUrl": "Uložit a znovu načíst",
     "marketplaceUrlSaved": "URL pro Marketplace byla aktualizována",
     "marketplaceEmpty": "V Marketplace nebyly nalezeny žádné pluginy.",

@@ -8,6 +8,8 @@
  * Safety: Update only runs if a newer version is available on npm.
  */
 import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
 import { execFile } from "child_process";
 import { promisify } from "util";
@@ -20,7 +22,7 @@ import {
   validateAutoUpdateRuntime,
   PROJECT_ROOT,
 } from "@/lib/system/autoUpdate";
-import { NEWS_JSON_URL, parseActiveNewsPayload } from "@/shared/utils/releaseNotes";
+import { parseActiveNewsPayload } from "@/shared/utils/releaseNotes";
 import {
   clearLatestVersionCache,
   isNewer,
@@ -72,11 +74,21 @@ async function sendRestartStep(send: (data: Record<string, unknown>) => void): P
 
 async function getNews() {
   try {
-    const options: RequestInit & { next: { revalidate: number } } = { next: { revalidate: 3600 } };
-    const res = await fetch(NEWS_JSON_URL, options);
-    if (!res.ok) return null;
-    const data = await res.json();
-    return parseActiveNewsPayload(data);
+    // The news feed is bundled with the app (public/news.json), so the version
+    // endpoint has no outbound feed request and never shows upstream-branded copy.
+    const candidates = [
+      path.join(process.cwd(), "public", "news.json"),
+      path.join(process.cwd(), "news.json"),
+    ];
+    for (const candidate of candidates) {
+      try {
+        const data = JSON.parse(await readFile(candidate, "utf8"));
+        return parseActiveNewsPayload(data);
+      } catch {
+        // Try the next candidate path.
+      }
+    }
+    return null;
   } catch {
     return null;
   }

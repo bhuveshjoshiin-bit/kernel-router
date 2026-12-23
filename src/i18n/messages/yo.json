@@ -2350,7 +2350,12 @@
     "systemMetricsHost": "VPS / Agbàlejò",
     "systemMetricsCpuCount": "{count} vCPU • {platform}",
     "systemMetricsProcessCpu": "KernelRoute (ìṣiṣẹ́)",
-    "systemMetricsProcessMemory": "KernelRoute (RSS Ìrántí / Òkìtì)"
+    "systemMetricsProcessMemory": "KernelRoute (RSS Ìrántí / Òkìtì)",
+    "tokenStatsAvailable": "Total available tokens",
+    "tokenStatsAvailableRemaining": "{used} used of {total} free tokens / month",
+    "tokenStatsAvailableMonthly": "Documented free tokens available per month",
+    "tokenStatsAvailableNote": "Free-tier monthly allowance across available providers",
+    "tokenStatsAvailableFailed": "Unable to load available tokens."
   },
   "analytics": {
     "cachedInputTokens": "Àwọn Tókènì Àbáwọlé Tí A Fi Sílẹ̀ Nínú Cache",
@@ -14508,7 +14513,7 @@
     "installedTab": "Ti fi sori ẹrọ",
     "marketplaceTab": "Ọjà",
     "marketplaceUrlLabel": "URL Ọjà Àkànṣe",
-    "marketplaceUrlPlaceholder": "Fi sí òfo láti lo ibi ìforúkọsílẹ̀ Omniroute ọ̀fíṣialì",
+    "marketplaceUrlPlaceholder": "Fi sí òfo láti lo ibi ìforúkọsílẹ̀ KernelRoute ọ̀fíṣialì",
     "saveMarketplaceUrl": "Fi pamọ́ & Tún gbé wọlé",
     "marketplaceUrlSaved": "A ti ṣe ìmúdójúìwọ̀n URL Ọjà",
     "marketplaceEmpty": "A kò rí àfikún kankan ní ọjà.",

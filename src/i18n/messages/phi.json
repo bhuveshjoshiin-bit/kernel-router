@@ -2350,7 +2350,12 @@
     "systemMetricsHost": "VPS / Host",
     "systemMetricsCpuCount": "{count} vCPU • {platform}",
     "systemMetricsProcessCpu": "KernelRoute (proseso)",
-    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)"
+    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)",
+    "tokenStatsAvailable": "Total available tokens",
+    "tokenStatsAvailableRemaining": "{used} used of {total} free tokens / month",
+    "tokenStatsAvailableMonthly": "Documented free tokens available per month",
+    "tokenStatsAvailableNote": "Free-tier monthly allowance across available providers",
+    "tokenStatsAvailableFailed": "Unable to load available tokens."
   },
   "analytics": {
     "cachedInputTokens": "Mga Naka-cache na Input Token",
@@ -12663,7 +12668,7 @@
     "privacyDataRadarStar": "<strong>Pag-unlock ng radar star</strong>, kung na-unlock mo lang: ang iyong GitHub username, ang pass, at ang GitHub authorization, kaya maaaring i-renew KernelRoute ang pass humigit-kumulang 7 araw bago ito mag-expire nang hindi nagtatanong muli sa iyo. Ang pass at ang awtorisasyon ay naka-encrypt sa parehong paraan tulad ng mga kredensyal ng provider.",
     "privacySection3Title": "3. Walang Telemetry",
     "privacySection3Text": "Ang KernelRoute ay hindi nangongolekta ng telemetry, analytics, o mga ulat ng pag-crash. Walang data na ipinapadala sa amin o anumang third party. Ang iyong mga pattern ng paggamit, mga tawag sa API, at mga configuration ay nananatiling ganap na pribado.",
-    "privacyRadarStarSent": "<strong>Radar star unlock (kung pipiliin mo lang na i-unlock).</strong> Radar ay maaaring humingi ng GitHub star sa OmniRoute repository bago ito magpadala ng mga live na feed. Kung pipiliin mong i-unlock, hinihiling sa iyo KernelRoute na pahintulutan ito sa github.com; hindi ito humihiling ng mga karagdagang pahintulot (walang mga saklaw ng OAuth ), kaya ang awtorisasyon ay nagbibigay lamang ng read access sa pampublikong impormasyon. Ipinapadala ng KernelRoute ang pahintulot na iyon sa radar.omniroute.online nang isang beses upang suriin ang iyong bituin. Ginagamit ito ng aming server upang tanungin GitHub para sa iyong account ID, ang iyong username at kung nilagyan mo ng star ang repositoryo, at pagkatapos ay itinatapon ito: hindi ito iniimbak o ini-log ng aming software. Kung nilagyan mo ng star, magbabalik ang aming server ng nilagdaang pass na naglalaman ng iyong GitHub account ID at username, ang repositoryo, at ang mga oras na ibinigay at nag-expire ito. Ang isang pass ay may bisa sa loob ng 30 araw. Walang kopya nito ang pinapanatili ng aming server. Ang iyong KernelRoute ay nagpapadala ng pass sa isang header ng kahilingan sa bawat kahilingan sa Radar feed, at hindi ito nire-record ng aming software. Ang aming hosting provider, Vercel, ay nagpapanatili ng mga karaniwang log ng kahilingan (paraan ng kahilingan, path, mga parameter ng query, status code, oras, user agent at rehiyon) nang hanggang 1 araw; hindi bahagi ng mga log na iyon ang awtorisasyon o ang pass. Maaari ding iproseso Vercel ang iyong IP address upang maihatid at maprotektahan ang serbisyo, sa ilalim ng sarili nitong patakaran sa privacy. Pinoproseso ng GitHub ang awtorisasyon sa ilalim ng sarili nitong pahayag sa privacy.",
+    "privacyRadarStarSent": "<strong>Radar star unlock (kung pipiliin mo lang na i-unlock).</strong> Radar ay maaaring humingi ng GitHub star sa KernelRoute repository bago ito magpadala ng mga live na feed. Kung pipiliin mong i-unlock, hinihiling sa iyo KernelRoute na pahintulutan ito sa github.com; hindi ito humihiling ng mga karagdagang pahintulot (walang mga saklaw ng OAuth ), kaya ang awtorisasyon ay nagbibigay lamang ng read access sa pampublikong impormasyon. Ipinapadala ng KernelRoute ang pahintulot na iyon sa radar.omniroute.online nang isang beses upang suriin ang iyong bituin. Ginagamit ito ng aming server upang tanungin GitHub para sa iyong account ID, ang iyong username at kung nilagyan mo ng star ang repositoryo, at pagkatapos ay itinatapon ito: hindi ito iniimbak o ini-log ng aming software. Kung nilagyan mo ng star, magbabalik ang aming server ng nilagdaang pass na naglalaman ng iyong GitHub account ID at username, ang repositoryo, at ang mga oras na ibinigay at nag-expire ito. Ang isang pass ay may bisa sa loob ng 30 araw. Walang kopya nito ang pinapanatili ng aming server. Ang iyong KernelRoute ay nagpapadala ng pass sa isang header ng kahilingan sa bawat kahilingan sa Radar feed, at hindi ito nire-record ng aming software. Ang aming hosting provider, Vercel, ay nagpapanatili ng mga karaniwang log ng kahilingan (paraan ng kahilingan, path, mga parameter ng query, status code, oras, user agent at rehiyon) nang hanggang 1 araw; hindi bahagi ng mga log na iyon ang awtorisasyon o ang pass. Maaari ding iproseso Vercel ang iyong IP address upang maihatid at maprotektahan ang serbisyo, sa ilalim ng sarili nitong patakaran sa privacy. Pinoproseso ng GitHub ang awtorisasyon sa ilalim ng sarili nitong pahayag sa privacy.",
     "privacySection4Title": "4. Mga Third-Party na AI Provider",
     "privacySection4Text": "Kapag gumawa ka ng mga tawag sa API sa pamamagitan ng KernelRoute, ipapasa ang iyong mga kahilingan sa mga AI provider na iyong na-configure (halimbawa: OpenAI, Anthropic, Google). Ang mga provider na ito ay may sariling mga patakaran sa privacy na namamahala sa kung paano nila pinangangasiwaan ang iyong data. Mangyaring suriin:",
     "privacyOpenAiPolicy": "Patakaran sa Privacy ng OpenAI",
@@ -14509,7 +14514,7 @@
     "installedTab": "Naka-install",
     "marketplaceTab": "Pamilihan",
     "marketplaceUrlLabel": "Custom na URL ng Marketplace",
-    "marketplaceUrlPlaceholder": "Iwanang walang laman para sa opisyal na Omniroute registry",
+    "marketplaceUrlPlaceholder": "Iwanang walang laman para sa opisyal na KernelRoute registry",
     "saveMarketplaceUrl": "I-save at I-reload",
     "marketplaceUrlSaved": "Na-update na ang URL ng Marketplace",
     "marketplaceEmpty": "Walang nahanap na mga plugin sa marketplace.",

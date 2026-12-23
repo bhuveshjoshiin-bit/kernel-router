@@ -2367,7 +2367,12 @@
     "tokenStatsRequests": "{count} requests",
     "tokenStatsRequestsSingle": "{count} request",
     "tokenStatsLoading": "Loading...",
-    "tokenStatsMilestoneProgress": "{consumed} / {target} ({percent}%)"
+    "tokenStatsMilestoneProgress": "{consumed} / {target} ({percent}%)",
+    "tokenStatsAvailable": "Total available tokens",
+    "tokenStatsAvailableRemaining": "{used} used of {total} free tokens / month",
+    "tokenStatsAvailableMonthly": "Documented free tokens available per month",
+    "tokenStatsAvailableNote": "Free-tier monthly allowance across available providers",
+    "tokenStatsAvailableFailed": "Unable to load available tokens."
   },
   "analytics": {
     "cachedInputTokens": "Cached Input Tokens",
@@ -8116,10 +8121,10 @@
     "bulkAddFormatHintCloudflare": "One key per line. Format: name|accountId|apiKey (Cloudflare account ID + API token).",
     "lmarenaWebCookieHint": "Open arena.ai, sign in, then copy the full Cookie header from a Network request. Include arena-auth-prod-v1.0 and arena-auth-prod-v1.1 (and further chunks if present), preferably with cf_clearance. Do not paste only the empty arena-auth-prod-v1 cookie. Optional: providerSpecificData.recaptchaV3Token if create-evaluation still returns 403.",
     "kimiOfficialSupporterBadge": "Official Supporter",
-    "kimiOfficialSupporterTooltip": "Kimi (Moonshot AI) is an official launch partner of the upstream OmniRoute project",
+    "kimiOfficialSupporterTooltip": "Kimi (Moonshot AI) is an official launch partner of KernelRoute",
     "cheaperInferenceSupporterBadge": "Open Source Friend",
-    "cheaperInferenceSupporterTooltip": "Cheaper Inference backs the upstream OmniRoute project as an Open Source Friend",
-    "kimiPartnerLinkNote": "Partner link — supports the upstream OmniRoute project at no extra cost to you",
+    "cheaperInferenceSupporterTooltip": "Cheaper Inference backs KernelRoute as an Open Source Friend",
+    "kimiPartnerLinkNote": "Partner link — supports KernelRoute at no extra cost to you",
     "codexQuotaPools": "Codex quota pools",
     "codexPoolAvailable": "Available",
     "codexPoolPartiallyLimited": "Partially limited",
@@ -12767,7 +12772,7 @@
     "privacyDataRadarStar": "<strong>Radar star unlock</strong>, only if you unlocked: your GitHub username, the pass, and the GitHub authorization, so KernelRoute can renew the pass about 7 days before it expires without asking you again. The pass and the authorization are encrypted the same way as provider credentials.",
     "privacySection3Title": "3. Telemetry and Outbound Connections",
     "privacySection3Text": "KernelRoute does not send analytics, telemetry, or crash reports to us. Without any optional feature turned on, it still makes some outbound requests on its own. These include: checking the npm registry and (when a release repository is configured) GitHub for new versions and release announcements; downloading a public model ranking (the Arena leaderboard, with Hugging Face as a fallback source); downloading public provider statistics from OpenRouter; downloading the public list of image models from AI Horde, a free provider that is available without an account, when the model list is built; and, when you open the built-in documentation in a language other than English, downloading that page from GitHub. These requests do not contain your prompts, responses, API keys, or configuration; like any internet request, they show your IP address to the service that receives them. The ranking and statistics downloads can be turned off with the environment variables ARENA_ELO_SYNC_ENABLED=false and OPENROUTER_PROVIDER_STATS_ENABLED=false, and the version check of the server and CLI with OMNIROUTE_NO_UPDATE_NOTIFIER=1. A desktop build with a configured release feed checks that feed for updates when it starts.",
-    "privacyRadarStarSent": "<strong>Radar star unlock (only if you choose to unlock).</strong> Radar may ask for a GitHub star on the upstream OmniRoute repository before it sends the live feeds. If you choose to unlock, KernelRoute asks you to authorize it on github.com; it requests no extra permissions (no OAuth scopes), so the authorization only gives read access to public information. KernelRoute sends that authorization to radar.omniroute.online once to check your star. Our server uses it to ask GitHub for your account ID, your username and whether you starred the repository, and then discards it: our software does not store or log it. If you starred, our server returns a signed pass that contains your GitHub account ID and username, the repository, and the times it was issued and expires. A pass is valid for 30 days. Our server keeps no copy of it. Your KernelRoute sends the pass in a request header with each Radar feed request, and our software does not record it. Our hosting provider, Vercel, keeps standard request logs (request method, path, query parameters, status code, time, user agent and region) for up to 1 day; neither the authorization nor the pass is part of those logs. Vercel may also process your IP address to deliver and protect the service, under its own privacy policy. GitHub processes the authorization under its own privacy statement.",
+    "privacyRadarStarSent": "<strong>Radar star unlock (only if you choose to unlock).</strong> Radar may ask for a GitHub star on the KernelRoute repository before it sends the live feeds. If you choose to unlock, KernelRoute asks you to authorize it on github.com; it requests no extra permissions (no OAuth scopes), so the authorization only gives read access to public information. KernelRoute sends that authorization to radar.omniroute.online once to check your star. Our server uses it to ask GitHub for your account ID, your username and whether you starred the repository, and then discards it: our software does not store or log it. If you starred, our server returns a signed pass that contains your GitHub account ID and username, the repository, and the times it was issued and expires. A pass is valid for 30 days. Our server keeps no copy of it. Your KernelRoute sends the pass in a request header with each Radar feed request, and our software does not record it. Our hosting provider, Vercel, keeps standard request logs (request method, path, query parameters, status code, time, user agent and region) for up to 1 day; neither the authorization nor the pass is part of those logs. Vercel may also process your IP address to deliver and protect the service, under its own privacy policy. GitHub processes the authorization under its own privacy statement.",
     "privacySection4Title": "4. Third-Party AI Providers",
     "privacySection4Text": "When you make API calls through KernelRoute, your requests are forwarded to the AI providers you use (for example: OpenAI, Anthropic, Google). These providers have their own privacy policies that govern how they handle your data. When a request contains an image or audio that the model you chose cannot process, or an image for a model whose image support KernelRoute cannot confirm, KernelRoute by default sends that image or audio to another model that your connections give access to, and continues with the resulting description or transcript. By default, it also sends up to the first 500 characters of your latest message along with an image, so the description focuses on what you asked. In some cases, for example when you use automatic model selection, the whole request is sent to a model that can read images instead. Either way, the content can reach a provider other than the one you selected. You can turn these bridges off in the settings. Please review:",
     "privacyOpenAiPolicy": "OpenAI Privacy Policy",
@@ -16913,7 +16918,7 @@
     "testFailed": "Test failed"
   },
   "kimiSponsorBanner": {
-    "foundingFriendTitle": "Kimi (Moonshot AI) is the upstream OmniRoute project's founding Open Source Friend",
+    "foundingFriendTitle": "Kimi (Moonshot AI) is KernelRoute's founding Open Source Friend",
     "description": "New users get 15% extra API credits on their first top-up. Use Kimi K3 in KernelRoute through the official Kimi API.",
     "cta": "Get a Kimi API Key",
     "partnerLinkNote": "Partner link",

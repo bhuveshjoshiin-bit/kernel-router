@@ -2350,7 +2350,12 @@
     "systemMetricsHost": "VPS / Host",
     "systemMetricsCpuCount": "{count} vCPUs • {platform}",
     "systemMetricsProcessCpu": "KernelRoute (process)",
-    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)"
+    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)",
+    "tokenStatsAvailable": "Total available tokens",
+    "tokenStatsAvailableRemaining": "{used} used of {total} free tokens / month",
+    "tokenStatsAvailableMonthly": "Documented free tokens available per month",
+    "tokenStatsAvailableNote": "Free-tier monthly allowance across available providers",
+    "tokenStatsAvailableFailed": "Unable to load available tokens."
   },
   "analytics": {
     "cachedInputTokens": "Keşlənmiş daxiletmə tokenləri",
@@ -3465,7 +3470,7 @@
     "ompRolesWillUpdate": "{count} rol(lar)ı yenilənəcək",
     "ompNoModels": "Seçmək üçün aktiv KernelRoute modelləri yoxdur. Əvvəlcə bir provayderi birləşdirin.",
     "ompNotInstalled": "Oh My Pi konfiqurasiyası {path}-da tapılmadı.",
-    "ompSaveDescription": "Omniroute provayderini ~/ ünvanına yazır.omp/agent/models.yml və yalnız ~/-də KernelRoute-a məxsus modelRoles dəyərləri.omp/agent/config.yml (zaman möhürülənmiş ehtiyat nüsxələri saxlanılır; təhlil edilə bilməyən fayl heç vaxt üzərinə yazılmır). Digər provayderlərə işarə edən rollar toxunulmaz qalır. Layihənin öz .omp/config.yml hələ də həmin layihə daxilində bunları ləğv edir.",
+    "ompSaveDescription": "KernelRoute provayderini ~/ ünvanına yazır.omp/agent/models.yml və yalnız ~/-də KernelRoute-a məxsus modelRoles dəyərləri.omp/agent/config.yml (zaman möhürülənmiş ehtiyat nüsxələri saxlanılır; təhlil edilə bilməyən fayl heç vaxt üzərinə yazılmır). Digər provayderlərə işarə edən rollar toxunulmaz qalır. Layihənin öz .omp/config.yml hələ də həmin layihə daxilində bunları ləğv edir.",
     "title": "CLI alətləri",
     "classifierCompatTitle": "Avtomatik icazə təsnifatçısı uyğunluğu",
     "classifierCompatDescription": "Ehtiyat marşrutların qapalı vəziyyətdə xəta verməməsi üçün Claude Code-un <code>--permission-mode auto</code> təhlükəsizlik təsnifatçısını sintetik icazə cavabı ilə yan keçin. Standart olaraq qeyri-aktivdir.",
@@ -3888,7 +3893,7 @@
           },
           "4": {
             "title": "Provayderi yazın",
-            "desc": "Omniroute quraşdırma-crush proqramını işə salın. ~/-a omniroute adlı openai-kompat provayderi əlavə edir.config/crush/crush.json və faylın qalan hissəsini saxlayır. Sonra əzməyə başlayın və KernelRoute modelini seçin."
+            "desc": "KernelRoute quraşdırma-crush proqramını işə salın. ~/-a omniroute adlı openai-kompat provayderi əlavə edir.config/crush/crush.json və faylın qalan hissəsini saxlayır. Sonra əzməyə başlayın və KernelRoute modelini seçin."
           }
         },
         "notes": {
@@ -14509,7 +14514,7 @@
     "installedTab": "Quraşdırılıb",
     "marketplaceTab": "Marketpleys",
     "marketplaceUrlLabel": "Fərdi Marketplace URL-i",
-    "marketplaceUrlPlaceholder": "Rəsmi Omniroute reyestri üçün boş buraxın",
+    "marketplaceUrlPlaceholder": "Rəsmi KernelRoute reyestri üçün boş buraxın",
     "saveMarketplaceUrl": "Yadda saxla və Yenidən yüklə",
     "marketplaceUrlSaved": "Marketplace URL-i yeniləndi",
     "marketplaceEmpty": "Marketplace-də heç bir plagin tapılmadı.",

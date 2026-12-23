@@ -2350,7 +2350,12 @@
     "systemMetricsHost": "VPS / Host",
     "systemMetricsCpuCount": "{count} vCPUs • {platform}",
     "systemMetricsProcessCpu": "KernelRoute (process)",
-    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)"
+    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)",
+    "tokenStatsAvailable": "Total available tokens",
+    "tokenStatsAvailableRemaining": "{used} used of {total} free tokens / month",
+    "tokenStatsAvailableMonthly": "Documented free tokens available per month",
+    "tokenStatsAvailableNote": "Free-tier monthly allowance across available providers",
+    "tokenStatsAvailableFailed": "Unable to load available tokens."
   },
   "analytics": {
     "cachedInputTokens": "Önbelleğe Alınmış Girdi Token'ları",
@@ -3465,7 +3470,7 @@
     "ompRolesWillUpdate": "{count} rolleri güncellenecek",
     "ompNoModels": "Aralarından seçim yapabileceğiniz aktif KernelRoute modeli yok. Önce bir sağlayıcıya bağlanın.",
     "ompNotInstalled": "Oh My Pi yapılandırması {path} bulunamadı.",
-    "ompSaveDescription": "Omniroute sağlayıcısını ~/'ye yazar.omp/agent/models.yml ve ~/ içindeki yalnızca KernelRoute'a ait modelRoles değerleri.omp/agent/config.yml (zaman damgalı yedeklemeler tutulur; ayrıştırılamayan bir dosyanın üzerine hiçbir zaman yazılmaz). Diğer sağlayıcıları işaret eden rollere dokunulmaz. Bir projenin kendi .omp/config.yml hala o proje içindeki bunları geçersiz kılar.",
+    "ompSaveDescription": "KernelRoute sağlayıcısını ~/'ye yazar.omp/agent/models.yml ve ~/ içindeki yalnızca KernelRoute'a ait modelRoles değerleri.omp/agent/config.yml (zaman damgalı yedeklemeler tutulur; ayrıştırılamayan bir dosyanın üzerine hiçbir zaman yazılmaz). Diğer sağlayıcıları işaret eden rollere dokunulmaz. Bir projenin kendi .omp/config.yml hala o proje içindeki bunları geçersiz kılar.",
     "title": "CLI Araçları",
     "classifierCompatTitle": "Otomatik izin sınıflandırıcı uyumluluğu",
     "classifierCompatDescription": "Yedek rotaların kapalı kalarak başarısız olmasını önlemek için Claude Code’un <code>--permission-mode auto</code> güvenlik sınıflandırıcısını yapay bir izin yanıtıyla kısa devre yapın. Varsayılan olarak kapalıdır.",
@@ -3888,7 +3893,7 @@
           },
           "4": {
             "title": "Sağlayıcıyı yazın",
-            "desc": "Omniroute setup-crush'u çalıştırın. ~/'e omniroute adında bir openai uyumlu sağlayıcı ekler.config/crush/crush.json ve dosyanın geri kalanını saklar. Daha sonra ezilmeye başlayın ve bir KernelRoute modeli seçin."
+            "desc": "KernelRoute setup-crush'u çalıştırın. ~/'e omniroute adında bir openai uyumlu sağlayıcı ekler.config/crush/crush.json ve dosyanın geri kalanını saklar. Daha sonra ezilmeye başlayın ve bir KernelRoute modeli seçin."
           }
         },
         "notes": {
@@ -14508,7 +14513,7 @@
     "installedTab": "Yüklü",
     "marketplaceTab": "Pazaryeri",
     "marketplaceUrlLabel": "Özel Pazaryeri URL'si",
-    "marketplaceUrlPlaceholder": "Resmi Omniroute kayıt defteri için boş bırakın",
+    "marketplaceUrlPlaceholder": "Resmi KernelRoute kayıt defteri için boş bırakın",
     "saveMarketplaceUrl": "Kaydet ve Yeniden Yükle",
     "marketplaceUrlSaved": "Pazaryeri URL'si güncellendi",
     "marketplaceEmpty": "Pazaryerinde eklenti bulunamadı.",

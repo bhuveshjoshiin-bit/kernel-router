@@ -10,6 +10,7 @@ import {
   formatKernelTokensExact,
   type KernelTokenStats,
 } from "@/shared/types/kernelTokenStats";
+import type { FreeTierSummary } from "@/shared/types/freeTierSummary";
 
 function requestLabel(t: ReturnType<typeof useTranslations>, count: number): string {
   return count === 1
@@ -60,13 +61,18 @@ function TokenCard({
 export default function HomeTokenStatsCards() {
   const t = useTranslations("home");
   const [stats, setStats] = useState<KernelTokenStats | null>(null);
+  const [summary, setSummary] = useState<FreeTierSummary | null>(null);
   const [failed, setFailed] = useState(false);
+  const [summaryFailed, setSummaryFailed] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [summaryLoading, setSummaryLoading] = useState(true);
   const [revision, setRevision] = useState(0);
 
   const retry = useCallback(() => {
     setLoading(true);
+    setSummaryLoading(true);
     setFailed(false);
+    setSummaryFailed(false);
     setRevision((value) => value + 1);
   }, []);
 
@@ -74,11 +80,13 @@ export default function HomeTokenStatsCards() {
     const controller = new AbortController();
     let active = true;
 
-    fetch("/api/system/token-stats", { signal: controller.signal, cache: "no-store" })
-      .then(async (response) => {
-        if (!response.ok) throw new Error("token stats request failed");
-        return (await response.json()) as KernelTokenStats;
-      })
+    const loadJson = async <T,>(url: string, errorMessage: string): Promise<T> => {
+      const response = await fetch(url, { signal: controller.signal, cache: "no-store" });
+      if (!response.ok) throw new Error(errorMessage);
+      return (await response.json()) as T;
+    };
+
+    loadJson<KernelTokenStats>("/api/system/token-stats", "token stats request failed")
       .then((payload) => {
         if (!active) return;
         setStats(payload);
@@ -91,6 +99,19 @@ export default function HomeTokenStatsCards() {
         setLoading(false);
       });
 
+    loadJson<FreeTierSummary>("/api/free-tier/summary", "free tier summary request failed")
+      .then((payload) => {
+        if (!active) return;
+        setSummary(payload);
+        setSummaryLoading(false);
+      })
+      .catch((error: unknown) => {
+        if (!active) return;
+        if (error instanceof DOMException && error.name === "AbortError") return;
+        setSummaryFailed(true);
+        setSummaryLoading(false);
+      });
+
     return () => {
       active = false;
       controller.abort();
@@ -98,6 +119,18 @@ export default function HomeTokenStatsCards() {
   }, [revision]);
 
   const placeholder = "--";
+  const availableRemaining = summary?.remaining ?? null;
+  const availableUsed = summary?.usedThisMonth ?? null;
+  const availableTotal = summary
+    ? availableRemaining !== null && availableUsed !== null
+      ? availableRemaining + availableUsed
+      : summary.realTokens
+    : null;
+  const availableValue = summary ? (availableRemaining ?? summary.realTokens) : null;
+  const availablePercent =
+    summary && availableTotal !== null && availableTotal > 0 && availableValue !== null
+      ? Math.min(100, Math.max(0, (availableValue / availableTotal) * 100))
+      : null;
 
   return (
     <section
@@ -112,7 +145,7 @@ export default function HomeTokenStatsCards() {
           </h2>
           <p className="text-2xs text-text-muted">{t("tokenStatsSubtitle")}</p>
         </div>
-        {failed ? (
+        {failed || summaryFailed ? (
           <Button variant="outline" size="sm" onClick={retry} data-testid="token-stats-retry">
             {t("tokenStatsRetry")}
           </Button>
@@ -124,6 +157,61 @@ export default function HomeTokenStatsCards() {
           {t("tokenStatsFailed")}
         </p>
       ) : null}
+
+      <SpotlightCard
+        className="kr-glass-card flex flex-col gap-2 rounded-xl p-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between"
+        data-testid="token-stat-available"
+      >
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+            <Icon name="account_balance_wallet" size={18} />
+          </span>
+          <div className="min-w-0">
+            <div className="text-xs font-semibold text-text-main">{t("tokenStatsAvailable")}</div>
+            <div className="text-2xs leading-4 text-text-muted">
+              {summary
+                ? availableRemaining !== null && availableUsed !== null && availableTotal !== null
+                  ? t("tokenStatsAvailableRemaining", {
+                      used: formatKernelTokens(availableUsed),
+                      total: formatKernelTokens(availableTotal),
+                    })
+                  : t("tokenStatsAvailableMonthly")
+                : summaryLoading
+                  ? t("tokenStatsLoading")
+                  : t("tokenStatsAvailableFailed")}
+            </div>
+          </div>
+        </div>
+        <div className="flex min-w-0 flex-col gap-1 sm:items-end">
+          <GradientText className="block truncate text-2xl font-semibold tabular-nums">
+            <span
+              title={availableValue !== null ? formatKernelTokensExact(availableValue) : undefined}
+            >
+              {availableValue !== null ? formatKernelTokens(availableValue) : placeholder}
+            </span>
+          </GradientText>
+          {summary ? (
+            <span className="text-2xs leading-4 text-text-muted">
+              {t("tokenStatsAvailableNote")}
+            </span>
+          ) : null}
+        </div>
+        {availablePercent !== null ? (
+          <div
+            role="progressbar"
+            aria-label={t("tokenStatsAvailable")}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(availablePercent)}
+            className="h-1.5 w-full overflow-hidden rounded-full bg-muted/30 sm:basis-full"
+          >
+            <div
+              className="h-full rounded-full bg-primary"
+              style={{ width: `${availablePercent}%` }}
+            />
+          </div>
+        ) : null}
+      </SpotlightCard>
 
       <Reveal className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
         <TokenCard

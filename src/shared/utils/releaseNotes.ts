@@ -1,9 +1,9 @@
 import { z } from "zod";
 
-export const NEWS_JSON_URL =
-  "https://raw.githubusercontent.com/cheaper-inference/OmniRoute/main/news.json";
-export const NEWS_V3_JSON_URL =
-  "https://raw.githubusercontent.com/cheaper-inference/OmniRoute/main/public/announcements/v3.json";
+// The dashboard reads the announcements bundled with this build so an upstream
+// rename or announcement copy cannot leak into the KernelRoute UI.
+export const NEWS_JSON_URL = "/news.json";
+export const NEWS_V3_JSON_URL = "/announcements/v3.json";
 export const CHANGELOG_RAW_URL =
   "https://raw.githubusercontent.com/cheaper-inference/OmniRoute/main/CHANGELOG.md";
 export const CHANGELOG_GITHUB_URL =

@@ -2350,7 +2350,12 @@
     "systemMetricsHost": "VPS / Host",
     "systemMetricsCpuCount": "{count} vCPUs • {platform}",
     "systemMetricsProcessCpu": "KernelRoute (process)",
-    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)"
+    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)",
+    "tokenStatsAvailable": "Total available tokens",
+    "tokenStatsAvailableRemaining": "{used} used of {total} free tokens / month",
+    "tokenStatsAvailableMonthly": "Documented free tokens available per month",
+    "tokenStatsAvailableNote": "Free-tier monthly allowance across available providers",
+    "tokenStatsAvailableFailed": "Unable to load available tokens."
   },
   "analytics": {
     "cachedInputTokens": "የተሸጎጡ የግቤት ቶከኖች",
@@ -14509,7 +14514,7 @@
     "installedTab": "ተጭኗል",
     "marketplaceTab": "የተሰኪዎች ገበያ",
     "marketplaceUrlLabel": "ብጁ የተሰኪዎች ገበያ URL",
-    "marketplaceUrlPlaceholder": "ለኦፊሴላዊው Omniroute መዝገብ ባዶውን ይተዉት",
+    "marketplaceUrlPlaceholder": "ለኦፊሴላዊው KernelRoute መዝገብ ባዶውን ይተዉት",
     "saveMarketplaceUrl": "አስቀምጥ እና እንደገና ጫን",
     "marketplaceUrlSaved": "የተሰኪዎች ገበያ URL ተዘምኗል",
     "marketplaceEmpty": "በተሰኪዎች ገበያው ውስጥ ምንም ተሰኪዎች አልተገኙም።",

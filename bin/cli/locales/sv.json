@@ -473,7 +473,7 @@
     }
   },
   "compression": {
-    "description": "Konfigurera och inspektera OmniRoutes komprimeringspipeline",
+    "description": "Konfigurera och inspektera KernelRoutes komprimeringspipeline",
     "status": {
       "description": "Visa aktuell komprimeringsstatus och aktuella inställningar"
     },
@@ -651,7 +651,7 @@
     }
   },
   "memory": {
-    "description": "Hantera OmniRoutes konversationsminne (FTS5 + vektor)",
+    "description": "Hantera KernelRoutes konversationsminne (FTS5 + vektor)",
     "search": {
       "description": "Sök efter minnesposter med en semantisk fråga",
       "type": "Filtrera efter minnestyp (user|feedback|project|reference)",
@@ -1362,7 +1362,7 @@
     "description": "Starta ett CLI-mål som stöds via KernelRoute"
   },
   "setupClaude": {
-    "description": "Generera Claude Code-profiler i ~/.claude/profiles från OmniRoutes modellkatalog"
+    "description": "Generera Claude Code-profiler i ~/.claude/profiles från KernelRoutes modellkatalog"
   },
   "connect": {
     "description": "Anslut till en fjärrserver för KernelRoute och aktivera fjärrläge"
@@ -1377,7 +1377,7 @@
     "description": "Starta Codex CLI anslutet till KernelRoute (lokalt eller på en fjärr-VPS)"
   },
   "setupCodex": {
-    "description": "Generera profilfiler i ~/.codex från OmniRoutes aktuella modellkatalog"
+    "description": "Generera profilfiler i ~/.codex från KernelRoutes aktuella modellkatalog"
   },
   "packs": {
     "description": "Hantera valfria körningspaket (ML/webbläsarautomatisering)",

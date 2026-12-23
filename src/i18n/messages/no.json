@@ -2350,7 +2350,12 @@
     "systemMetricsHost": "VPS / Host",
     "systemMetricsCpuCount": "{count} vCPUs • {platform}",
     "systemMetricsProcessCpu": "KernelRoute (process)",
-    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)"
+    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)",
+    "tokenStatsAvailable": "Total available tokens",
+    "tokenStatsAvailableRemaining": "{used} used of {total} free tokens / month",
+    "tokenStatsAvailableMonthly": "Documented free tokens available per month",
+    "tokenStatsAvailableNote": "Free-tier monthly allowance across available providers",
+    "tokenStatsAvailableFailed": "Unable to load available tokens."
   },
   "analytics": {
     "cachedInputTokens": "Bufrede inndatatokener",
@@ -4070,7 +4075,7 @@
     "piManualMergeHint": "Kun forhåndsvisning. Slå sammen denne providers.omniroute-inngangen til models.json slik at de andre leverandørene og innstillingene dine forblir intakte.",
     "customUrl": "Egendefinert URL",
     "customEndpointAria": "Egendefinert endpoint",
-    "useDefaultKey": "Bruk OmniRoutes standardnøkkel",
+    "useDefaultKey": "Bruk KernelRoutes standardnøkkel",
     "mainModelAria": "Hovedmodell",
     "manualConfigTitle": "Manuell konfigurasjon for Grok Build",
     "mistralVibeInstallHint": "Direct Apply trenger Mistral Vibe CLI (`vibe` / `vibe-acp`) på denne datamaskinen. Manuell konfigurasjon forblir tilgjengelig.",
@@ -6971,11 +6976,11 @@
     "paramFiltersResetSuccess": "Parameterfilterkonfigurasjon tilbakestilt til standardverdier",
     "paramFiltersResetError": "Kunne ikke tilbakestille parameterfilterkonfigurasjon: {error}",
     "interceptionSectionTitle": "Avskjæring av webverktøy",
-    "interceptionSectionHint": "Rut denne leverandørens innebygde web_search- / web_fetch-verktøykall gjennom OmniRoutes egne søke- og henteendepunkter i stedet for å la leverandøren kjøre dem nativt. Av som standard — eksisterende atferd er uendret.",
+    "interceptionSectionHint": "Rut denne leverandørens innebygde web_search- / web_fetch-verktøykall gjennom KernelRoutes egne søke- og henteendepunkter i stedet for å la leverandøren kjøre dem nativt. Av som standard — eksisterende atferd er uendret.",
     "interceptSearchLabel": "Avskjær web_search",
-    "interceptSearchHint": "Omskriv innebygde web_search-verktøykall til OmniRoutes /v1/search.",
+    "interceptSearchHint": "Omskriv innebygde web_search-verktøykall til KernelRoutes /v1/search.",
     "interceptFetchLabel": "Avskjær web_fetch",
-    "interceptFetchHint": "Omskriv innebygde web_fetch-verktøykall til OmniRoutes /v1/web/fetch.",
+    "interceptFetchHint": "Omskriv innebygde web_fetch-verktøykall til KernelRoutes /v1/web/fetch.",
     "interceptionLoadError": "Kunne ikke laste inn avskjæringsinnstillinger: {error}",
     "interceptionSaveError": "Kunne ikke lagre avskjæringsinnstillinger: {error}",
     "ccAliasSectionTitle": "Vis i Claude Code (claude/…)",
@@ -8033,7 +8038,7 @@
     "bulkAddFormatHintCloudflare": "Én nøkkel per linje. Format: name|accountId|apiKey (Cloudflare-konto-ID + API-token).",
     "lmarenaWebCookieHint": "Åpne arena.ai, logg inn, og kopier deretter hele Cookie-headeren fra en nettverksforespørsel. Inkluder arena-auth-prod-v1.0 og arena-auth-prod-v1.1 (og ytterligere deler hvis tilgjengelig), helst med cf_clearance. Ikke lim inn bare den tomme arena-auth-prod-v1-cookien. Valgfritt: providerSpecificData.recaptchaV3Token hvis create-evaluation fortsatt returnerer 403.",
     "kimiOfficialSupporterBadge": "Grunnleggende venn",
-    "kimiOfficialSupporterTooltip": "Kimi (Moonshot AI) er OmniRoutes grunnleggende åpen kildekode-venn",
+    "kimiOfficialSupporterTooltip": "Kimi (Moonshot AI) er KernelRoutes grunnleggende åpen kildekode-venn",
     "cheaperInferenceSupporterBadge": "Åpen kildekode-venn",
     "cheaperInferenceSupporterTooltip": "Cheaper Inference støtter KernelRoute som åpen kildekode-venn",
     "kimiPartnerLinkNote": "Partnerlenke — støtter KernelRoute uten ekstra kostnad for deg",
@@ -11366,7 +11371,7 @@
     "streamTransformer": "Strømtransformator",
     "modeDescriptionStreamTransformer": "Kjør chatfullføringer SSE-strømmer gjennom Responses-transformatoren.",
     "streamTransformerTitle": "Svar Stream Transformer",
-    "streamTransformerDescription": "Lim inn en SSE-strøm for chatfullføringer, kjør den gjennom OmniRoutes Responses-transformator, og inspiser de utsendte responsen.*-hendelsene før du kobler en klient.",
+    "streamTransformerDescription": "Lim inn en SSE-strøm for chatfullføringer, kjør den gjennom KernelRoutes Responses-transformator, og inspiser de utsendte responsen.*-hendelsene før du kobler en klient.",
     "loadTextSample": "Last inn teksteksempel",
     "loadToolSample": "Last verktøy-anrop prøve",
     "transformToResponses": "Transformer til svar",
@@ -12219,7 +12224,7 @@
     "waitingForQoderAuthorization": "Venter på Qoder-autorisasjon...",
     "exchangingCodeForTokens": "Utveksler kode for tokens...",
     "nodeIncompatibleTitle": "Inkompatibel Node.js-versjon",
-    "nodeIncompatibleDesc": "Du kjører Node.js {version}, som ikke er i samsvar med OmniRoutes retningslinjer for sikre kjøretidsmiljøer. Bruk en sikkerhetsoppdatert Node.js 20.x- eller 22.x LTS-versjon.",
+    "nodeIncompatibleDesc": "Du kjører Node.js {version}, som ikke er i samsvar med KernelRoutes retningslinjer for sikre kjøretidsmiljøer. Bruk en sikkerhetsoppdatert Node.js 20.x- eller 22.x LTS-versjon.",
     "nodeIncompatibleFixLabel": "Løsning: Installer en sikkerhetsoppdatert Node.js 22 LTS-versjon",
     "nodeIncompatibleHint": "KernelRoute krever Node.js 22.22.2+ (22.x LTS) eller 24.0.0+ (24.x LTS). Node 24 LTS anbefales.",
     "resetViaAppDataTitle": "Tilbakestill via App-data",
@@ -12772,14 +12777,14 @@
     "howToUseStep1": "Klikk på <bold>{copyUrl}</bold> på ferdigheten du vil at agenten din skal vite om.",
     "howToUseStep2": "I AI-agenten din (Claude, Cursor, Cline…), si:",
     "howToUseStep2Code": "Bruk ferdigheten på [pasted-url]",
-    "howToUseStep3": "Agenten henter SKILL.md og lærer seg OmniRoutes API eller CLI — ingen manuelle dokumenter trengs."
+    "howToUseStep3": "Agenten henter SKILL.md og lærer seg KernelRoutes API eller CLI — ingen manuelle dokumenter trengs."
   },
   "cloudAgents": {
     "title": "Skyagenter",
     "description": "Administrer autonome kodeagenter (Jules, Devin, Codex Cloud)",
     "loading": "Laster inn oppgaver ...",
     "aboutTitle": "Om Cloud Agents",
-    "aboutDescription": "Skyagenter er eksterne AI-kodingsassistenter som kan utføre oppgaver autonomt. De fungerer annerledes enn lokale CLI-agenter - du samhandler med dem gjennom OmniRoutes API.",
+    "aboutDescription": "Skyagenter er eksterne AI-kodingsassistenter som kan utføre oppgaver autonomt. De fungerer annerledes enn lokale CLI-agenter - du samhandler med dem gjennom KernelRoutes API.",
     "howItWorksTitle": "Slik fungerer det:",
     "howItWorksDesc": "Opprett en oppgave → Agent analyserer og foreslår en plan → Du godkjenner → Agent utfører → Resultater returnert",
     "newTaskTitle": "Opprett ny oppgave",
@@ -12974,7 +12979,7 @@
     "tableProvider": "Leverandør",
     "tableModel": "Modell",
     "performanceTitle": "Ytelse",
-    "semanticCacheSectionDesc": "OmniRoutes egen deterministiske responsbuffer. Når den er aktivert, kan gjentatte ikke-strømmende forespørsler med temperature=0 behandles lokalt uten å kontakte den eksterne leverandøren.",
+    "semanticCacheSectionDesc": "KernelRoutes egen deterministiske responsbuffer. Når den er aktivert, kan gjentatte ikke-strømmende forespørsler med temperature=0 behandles lokalt uten å kontakte den eksterne leverandøren.",
     "semanticCacheDisabledDesc": "Semantisk hurtigbuffer er deaktivert. KernelRoute hopper over lokal gjenbruk av svar til du aktiverer den igjen i Innstillinger.",
     "semanticEntriesDesc": "Semantiske hurtigbufferoppføringer som for øyeblikket er lagret i SQLite. Aktivitet i ledetekstbufferen hos leverandøren vises ikke her.",
     "searchEntries": "Søk i oppføringer...",
@@ -14509,7 +14514,7 @@
     "installedTab": "Installert",
     "marketplaceTab": "Markedsplass",
     "marketplaceUrlLabel": "Egendefinert markedsplass-URL",
-    "marketplaceUrlPlaceholder": "La stå tom for offisielt Omniroute-register",
+    "marketplaceUrlPlaceholder": "La stå tom for offisielt KernelRoute-register",
     "saveMarketplaceUrl": "Lagre og last inn på nytt",
     "marketplaceUrlSaved": "Markedsplass-URL oppdatert",
     "marketplaceEmpty": "Ingen programtillegg funnet på markedsplassen.",
@@ -15202,7 +15207,7 @@
       },
       "omni-cli-tools": {
         "name": "CLI-verktøy",
-        "description": "Administrer CLI-verktøyintegrasjoner som er eksponert via API-et. List opp, konfigurer og kjør CLI-verktøy-tillegg (plugins) som utvider OmniRoutes automatiseringsflate."
+        "description": "Administrer CLI-verktøyintegrasjoner som er eksponert via API-et. List opp, konfigurer og kjør CLI-verktøy-tillegg (plugins) som utvider KernelRoutes automatiseringsflate."
       },
       "omni-tunnels": {
         "name": "Tunneler",
@@ -15318,7 +15323,7 @@
       },
       "cli-skill-collector": {
         "name": "CLI: Innsamler for agentferdigheter",
-        "description": "Oppdag installerte CLI-kodeverktøy (Claude Code, Codex, Cursor, Copilot, Cline med flere), søk på GitHub etter matchende agentferdigheter, og installer dem i de oppdagede verktøyene via OmniRoutes innebygde API-er."
+        "description": "Oppdag installerte CLI-kodeverktøy (Claude Code, Codex, Cursor, Copilot, Cline med flere), søk på GitHub etter matchende agentferdigheter, og installer dem i de oppdagede verktøyene via KernelRoutes innebygde API-er."
       },
       "config-codex-cli": {
         "name": "Konfigurasjon: Codex CLI",
@@ -15821,7 +15826,7 @@
       },
       "DISABLE_CONTEXT_WINDOW_CHECKS": {
         "label": "Deaktiver kontroller av kontekstvindu",
-        "description": "Hopp over OmniRoutes lokale kontroll av kontekstvindu og maksimalt antall inndatatokener for direkte forespørsler til én enkelt modell. Oppstrømsleverandører håndhever fortsatt sine faktiske grenser. Promptkomprimering og grenser for utdatatokener forblir aktive."
+        "description": "Hopp over KernelRoutes lokale kontroll av kontekstvindu og maksimalt antall inndatatokener for direkte forespørsler til én enkelt modell. Oppstrømsleverandører håndhever fortsatt sine faktiske grenser. Promptkomprimering og grenser for utdatatokener forblir aktive."
       },
       "RESPONSES_PASSTHROUGH_DROP_COMMENTARY": {
         "description": "Fjern interne utdataelementer fra kommentarfase fra Responses API-gjennomstrømmingsstrømmer før de videresendes til klienter. Deaktiver dette flagget for å motta rå oppstrømskommentarer."
@@ -16809,7 +16814,7 @@
     "testFailed": "Testet mislyktes"
   },
   "kimiSponsorBanner": {
-    "foundingFriendTitle": "Kimi (Moonshot AI) er OmniRoutes grunnleggende open source-venn",
+    "foundingFriendTitle": "Kimi (Moonshot AI) er KernelRoutes grunnleggende open source-venn",
     "description": "Nye brukere får 15% ekstra API-kreditt ved første påfylling. Bruk Kimi K3 i KernelRoute via det offisielle Kimi API-et.",
     "cta": "Få en Kimi API-nøkkel",
     "partnerLinkNote": "Partnerlenke",
@@ -17176,7 +17181,7 @@
   },
   "featureFlagCapabilityFilterEnabledDescription": "Avvis forespørselene før utsendelse når målmodellen mangler nødvendige funksjoner (visjon, verktøy, strukturert utdata, kontekstvindu). Beskytter direkte forespørseler fra enkeltleverandører som omgår kombinasjonslagets kompatibilitetsfilter.",
   "featureFlagUsageLimitIgnoreUnpricedDescription": "Tell bruk av modeller som ikke har noen pris som $0 i USD-brukskvoter per nøkkel i stedet for å behandle kvoten som overskredet. Av som standard: en modell uten pris eller et rutingsalias kan skjule faktisk forbruk, så kvoten feiler lukket.",
-  "featureFlagDisableContextWindowChecksDescription": "Hopp over OmniRoutes lokale kontroll av kontekstvindu og maksimalt antall inndatatokener for direkte forespørsler til én enkelt modell. Oppstrømsleverandører håndhever fortsatt sine faktiske grenser. Komprimering av ledetekster og grenser for utdatatokener forblir aktive.",
+  "featureFlagDisableContextWindowChecksDescription": "Hopp over KernelRoutes lokale kontroll av kontekstvindu og maksimalt antall inndatatokener for direkte forespørsler til én enkelt modell. Oppstrømsleverandører håndhever fortsatt sine faktiske grenser. Komprimering av ledetekster og grenser for utdatatokener forblir aktive.",
   "featureFlagSearchStatsHideDeletedConnectionsDescription": "Søkestatistikk og nylige søk teller bare leverandører som fortsatt har en aktiv tilkobling (leverandører uten nøkkel, som duckduckgo-free, teller alltid). Når funksjonen er av, beholdes alle lagrede søkerader med en leverandør-ID.",
   "publicSystem": {
     "notFound": {

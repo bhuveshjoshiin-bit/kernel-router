@@ -2350,7 +2350,12 @@
     "systemMetricsHost": "VPS / Host",
     "systemMetricsCpuCount": "{count} vCPUs • {platform}",
     "systemMetricsProcessCpu": "KernelRoute (process)",
-    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)"
+    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)",
+    "tokenStatsAvailable": "Total available tokens",
+    "tokenStatsAvailableRemaining": "{used} used of {total} free tokens / month",
+    "tokenStatsAvailableMonthly": "Documented free tokens available per month",
+    "tokenStatsAvailableNote": "Free-tier monthly allowance across available providers",
+    "tokenStatsAvailableFailed": "Unable to load available tokens."
   },
   "analytics": {
     "cachedInputTokens": "Zwischengespeicherte Eingabe-Token",
@@ -3465,7 +3470,7 @@
     "ompRolesWillUpdate": "{count} Rollen werden aktualisiert",
     "ompNoModels": "Keine aktiven KernelRoute -Modelle zur Auswahl. Verbinden Sie zunächst einen Anbieter.",
     "ompNotInstalled": "Oh My Pi-Konfiguration wurde bei {path} nicht gefunden.",
-    "ompSaveDescription": "Schreibt den Omniroute-Anbieter nach ~/.omp/agent/models.yml und nur die KernelRoute-eigenen modelRoles Werte in ~/.omp/agent/config.yml (Backups mit Zeitstempel werden aufbewahrt; eine nicht analysierbare Datei wird niemals überschrieben). Rollen, die auf andere Anbieter verweisen, bleiben unberührt. Das eigene .omp/config.yml eines Projekts überschreibt diese innerhalb dieses Projekts immer noch.",
+    "ompSaveDescription": "Schreibt den KernelRoute-Anbieter nach ~/.omp/agent/models.yml und nur die KernelRoute-eigenen modelRoles Werte in ~/.omp/agent/config.yml (Backups mit Zeitstempel werden aufbewahrt; eine nicht analysierbare Datei wird niemals überschrieben). Rollen, die auf andere Anbieter verweisen, bleiben unberührt. Das eigene .omp/config.yml eines Projekts überschreibt diese innerhalb dieses Projekts immer noch.",
     "title": "CLI-Tools",
     "classifierCompatTitle": "Kompatibilität des automatischen Berechtigungsklassifizierers",
     "classifierCompatDescription": "Den Sicherheitsklassifizierer von Claude Code <code>--permission-mode auto</code> mit einer synthetischen Freigabe-Antwort kurzschließen, damit Fallback-Routen nicht geschlossen fehlschlagen. Standardmäßig deaktiviert.",
@@ -3832,7 +3837,7 @@
           },
           "3": {
             "title": "Konfigurieren Sie KernelRoute",
-            "desc": "Führen Sie Folgendes aus: kernelroute setup-omp — schreibt den Omniroute-Anbieter in ~/.omp/agent/models.yml und Modellrollen in ~/.omp/agent/config.yml."
+            "desc": "Führen Sie Folgendes aus: kernelroute setup-omp — schreibt den KernelRoute-Anbieter in ~/.omp/agent/models.yml und Modellrollen in ~/.omp/agent/config.yml."
           },
           "4": {
             "title": "Wählen Sie Modell aus"
@@ -8033,7 +8038,7 @@
     "bulkAddFormatHintCloudflare": "Ein Schlüssel pro Zeile. Format: name|accountId|apiKey (Cloudflare-Konto-ID + API-Token).",
     "lmarenaWebCookieHint": "Öffnen Sie arena.ai, melden Sie sich an und kopieren Sie dann den vollständigen Cookie-Header aus einer Netzwerkanfrage. Fügen Sie arena-auth-prod-v1.0 und arena-auth-prod-v1.1 (und weitere Chunks, falls vorhanden) hinzu, vorzugsweise mit cf_clearance. Fügen Sie nicht nur das leere arena-auth-prod-v1-Cookie ein. Optional: providerSpecificData.recaptchaV3Token, falls create-evaluation weiterhin 403 zurückgibt.",
     "kimiOfficialSupporterBadge": "Gründungsfreund",
-    "kimiOfficialSupporterTooltip": "Kimi (Moonshot AI) ist OmniRoutes Gründungs-Open-Source-Freund",
+    "kimiOfficialSupporterTooltip": "Kimi (Moonshot AI) ist KernelRoutes Gründungs-Open-Source-Freund",
     "cheaperInferenceSupporterBadge": "Open-Source-Freund",
     "cheaperInferenceSupporterTooltip": "Cheaper Inference unterstützt KernelRoute als Open-Source-Freund",
     "kimiPartnerLinkNote": "Partnerlink — unterstützt KernelRoute ohne zusätzliche Kosten für Sie",
@@ -12676,7 +12681,7 @@
     "privacySection7Title": "7. Ihre Rechte",
     "privacySection7TextStart": "Da alle Daten lokal gespeichert werden, haben Sie die volle Kontrolle. Sie können Ihre Daten jederzeit löschen, indem Sie das entfernen",
     "privacySection7TextEnd": "Verzeichnis oder mithilfe der Datenbanksicherungs- und -wiederherstellungsfunktionen im Dashboard.",
-    "privacyRadarStarForget": "Wenn Sie Radar ausschalten oder <code>Omniroute-Radar Star --forget</code> ausführen, werden der Benutzername, der Pass und die GitHub -Autorisierung von Ihrem Computer gelöscht. Um die Autorisierung auch auf GitHub zu widerrufen, entfernen Sie sie in Ihren GitHub Einstellungen unter Anwendungen.",
+    "privacyRadarStarForget": "Wenn Sie Radar ausschalten oder <code>KernelRoute-Radar Star --forget</code> ausführen, werden der Benutzername, der Pass und die GitHub -Autorisierung von Ihrem Computer gelöscht. Um die Autorisierung auch auf GitHub zu widerrufen, entfernen Sie sie in Ihren GitHub Einstellungen unter Anwendungen.",
     "termsSection1Title": "1. Übersicht",
     "termsSection1Text": "KernelRoute ist ein Local-First-AI-API-Proxy-Router, der vollständig auf Ihrem Computer ausgeführt wird. Es leitet Anfragen mit Lastausgleich, Failover und Nutzungsverfolgung an mehrere KI-Anbieter weiter.",
     "termsSection2Title": "2. Verantwortlichkeiten des Benutzers",
@@ -12974,7 +12979,7 @@
     "tableProvider": "Anbieter",
     "tableModel": "Modell",
     "performanceTitle": "Leistung",
-    "semanticCacheSectionDesc": "OmniRoutes eigener deterministischer Antwort-Cache. Wenn er aktiviert ist, können wiederholte, nicht streamende Anfragen mit temperature=0 lokal beantwortet werden, ohne den vorgelagerten Anbieter aufzurufen.",
+    "semanticCacheSectionDesc": "KernelRoutes eigener deterministischer Antwort-Cache. Wenn er aktiviert ist, können wiederholte, nicht streamende Anfragen mit temperature=0 lokal beantwortet werden, ohne den vorgelagerten Anbieter aufzurufen.",
     "semanticCacheDisabledDesc": "Der semantische Cache ist deaktiviert. KernelRoute überspringt die lokale Wiederverwendung von Antworten, bis Sie ihn in den Einstellungen wieder aktivieren.",
     "semanticEntriesDesc": "Derzeit in SQLite gespeicherte persistente semantische Cache-Einträge. Anbieterseitige Prompt-Cache-Aktivitäten werden hier nicht aufgeführt.",
     "searchEntries": "Einträge durchsuchen...",
@@ -14509,7 +14514,7 @@
     "installedTab": "Installiert",
     "marketplaceTab": "Marktplatz",
     "marketplaceUrlLabel": "Benutzerdefinierte Marketplace-URL",
-    "marketplaceUrlPlaceholder": "Leer lassen für offizielle Omniroute-Registry",
+    "marketplaceUrlPlaceholder": "Leer lassen für offizielle KernelRoute-Registry",
     "saveMarketplaceUrl": "Speichern & neu laden",
     "marketplaceUrlSaved": "Marketplace-URL aktualisiert",
     "marketplaceEmpty": "Keine Plugins im Marketplace gefunden.",
@@ -16809,7 +16814,7 @@
     "testFailed": "Test fehlgeschlagen"
   },
   "kimiSponsorBanner": {
-    "foundingFriendTitle": "Kimi (Moonshot AI) ist OmniRoutes Open-Source-Gründungsfreund",
+    "foundingFriendTitle": "Kimi (Moonshot AI) ist KernelRoutes Open-Source-Gründungsfreund",
     "description": "Neue Nutzer erhalten 15% extra API-Guthaben bei der ersten Aufladung. Nutze Kimi K3 in KernelRoute über die offizielle Kimi API.",
     "cta": "Kimi API-Schlüssel holen",
     "partnerLinkNote": "Partnerlink",

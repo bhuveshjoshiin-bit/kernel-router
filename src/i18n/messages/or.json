@@ -2350,7 +2350,12 @@
     "systemMetricsHost": "VPS / Host",
     "systemMetricsCpuCount": "{count} vCPUs • {platform}",
     "systemMetricsProcessCpu": "KernelRoute (process)",
-    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)"
+    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)",
+    "tokenStatsAvailable": "Total available tokens",
+    "tokenStatsAvailableRemaining": "{used} used of {total} free tokens / month",
+    "tokenStatsAvailableMonthly": "Documented free tokens available per month",
+    "tokenStatsAvailableNote": "Free-tier monthly allowance across available providers",
+    "tokenStatsAvailableFailed": "Unable to load available tokens."
   },
   "analytics": {
     "cachedInputTokens": "କ୍ୟାଶ୍ ହୋଇଥିବା ଇନ୍ପୁଟ୍ ଟୋକେନ୍ଗୁଡ଼ିକ",
@@ -3465,7 +3470,7 @@
     "ompRolesWillUpdate": "{count} ଭୂମିକା (ଗୁଡିକ) ଅଦ୍ୟତନ ହେବ \\|",
     "ompNoModels": "ଚୟନ କରିବାକୁ କ active ଣସି ସକ୍ରିୟ KernelRoute ମଡେଲ ନାହିଁ \\| ପ୍ରଥମେ ଏକ ପ୍ରଦାନକାରୀଙ୍କୁ ସଂଯୋଗ କରନ୍ତୁ \\|",
     "ompNotInstalled": "ଓ My ମୋ ପି ବିନ୍ୟାସ {path} ରେ ମିଳିଲା ନାହିଁ \\|",
-    "ompSaveDescription": "Omniroute ପ୍ରଦାନକାରୀଙ୍କୁ ~/ କୁ ଲେଖେ \\|omp/agent/models.yml ଏବଂ ~/ ରେ କେବଳ KernelRoute- ମାଲିକାନା modelRoles ମୂଲ୍ୟଗୁଡ଼ିକ \\|omp/agent/config.yml (ଟାଇମଷ୍ଟ୍ୟାମ୍ପଡ୍ ବ୍ୟାକଅପ୍ ରଖାଯାଏ; ଏକ ଅଣସଂରକ୍ଷିତ ଫାଇଲ୍ କଦାପି ଓଭର୍ ରାଇଟ୍ ହୁଏ ନାହିଁ) \\| ଅନ୍ୟାନ୍ୟ ପ୍ରଦାନକାରୀଙ୍କୁ ସୂଚାଉଥିବା ଭୂମିକା ଅସ୍ପୃଶ୍ୟ ରହିଥାଏ \\| ଏକ ପ୍ରୋଜେକ୍ଟର ନିଜସ୍ୱ .omp/config.yml ଏପର୍ଯ୍ୟନ୍ତ ସେହି ପ୍ରୋଜେକ୍ଟ ଭିତରେ ଏଗୁଡ଼ିକୁ ନବଲିଖନ କରେ \\|",
+    "ompSaveDescription": "KernelRoute ପ୍ରଦାନକାରୀଙ୍କୁ ~/ କୁ ଲେଖେ \\|omp/agent/models.yml ଏବଂ ~/ ରେ କେବଳ KernelRoute- ମାଲିକାନା modelRoles ମୂଲ୍ୟଗୁଡ଼ିକ \\|omp/agent/config.yml (ଟାଇମଷ୍ଟ୍ୟାମ୍ପଡ୍ ବ୍ୟାକଅପ୍ ରଖାଯାଏ; ଏକ ଅଣସଂରକ୍ଷିତ ଫାଇଲ୍ କଦାପି ଓଭର୍ ରାଇଟ୍ ହୁଏ ନାହିଁ) \\| ଅନ୍ୟାନ୍ୟ ପ୍ରଦାନକାରୀଙ୍କୁ ସୂଚାଉଥିବା ଭୂମିକା ଅସ୍ପୃଶ୍ୟ ରହିଥାଏ \\| ଏକ ପ୍ରୋଜେକ୍ଟର ନିଜସ୍ୱ .omp/config.yml ଏପର୍ଯ୍ୟନ୍ତ ସେହି ପ୍ରୋଜେକ୍ଟ ଭିତରେ ଏଗୁଡ଼ିକୁ ନବଲିଖନ କରେ \\|",
     "title": "CLI ଟୁଲ୍ଗୁଡ଼ିକ",
     "classifierCompatTitle": "ସ୍ୱୟଂଚାଳିତ ଅନୁମତି ବର୍ଗୀକାରକ ସୁସଙ୍ଗତତା",
     "classifierCompatDescription": "ଏକ କୃତ୍ରିମ ଅନୁମୋଦନ ପ୍ରତିକ୍ରିୟା ଦ୍ୱାରା Claude Codeର <code>--permission-mode auto</code> ସୁରକ୍ଷା ବର୍ଗୀକାରକକୁ ସର୍ଟ-ସର୍କିଟ୍ କରନ୍ତୁ, ଯାହାଦ୍ୱାରା ଫଲ୍ବ୍ୟାକ୍ ରୁଟ୍ଗୁଡ଼ିକ ସୁରକ୍ଷାମୂଳକ ଭାବେ ଅବରୋଧ ନ କରେ। ଡିଫଲ୍ଟ ଭାବେ ବନ୍ଦ।",
@@ -3888,7 +3893,7 @@
           },
           "4": {
             "title": "ପ୍ରଦାନକାରୀ ଲେଖନ୍ତୁ \\|",
-            "desc": "Omniroute ସେଟଅପ୍-କ୍ରସ୍ ଚଲାନ୍ତୁ \\| ଏହା ~/ ରେ omniroute ନାମକ ଏକ ଓପନାଇ-ସୁସଙ୍ଗତ ପ୍ରଦାନକାରୀ ଯୋଗ କରେ \\|config/crush/crush.json ଏବଂ ବାକି ଫାଇଲ୍ ରଖେ \\| ତା’ପରେ କ୍ରସ୍ ଆରମ୍ଭ କରନ୍ତୁ ଏବଂ ଏକ KernelRoute ମଡେଲ୍ ବାଛନ୍ତୁ \\|"
+            "desc": "KernelRoute ସେଟଅପ୍-କ୍ରସ୍ ଚଲାନ୍ତୁ \\| ଏହା ~/ ରେ omniroute ନାମକ ଏକ ଓପନାଇ-ସୁସଙ୍ଗତ ପ୍ରଦାନକାରୀ ଯୋଗ କରେ \\|config/crush/crush.json ଏବଂ ବାକି ଫାଇଲ୍ ରଖେ \\| ତା’ପରେ କ୍ରସ୍ ଆରମ୍ଭ କରନ୍ତୁ ଏବଂ ଏକ KernelRoute ମଡେଲ୍ ବାଛନ୍ତୁ \\|"
           }
         },
         "notes": {

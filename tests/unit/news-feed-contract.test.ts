@@ -30,6 +30,7 @@ test("news.json ships Radar inactive in the localized v2 feed without commercial
   assert.match(radar.text.en.message, /GET-only/i);
   assert.match(radar.text.en.message, /no telemetry/i);
   assert.doesNotMatch(source, /R\$|US\$|coupon|cupom|discount|desconto/i);
+  assert.doesNotMatch(source, /OmniRoute/);
 });
 
 test("news.json ships the active Radar unlock announcement linking the Radar home", async () => {
@@ -68,8 +69,8 @@ test("news.json ships the active Radar unlock announcement linking the Radar hom
   assert.doesNotMatch(copy, /\d/);
   assert.doesNotMatch(copy, /R\$|US\$|coupon|cupom|discount|desconto|10[.,]1/i);
 
-  // The approved named references are OmniRoute, Radar, and GitHub.
-  const allowedNames = new Set(["OmniRoute", "Radar", "GitHub"]);
+  // The approved named references are KernelRoute, Radar, and GitHub.
+  const allowedNames = new Set(["KernelRoute", "Radar", "GitHub"]);
   for (const locale of Object.values(item.text) as Array<Record<string, string>>) {
     for (const field of Object.values(locale)) {
       for (const sentence of field.split(/[.!?]\s+/)) {
@@ -98,6 +99,13 @@ test("the generic banner is ID-dismissable and independent from the Radar featur
   assert.doesNotMatch(source, /method:\s*["']POST["']/);
 });
 
+test("public/news.json mirrors the root news.json feed shipped to the dashboard", async () => {
+  const rootFeed = await readFile(new URL("news.json", root), "utf8");
+  const publicFeed = await readFile(new URL("public/news.json", root), "utf8");
+  assert.equal(publicFeed, rootFeed);
+  assert.doesNotMatch(rootFeed, /OmniRoute/);
+});
+
 test("public/announcements/v3.json mirrors the v2 ids, activation state, and Radar unlock copy", async () => {
   const releaseNotes = await import("../../src/shared/utils/releaseNotes.ts");
   const v2 = JSON.parse(await readFile(new URL("news.json", root), "utf8"));
@@ -122,6 +130,7 @@ test("public/announcements/v3.json mirrors the v2 ids, activation state, and Rad
     false
   );
   assert.doesNotMatch(source, /R\$|US\$|coupon|cupom|discount|desconto/i);
+  assert.doesNotMatch(source, /OmniRoute/);
 
   // Closed schema: the file parses as a v3 feed (an invalid one would read as no announcements
   // and the distribution fixture would pass vacuously), and only the free Radar item is active.

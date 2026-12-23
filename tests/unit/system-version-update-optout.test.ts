@@ -18,7 +18,6 @@ const versionCheck = await import("../../src/lib/system/versionCheck.ts");
 const core = await import("../../src/lib/db/core.ts");
 const settingsDb = await import("../../src/lib/db/settings.ts");
 const { APP_CONFIG } = await import("../../src/shared/constants/appConfig.ts");
-const { NEWS_JSON_URL } = await import("../../src/shared/utils/releaseNotes.ts");
 
 const ENV_KEY = "OMNIROUTE_NO_UPDATE_NOTIFIER";
 const STORE_ENV_KEY = "OMNIROUTE_STORE_EDITION";
@@ -147,16 +146,20 @@ test("GET /api/system/version still reports a newer release in the standard edit
   assert.equal(body.updateAvailable, true);
   assert.equal(body.updateCheckDisabled, false);
   assert.deepEqual(body.channels, { latest: newer });
-  assert.deepEqual(externalFetchCalls(), [NEWS_JSON_URL]);
+  // News is read from the bundled public/news.json, so no feed egress happens.
+  assert.deepEqual(externalFetchCalls(), []);
+  assert.ok(body.news, "bundled announcements should be served");
+  assert.doesNotMatch(JSON.stringify(body.news), /OmniRoute/);
 });
 
-test("GET /api/system/version skips release lookups in the Store edition and still fetches news", async () => {
+test("GET /api/system/version skips release lookups in the Store edition and still serves bundled news", async () => {
   delete process.env[ENV_KEY];
   process.env[STORE_ENV_KEY] = "1";
 
   const body = await getVersionBody();
 
-  assert.deepEqual(externalFetchCalls(), [NEWS_JSON_URL]);
+  assert.deepEqual(externalFetchCalls(), []);
+  assert.ok(body.news, "bundled announcements should be served");
   assert.equal(fs.existsSync(npmMarker), false);
   assert.equal(body.current, APP_CONFIG.version);
   assert.equal(body.latest, "unavailable");

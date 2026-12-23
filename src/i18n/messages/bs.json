@@ -15,7 +15,7 @@
     "complete": "Dovršite prijavu",
     "expires": "Ovaj pokušaj ističe nakon 10 minuta.",
     "startOver": "Počnite ispočetka",
-    "connectionError": "Nije moguće povezati se s OmniRouteom.",
+    "connectionError": "Nije moguće povezati se s KernelRouteom.",
     "startError": "Prijavu nije bilo moguće pokrenuti.",
     "callbackError": "Zalijepite puni URL za povratni poziv iz ovog pokušaja prijave. Ako je pristup odbijen, počnite ponovo i dozvolite pristup.",
     "completeError": "Prijavu nije bilo moguće dovršiti.",
@@ -23,7 +23,7 @@
     "incomplete": "Prijava je otkazana ili je povratni poziv nepotpun. Počnite ponovo u postavkama ChatGPT-a.",
     "returnToTab": "ChatGPT je povezan. Možete se vratiti na originalnu karticu.",
     "failed": "Prijava nije uspjela. Počnite ponovo sa svoje kontrolne table.",
-    "unreachable": "Nije moguće pristupiti OmniRouteu. Ponovo pokrenite prijavu.",
+    "unreachable": "Nije moguće pristupiti KernelRouteu. Ponovo pokrenite prijavu.",
     "back": "Nazad na ChatGPT",
     "continueToDashboard": "Nastavite na KernelRoute",
     "confirmDashboard": "Nastavite samo ako je ovo vaša KernelRoute kontrolna tabla:",
@@ -2350,7 +2350,12 @@
     "systemMetricsHost": "VPS / Host",
     "systemMetricsCpuCount": "{count} vCPUs • {platform}",
     "systemMetricsProcessCpu": "KernelRoute (process)",
-    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)"
+    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)",
+    "tokenStatsAvailable": "Total available tokens",
+    "tokenStatsAvailableRemaining": "{used} used of {total} free tokens / month",
+    "tokenStatsAvailableMonthly": "Documented free tokens available per month",
+    "tokenStatsAvailableNote": "Free-tier monthly allowance across available providers",
+    "tokenStatsAvailableFailed": "Unable to load available tokens."
   },
   "analytics": {
     "cachedInputTokens": "Keširani ulazni tokeni",
@@ -8237,7 +8242,7 @@
   "settings": {
     "proxyTraffic": {
       "persistenceIncomplete": "Dio prometa nije mogao biti sačuvan u ovom procesu. Sačuvani zbirni podaci su nepotpuni; provjerite dijagnostiku servera.",
-      "title": "Promet korisnih podataka u OmniRouteu",
+      "title": "Promet korisnih podataka u KernelRouteu",
       "description": "Tijela otpremanja predana za slanje i bajtovi preuzimanja koje je KernelRoute pročitao. Ovo nije mrežni promet na vezi niti obračun pružaoca usluge. Ukupni zbir uključuje zasebno označen direktni promet i promet bez utvrđene pripadnosti.",
       "coverageNote": "Zbirni podaci od početka mjerenja. Otpremanja nepoznate veličine (tokovi, FormData, tijela objekta Request) isključena su iz zbira bajtova. Nepročitana ili nezavršena preuzimanja su nepotpuna; neuspjelo slanje ne dokazuje isporuku otpremanja. Interna preusmjeravanja/ponovni pokušaji transporta i transporti koji zaobilaze mjerenje ne mjere se zasebno.",
       "refresh": "Osvježi",
@@ -14214,7 +14219,7 @@
     "schedulesReserveRemove": "Ukloni prag",
     "schedulesReserveWindow": "Prozor kvote koji ovaj prag štiti",
     "schedulesReserveWindowAny": "bilo koji prozor",
-    "schedulesBudget": "Budžet OmniRoutea",
+    "schedulesBudget": "Budžet KernelRoutea",
     "schedulesBudgetHint": "Koliko sam KernelRoute smije potrošiti u ovom prozoru. Računa se samo njegov vlastiti promet, pa ga potrošnja drugih niti troši niti uvećava.",
     "schedulesBudgetUnit": "Jedinica budžeta",
     "schedulesBudgetWindow": "Prozor budžeta",
@@ -14509,7 +14514,7 @@
     "installedTab": "Instalirano",
     "marketplaceTab": "Trgovina",
     "marketplaceUrlLabel": "Prilagođeni Marketplace URL",
-    "marketplaceUrlPlaceholder": "Ostavite prazno za službeni Omniroute registar",
+    "marketplaceUrlPlaceholder": "Ostavite prazno za službeni KernelRoute registar",
     "saveMarketplaceUrl": "Sačuvaj i ponovo učitaj",
     "marketplaceUrlSaved": "Marketplace URL ažuriran",
     "marketplaceEmpty": "Nema pronađenih dodataka u marketplace-u.",
@@ -17788,7 +17793,7 @@
   "providerTransfer": {
     "open": "Selektivni prijenos",
     "title": "Selektivni prijenos provajdera",
-    "description": "Premjestite odabrane račune provajdera (i prilagođene čvorove provajdera koje koriste) u drugu instalaciju OmniRoutea. Datoteka se zapečaćuje lozinkom, a uvoz nikada ništa ne briše.",
+    "description": "Premjestite odabrane račune provajdera (i prilagođene čvorove provajdera koje koriste) u drugu instalaciju KernelRoutea. Datoteka se zapečaćuje lozinkom, a uvoz nikada ništa ne briše.",
     "exportTab": "Izvezi",
     "importTab": "Uvezi",
     "searchPlaceholder": "Pretraži račune…",

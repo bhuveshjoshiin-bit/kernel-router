@@ -2350,7 +2350,12 @@
     "systemMetricsHost": "VPS / Host",
     "systemMetricsCpuCount": "{count} vCPUs • {platform}",
     "systemMetricsProcessCpu": "KernelRoute (process)",
-    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)"
+    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)",
+    "tokenStatsAvailable": "Total available tokens",
+    "tokenStatsAvailableRemaining": "{used} used of {total} free tokens / month",
+    "tokenStatsAvailableMonthly": "Documented free tokens available per month",
+    "tokenStatsAvailableNote": "Free-tier monthly allowance across available providers",
+    "tokenStatsAvailableFailed": "Unable to load available tokens."
   },
   "analytics": {
     "cachedInputTokens": "Token Input yang Di-cache",
@@ -14509,7 +14514,7 @@
     "installedTab": "Terinstal",
     "marketplaceTab": "Pasar",
     "marketplaceUrlLabel": "URL Marketplace Kustom",
-    "marketplaceUrlPlaceholder": "Biarkan kosong untuk registri resmi Omniroute",
+    "marketplaceUrlPlaceholder": "Biarkan kosong untuk registri resmi KernelRoute",
     "saveMarketplaceUrl": "Simpan & Muat Ulang",
     "marketplaceUrlSaved": "URL Marketplace diperbarui",
     "marketplaceEmpty": "Tidak ada plugin yang ditemukan di marketplace.",

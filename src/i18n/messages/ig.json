@@ -2350,7 +2350,12 @@
     "systemMetricsHost": "VPS / onye ọbịa",
     "systemMetricsCpuCount": "{count} vCPUs • {platform}",
     "systemMetricsProcessCpu": "KernelRoute (usoro)",
-    "systemMetricsProcessMemory": "KernelRoute (RSS / ikpo)"
+    "systemMetricsProcessMemory": "KernelRoute (RSS / ikpo)",
+    "tokenStatsAvailable": "Total available tokens",
+    "tokenStatsAvailableRemaining": "{used} used of {total} free tokens / month",
+    "tokenStatsAvailableMonthly": "Documented free tokens available per month",
+    "tokenStatsAvailableNote": "Free-tier monthly allowance across available providers",
+    "tokenStatsAvailableFailed": "Unable to load available tokens."
   },
   "analytics": {
     "cachedInputTokens": "Tọken Ntinye Echekwara",

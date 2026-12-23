@@ -51,8 +51,53 @@ function tokenStats(overrides: Partial<Record<string, unknown>> = {}) {
   };
 }
 
+function freeTierSummary(overrides: Partial<Record<string, unknown>> = {}) {
+  return {
+    steadyRecurringTokens: 135_411_000,
+    steadyWithRecurringCreditsTokens: 135_411_000,
+    firstMonthRealisticTokens: 266_411_000,
+    gatedRecurringTokens: 12_016_666,
+    socialGatedRecurringTokens: 230_500_000,
+    realTokens: 135_411_000,
+    usedThisMonth: 1_338_098,
+    remaining: 134_072_902,
+    modelCount: 416,
+    poolCount: 36,
+    catalogUpdatedAt: "2026-12-22T00:00:00.000Z",
+    catalogSource: "radar-overlay",
+    source: {
+      kind: "radar",
+      version: "2026.12.22.1",
+      generatedAt: "2026-12-22T00:00:00.000Z",
+      servedAt: "2026-12-22T12:00:00.000Z",
+    },
+    rowSum: {
+      method: "row-sum-v1",
+      liveTokens: 680_000_000,
+      retiredTokens: 11_000_000_000,
+      totalTokens: 11_680_000_000,
+      retiredShare: 0.94,
+    },
+    rowSumSource: "radar",
+    perModel: [],
+    noCredentialProviders: [],
+    activePromotions: null,
+    priceReference: null,
+    ...overrides,
+  };
+}
+
 function jsonResponse(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status });
+}
+
+function routedFetch(overrides: Partial<Record<string, () => Promise<Response>>> = {}) {
+  return vi.fn(async (url: string) => {
+    if (overrides[url]) return overrides[url]!();
+    if (url === "/api/system/token-stats") return jsonResponse(tokenStats());
+    if (url === "/api/free-tier/summary") return jsonResponse(freeTierSummary());
+    throw new Error(`unexpected request: ${url}`);
+  });
 }
 
 const containers: Array<{ root: ReturnType<typeof createRoot>; element: HTMLDivElement }> = [];
@@ -92,8 +137,8 @@ describe("HomeTokenStatsCards", () => {
     vi.unstubAllGlobals();
   });
 
-  it("renders six token cards with confirmed and estimated totals separated", async () => {
-    const fetchMock = vi.fn().mockResolvedValue(jsonResponse(tokenStats()));
+  it("renders the available-tokens card and six token ledger cards", async () => {
+    const fetchMock = routedFetch();
     vi.stubGlobal("fetch", fetchMock);
 
     const element = await render();
@@ -102,7 +147,20 @@ describe("HomeTokenStatsCards", () => {
       "/api/system/token-stats",
       expect.objectContaining({ cache: "no-store" })
     );
-    expect(element.querySelectorAll("[data-testid^='token-stat-']")).toHaveLength(6);
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/free-tier/summary",
+      expect.objectContaining({ cache: "no-store" })
+    );
+    expect(element.querySelectorAll("[data-testid^='token-stat-']")).toHaveLength(7);
+    const available = element.querySelector("[data-testid='token-stat-available']");
+    expect(available?.textContent).toContain("Total available tokens");
+    expect(available?.textContent).toContain("134.07M");
+    expect(available?.textContent).toContain("1.34M used of 135.41M free tokens / month");
+    expect(available?.textContent).toContain(
+      "Free-tier monthly allowance across available providers"
+    );
+    expect(available?.querySelector("[title='134,072,902']")).not.toBeNull();
+    expect(available?.querySelector("[role='progressbar']")).not.toBeNull();
     const lifetime = element.querySelector("[data-testid='token-stat-lifetime']");
     expect(lifetime?.textContent).toContain("1.25M");
     expect(lifetime?.textContent).toContain("1M confirmed");
@@ -121,25 +179,50 @@ describe("HomeTokenStatsCards", () => {
     expect(milestone?.querySelector("[role='progressbar']")).not.toBeNull();
   });
 
-  it("keeps placeholders and exposes an error retry when the request fails", async () => {
-    const fetchMock = vi
-      .fn()
-      .mockRejectedValueOnce(new Error("offline"))
-      .mockResolvedValueOnce(jsonResponse(tokenStats()));
+  it("falls back to the documented monthly allowance when remaining is withheld", async () => {
+    vi.stubGlobal(
+      "fetch",
+      routedFetch({
+        "/api/free-tier/summary": async () =>
+          jsonResponse(
+            freeTierSummary({ remaining: null, usedThisMonth: null, realTokens: 90_000_000 })
+          ),
+      })
+    );
+
+    const element = await render();
+    const available = element.querySelector("[data-testid='token-stat-available']");
+    expect(available?.textContent).toContain("Total available tokens");
+    expect(available?.textContent).toContain("90M");
+    expect(available?.textContent).toContain("Documented free tokens available per month");
+  });
+
+  it("keeps placeholders and exposes an error retry when the requests fail", async () => {
+    let offline = true;
+    const fetchMock = vi.fn(async (url: string) => {
+      if (offline) throw new Error("offline");
+      if (url === "/api/system/token-stats") return jsonResponse(tokenStats());
+      if (url === "/api/free-tier/summary") return jsonResponse(freeTierSummary());
+      throw new Error(`unexpected request: ${url}`);
+    });
     vi.stubGlobal("fetch", fetchMock);
 
     const element = await render();
     expect(element.textContent).toContain("--");
     expect(element.textContent).toContain("Unable to load token statistics.");
+    expect(element.textContent).toContain("Unable to load available tokens.");
 
+    offline = false;
     const retry = element.querySelector<HTMLButtonElement>("[data-testid='token-stats-retry']");
     expect(retry).not.toBeNull();
     await act(async () => {
       retry?.click();
       await Promise.resolve();
       await Promise.resolve();
+      await Promise.resolve();
     });
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock).toHaveBeenCalledTimes(4);
     expect(element.textContent).toContain("1.25M");
+    expect(element.textContent).toContain("134.07M");
   });
 });

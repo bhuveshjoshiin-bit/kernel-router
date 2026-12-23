@@ -1362,7 +1362,7 @@
     "description": "Start et understøttet CLI-mål via KernelRoute"
   },
   "setupClaude": {
-    "description": "Generér Claude Code-profiler i ~/.claude/profiles ud fra OmniRoutes modelkatalog"
+    "description": "Generér Claude Code-profiler i ~/.claude/profiles ud fra KernelRoutes modelkatalog"
   },
   "connect": {
     "description": "Opret forbindelse til en ekstern KernelRoute-server, og skift til ekstern tilstand"
@@ -1377,7 +1377,7 @@
     "description": "Start Codex CLI med forbindelse til KernelRoute (lokalt eller på en ekstern VPS)"
   },
   "setupCodex": {
-    "description": "Generér profilfiler i ~/.codex ud fra OmniRoutes aktive modelkatalog"
+    "description": "Generér profilfiler i ~/.codex ud fra KernelRoutes aktive modelkatalog"
   },
   "packs": {
     "description": "Administrer valgfrie runtime-pakker (ML/browserautomatisering)",

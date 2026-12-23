@@ -1311,7 +1311,7 @@
     "quit": "Zatvori KernelRoute putem sistemske trake"
   },
   "autostart": {
-    "description": "Upravljanje automatskim pokretanjem OmniRoutea kod podizanja sustava (Linux: systemd korisnička usluga)",
+    "description": "Upravljanje automatskim pokretanjem KernelRoutea kod podizanja sustava (Linux: systemd korisnička usluga)",
     "enable": "Omogući automatsko pokretanje kod podizanja sustava",
     "disable": "Onemogući automatsko pokretanje kod podizanja sustava",
     "toggle": "Uklj./isklj. automatsko pokretanje kod podizanja sustava",

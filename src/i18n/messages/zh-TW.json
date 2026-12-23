@@ -2350,7 +2350,12 @@
     "systemMetricsHost": "VPS / Host",
     "systemMetricsCpuCount": "{count} vCPUs • {platform}",
     "systemMetricsProcessCpu": "KernelRoute (process)",
-    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)"
+    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)",
+    "tokenStatsAvailable": "Total available tokens",
+    "tokenStatsAvailableRemaining": "{used} used of {total} free tokens / month",
+    "tokenStatsAvailableMonthly": "Documented free tokens available per month",
+    "tokenStatsAvailableNote": "Free-tier monthly allowance across available providers",
+    "tokenStatsAvailableFailed": "Unable to load available tokens."
   },
   "analytics": {
     "cachedInputTokens": "已快取的輸入 Token",
@@ -14509,7 +14514,7 @@
     "installedTab": "已安裝",
     "marketplaceTab": "市集",
     "marketplaceUrlLabel": "自訂市集 URL",
-    "marketplaceUrlPlaceholder": "留空以使用官方 Omniroute 註冊表",
+    "marketplaceUrlPlaceholder": "留空以使用官方 KernelRoute 註冊表",
     "saveMarketplaceUrl": "儲存並重新載入",
     "marketplaceUrlSaved": "市集 URL 已更新",
     "marketplaceEmpty": "在市集中找不到外掛程式。",

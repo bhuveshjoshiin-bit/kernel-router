@@ -2350,7 +2350,12 @@
     "systemMetricsHost": "VPS / Host",
     "systemMetricsCpuCount": "{count} vCPUs • {platform}",
     "systemMetricsProcessCpu": "KernelRoute (process)",
-    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)"
+    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)",
+    "tokenStatsAvailable": "Total available tokens",
+    "tokenStatsAvailableRemaining": "{used} used of {total} free tokens / month",
+    "tokenStatsAvailableMonthly": "Documented free tokens available per month",
+    "tokenStatsAvailableNote": "Free-tier monthly allowance across available providers",
+    "tokenStatsAvailableFailed": "Unable to load available tokens."
   },
   "analytics": {
     "cachedInputTokens": "Keshlangan kirish tokenlari",
@@ -3465,7 +3470,7 @@
     "ompRolesWillUpdate": "{count} rol(lar)i yangilanadi",
     "ompNoModels": "Tanlash uchun faol KernelRoute modellari yo'q. Avval provayderni ulang.",
     "ompNotInstalled": "Oh My Pi konfiguratsiyasi {path} da topilmadi.",
-    "ompSaveDescription": "Omniroute provayderini ~/ ga yozadi.omp/agent/models.yml va faqat ~/ da KernelRoute-ga tegishli modelRoles qiymatlari.omp/agent/config.yml (vaqt tamg'asi bo'lgan zaxira nusxalari saqlanadi; tahlil qilib bo'lmaydigan fayl hech qachon qayta yozilmaydi). Boshqa provayderlarga ishora qiluvchi rollar daxlsiz qoldiriladi. Loyihaning o'z .omp/config.yml hali ham ushbu loyiha ichida ularni bekor qiladi.",
+    "ompSaveDescription": "KernelRoute provayderini ~/ ga yozadi.omp/agent/models.yml va faqat ~/ da KernelRoute-ga tegishli modelRoles qiymatlari.omp/agent/config.yml (vaqt tamg'asi bo'lgan zaxira nusxalari saqlanadi; tahlil qilib bo'lmaydigan fayl hech qachon qayta yozilmaydi). Boshqa provayderlarga ishora qiluvchi rollar daxlsiz qoldiriladi. Loyihaning o'z .omp/config.yml hali ham ushbu loyiha ichida ularni bekor qiladi.",
     "title": "CLI vositalari",
     "classifierCompatTitle": "Avtomatik ruxsat klassifikatori bilan moslik",
     "classifierCompatDescription": "Zaxira yoʻnalishlar yopiq holatda ishlamay qolmasligi uchun sintetik ruxsat berish javobi orqali Claude Code’ning <code>--permission-mode auto</code> xavfsizlik klassifikatorini chetlab oʻting. Standart holatda oʻchiq.",
@@ -3888,7 +3893,7 @@
           },
           "4": {
             "title": "Provayderni yozing",
-            "desc": "Omniroute setup-crush-ni ishga tushiring. ~/ ga omniroute nomli openai-kompat provayderni qo'shadi.config/crush/crush.json va faylning qolgan qismini saqlaydi. Keyin maydalashni boshlang va KernelRoute modelini tanlang."
+            "desc": "KernelRoute setup-crush-ni ishga tushiring. ~/ ga omniroute nomli openai-kompat provayderni qo'shadi.config/crush/crush.json va faylning qolgan qismini saqlaydi. Keyin maydalashni boshlang va KernelRoute modelini tanlang."
           }
         },
         "notes": {
@@ -14509,7 +14514,7 @@
     "installedTab": "O‘rnatilgan",
     "marketplaceTab": "Marketpleys",
     "marketplaceUrlLabel": "Maxsus marketpleys URL manzili",
-    "marketplaceUrlPlaceholder": "Rasmiy Omniroute reyestridan foydalanish uchun bo‘sh qoldiring",
+    "marketplaceUrlPlaceholder": "Rasmiy KernelRoute reyestridan foydalanish uchun bo‘sh qoldiring",
     "saveMarketplaceUrl": "Saqlash va qayta yuklash",
     "marketplaceUrlSaved": "Marketpleys URL manzili yangilandi",
     "marketplaceEmpty": "Marketpleysda hech qanday plagin topilmadi.",

@@ -2350,7 +2350,12 @@
     "systemMetricsHost": "VPS / Host",
     "systemMetricsCpuCount": "{count} vCPUs • {platform}",
     "systemMetricsProcessCpu": "KernelRoute (process)",
-    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)"
+    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)",
+    "tokenStatsAvailable": "Total available tokens",
+    "tokenStatsAvailableRemaining": "{used} used of {total} free tokens / month",
+    "tokenStatsAvailableMonthly": "Documented free tokens available per month",
+    "tokenStatsAvailableNote": "Free-tier monthly allowance across available providers",
+    "tokenStatsAvailableFailed": "Unable to load available tokens."
   },
   "analytics": {
     "cachedInputTokens": "കാഷ് ചെയ്ത ഇൻപുട്ട് ടോക്കണുകൾ",
@@ -14509,7 +14514,7 @@
     "installedTab": "ഇൻസ്റ്റാൾ ചെയ്തവ",
     "marketplaceTab": "മാർക്കറ്റ്പ്ലേസ്",
     "marketplaceUrlLabel": "ഇഷ്ടാനുസൃത മാർക്കറ്റ്പ്ലേസ് URL",
-    "marketplaceUrlPlaceholder": "ഔദ്യോഗിക Omniroute രജിസ്ട്രി ഉപയോഗിക്കാൻ ശൂന്യമായി വിടുക",
+    "marketplaceUrlPlaceholder": "ഔദ്യോഗിക KernelRoute രജിസ്ട്രി ഉപയോഗിക്കാൻ ശൂന്യമായി വിടുക",
     "saveMarketplaceUrl": "സംരക്ഷിച്ച് വീണ്ടും ലോഡ് ചെയ്യുക",
     "marketplaceUrlSaved": "മാർക്കറ്റ്പ്ലേസ് URL അപ്ഡേറ്റ് ചെയ്തു",
     "marketplaceEmpty": "മാർക്കറ്റ്പ്ലേസിൽ പ്ലഗിനുകളൊന്നും കണ്ടെത്തിയില്ല.",

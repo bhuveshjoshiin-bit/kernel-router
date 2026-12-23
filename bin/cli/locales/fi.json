@@ -241,7 +241,7 @@
     "noCombo": "Vastaavaa yhdistelmää ei löytynyt. Määritä sellainen komennolla: kernelroute combo create"
   },
   "chat": {
-    "description": "Lähetä kertaluonteinen keskustelukehote OmniRoutelle",
+    "description": "Lähetä kertaluonteinen keskustelukehote KernelRoutelle",
     "file": "Lue kehote tiedostosta",
     "stdin": "Lue kehote vakiosyötteestä",
     "system": "Järjestelmäkehote",
@@ -651,7 +651,7 @@
     }
   },
   "memory": {
-    "description": "Hallitse OmniRouten keskustelumuistia (FTS5 + vector)",
+    "description": "Hallitse KernelRouten keskustelumuistia (FTS5 + vector)",
     "search": {
       "description": "Hae muistimerkintöjä semanttisella kyselyllä",
       "type": "Suodata muistityypin mukaan (user|feedback|project|reference)",
@@ -1311,7 +1311,7 @@
     "quit": "Sulje KernelRoute ilmaisinalueen kautta"
   },
   "autostart": {
-    "description": "Hallitse OmniRouten automaattista käynnistystä järjestelmän käynnistyessä (Linux: käyttäjän systemd-palvelu)",
+    "description": "Hallitse KernelRouten automaattista käynnistystä järjestelmän käynnistyessä (Linux: käyttäjän systemd-palvelu)",
     "enable": "Ota automaattinen käynnistys käyttöön järjestelmän käynnistyessä",
     "disable": "Poista automaattinen käynnistys käytöstä järjestelmän käynnistyessä",
     "toggle": "Vaihda automaattisen käynnistyksen tilaa järjestelmän käynnistyessä",
@@ -1351,7 +1351,7 @@
     "scaffold": "Luo uuden liitännäisen perusrakenne"
   },
   "launch": {
-    "description": "Käynnistä OmniRouteen kohdistettu tekoälykoodaustyökalu: kernelroute launch <tool> (Claude Code, kun työkalua ei ole määritetty)",
+    "description": "Käynnistä KernelRouteen kohdistettu tekoälykoodaustyökalu: kernelroute launch <tool> (Claude Code, kun työkalua ei ole määritetty)",
     "token": "Tunnus, joka Claude-asiakasohjelman tulee lähettää (ANTHROPIC_AUTH_TOKEN)",
     "notRunning": "KernelRoute ei ole tavoitettavissa portissa {port}. Käynnistä se komennolla 'kernelroute serve'.",
     "notFound": "'claude'-CLI:tä ei löytynyt PATH-ympäristömuuttujasta.",
@@ -1359,10 +1359,10 @@
     "gatewayDescription": "Tarkasta tai ohjaa yhdyskäytävää, jonka omniroute-käynnistys aloitti"
   },
   "run": {
-    "description": "Käynnistä tuettu CLI-kohde OmniRouten kautta"
+    "description": "Käynnistä tuettu CLI-kohde KernelRouten kautta"
   },
   "setupClaude": {
-    "description": "Luo ~/.claude/profiles Claude Code -profiilit OmniRouten malliluettelosta"
+    "description": "Luo ~/.claude/profiles Claude Code -profiilit KernelRouten malliluettelosta"
   },
   "connect": {
     "description": "Yhdistä KernelRoute-etäpalvelimeen ja siirry etätilaan"
@@ -1374,10 +1374,10 @@
     "description": "Valitse palveluntarjoaja ja malli aktiiviselta palvelimelta ja määritä tuettu paikallinen CLI"
   },
   "launchCodex": {
-    "description": "Käynnistä Codex CLI OmniRouteen yhdistettynä (paikallinen tai VPS-etäpalvelin)"
+    "description": "Käynnistä Codex CLI KernelRouteen yhdistettynä (paikallinen tai VPS-etäpalvelin)"
   },
   "setupCodex": {
-    "description": "Luo ~/.codex-profiilitiedostot OmniRouten reaaliaikaisesta malliluettelosta"
+    "description": "Luo ~/.codex-profiilitiedostot KernelRouten reaaliaikaisesta malliluettelosta"
   },
   "packs": {
     "description": "Hallitse valinnaisia ajonaikaisen ympäristön paketteja (ML / selainautomaatio)",

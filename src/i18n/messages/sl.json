@@ -2350,7 +2350,12 @@
     "systemMetricsHost": "VPS / Host",
     "systemMetricsCpuCount": "{count} vCPUs • {platform}",
     "systemMetricsProcessCpu": "KernelRoute (process)",
-    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)"
+    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)",
+    "tokenStatsAvailable": "Total available tokens",
+    "tokenStatsAvailableRemaining": "{used} used of {total} free tokens / month",
+    "tokenStatsAvailableMonthly": "Documented free tokens available per month",
+    "tokenStatsAvailableNote": "Free-tier monthly allowance across available providers",
+    "tokenStatsAvailableFailed": "Unable to load available tokens."
   },
   "analytics": {
     "cachedInputTokens": "Predpomnjeni vhodni žetoni",
@@ -12974,7 +12979,7 @@
     "tableProvider": "Ponudnik",
     "tableModel": "Model",
     "performanceTitle": "Zmogljivost",
-    "semanticCacheSectionDesc": "OmniRouteov lastni deterministični predpomnilnik odgovorov. Ko je omogočen, se lahko ponavljajoče se zahteve brez pretočnega prenosa s temperature=0 obdelajo lokalno, ne da bi bile poslane nadrejenemu ponudniku.",
+    "semanticCacheSectionDesc": "KernelRouteov lastni deterministični predpomnilnik odgovorov. Ko je omogočen, se lahko ponavljajoče se zahteve brez pretočnega prenosa s temperature=0 obdelajo lokalno, ne da bi bile poslane nadrejenemu ponudniku.",
     "semanticCacheDisabledDesc": "Semantični predpomnilnik je onemogočen. KernelRoute bo preskočil lokalno ponovno uporabo odgovorov, dokler ga znova ne vklopite v nastavitvah.",
     "semanticEntriesDesc": "Trajno shranjeni zapisi semantičnega predpomnilnika, ki so trenutno shranjeni v SQLite. Dejavnost predpomnilnika pozivov na strani ponudnika tukaj ni navedena.",
     "searchEntries": "Iskanje vnosov ...",

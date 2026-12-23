@@ -2350,7 +2350,12 @@
     "systemMetricsHost": "VPS / Host",
     "systemMetricsCpuCount": "{count} vCPUs • {platform}",
     "systemMetricsProcessCpu": "KernelRoute (process)",
-    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)"
+    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)",
+    "tokenStatsAvailable": "Total available tokens",
+    "tokenStatsAvailableRemaining": "{used} used of {total} free tokens / month",
+    "tokenStatsAvailableMonthly": "Documented free tokens available per month",
+    "tokenStatsAvailableNote": "Free-tier monthly allowance across available providers",
+    "tokenStatsAvailableFailed": "Unable to load available tokens."
   },
   "analytics": {
     "cachedInputTokens": "کیش شدہ اِن پٹ ٹوکنز",
@@ -14509,7 +14514,7 @@
     "installedTab": "انسٹال شدہ",
     "marketplaceTab": "مارکیٹ پلیس",
     "marketplaceUrlLabel": "حسب ضرورت مارکیٹ پلیس URL",
-    "marketplaceUrlPlaceholder": "سرکاری Omniroute رجسٹری کے لیے خالی چھوڑ دیں",
+    "marketplaceUrlPlaceholder": "سرکاری KernelRoute رجسٹری کے لیے خالی چھوڑ دیں",
     "saveMarketplaceUrl": "محفوظ کریں اور دوبارہ لوڈ کریں",
     "marketplaceUrlSaved": "مارکیٹ پلیس URL اپ ڈیٹ ہو گیا",
     "marketplaceEmpty": "مارکیٹ پلیس میں کوئی پلگ ان نہیں ملا۔",

@@ -2350,7 +2350,12 @@
     "systemMetricsHost": "VPS / Host",
     "systemMetricsCpuCount": "{count} vCPUs • {platform}",
     "systemMetricsProcessCpu": "KernelRoute (process)",
-    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)"
+    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)",
+    "tokenStatsAvailable": "Total available tokens",
+    "tokenStatsAvailableRemaining": "{used} used of {total} free tokens / month",
+    "tokenStatsAvailableMonthly": "Documented free tokens available per month",
+    "tokenStatsAvailableNote": "Free-tier monthly allowance across available providers",
+    "tokenStatsAvailableFailed": "Unable to load available tokens."
   },
   "analytics": {
     "cachedInputTokens": "رموز الإدخال المخزنة مؤقتًا",
@@ -14509,7 +14514,7 @@
     "installedTab": "مثبت",
     "marketplaceTab": "المتجر",
     "marketplaceUrlLabel": "عنوان URL مخصص للمتجر",
-    "marketplaceUrlPlaceholder": "اتركه فارغًا لسجل Omniroute الرسمي",
+    "marketplaceUrlPlaceholder": "اتركه فارغًا لسجل KernelRoute الرسمي",
     "saveMarketplaceUrl": "حفظ وإعادة تحميل",
     "marketplaceUrlSaved": "تم تحديث عنوان URL للمتجر",
     "marketplaceEmpty": "لم يتم العثور على إضافات في المتجر.",

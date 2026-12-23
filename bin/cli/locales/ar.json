@@ -970,7 +970,7 @@
       "notRequired": "الرادار حاليا لا يتطلب نجمة GitHub.",
       "forgotten": "تم مسح ترخيص نجمة الرادار.",
       "not_starred": "لم نتمكن من العثور على نجمك بعد. قم بتمييز المستودع بنجمة، ثم تحقق مرة أخرى.",
-      "recheckHint": "قم بزيارة https://github.com/cheaper-inference/OmniRoute, ثم قم بتشغيل رادار Omniroute Star --recheck.",
+      "recheckHint": "قم بزيارة https://github.com/cheaper-inference/OmniRoute, ثم قم بتشغيل رادار KernelRoute Star --recheck.",
       "expired": "انتهت صلاحية ترخيص GitHub. قم بتشغيل الأمر مرة أخرى.",
       "denied": "تم رفض ترخيص GitHub.",
       "tryLater": "التحقق من نجمة الرادار غير متاح مؤقتًا. حاول مرة أخرى لاحقًا.",

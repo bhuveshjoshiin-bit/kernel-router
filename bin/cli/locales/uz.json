@@ -974,7 +974,7 @@
       "expired": "GitHub avtorizatsiya muddati tugadi. Buyruqni qayta ishga tushiring.",
       "denied": "GitHub ruxsati rad etildi.",
       "tryLater": "Radar yulduzini tekshirish vaqtincha ishlamayapti. Keyinroq qayta urinib ko‘ring.",
-      "tokenInvalid": "Omniroute radar yulduzi bilan yana GitHub ruxsat bering.",
+      "tokenInvalid": "KernelRoute radar yulduzi bilan yana GitHub ruxsat bering.",
       "notConfigured": "GitHub login mahalliy serverda sozlanmagan.",
       "loginRequired": "GitHub ruxsat berish uchun kernelroute radar yulduzini ishga tushiring.",
       "conflictingOptions": "--status, --forget yoki --recheck dan faqat bittasini tanlang.",
@@ -1356,7 +1356,7 @@
     "notRunning": "KernelRoute’ga {port} portida ulanib bo‘lmadi. Uni 'kernelroute serve' bilan ishga tushiring.",
     "notFound": "'claude' CLI PATH ichidan topilmadi.",
     "toolsHelp": "Kodlash vositasini ishga tushiring (shlyuzni avtomatik ishga tushiradi, bog'langan provayderlaringizdan modellar ro'yxati):\n  kernelroute launch <tool> [variantlar] [-- toolArgs...]\n  kernelroute launch --list ro'yxati ishga tushiriladigan asboblar\n  asbobni ishga tushirish uchun kernelroute launch <tool> --help opsiyalari (--model, --all-models, ...)\n\nAsbob nomisiz ishga tushirish yuqoridagi variantlar bilan Klod kodini ishga tushiradi (eskirgan).",
-    "gatewayDescription": "Omniroute ishga tushirilgan shlyuzni tekshiring yoki boshqaring"
+    "gatewayDescription": "KernelRoute ishga tushirilgan shlyuzni tekshiring yoki boshqaring"
   },
   "run": {
     "description": "KernelRoute orqali qoʻllab-quvvatlanadigan CLI nishonini ishga tushirish"

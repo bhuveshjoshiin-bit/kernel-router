@@ -2350,7 +2350,12 @@
     "systemMetricsHost": "VPS / Host",
     "systemMetricsCpuCount": "{count} vCPUs • {platform}",
     "systemMetricsProcessCpu": "KernelRoute (process)",
-    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)"
+    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)",
+    "tokenStatsAvailable": "Total available tokens",
+    "tokenStatsAvailableRemaining": "{used} used of {total} free tokens / month",
+    "tokenStatsAvailableMonthly": "Documented free tokens available per month",
+    "tokenStatsAvailableNote": "Free-tier monthly allowance across available providers",
+    "tokenStatsAvailableFailed": "Unable to load available tokens."
   },
   "analytics": {
     "cachedInputTokens": "โทเค็นอินพุตที่แคชไว้",
@@ -3465,7 +3470,7 @@
     "ompRolesWillUpdate": "บทบาท {count} จะอัปเดต",
     "ompNoModels": "ไม่มีโมเดล KernelRoute ที่ใช้งานอยู่ให้เลือก เชื่อมต่อผู้ให้บริการก่อน",
     "ompNotInstalled": "ไม่พบการกำหนดค่า Oh My Pi ที่ {path}",
-    "ompSaveDescription": "เขียนผู้ให้บริการ Omniroute ไปที่ ~/omp/agent/models.yml และเฉพาะค่า modelRoles ที่ KernelRoute เป็นเจ้าของใน ~/omp/agent/config.yml (การสำรองข้อมูลที่มีการประทับเวลาจะถูกเก็บไว้ ไฟล์ที่ไม่สามารถแยกวิเคราะห์ได้จะไม่ถูกเขียนทับ) บทบาทที่ชี้ไปที่ผู้ให้บริการรายอื่นจะไม่ถูกแตะต้อง .omp/config.yml ของโปรเจ็กต์เองยังคงแทนที่สิ่งเหล่านี้ภายในโปรเจ็กต์นั้น",
+    "ompSaveDescription": "เขียนผู้ให้บริการ KernelRoute ไปที่ ~/omp/agent/models.yml และเฉพาะค่า modelRoles ที่ KernelRoute เป็นเจ้าของใน ~/omp/agent/config.yml (การสำรองข้อมูลที่มีการประทับเวลาจะถูกเก็บไว้ ไฟล์ที่ไม่สามารถแยกวิเคราะห์ได้จะไม่ถูกเขียนทับ) บทบาทที่ชี้ไปที่ผู้ให้บริการรายอื่นจะไม่ถูกแตะต้อง .omp/config.yml ของโปรเจ็กต์เองยังคงแทนที่สิ่งเหล่านี้ภายในโปรเจ็กต์นั้น",
     "title": "เครื่องมือ CLI",
     "classifierCompatTitle": "ความเข้ากันได้ของตัวจำแนกสิทธิ์อัตโนมัติ",
     "classifierCompatDescription": "ข้ามขั้นตอนตัวจำแนกความปลอดภัย <code>--permission-mode auto</code> ของ Claude Code ด้วยการตอบกลับแบบอนุญาตจำลอง เพื่อไม่ให้เส้นทางสำรองล้มเหลวแบบปิดการทำงาน ปิดใช้งานเป็นค่าเริ่มต้น",
@@ -13179,7 +13184,7 @@
     "claudeSetupTokenDescription": "เรียกใช้ `claude setup-token` ในเทอร์มินัลแล้ววางโทเค็นที่แสดงออกมา โทเค็นนี้ใช้ได้หนึ่งปีและไม่มีโทเค็นรีเฟรช KernelRoute จะส่งคำขอทดสอบหนึ่งรายการไปยัง Anthropic ก่อนบันทึก",
     "claudeSetupTokenPlaceholder": "sk-ant-oat01-...",
     "tabPasteRefreshToken": "รีเฟรชโทเค็น",
-    "antigravityRefreshTokenDescription": "วางโทเค็นการรีเฟรช OAuth Google ของคุณสำหรับ AntigravityOmniRoute ตรวจสอบและแลกเปลี่ยนก่อนบันทึก",
+    "antigravityRefreshTokenDescription": "วางโทเค็นการรีเฟรช OAuth Google ของคุณสำหรับ AntigravityKernelRoute ตรวจสอบและแลกเปลี่ยนก่อนบันทึก",
     "antigravityRefreshTokenPlaceholder": "1//...",
     "mistralVibePasteDescription": "วางคีย์ Mistral Vibe API ของคุณ (จาก console.mistral.ai → Code → Vibe CLI หรือ MISTRAL_API_KEY ใน ~/.vibe/.env) KernelRoute ตรวจสอบกับจุดสิ้นสุด whoami ของ Mistral ก่อนที่จะบันทึก",
     "mistralVibeTokenPlaceholder": "วาง MISTRAL_API_KEY..."
@@ -14509,7 +14514,7 @@
     "installedTab": "ติดตั้งแล้ว",
     "marketplaceTab": "มาร์เก็ตเพลส",
     "marketplaceUrlLabel": "URL มาร์เก็ตเพลสแบบกำหนดเอง",
-    "marketplaceUrlPlaceholder": "เว้นว่างไว้สำหรับ Omniroute registry อย่างเป็นทางการ",
+    "marketplaceUrlPlaceholder": "เว้นว่างไว้สำหรับ KernelRoute registry อย่างเป็นทางการ",
     "saveMarketplaceUrl": "บันทึกและโหลดใหม่",
     "marketplaceUrlSaved": "อัปเดต URL มาร์เก็ตเพลสแล้ว",
     "marketplaceEmpty": "ไม่พบปลั๊กอินในมาร์เก็ตเพลส",

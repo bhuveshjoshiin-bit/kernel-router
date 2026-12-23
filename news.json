@@ -26,13 +26,13 @@
       "publishedAt": "2026-08-09T00:00:00.000Z",
       "text": {
         "en": {
-          "title": "OmniRoute Radar",
-          "message": "An opt-in, GET-only free-model catalog overlay with no telemetry from the OmniRoute client.",
+          "title": "KernelRoute Radar",
+          "message": "An opt-in, GET-only free-model catalog overlay with no telemetry from the KernelRoute client.",
           "linkLabel": "Learn about Radar"
         },
         "pt-BR": {
-          "title": "OmniRoute Radar",
-          "message": "Um catálogo opcional de modelos gratuitos, somente GET e sem telemetria enviada pelo cliente OmniRoute.",
+          "title": "KernelRoute Radar",
+          "message": "Um catálogo opcional de modelos gratuitos, somente GET e sem telemetria enviada pelo cliente KernelRoute.",
           "linkLabel": "Conheça o Radar"
         }
       },

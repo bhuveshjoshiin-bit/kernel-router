@@ -15,7 +15,7 @@
     "complete": "Dovršite prijavu",
     "expires": "Ovaj pokušaj istječe nakon 10 minuta.",
     "startOver": "Počnite ispočetka",
-    "connectionError": "Nije moguće povezati se s OmniRouteom.",
+    "connectionError": "Nije moguće povezati se s KernelRouteom.",
     "startError": "Prijavu nije bilo moguće pokrenuti.",
     "callbackError": "Zalijepite cijeli URL povratnog poziva iz ovog pokušaja prijave. Ako je pristup odbijen, počnite ponovno i dopustite pristup.",
     "completeError": "Prijavu nije bilo moguće dovršiti.",
@@ -23,10 +23,10 @@
     "incomplete": "Prijava je otkazana ili je povratni poziv nepotpun. Počnite ponovno u postavkama ChatGPT-a.",
     "returnToTab": "ChatGPT je povezan. Možete se vratiti na izvornu karticu.",
     "failed": "Prijava nije uspjela. Počnite ponovno sa svoje nadzorne ploče.",
-    "unreachable": "Nije moguće pristupiti OmniRouteu. Ponovno pokrenite prijavu.",
+    "unreachable": "Nije moguće pristupiti KernelRouteu. Ponovno pokrenite prijavu.",
     "back": "Natrag na ChatGPT",
     "continueToDashboard": "Nastavite na KernelRoute",
-    "confirmDashboard": "Nastavite samo ako je ovo vaša nadzorna ploča OmniRoutea:",
+    "confirmDashboard": "Nastavite samo ako je ovo vaša nadzorna ploča KernelRoutea:",
     "invalidCallback": "Nevažeći povratni poziv za ChatGPT. Ponovno pokrenite prijavu."
   },
   "accountPreferences": {
@@ -2350,7 +2350,12 @@
     "systemMetricsHost": "VPS / Host",
     "systemMetricsCpuCount": "{count} vCPUs • {platform}",
     "systemMetricsProcessCpu": "KernelRoute (process)",
-    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)"
+    "systemMetricsProcessMemory": "KernelRoute (RSS / Heap)",
+    "tokenStatsAvailable": "Total available tokens",
+    "tokenStatsAvailableRemaining": "{used} used of {total} free tokens / month",
+    "tokenStatsAvailableMonthly": "Documented free tokens available per month",
+    "tokenStatsAvailableNote": "Free-tier monthly allowance across available providers",
+    "tokenStatsAvailableFailed": "Unable to load available tokens."
   },
   "analytics": {
     "cachedInputTokens": "Predmemorirani ulazni tokeni",
@@ -3679,7 +3684,7 @@
       "openclaw": "Koristite kada želite agenta za kodiranje u stilu Open Claw, ali usmjerenog kroz KernelRoute pravila.",
       "cline": "Koristite kada konfigurirate agente za kodiranje unutar uređivača i želite vođeno postavljanje s KernelRoute modelima.",
       "kilo": "Koristite kada vaš tijek rada ovisi o Kilo Code naredbama i brzim iterativnim izmjenama.",
-      "cursor": "Koristite kada programirate u Cursoru i trebate prilagođene modele kompatibilne s OpenAI-jem putem OmniRoutea.",
+      "cursor": "Koristite kada programirate u Cursoru i trebate prilagođene modele kompatibilne s OpenAI-jem putem KernelRoutea.",
       "continue": "Koristite kada pokrećete Continue u IDE-ovima i trebate prenosivu konfiguraciju davatelja u JSON formatu.",
       "opencode": "Koristite kada preferirate pokretanje agenata izravno u terminalu i skriptiranu automatizaciju putem OpenCode.",
       "kiro": "Koristite kada integrirate Kiro i centralno upravljate usmjeravanjem modela putem KernelRoute.",
@@ -3934,7 +3939,7 @@
     "customCliNameLabel": "Naziv CLI-ja",
     "customCliNamePlaceholder": "npr. CLI mojeg tima",
     "customCliDefaultModelLabel": "Zadani model",
-    "customCliDefaultModelHelp": "Koristite bilo koji ID modela ili kombinaciju iz OmniRoutea. Većina CLI-jeva kompatibilnih s OpenAI-jem treba samo osnovni URL /v1 i oznaku modela.",
+    "customCliDefaultModelHelp": "Koristite bilo koji ID modela ili kombinaciju iz KernelRoutea. Većina CLI-jeva kompatibilnih s OpenAI-jem treba samo osnovni URL /v1 i oznaku modela.",
     "customCliKeyHelper": "Za lokalne instalacije KernelRoute može koristiti sk_omniroute. U načinu rada u oblaku odaberite jedan od svojih API ključeva za upravljanje.",
     "customCliAliasMappingsLabel": "Mapiranja pseudonima",
     "customCliAliasMappingsHelp": "Neobavezni pseudonimi za skripte omotača ili konfiguracijske datoteke koje zahtijevaju stabilna skraćena imena.",
@@ -3943,7 +3948,7 @@
     "customCliAliasPlaceholder": "npr. pregled",
     "customCliTargetModelLabel": "Ciljni model",
     "customCliEndpointHintLabel": "Kako spojiti krajnju točku",
-    "customCliEndpointHint": "Usmjerite bilo koji klijent kompatibilan s OpenAI-jem na osnovni URL /v1 u OmniRouteu. Izravna krajnja točka za dovršetke razgovora jest {endpoint}. Koristite JSON blok kada alat zahtijeva objekt pružatelja usluge ili skriptu s varijablama okruženja kada čita OPENAI_* varijable.",
+    "customCliEndpointHint": "Usmjerite bilo koji klijent kompatibilan s OpenAI-jem na osnovni URL /v1 u KernelRouteu. Izravna krajnja točka za dovršetke razgovora jest {endpoint}. Koristite JSON blok kada alat zahtijeva objekt pružatelja usluge ili skriptu s varijablama okruženja kada čita OPENAI_* varijable.",
     "customCliEnvBlockTitle": "Varijable okruženja / isječak naredbene ljuske",
     "customCliJsonBlockTitle": "JSON blok pružatelja usluge",
     "networkError": "Mrežna pogreška",
@@ -6407,7 +6412,7 @@
     "adaptaTutorial": {
       "title": "Kako spojiti Adapta Web",
       "introPrefix": "Adapta se autentificira putem servisa Clerk. Token",
-      "introSuffix": "je dugotrajni JWT koji OmniRouteu omogućuje automatsko osvježavanje sesija.",
+      "introSuffix": "je dugotrajni JWT koji KernelRouteu omogućuje automatsko osvježavanje sesija.",
       "or": "ili",
       "step1Title": "Otvori Adapta chat",
       "step1DescPrefix": "Otvori",
@@ -6971,7 +6976,7 @@
     "paramFiltersResetSuccess": "Konfiguracija filtra parametara vraćena je na zadane vrijednosti",
     "paramFiltersResetError": "Konfiguraciju filtra parametara nije moguće vratiti na zadane vrijednosti: {error}",
     "interceptionSectionTitle": "Presretanje web alata",
-    "interceptionSectionHint": "Usmjerite pozive nativnih alata web_search / web_fetch ovog pružatelja kroz vlastite krajnje točke OmniRoutea za pretraživanje i dohvaćanje umjesto da ih pružatelj izvršava nativno. Prema zadanim je postavkama isključeno — postojeće ponašanje ostaje nepromijenjeno.",
+    "interceptionSectionHint": "Usmjerite pozive nativnih alata web_search / web_fetch ovog pružatelja kroz vlastite krajnje točke KernelRoutea za pretraživanje i dohvaćanje umjesto da ih pružatelj izvršava nativno. Prema zadanim je postavkama isključeno — postojeće ponašanje ostaje nepromijenjeno.",
     "interceptSearchLabel": "Presretanje web_search",
     "interceptSearchHint": "Preusmjerite nativne pozive alata web_search na /v1/search sustava KernelRoute.",
     "interceptFetchLabel": "Presretanje web_fetch",
@@ -7879,7 +7884,7 @@
       "nscale": "Kupite kredite i izradite API ključ u konzoli Nscale.",
       "nube": "Povežite Nube.sh s API ključem.",
       "nvidia": "NVIDIA Developer Program omogućuje pristup hostiranim NIM krajnjim točkama za izradu prototipova. Primjenjuju se uvjeti probnog razdoblja.",
-      "oci": "OCI pruža OpenAI-kompatibilne krajnje točke za razgovor i odgovore. ID projekta nije obavezan u OmniRouteu, ali može biti potreban za Responses i agentske tijekove rada.",
+      "oci": "OCI pruža OpenAI-kompatibilne krajnje točke za razgovor i odgovore. ID projekta nije obavezan u KernelRouteu, ali može biti potreban za Responses i agentske tijekove rada.",
       "ollama-cloud": "Povežite Ollama Cloud s API ključem.",
       "openadapter": "OpenAdapter pruža OpenAI-kompatibilnu krajnju točku za dovršavanje razgovora na https://api.openadapter.in/v1/chat/completions, objedinjujući više od 70 modela otvorenog koda (DeepSeek, Qwen, Kimi, MiniMax, GLM, Llama, Mistral, …). KernelRoute koristi OpenAI protokol.",
       "openai": "Povežite OpenAI s API ključem.",
@@ -8237,7 +8242,7 @@
   "settings": {
     "proxyTraffic": {
       "persistenceIncomplete": "Dio prometa nije bilo moguće spremiti u ovom procesu. Spremljeni zbrojevi nisu potpuni; provjerite dijagnostiku poslužitelja.",
-      "title": "Promet korisnih podataka u OmniRouteu",
+      "title": "Promet korisnih podataka u KernelRouteu",
       "description": "Tijela prijenosa predana za slanje i bajtovi preuzimanja koje je KernelRoute pročitao. Ovo nije mrežni promet na vezi niti obračun pružatelja usluge. Ukupni zbroj uključuje zasebno označen izravni i nepripisani promet.",
       "coverageNote": "Kumulativni zbrojevi od početka mjerenja. Prijenosi nepoznate veličine (tokovi, FormData, tijela objekta Request) isključeni su iz zbrojeva bajtova. Nepročitana ili nedovršena preuzimanja nisu potpuna; neuspjela slanja ne dokazuju isporuku prijenosa. Unutarnja preusmjeravanja/ponovni pokušaji transporta i transporti koji zaobilaze mjerenje ne mjere se zasebno.",
       "refresh": "Osvježi",
@@ -9538,7 +9543,7 @@
     "routingClientCacheControlAlwaysLabel": "Uvijek sačuvaj",
     "routingClientCacheControlAlwaysDesc": "Uvijek prosljeđujte cache_control zaglavlja koja je pružio klijent upstream pružateljima u izvornom obliku.",
     "routingClientCacheControlNeverLabel": "Nikad ne sačuvaj",
-    "routingClientCacheControlNeverDesc": "Uvijek ukloni zaglavlja cache_control klijenta i prepusti OmniRouteu upravljanje predmemorijom gdje to podržavaju izvorni tokovi pružatelja usluga.",
+    "routingClientCacheControlNeverDesc": "Uvijek ukloni zaglavlja cache_control klijenta i prepusti KernelRouteu upravljanje predmemorijom gdje to podržavaju izvorni tokovi pružatelja usluga.",
     "routingZeroConfigTitle": "Automatsko usmjeravanje bez konfiguracije",
     "routingZeroConfigDesc": "Omogući automatski odabir pružatelja usluga pomoću prefiksa auto/. Kada je omogućeno, zahtjevi za auto, auto/coding, auto/fast itd. dinamički će se usmjeravati između svih povezanih pružatelja usluga.",
     "routingDefaultAutoVariant": "Zadana automatska varijanta",
@@ -10971,7 +10976,7 @@
       "model": {
         "label": "Model",
         "pass": "claude-fable-5 (izmjereno); gpt-5.6 (HOLD)",
-        "why": "U OmniRouteu omogućena je samo izmjerena putanja Fable 5. Paket strukturno podržava GPT 5.6, ali on ostaje blokiran dok se ne dobije potvrda njegova pružatelja; neprovjerene obitelji kao što je Grok ostaju samo u tekstualnom obliku."
+        "why": "U KernelRouteu omogućena je samo izmjerena putanja Fable 5. Paket strukturno podržava GPT 5.6, ali on ostaje blokiran dok se ne dobije potvrda njegova pružatelja; neprovjerene obitelji kao što je Grok ostaju samo u tekstualnom obliku."
       },
       "transport": {
         "label": "Prijenos",
@@ -11366,7 +11371,7 @@
     "streamTransformer": "Transformator toka",
     "modeDescriptionStreamTransformer": "Pokrenite SSE tokove dovršavanja razgovora kroz transformator Responses.",
     "streamTransformerTitle": "Transformator toka Responses",
-    "streamTransformerDescription": "Zalijepite SSE tok dovršavanja razgovora, pokrenite ga kroz OmniRouteov transformator Responses i pregledajte emitirane događaje response.* prije povezivanja klijenta.",
+    "streamTransformerDescription": "Zalijepite SSE tok dovršavanja razgovora, pokrenite ga kroz KernelRouteov transformator Responses i pregledajte emitirane događaje response.* prije povezivanja klijenta.",
     "loadTextSample": "Učitaj tekstualni uzorak",
     "loadToolSample": "Učitaj uzorak poziva alata",
     "transformToResponses": "Transformiraj u Responses",
@@ -12219,7 +12224,7 @@
     "waitingForQoderAuthorization": "Čeka se autorizacija za Qoder...",
     "exchangingCodeForTokens": "Razmjena koda za tokene...",
     "nodeIncompatibleTitle": "Nekompatibilna verzija Node.js-a",
-    "nodeIncompatibleDesc": "Pokrećete Node.js {version}, koji nije obuhvaćen pravilima OmniRoutea za podržano sigurno okruženje izvođenja. Upotrijebite zakrpanu verziju Node.js 20.x ili 22.x LTS.",
+    "nodeIncompatibleDesc": "Pokrećete Node.js {version}, koji nije obuhvaćen pravilima KernelRoutea za podržano sigurno okruženje izvođenja. Upotrijebite zakrpanu verziju Node.js 20.x ili 22.x LTS.",
     "nodeIncompatibleFixLabel": "Rješenje: instalirajte zakrpanu verziju Node.js 22 LTS",
     "nodeIncompatibleHint": "KernelRoute zahtijeva Node.js 22.22.2+ (22.x LTS) ili 24.0.0+ (24.x LTS). Preporučuje se Node 24 LTS.",
     "resetViaAppDataTitle": "Resetiranje putem podataka aplikacije",
@@ -12744,7 +12749,7 @@
     "comparisonAgentsLabel": "Ova stranica (ciljevi agenata)",
     "comparisonAgentsTitle": "KernelRoute šalje zahtjeve u lokalne CLI alate",
     "comparisonAgentsDesc": "KernelRoute može pokrenuti lokalne CLI binarne programe (claude, codex, goose) kao izvršne pozadinske sustave. CLI alat obrađuje zahtjev koristeći vlastitu autentifikaciju i vraća rezultat.",
-    "comparisonSummary": "Ukratko: CLI alati = konfigurirate alate tako da se povezuju s OmniRouteom. Ciljevi agenata = KernelRoute koristi alate kao svoje krajnje točke.",
+    "comparisonSummary": "Ukratko: CLI alati = konfigurirate alate tako da se povezuju s KernelRouteom. Ciljevi agenata = KernelRoute koristi alate kao svoje krajnje točke.",
     "agentUseCaseHint": "Može se koristiti kao cilj izvršavanja putem ACP protokola",
     "flowDiagramClient": "Klijentska aplikacija",
     "flowDiagramClientDesc": "SDK, API ili uzvodni servis",
@@ -13109,10 +13114,10 @@
     "googleLoopbackTunnelLabel": "Ili proslijedite port nadzorne ploče putem SSH-a i ponovno učitajte KernelRoute kroz tunel:",
     "googleLoopbackTunnelNote": "Zamijenite {userPlaceholder} svojim SSH korisničkim imenom, ostavite terminal otvoren, zatim otvorite {localUrl} i ponovno se povežite odatle.",
     "googleLoopbackHeadlessAlt": "Za potpuno korištenje bez grafičkog sučelja i bez ikakvog lokalnog povratnog poziva <a>konfigurirajte vlastite Google OAuth vjerodajnice</a> zajedno s javnim osnovnim URL-om.",
-    "remoteAccessInfo": "Udaljeni pristup: Budući da OmniRouteu pristupate na daljinu, nakon autorizacije vidjet ćete stranicu s pogreškom (localhost nije pronađen). To je normalno — samo kopirajte cijeli URL iz adresne trake preglednika i zalijepite ga u nastavku.",
+    "remoteAccessInfo": "Udaljeni pristup: Budući da KernelRouteu pristupate na daljinu, nakon autorizacije vidjet ćete stranicu s pogreškom (localhost nije pronađen). To je normalno — samo kopirajte cijeli URL iz adresne trake preglednika i zalijepite ga u nastavku.",
     "loopbackMismatchTitle": "Prijavu nije moguće dovršiti s ove adrese",
     "loopbackMismatchWhatHappened": "Što se događa",
-    "loopbackMismatchExplanation": "Nakon što odobrite prijavu, {providerName} uvijek šalje preglednik natrag na <code>{redirectUri}</code>. Ta adresa upućuje na računalo na kojem je pokrenut ovaj preglednik, a ne na KernelRoute poslužitelj — stoga autorizacijski kod nikada ne stigne do OmniRoutea i prijava kod pružatelja ne uspije bez prikaza pogreške.",
+    "loopbackMismatchExplanation": "Nakon što odobrite prijavu, {providerName} uvijek šalje preglednik natrag na <code>{redirectUri}</code>. Ta adresa upućuje na računalo na kojem je pokrenut ovaj preglednik, a ne na KernelRoute poslužitelj — stoga autorizacijski kod nikada ne stigne do KernelRoutea i prijava kod pružatelja ne uspije bez prikaza pogreške.",
     "loopbackMismatchHowToFix": "Kako to popraviti",
     "loopbackMismatchStep1": "Na ovom računalu otvorite terminal i pokrenite SSH tunel do KernelRoute poslužitelja:",
     "loopbackMismatchStep1Note": "Zamijenite {userPlaceholder} svojim SSH korisničkim imenom. Ostavite ovaj terminal otvoren dok se veza ne prikaže kao aktivna — potrebna su oba porta: jedan poslužuje nadzornu ploču, a drugi prima povratni poziv.",
@@ -14770,10 +14775,10 @@
     "upstreamCaTesting": "Testiranje…",
     "removeMapping": "Ukloni mapiranje",
     "mappingSourcePlaceholder": "npr. gemini-3.6-flash-medium ili * za sve bez mapiranja",
-    "mappingWildcardHint": "Upotrijebite * kao izvor kako biste svaki model bez izričitog mapiranja usmjerili putem OmniRoutea na odabrano odredište. Točna podudaranja izvora uvijek imaju prednost pred *.",
+    "mappingWildcardHint": "Upotrijebite * kao izvor kako biste svaki model bez izričitog mapiranja usmjerili putem KernelRoutea na odabrano odredište. Točna podudaranja izvora uvijek imaju prednost pred *.",
     "wizardDetectingModels": "Otkrivanje modela iz presretnutog prometa...",
     "wizardDetectedModels": "U presretnutom prometu pronađeno je {count, plural, one {# model} other {# modela}}. Odaberite modele koje želite dodati:",
-    "wizardSelectedModels": "Odabrano je {count, plural, one {# model} other {# modela}}. Na sljedećem ćete ih zaslonu mapirati na modele OmniRoutea.",
+    "wizardSelectedModels": "Odabrano je {count, plural, one {# model} other {# modela}}. Na sljedećem ćete ih zaslonu mapirati na modele KernelRoutea.",
     "wizardAddModels": "Dodaj {count, plural, one {# model} other {# modela}}",
     "wizardNoModelsDetected": "Još nije otkriven nijedan model. Upotrijebite {agent} za slanje zahtjeva, a zatim ponovno pokrenite ovaj čarobnjak kako biste automatski otkrili modele iz prometa.",
     "wizardNoModelsHint": "Ili zatvorite ovaj čarobnjak i ručno dodajte mapiranja na kartici agenta."
@@ -15318,7 +15323,7 @@
       },
       "cli-skill-collector": {
         "name": "CLI: Prikupljač agentskih vještina",
-        "description": "Otkrijte instalirane CLI alate za kodiranje (Claude Code, Codex, Cursor, Copilot, Cline i druge), pretražite GitHub radi pronalaženja odgovarajućih agentskih vještina i instalirajte ih u otkrivene alate putem ugrađenih API-ja OmniRoutea."
+        "description": "Otkrijte instalirane CLI alate za kodiranje (Claude Code, Codex, Cursor, Copilot, Cline i druge), pretražite GitHub radi pronalaženja odgovarajućih agentskih vještina i instalirajte ih u otkrivene alate putem ugrađenih API-ja KernelRoutea."
       },
       "config-codex-cli": {
         "name": "Konfiguracija: Codex CLI",
@@ -15330,11 +15335,11 @@
       }
     },
     "pageTitle": "Agentske vještine",
-    "pageSubtitle": "Naučite svog agenta upravljati OmniRouteom — 23 API područja + 21 CLI skupina",
+    "pageSubtitle": "Naučite svog agenta upravljati KernelRouteom — 23 API područja + 21 CLI skupina",
     "conceptCard": {
       "agent": {
         "title": "Agentske vještine — odlazne",
-        "description": "Agentske vještine strojno su čitljivi SKILL.md dokumenti koje vanjski AI agenti (Claude Code, Cursor, Copilot…) preuzimaju s GitHuba kako bi naučili upravljati OmniRouteom putem REST-a ili CLI-ja. Čita ih agent; KernelRoute ih ne izvršava.",
+        "description": "Agentske vještine strojno su čitljivi SKILL.md dokumenti koje vanjski AI agenti (Claude Code, Cursor, Copilot…) preuzimaju s GitHuba kako bi naučili upravljati KernelRouteom putem REST-a ili CLI-ja. Čita ih agent; KernelRoute ih ne izvršava.",
         "crossLinkLabel": "Razumijte razliku →"
       },
       "omni": {
@@ -15347,7 +15352,7 @@
         "colOmni": "Omni vještine",
         "whatIs": {
           "label": "Što je to",
-          "agent": "Strojno čitljivi SKILL.md koji uči vanjskog agenta upravljati OmniRouteom",
+          "agent": "Strojno čitljivi SKILL.md koji uči vanjskog agenta upravljati KernelRouteom",
           "omni": "Izvršni alati koje KernelRoute ubacuje kao alate u LLM zahtjeve"
         },
         "direction": {
@@ -15368,7 +15373,7 @@
         "tagline": {
           "label": "Slogan",
           "agent": "Naučite svog agenta koristiti KernelRoute",
-          "omni": "Dajte izvršne alate modelima OmniRoutea"
+          "omni": "Dajte izvršne alate modelima KernelRoutea"
         }
       }
     },
@@ -15821,7 +15826,7 @@
       },
       "DISABLE_CONTEXT_WINDOW_CHECKS": {
         "label": "Onemogući provjere kontekstnog prozora",
-        "description": "Preskoči OmniRouteovu lokalnu provjeru kontekstnog prozora i maksimalnog broja ulaznih tokena za izravne zahtjeve upućene jednom modelu. Nadređeni davatelji usluge i dalje primjenjuju svoja stvarna ograničenja. Kompresija upita i ograničenja izlaznih tokena ostaju aktivni."
+        "description": "Preskoči KernelRouteovu lokalnu provjeru kontekstnog prozora i maksimalnog broja ulaznih tokena za izravne zahtjeve upućene jednom modelu. Nadređeni davatelji usluge i dalje primjenjuju svoja stvarna ograničenja. Kompresija upita i ograničenja izlaznih tokena ostaju aktivni."
       },
       "RESPONSES_PASSTHROUGH_DROP_COMMENTARY": {
         "description": "Ukloni interne izlazne stavke faze komentara iz prolaznih tokova Responses API-ja prije prosljeđivanja klijentima. Onemogući ovu zastavicu za primanje neobrađenih komentara izvornog poslužitelja."
@@ -17788,7 +17793,7 @@
   "providerTransfer": {
     "open": "Selektivni prijenos",
     "title": "Selektivni prijenos pružatelja",
-    "description": "Premjestite odabrane račune pružatelja (i prilagođene čvorove pružatelja koje koriste) u drugu instalaciju OmniRoutea. Datoteka se zapečaćuje lozinkom, a uvoz nikada ništa ne briše.",
+    "description": "Premjestite odabrane račune pružatelja (i prilagođene čvorove pružatelja koje koriste) u drugu instalaciju KernelRoutea. Datoteka se zapečaćuje lozinkom, a uvoz nikada ništa ne briše.",
     "exportTab": "Izvezi",
     "importTab": "Uvezi",
     "searchPlaceholder": "Pretraži račune…",
@@ -17911,8 +17916,8 @@
     "description": "Prijavite Darija s vašom pretplatom na Claude Pro/Max. Promet se obračunava na vašem pretplonamačnom fondu. Potrebno je barem jedan račun prije nego što Dario može usmjeravati zahtjeve (do tada /health izvješćuje o otežanom radu).",
     "noAccounts": "Još nema konfiguriranih računa.",
     "importTitle": "Uvoz iz KernelRoute",
-    "importDescription": "Ponovno iskoristite postojeće OAuth tokene za Claude vezu u OmniRouteu umjesto ponovne prijeave — potpuno se preskače korak odobrenja u pregledniku.",
-    "importPendingTooltip": "Bit će aktivno čim postojanje Claude veze u OmniRouteu.",
+    "importDescription": "Ponovno iskoristite postojeće OAuth tokene za Claude vezu u KernelRouteu umjesto ponovne prijeave — potpuno se preskače korak odobrenja u pregledniku.",
+    "importPendingTooltip": "Bit će aktivno čim postojanje Claude veze u KernelRouteu.",
     "btnImport": "Uvoz",
     "btnImporting": "Uvozi se…",
     "aliasPlaceholder": "pseudonim (neobavezno)",

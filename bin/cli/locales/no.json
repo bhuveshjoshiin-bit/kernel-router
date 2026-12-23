@@ -1377,7 +1377,7 @@
     "description": "Start Codex CLI koblet til KernelRoute (lokalt eller på ekstern VPS)"
   },
   "setupCodex": {
-    "description": "Generer profilfiler i ~/.codex fra OmniRoutes aktive modellkatalog"
+    "description": "Generer profilfiler i ~/.codex fra KernelRoutes aktive modellkatalog"
   },
   "packs": {
     "description": "Administrer valgfrie kjøretidspakker (ML / nettleserautomatisering)",

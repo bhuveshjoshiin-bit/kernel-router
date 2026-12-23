@@ -965,7 +965,7 @@
       "prompt": "Oldja fel a GitHub. Írja be {userCode} a {verificationUri}.",
       "unlocked": "Feloldva @{login} néven. Köszönöm a csillagot.",
       "unlockedStatus": "A radar feloldva.",
-      "locked": "A radar le van zárva. Futtassa az Omniroute radar csillagot a zár feloldásához.",
+      "locked": "A radar le van zárva. Futtassa az KernelRoute radar csillagot a zár feloldásához.",
       "announced": "A radarhoz egy GitHub csillagra lesz szükség {enforceAfter} ből.",
       "notRequired": "A radarhoz jelenleg nincs szükség GitHub csillagra.",
       "forgotten": "A radarcsillag engedélyezése törölve.",
@@ -976,7 +976,7 @@
       "tryLater": "A radarcsillag-ellenőrzés átmenetileg nem érhető el. Próbálja újra később.",
       "tokenInvalid": "Engedélyezze újra GitHub az omniroute radarcsillaggal.",
       "notConfigured": "GitHub bejelentkezés nincs konfigurálva a helyi szerveren.",
-      "loginRequired": "Futtassa az Omniroute radar star alkalmazást GitHub engedélyezéséhez.",
+      "loginRequired": "Futtassa az KernelRoute radar star alkalmazást GitHub engedélyezéséhez.",
       "conflictingOptions": "Válasszon csak egyet --status, --forget vagy --recheck közül.",
       "error": "Nem sikerült befejezni a Radar csillag feloldását."
     }
@@ -1356,7 +1356,7 @@
     "notRunning": "Az KernelRoute nem érhető el ezen a porton: {port}. Indítsa el az 'kernelroute serve' paranccsal.",
     "notFound": "A 'claude' CLI nem található a PATH-ban.",
     "toolsHelp": "Indítson el egy kódoló eszközt (automatikusan elindítja az átjárót, a csatlakoztatott szolgáltatók modelllistáját):\n  kernelroute launch <tool> [opciók] [-- toolArgs...]\n  kernelroute launch --list list indítható eszközök\n  kernelroute launch <tool> --help opciók egy eszköz indításához (--model, --all-models, ...)\n\nEszköznév nélkül az indítás elindítja a Claude Code-ot a fenti opciókkal (elavult).",
-    "gatewayDescription": "Vizsgálja meg vagy irányítsa az átjárót, amelyen az Omniroute elindítása elindult"
+    "gatewayDescription": "Vizsgálja meg vagy irányítsa az átjárót, amelyen az KernelRoute elindítása elindult"
   },
   "run": {
     "description": "Támogatott CLI-cél indítása az KernelRoute-on keresztül"
