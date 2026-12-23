@@ -631,7 +631,7 @@ export default function Sidebar({ isMacElectron = false }: SidebarProps) {
             {collapsed ? (
               customLogo ? (
                 // eslint-disable-next-line @next/next/no-img-element -- operator-supplied white-label logo (data: or remote URL), not a static/known asset
-                <img src={customLogo} alt="" className="size-6 object-contain" />
+                <img src={customLogo} alt="" className="kr-mark size-6 object-contain" />
               ) : (
                 <OmniRouteLogo size={22} />
               )
@@ -666,7 +666,7 @@ export default function Sidebar({ isMacElectron = false }: SidebarProps) {
         {!collapsed && (
           // -top-2 / -mt-2 pt-2 cover the content's 8 px top padding, so scrolled rows do not
           // peek through a strip above the box.
-          <div className="sticky -top-2 z-10 -mt-2 bg-[var(--ci-color-background)] pt-2 pb-1">
+          <div className="kr-sidebar-search sticky -top-2 z-10 -mt-2 pt-2 pb-1">
             <Input
               type="search"
               value={searchQuery}

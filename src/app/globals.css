@@ -1489,6 +1489,29 @@ html[data-theme] .ci-sidebar-inset {
   background: transparent;
 }
 
+/* The sticky search strip must match the frosted sidebar instead of painting an opaque band. */
+html[data-theme] .kr-sidebar-search {
+  background-color: var(--ci-sidebar-bg);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+}
+
+html[data-theme] .kr-sidebar-search .ci-input-shell {
+  border-radius: 0.85rem;
+  border-color: var(--kr-glass-border);
+  background-color: var(--kr-glass-bg);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.6) inset,
+    0 8px 22px -16px rgb(31 53 120 / 0.45);
+}
+
+html[data-theme="dark"] .kr-sidebar-search .ci-input-shell {
+  background-color: rgb(255 255 255 / 0.075);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.1) inset,
+    0 10px 24px -16px rgb(0 0 0 / 0.65);
+}
+
 html[data-theme] .ci-sidebar {
   border-inline-end: 1px solid var(--kr-glass-border);
   background-color: var(--ci-sidebar-bg);
@@ -1520,6 +1543,44 @@ html[data-theme="dark"] .ci-sidebar-shell-header {
 html[data-theme] .ci-sidebar__footer {
   border-top-color: var(--kr-glass-hairline);
   background-color: color-mix(in srgb, var(--ci-sidebar-bg) 70%, transparent);
+}
+
+html[data-theme] .kr-mark {
+  border-radius: 28%;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgb(255 255 255 / 0.9), rgb(223 235 255 / 0.6));
+  box-shadow:
+    0 0 0 1px var(--kr-glass-border),
+    0 1px 0 rgb(255 255 255 / 0.9) inset,
+    0 10px 22px -12px rgb(31 53 120 / 0.55);
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease;
+}
+
+html[data-theme="dark"] .kr-mark {
+  background: linear-gradient(145deg, rgb(255 255 255 / 0.16), rgb(140 170 255 / 0.08));
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.18),
+    0 1px 0 rgb(255 255 255 / 0.22) inset,
+    0 12px 24px -12px rgb(0 0 0 / 0.7);
+}
+
+html[data-theme] a:hover > .kr-mark,
+html[data-theme] a:hover .kr-mark {
+  transform: translateY(-1px) rotate(-2deg);
+  box-shadow:
+    0 0 0 1px var(--kr-glass-border),
+    0 1px 0 rgb(255 255 255 / 0.9) inset,
+    0 14px 28px -12px rgb(31 53 120 / 0.62);
+}
+
+html[data-theme="dark"] a:hover > .kr-mark,
+html[data-theme="dark"] a:hover .kr-mark {
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.24),
+    0 1px 0 rgb(255 255 255 / 0.28) inset,
+    0 16px 30px -12px rgb(0 0 0 / 0.78);
 }
 
 html[data-theme] .ci-sidebar__brand-mark {
@@ -1675,7 +1736,7 @@ html[data-theme] .ci-stat__label {
 }
 
 /* ── Controls: fields, buttons, segmented tabs, badges and tables ──────────────────────── */
-html[data-theme] :is(.ci-input, .ci-select-trigger, .ci-textarea) {
+html[data-theme] :is(.ci-input:not(.ci-input-shell .ci-input), .ci-select-trigger, .ci-textarea) {
   border-color: var(--ci-field-border);
   border-radius: var(--ci-radius-md);
   background-color: var(--ci-field-bg);
@@ -1688,13 +1749,41 @@ html[data-theme] :is(.ci-input, .ci-select-trigger, .ci-textarea) {
     background-color 180ms ease;
 }
 
-html[data-theme="dark"] :is(.ci-input, .ci-select-trigger, .ci-textarea) {
+/* Icon inputs: style the shell once and let the inner input stay transparent, so search and
+   filter fields never render a double box / mismatched inner rectangle. */
+html[data-theme] .ci-input-shell {
+  border-color: var(--kr-glass-border);
+  border-radius: var(--ci-radius-md);
+  background-color: var(--ci-field-bg);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.6) inset,
+    inset 0 1px 2px rgb(31 41 80 / 0.04);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+html[data-theme] .ci-input-shell .ci-input {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-theme="dark"] :is(.ci-input:not(.ci-input-shell .ci-input), .ci-select-trigger, .ci-textarea),
+html[data-theme="dark"] .ci-input-shell {
   box-shadow:
     0 1px 0 rgb(255 255 255 / 0.08) inset,
     inset 0 1px 2px rgb(0 0 0 / 0.24);
 }
 
-html[data-theme] :is(.ci-input, .ci-select-trigger, .ci-textarea):focus-visible {
+html[data-theme] :is(.ci-input:not(.ci-input-shell .ci-input), .ci-select-trigger, .ci-textarea):focus-visible,
+html[data-theme] .ci-input-shell:focus-within {
   border-color: color-mix(in srgb, var(--ci-color-focus-ring) 62%, transparent);
   box-shadow:
     0 0 0 4px color-mix(in srgb, var(--ci-color-focus-ring) 16%, transparent),

@@ -56,7 +56,7 @@ export function OmniRouteLockup({ name, logoSrc, className }: OmniRouteLockupPro
       >
         {logoSrc ? (
           // eslint-disable-next-line @next/next/no-img-element -- operator-supplied white-label logo (data: or remote URL), not a static/known asset
-          <img src={logoSrc} alt="" className="size-6 object-contain" />
+          <img src={logoSrc} alt="" className="kr-mark size-6 object-contain" />
         ) : (
           <OmniRouteLogo size={24} />
         )}
