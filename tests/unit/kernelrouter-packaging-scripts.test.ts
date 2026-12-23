@@ -80,7 +80,7 @@ test("dark kit cards share the frosted glass surface and keep inset panels flat"
 
 test("sidebar search and brand mark match the glass shell", () => {
   const css = read("src/app/globals.css");
-  assert.match(css, /\.kr-sidebar-search\s*\{[^}]*background-color: var\(--ci-sidebar-bg\)/s);
+  assert.match(css, /\.kr-sidebar-search\s*\{[^}]*background-color: transparent;[^}]*backdrop-filter: blur/s);
   assert.match(css, /:is\(\.kr-sidebar-search \.ci-input-shell, \.kr-search-trigger\)\s*\{/);
   assert.match(css, /html\[data-theme="dark"\] :is\(\.kr-sidebar-search \.ci-input-shell, \.kr-search-trigger\)\s*\{[^}]*rgb\(78 112 255 \/ 0\.16\)/s);
   assert.match(css, /\.ci-input-shell \.ci-input\s*\{[^}]*background: transparent/s);
