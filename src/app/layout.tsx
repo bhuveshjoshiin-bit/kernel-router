@@ -157,13 +157,27 @@ export default async function RootLayout({ children }) {
       {/* No skip link here: its #main-content target exists only in the dashboard shell, which
           renders its own skip link as the first tab stop (F4). */}
       <body className="font-sans antialiased" suppressHydrationWarning>
-        <NextIntlClientProvider locale={locale} messages={messages}>
-          <BasePathNetworkProvider>
-            <PwaRegister />
-            <LocaleAutoDetect />
-            <ThemeProvider>{children}</ThemeProvider>
-          </BasePathNetworkProvider>
-        </NextIntlClientProvider>
+        {/* KernelRouter ambient stage: aurora orbs, 3D perspective grid and top light bloom.
+            Fixed behind the app layer, pointer-transparent, motion-safe (see globals.css). */}
+        <div className="kr-ambient" aria-hidden="true">
+          <span className="kr-ambient__orb kr-ambient__orb--1" />
+          <span className="kr-ambient__orb kr-ambient__orb--2" />
+          <span className="kr-ambient__orb kr-ambient__orb--3" />
+          <span className="kr-ambient__orb kr-ambient__orb--4" />
+          <span className="kr-ambient__ring kr-ambient__ring--1" />
+          <span className="kr-ambient__ring kr-ambient__ring--2" />
+          <span className="kr-ambient__grid" />
+          <span className="kr-ambient__glow" />
+        </div>
+        <div className="kr-app-layer">
+          <NextIntlClientProvider locale={locale} messages={messages}>
+            <BasePathNetworkProvider>
+              <PwaRegister />
+              <LocaleAutoDetect />
+              <ThemeProvider>{children}</ThemeProvider>
+            </BasePathNetworkProvider>
+          </NextIntlClientProvider>
+        </div>
       </body>
     </html>
   );

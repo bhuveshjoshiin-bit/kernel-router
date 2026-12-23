@@ -82,17 +82,17 @@ describe("docs theme switch is bound to the root themeStore (#18078)", () => {
     expect(persistedTheme()).toBe("light");
   });
 
-  it("from the default 'system' theme on a dark OS, the first click changes the page", async () => {
+  it("from the default light theme on a dark OS, the first click changes the page", async () => {
     stubSystemTheme(true);
     const { default: DocsThemeSwitch, useThemeStore } = await load();
     const element = render(<DocsThemeSwitch />);
 
-    expect(useThemeStore.getState().theme).toBe("system");
-    expect(isHtmlDark()).toBe(true);
+    expect(useThemeStore.getState().theme).toBe("light");
+    expect(isHtmlDark()).toBe(false);
 
     act(() => (element.querySelector("button") as HTMLButtonElement).click());
-    expect(isHtmlDark()).toBe(false);
-    expect(persistedTheme()).toBe("light");
+    expect(isHtmlDark()).toBe(true);
+    expect(persistedTheme()).toBe("dark");
   });
 
   it("marks the active icon and merges the className the Fumadocs slot passes", async () => {

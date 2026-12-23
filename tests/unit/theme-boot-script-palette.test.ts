@@ -91,16 +91,16 @@ function effectiveThemeColors(doc: Document): Record<string, string | null> {
 
 const persisted = (state: Record<string, unknown>) => JSON.stringify({ state, version: 0 });
 
-test("a fresh visitor (nothing stored) gets Editions and the system theme", () => {
+test("a fresh visitor (nothing stored) gets Editions and the default light theme", () => {
   const light = boot(null);
   assert.equal(light.appearance, "editions");
   assert.equal(light.theme, "light");
   assert.equal(light.darkClass, false);
   const dark = boot(null, { prefersDark: true });
   assert.equal(dark.appearance, "editions");
-  assert.equal(dark.theme, "dark");
-  assert.equal(dark.darkClass, true);
-  assert.equal(dark.colorScheme, "dark");
+  assert.equal(dark.theme, "light");
+  assert.equal(dark.darkClass, false);
+  assert.equal(dark.colorScheme, "light");
 });
 
 test("the script itself sets Editions even if the server attribute is missing", () => {
@@ -175,11 +175,11 @@ test("theme-color before paint: the system theme keeps one colour per scheme, in
       [LIGHT_MEDIA]: CLASSIC_PAGE_BACKGROUND.light,
       [DARK_MEDIA]: CLASSIC_PAGE_BACKGROUND.dark,
     });
-    // Nothing stored = system theme + Editions: the server defaults stay as rendered.
+    // Nothing stored = the KernelRouter default light theme + Editions.
     const fresh = boot(null, { prefersDark });
     assert.deepEqual(fresh.themeColors, {
       [LIGHT_MEDIA]: EDITIONS_PAGE_BACKGROUND.light,
-      [DARK_MEDIA]: EDITIONS_PAGE_BACKGROUND.dark,
+      [DARK_MEDIA]: EDITIONS_PAGE_BACKGROUND.light,
     });
   }
 });
@@ -210,7 +210,7 @@ test("the boot script and resolveThemeColor() agree on every palette × theme ×
             themeColors[media],
             resolveThemeColor({
               palette,
-              theme: theme ?? "system",
+              theme: theme ?? "light",
               media,
               systemDark: prefersDark,
             }),

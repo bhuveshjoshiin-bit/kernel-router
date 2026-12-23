@@ -10,6 +10,7 @@ process.env.DATA_DIR = dir;
 
 const { getDbInstance, resetDbInstance } = await import("../../../src/lib/db/core.ts");
 const { attemptWrite } = await import("../../../src/lib/usage/usageWriteRetry.ts");
+const settings = await import("../../../src/lib/db/settings.ts");
 const route = await import("../../../src/app/api/system/token-stats/route.ts");
 
 test.after(() => {
@@ -17,10 +18,33 @@ test.after(() => {
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
-test("GET /api/system/token-stats requires management auth even when login is disabled", async () => {
+test("GET /api/system/token-stats allows the open local dashboard when login is disabled", async () => {
   const response = await route.GET(new Request("http://localhost/api/system/token-stats"));
-  assert.equal(response.status, 401);
-  assert.equal(response.headers.get("cache-control"), null);
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("cache-control") ?? "", /no-store/);
+  const body = await response.json();
+  assert.equal(body.lifetime.total, 0);
+  assert.equal(body.milestone.consumed, 0);
+});
+
+test("GET /api/system/token-stats requires management auth when login is enabled", async () => {
+  const previousInitialPassword = process.env.INITIAL_PASSWORD;
+  process.env.INITIAL_PASSWORD = "test-initial-password";
+  await settings.updateSettings({ requireLogin: true });
+  try {
+    const response = await route.GET(new Request("http://localhost/api/system/token-stats"));
+    assert.equal(response.status, 401);
+    assert.equal(response.headers.get("cache-control"), null);
+
+    const authorized = await route.GET(
+      await makeManagementSessionRequest("http://localhost/api/system/token-stats")
+    );
+    assert.equal(authorized.status, 200);
+  } finally {
+    await settings.updateSettings({ requireLogin: false });
+    if (previousInitialPassword === undefined) delete process.env.INITIAL_PASSWORD;
+    else process.env.INITIAL_PASSWORD = previousInitialPassword;
+  }
 });
 
 test("GET /api/system/token-stats returns persistent ledger payload with no-store headers", async () => {

@@ -63,7 +63,7 @@ test("packaging documentation covers dependencies, versioning, release notes and
   assert.match(androidGradle, /versionCode 308056/);
 });
 
-test("dark kit cards share the subtle glass surface without backdrop-filter", () => {
+test("dark kit cards share the frosted glass surface and keep inset panels flat", () => {
   const css = read("src/app/globals.css");
   const cardBlock = css.slice(
     css.indexOf('html[data-theme="dark"] :is(.ci-card, .ci-dialog, .ci-popover, .ci-sheet) {'),
@@ -71,9 +71,20 @@ test("dark kit cards share the subtle glass surface without backdrop-filter", ()
   );
   assert.match(cardBlock, /background-image: linear-gradient/);
   assert.match(cardBlock, /box-shadow:/);
-  assert.doesNotMatch(cardBlock, /backdrop-filter/);
+  assert.match(cardBlock, /backdrop-filter: blur/);
   assert.match(
     css,
     /html\[data-theme="dark"\] \.ci-card\[data-surface="inset"\] \{\s*background-image: none;/
   );
+});
+
+test("light theme is the default with glass, 3D tilt and ambient motion", () => {
+  assert.match(read("src/shared/constants/appConfig.ts"), /defaultTheme:\s*"light"/);
+  const css = read("src/app/globals.css");
+  assert.match(css, /html\[data-theme="light"\]:root/);
+  assert.match(css, /\.kr-ambient\b/);
+  assert.match(css, /backdrop-filter: blur/);
+  assert.match(css, /rotateX\(var\(--kr-rb-rx/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.doesNotMatch(css, /body::before/);
 });

@@ -60,7 +60,7 @@ describe("themeStore ↔ CI UI Kit bridge", () => {
     localStorage.setItem("theme", JSON.stringify({ state: { theme: "foo" }, version: 0 }));
     const { default: useThemeStore } = await loadStore();
     await useThemeStore.persist.rehydrate();
-    expect(useThemeStore.getState().theme).toBe("system");
+    expect(useThemeStore.getState().theme).toBe("light");
   });
 
   it("toggleTheme flips dark ↔ light and persists only the theme and the palette", async () => {

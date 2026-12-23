@@ -57,8 +57,21 @@ const SpotlightCard = forwardRef<HTMLElement, SpotlightCardProps>(function Spotl
     if (!node || !point) return;
     const rect = node.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) return;
-    node.style.setProperty("--kr-rb-x", `${point.x - rect.left}px`);
-    node.style.setProperty("--kr-rb-y", `${point.y - rect.top}px`);
+    const localX = point.x - rect.left;
+    const localY = point.y - rect.top;
+    node.style.setProperty("--kr-rb-x", `${localX}px`);
+    node.style.setProperty("--kr-rb-y", `${localY}px`);
+    // 3D tilt (motion-safe; CSS ignores the custom properties under reduced motion).
+    const reduced =
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduced) {
+      const tiltY = ((localX / rect.width) * 2 - 1) * 6;
+      const tiltX = -((localY / rect.height) * 2 - 1) * 5;
+      node.style.setProperty("--kr-rb-rx", `${tiltX.toFixed(2)}deg`);
+      node.style.setProperty("--kr-rb-ry", `${tiltY.toFixed(2)}deg`);
+    }
   }, []);
 
   const handlePointerMove = useCallback(
@@ -87,6 +100,8 @@ const SpotlightCard = forwardRef<HTMLElement, SpotlightCardProps>(function Spotl
       pointRef.current = null;
       localRef.current?.style.removeProperty("--kr-rb-x");
       localRef.current?.style.removeProperty("--kr-rb-y");
+      localRef.current?.style.removeProperty("--kr-rb-rx");
+      localRef.current?.style.removeProperty("--kr-rb-ry");
     },
     [onPointerLeave]
   );

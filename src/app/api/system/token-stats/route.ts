@@ -12,10 +12,12 @@ const NO_STORE_HEADERS = {
 /**
  * GET /api/system/token-stats
  * Persistent lifetime/today/window/daily/provider/model token aggregate plus
- * the 10B milestone ledger. Management-auth guarded, read-only, never resets.
+ * the 10B milestone ledger. Read-only aggregate for the dashboard ledger cards:
+ * management-auth guarded whenever login is required, and open on local installs
+ * where the operator disabled login (same fail-open tier as /api/settings).
  */
 export async function GET(request?: Request) {
-  const authError = await requireManagementAuth(request, { alwaysRequireAuth: true });
+  const authError = await requireManagementAuth(request);
   if (authError) return authError;
 
   try {

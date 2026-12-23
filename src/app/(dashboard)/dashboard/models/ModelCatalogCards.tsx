@@ -172,7 +172,7 @@ function ModelCard({
         onClick={() => setExpanded((value) => !value)}
         data-testid={`expand-model-${model.id}`}
       >
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-md border border-white/[0.06] bg-black/45">
+        <span className="kr-icon-tile flex size-9 shrink-0 items-center justify-center rounded-md">
           <ProviderIcon providerId={model.providerId} size={24} type="color" />
         </span>
         <span className="min-w-0 flex-1">
@@ -262,7 +262,7 @@ function ModelCard({
       {expanded && (
         <div
           id={detailsId}
-          className="flex flex-col gap-2.5 border-t border-border/50 bg-black/25 p-3 text-xs text-text-muted"
+          className="kr-catalog-details flex flex-col gap-2.5 p-3 text-xs text-text-muted"
         >
           <div className="grid grid-cols-3 gap-1.5 rounded-lg border border-border/50 bg-bg-subtle/40 p-2 text-2xs">
             <div className="flex min-w-0 flex-col gap-1">

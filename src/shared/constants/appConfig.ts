@@ -10,6 +10,6 @@ export const APP_CONFIG = {
 
 export const THEME_CONFIG = {
   storageKey: "theme",
-  // KernelRouter ships with the dark charcoal glass appearance; light/system stay selectable.
-  defaultTheme: "dark",
+  // KernelRouter ships with the luminous porcelain-glass appearance; dark/system stay selectable.
+  defaultTheme: "light",
 };
