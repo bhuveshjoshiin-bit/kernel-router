@@ -46,6 +46,11 @@ export interface FreeTierSummary extends Omit<FreeModelTotals, "perModel"> {
   connectedRealTokens: number | null;
   /** configured allowance minus local usage this month; null when unauthenticated. */
   connectedRemaining: number | null;
+  /**
+   * Connected providers whose free tiers are permanently free without a published
+   * token cap (counted apart from the numeric allowance); null when unauthenticated.
+   */
+  connectedUnlimitedProviders: string[] | null;
   catalogUpdatedAt: string | null;
   catalogSource: "baseline" | "radar-overlay";
   noCredentialProviders: string[];

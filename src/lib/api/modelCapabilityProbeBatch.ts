@@ -35,6 +35,14 @@ const globalLimit = new Bottleneck({ maxConcurrent: 4 });
 const providerLimits = new Bottleneck.Group({ maxConcurrent: 1, timeout: 60_000 });
 providerLimits.on("created", (limiter) => limiter.chain(globalLimit));
 
+/**
+ * Providers that must never be exercised by automatic capability probes:
+ * Freebuff's official Developer API is paid per token (and an invalid/legacy
+ * credential counts as a failed attempt upstream), so an automatic scan cannot
+ * dispatch real chat turns against it. Explicit manual tests still work.
+ */
+const CAPABILITY_PROBE_EXCLUDED_PROVIDERS = new Set(["freebuff"]);
+
 type Connection = Awaited<ReturnType<typeof getRawProviderConnections>>[number];
 type ResolvedTarget = ModelProbeTarget & { provider: string; resolvedModel: string };
 
@@ -54,6 +62,7 @@ async function resolveTarget(
   hidePaid: boolean
 ): Promise<ResolvedTarget | null> {
   const provider = String(connection.provider);
+  if (CAPABILITY_PROBE_EXCLUDED_PROVIDERS.has(provider)) return null;
   if (isReservedComboName(target.model) || (await getComboForModel(target.model))) return null;
   if (await isConnectionUnavailableToAuxiliaryActivity(target.connectionId)) return null;
   if (!(await chatProbeLeavesNoConversation(provider))) return null;

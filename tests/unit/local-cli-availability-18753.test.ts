@@ -27,9 +27,16 @@ const ctx = (env: NodeJS.ProcessEnv = {}) => ({
   homedir: home,
 });
 
-test("both gated providers are unavailable when nothing is installed", () => {
+test("all gated providers are unavailable when nothing is installed or configured", () => {
   const keys = getUnavailableLocalCliProviderKeys(ctx());
-  assert.deepEqual([...keys].sort(), ["aug", "auggie", "zc", "zcode"]);
+  assert.deepEqual([...keys].sort(), [
+    "aug",
+    "auggie",
+    "devin-cli-agentic",
+    "dva",
+    "zc",
+    "zcode",
+  ]);
 });
 
 test("auggie: PATH lookup, installer path and AUGGIE_BIN override each make it available", () => {
@@ -56,13 +63,33 @@ test("auggie: PATH lookup, installer path and AUGGIE_BIN override each make it a
   );
 });
 
-test("zcode: PATH binary makes it available; other local-CLI providers are never gated", () => {
+test("zcode: PATH binary makes it available; undetected local-CLI providers are never gated", () => {
   touch(path.join(bin, "zcode"));
   const keys = getUnavailableLocalCliProviderKeys(ctx());
   assert.equal(keys.has("zcode"), false);
-  assert.equal(keys.has("devin-cli-agentic"), false);
   assert.equal(keys.has("codex-app-server"), false);
   fs.rmSync(path.join(bin, "zcode"));
+});
+
+test("devin-cli-agentic requires an absolute isolated DEVIN_AGENTIC_HOME", () => {
+  assert.equal(getUnavailableLocalCliProviderKeys(ctx()).has("devin-cli-agentic"), true);
+  assert.equal(
+    getUnavailableLocalCliProviderKeys(ctx({ DEVIN_AGENTIC_HOME: "/tmp/not-isolated" })).has(
+      "devin-cli-agentic"
+    ),
+    true
+  );
+  assert.equal(
+    getUnavailableLocalCliProviderKeys(ctx({ DEVIN_AGENTIC_HOME: "relative/.sandbox/home" })).has(
+      "devin-cli-agentic"
+    ),
+    true
+  );
+  const configured = getUnavailableLocalCliProviderKeys(
+    ctx({ DEVIN_AGENTIC_HOME: "/data/devin/.sandbox/home" })
+  );
+  assert.equal(configured.has("devin-cli-agentic"), false);
+  assert.equal(configured.has("dva"), false);
 });
 
 test("findExecutable finds a PATH file and rejects missing or empty names", () => {

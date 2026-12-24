@@ -13,6 +13,7 @@ import { isProviderBlockedByIdOrAlias } from "@/shared/utils/noAuthProviders";
 import { applyDiscoveryDegradation, type DiscoveryFailure } from "@/shared/discovery/degradedCause";
 import { mergeLocalCatalogModels } from "./discovery/helpers";
 import { recordDiscoveryOutcome } from "./discovery/discoveryOutcome";
+import { getOpencodeCatalog } from "@/lib/providers/opencodeCatalog";
 
 export function filterModelsForRoute<
   T extends { id: string; supportedEndpoints?: readonly string[] },
@@ -94,6 +95,61 @@ async function fetchLiveNoAuthModels(
   }
 }
 
+type OpencodeCatalogRow = {
+  id: string;
+  name: string;
+  context_length?: number;
+  max_output_tokens?: number;
+  capabilities?: Record<string, unknown>;
+  is_free?: boolean;
+  supportedEndpoints?: string[];
+};
+
+/**
+ * opencode-server serves `{ providers: [{ id, models: {...} }] }` from
+ * `/config/providers`, not an OpenAI `{ data: [...] }` list. The cached catalog
+ * snapshot already parses that shape (limits, tools/reasoning/vision, cost), so
+ * project its rows instead of going through the OpenAI-shaped live parser.
+ */
+async function buildOpencodeServerModelsPayload(
+  providerId: string,
+  connectionId: string,
+  excludeHidden: boolean,
+  chatOnly: boolean
+): Promise<Record<string, unknown>> {
+  const snapshot = await getOpencodeCatalog({ timeoutMs: 5_000 });
+  if (!snapshot || snapshot.models.length === 0) {
+    return applyDiscoveryDegradation({
+      ...buildLocalCatalogPayload(providerId, connectionId, excludeHidden, chatOnly, true),
+      failure: { status: 503 },
+    });
+  }
+  const rows: OpencodeCatalogRow[] = snapshot.models.map((model) => ({
+    id: model.id,
+    name: model.name || model.id,
+    ...(model.contextLength > 0 ? { context_length: model.contextLength } : {}),
+    ...(model.outputLimit > 0 ? { max_output_tokens: model.outputLimit } : {}),
+    ...(model.isFree ? { is_free: true } : {}),
+    supportedEndpoints: ["chat"],
+    capabilities: {
+      vision: model.image,
+      reasoning: model.reasoning,
+      tools: model.toolCalling,
+      tool_calling: model.toolCalling,
+    },
+  }));
+  const selectable = filterModelsForRoute(providerId, rows, chatOnly);
+  const visible = excludeHidden
+    ? selectable.filter((model) => !getModelIsHidden(providerId, model.id))
+    : selectable;
+  return {
+    provider: providerId,
+    connectionId,
+    models: visible,
+    source: "upstream",
+  };
+}
+
 export async function buildNoAuthModelsResponse(
   providerId: string,
   connectionId: string,
@@ -102,6 +158,17 @@ export async function buildNoAuthModelsResponse(
 ) {
   if (isProviderBlockedByIdOrAlias(providerId, (await getSettings()).blockedProviders)) {
     return NextResponse.json({ error: "Provider is disabled" }, { status: 403 });
+  }
+
+  if (providerId === "opencode-server") {
+    const payload = await buildOpencodeServerModelsPayload(
+      providerId,
+      connectionId,
+      excludeHidden,
+      chatOnly
+    );
+    recordDiscoveryOutcome(payload);
+    return NextResponse.json(payload);
   }
 
   const registryEntry = getRegistryEntry(providerId);

@@ -507,6 +507,22 @@ export const OPTIONAL_BOOT_SUBSYSTEMS: ReadonlyArray<OptionalBootSubsystem> = [
           );
         }),
   },
+  // Local OpenCode server bootstrap: starts (or confirms) the private `opencode serve`
+  // process, warms its /config/providers model catalog and the credential-free Freebuff
+  // paid catalog. Lifecycle-only module; the request path never spawns. Non-blocking,
+  // non-fatal, and opt out with OMNIROUTE_OPENCODE_SERVER_AUTOSTART=0.
+  {
+    name: "opencode-server",
+    start: () =>
+      import("@/lib/services/opencodeServerBoot")
+        .then(async (m) => {
+          await m.bootstrapOpencodeServerAtBoot();
+        })
+        .catch((err: unknown) => {
+          const msg = err instanceof Error ? err.message : String(err);
+          console.warn("[STARTUP] OpenCode server bootstrap failed (non-fatal):", msg);
+        }),
+  },
   // Host wake recovery: opt-in (OMNIROUTE_WAKE_RECOVERY=1). Flushes pooled upstream sockets once
   // after the host resumes from sleep. Self-gated: the flag-off boot stays timer-free.
   {

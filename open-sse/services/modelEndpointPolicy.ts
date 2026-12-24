@@ -116,6 +116,33 @@ function isMartllmImageModel(provider: string | undefined, modelId: string): boo
   return (provider === id || provider === alias) && models.some((model) => model.id === modelId);
 }
 
+/**
+ * NVIDIA's `/v1/models` multiplexes every NIM endpoint behind one OpenAI-shaped
+ * connection with no endpoint metadata. Embedding, CLIP, rerank, decision and
+ * Riva translate models are not served by `/v1/chat/completions`; probing them
+ * as chat models only produces 404s. Keep them out of the chat catalog and test
+ * dispatch by provider policy, matching their model id names.
+ */
+function classifyNvidiaModel(modelId: string): ModelEndpointDecision | null {
+  const lower = modelId.trim().toLowerCase();
+  if (!lower) return null;
+  if (lower.includes("embed")) {
+    return { kind: "embedding", chatSelectable: false, reason: "provider-policy" };
+  }
+  if (lower.includes("rerank")) {
+    return { kind: "rerank", chatSelectable: false, reason: "provider-policy" };
+  }
+  if (
+    lower.includes("nvclip") ||
+    lower.includes("decider") ||
+    lower.includes("decision-") ||
+    lower.includes("riva-translate")
+  ) {
+    return { kind: "non-chat", chatSelectable: false, reason: "provider-policy" };
+  }
+  return null;
+}
+
 function classifyOpenAiModelDecision(
   modelId: string,
   supportedEndpoints: readonly string[] | undefined,
@@ -168,6 +195,10 @@ export function getModelEndpointDecision(
   if (providerId === "openai") {
     const openAiDecision = classifyOpenAiModelDecision(modelId, supportedEndpoints, explicit);
     if (openAiDecision) return openAiDecision;
+  }
+  if (providerId === "nvidia") {
+    const nvidiaDecision = classifyNvidiaModel(modelId);
+    if (nvidiaDecision) return nvidiaDecision;
   }
 
   return explicit ?? { kind: "unknown", chatSelectable: true, reason: "unclassified" };

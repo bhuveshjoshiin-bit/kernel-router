@@ -18,6 +18,7 @@ import { setModelIsHidden } from "@/lib/db/models";
 import { sanitizeErrorMessage } from "@omniroute/open-sse/utils/error";
 import { getSettings } from "@/lib/db/settings";
 import { getProviderConnections } from "@/lib/db/providers";
+import { getUnavailableLocalCliProviderKeys } from "@/shared/services/localCliAvailability";
 import { isFreeModel, providerHasFreeModels } from "@/shared/utils/freeModels";
 import * as log from "@/sse/utils/logger";
 import {
@@ -137,8 +138,36 @@ export async function POST(request: Request) {
   let stopReason: "consecutive_rate_limits" | "consecutive_bot_blocks" | undefined;
   const slowProbe = SLOW_PROBE_PROVIDERS.has(providerId);
   let testedUpstream = 0;
+  const unavailableLocalCli = getUnavailableLocalCliProviderKeys().has(
+    providerId.trim().toLowerCase()
+  );
+  const freebuffAutomaticTestsDisabled = providerId.trim().toLowerCase() === "freebuff";
 
   for (const modelId of modelIds) {
+    // Local-CLI providers whose binary/bridge is missing on this host cannot
+    // succeed; skip them locally instead of dispatching a guaranteed 503.
+    if (unavailableLocalCli) {
+      results[modelId] = {
+        status: "error",
+        latencyMs: 0,
+        skipped: true,
+        error: "Skipped: local CLI provider is not available on this host",
+      };
+      continue;
+    }
+    // Freebuff's Developer API counts failed attempts upstream (and could add a
+    // strike), so Test-all stays local; a single manual Test still validates a
+    // deliberately chosen model.
+    if (freebuffAutomaticTestsDisabled) {
+      results[modelId] = {
+        status: "error",
+        latencyMs: 0,
+        skipped: true,
+        error:
+          "Skipped: batch tests are disabled for Freebuff to avoid upstream failed-attempt strikes; test one model manually instead",
+      };
+      continue;
+    }
     // #6328: skip paid ids without dispatching; do not increment
     // consecutiveRateLimits — skip is not a rate-limited failure.
     if (
@@ -172,7 +201,7 @@ export async function POST(request: Request) {
         streamChat: true,
       });
       entry = toBatchEntry(result);
-      testedUpstream += 1;
+      if (result.skipped !== true) testedUpstream += 1;
     } catch (error: unknown) {
       log.error("MODEL_TEST_ALL", `Unexpected error testing model ${modelId}`, {
         providerId,

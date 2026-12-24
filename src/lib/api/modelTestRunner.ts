@@ -12,7 +12,7 @@ import {
   extractComboTestResponseText,
   extractComboTestStreamResult,
 } from "@/lib/combos/testHealth";
-import { getCustomModels } from "@/lib/db/models";
+import { getCustomModels, getSyncedAvailableModels } from "@/lib/db/models";
 import { getProviderNodeById } from "@/lib/db/providers";
 import {
   CHAT_PROBE_NOT_ISOLATED_MESSAGE,
@@ -21,6 +21,7 @@ import {
 } from "@/lib/providers/chatProbePolicy";
 import { sanitizeErrorMessage } from "@omniroute/open-sse/utils/error";
 import { isImageOnlyModel } from "@omniroute/open-sse/config/imageRegistry";
+import { getModelEndpointDecision } from "@omniroute/open-sse/services/modelEndpointPolicy";
 import { withRateLimit } from "@omniroute/open-sse/services/rateLimitManager";
 import {
   isCreditsExhausted,
@@ -162,24 +163,46 @@ export function resolveModelTestTimeoutMs(
     return Math.max(requestedTimeoutMs, 180_000);
   }
 
+  // NVIDIA NIM models often need more than 30s; the single-model route already
+  // uses this bound, keep test-all on the same allowance.
+  if (normalizedProviderId === "nvidia") {
+    return Math.max(requestedTimeoutMs, 180_000);
+  }
+
   return requestedTimeoutMs;
 }
 
 async function findCustomModelMetadata(providerId: string, modelId: string) {
-  try {
-    const customModels = await getCustomModels(providerId);
-    if (!Array.isArray(customModels)) return null;
-
-    const candidates = new Set([modelId]);
-    const stripped = stripFirstSegment(modelId);
-    if (stripped) candidates.add(stripped);
-    if (modelId.startsWith(`${providerId}/`)) candidates.add(modelId.slice(providerId.length + 1));
-
+  const candidates = new Set([modelId]);
+  const stripped = stripFirstSegment(modelId);
+  if (stripped) candidates.add(stripped);
+  if (modelId.startsWith(`${providerId}/`)) candidates.add(modelId.slice(providerId.length + 1));
+  const findById = (models: unknown) => {
+    if (!Array.isArray(models)) return null;
     return (
-      customModels.find(
+      models.find(
         (model: any) => typeof model?.id === "string" && candidates.has(model.id)
       ) || null
     );
+  };
+  try {
+    const customModels = await getCustomModels(providerId);
+    const custom = findById(customModels);
+    if (custom) {
+      // Synced rows can carry endpoint metadata the custom row lacks (e.g. the
+      // provider's discovery marked a model embeddings-only). Merge, custom first.
+      const synced = findById(await getSyncedAvailableModels(providerId));
+      if (!synced) return custom;
+      return {
+        ...synced,
+        ...custom,
+        supportedEndpoints:
+          Array.isArray(custom.supportedEndpoints) && custom.supportedEndpoints.length > 0
+            ? custom.supportedEndpoints
+            : synced.supportedEndpoints,
+      };
+    }
+    return findById(await getSyncedAvailableModels(providerId));
   } catch {
     return null;
   }
@@ -378,6 +401,7 @@ export function detectTestKind(modelStr: string, customModel: any, nodeApiType?:
       customModel?.modelType === "embedding" ||
       supportedEndpoints.includes("embeddings") ||
       lowerModel.includes("embedding") ||
+      /(^|[\/_.-])embed/.test(lowerModel) ||
       lowerModel.includes("bge-") ||
       lowerModel.includes("text-embed") ||
       lowerModel.includes("jina-clip") ||
@@ -648,6 +672,25 @@ export async function runSingleModelTest(
     isResponses,
     isNonChatGeneration,
   } = detectTestKind(fullModelStr, customModel, nodeApiType);
+  const endpointDecision = getModelEndpointDecision(
+    providerId,
+    fullModelStr,
+    customModel?.supportedEndpoints
+  );
+
+  // Provider policy excluded models (OpenRouter :batch, decisions-only providers,
+  // NVIDIA decision/CLIP/Riva endpoints) have no runnable chat endpoint locally.
+  // Skip them before dispatch instead of earning a guaranteed upstream error.
+  if (endpointDecision.reason === "provider-policy" && endpointDecision.kind === "non-chat") {
+    return {
+      modelId: fullModelStr,
+      status: "error",
+      latencyMs: 0,
+      httpStatus: 422,
+      skipped: true,
+      error: "Skipped: this model is not a chat-completions model",
+    };
+  }
 
   // #13376: Skip image/music/video generation models — dispatching them as
   // chat completions incurs real billable generations the operator never asked for.

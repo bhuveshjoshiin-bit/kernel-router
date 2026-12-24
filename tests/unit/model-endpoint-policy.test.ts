@@ -151,3 +151,25 @@ test("filterChatSelectableModels drops image endpoints during sync for cheaperin
   assert.equal(resultIds.includes("grok-imagine"), false);
   assert.equal(resultIds.includes("nano-banana-1"), false);
 });
+
+
+test("NVIDIA non-chat NIM models are kept out of chat dispatch by provider policy", () => {
+  for (const modelId of [
+    "nvidia/nv-embedqa-mistral-7b-v2",
+    "snowflake/arctic-embed-l",
+    "nvidia/nvclip",
+    "nvidia/nemotron-3.5-decision-8b",
+    "perplexity-ai/pplx-decider-v1.3",
+    "nvidia/riva-translate-4b-instruct-v2",
+  ]) {
+    assert.equal(
+      isChatSelectableModel("nvidia", { id: modelId, supportedEndpoints: ["chat"] }),
+      false,
+      modelId
+    );
+  }
+  assert.equal(
+    isChatSelectableModel("nvidia", { id: "nvidia/nemotron-3-ultra-550b-a55b" }),
+    true
+  );
+});

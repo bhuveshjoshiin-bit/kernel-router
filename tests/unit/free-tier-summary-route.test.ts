@@ -60,6 +60,8 @@ test("summary scopes available free tokens to connected providers", async () => 
   assert.deepEqual(body.connectedProviders, []);
   assert.equal(body.connectedRealTokens, 0);
   assert.equal(body.connectedRemaining, 0);
+  assert.deepEqual(body.connectedUnlimitedProviders, []);
+  assert.ok(Array.isArray(body.uncappedProviders) && body.uncappedProviders.length > 0);
 });
 
 test("connected allowance counts only catalog rows from connected providers", () => {
@@ -70,8 +72,15 @@ test("connected allowance counts only catalog rows from connected providers", ()
   const allowance = computeConnectedAllowance(FREE_MODEL_BUDGETS, ["groq"], 1_000_000);
   assert.equal(allowance.connectedRealTokens, groqExpected);
   assert.equal(allowance.connectedRemaining, groqExpected - 1_000_000);
+  assert.ok(Array.isArray(allowance.connectedUnlimitedProviders));
   const empty = computeConnectedAllowance(FREE_MODEL_BUDGETS, [], 0);
-  assert.deepEqual(empty, { connectedRealTokens: 0, connectedRemaining: 0 });
+  assert.deepEqual(empty, {
+    connectedRealTokens: 0,
+    connectedRemaining: 0,
+    connectedUnlimitedProviders: [],
+  });
+  const unlimited = computeConnectedAllowance(FREE_MODEL_BUDGETS, ["nvidia"], 0);
+  assert.ok(unlimited.connectedUnlimitedProviders.includes("nvidia"));
 });
 
 test("GET /api/free-tier/summary excludeTosAvoid filters models", async () => {

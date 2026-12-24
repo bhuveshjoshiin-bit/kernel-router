@@ -11,7 +11,11 @@ export function computeConnectedAllowance(
   entries: BudgetEntry[] | undefined,
   connectedProviders: readonly string[],
   usedThisMonth: number
-): { connectedRealTokens: number; connectedRemaining: number } {
+): {
+  connectedRealTokens: number;
+  connectedRemaining: number;
+  connectedUnlimitedProviders: string[];
+} {
   const providerSet = new Set(connectedProviders);
   const connectedEntries = entries?.filter((entry) => providerSet.has(entry.provider));
   const headline = computePublicFreeHeadline({
@@ -21,5 +25,6 @@ export function computeConnectedAllowance(
   return {
     connectedRealTokens,
     connectedRemaining: Math.max(0, connectedRealTokens - usedThisMonth),
+    connectedUnlimitedProviders: headline.uncappedProviders,
   };
 }

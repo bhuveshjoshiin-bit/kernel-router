@@ -137,9 +137,20 @@ function connectedFields(
   authed: boolean,
   entries: BudgetEntry[],
   usedThisMonth: number
-): Pick<FreeTierSummary, "connectedProviders" | "connectedRealTokens" | "connectedRemaining"> {
+): Pick<
+  FreeTierSummary,
+  | "connectedProviders"
+  | "connectedRealTokens"
+  | "connectedRemaining"
+  | "connectedUnlimitedProviders"
+> {
   if (!authed) {
-    return { connectedProviders: null, connectedRealTokens: null, connectedRemaining: null };
+    return {
+      connectedProviders: null,
+      connectedRealTokens: null,
+      connectedRemaining: null,
+      connectedUnlimitedProviders: null,
+    };
   }
   const connectedProviders = [
     ...new Set(

@@ -65,6 +65,7 @@ test("issue #13679: unauthenticated remote GET must not leak the operator's loca
   );
   assert.equal(body.connectedRealTokens, null);
   assert.equal(body.connectedRemaining, null);
+  assert.equal(body.connectedUnlimitedProviders, null);
 
   // The public catalog itself stays public — this endpoint is intentionally
   // served to everyone for the community free-tier catalog.

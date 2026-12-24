@@ -119,39 +119,28 @@ export default function HomeTokenStatsCards() {
   }, [revision]);
 
   const placeholder = "--";
-  const connectedKnown =
-    summary !== null && summary.connectedProviders !== null && summary.connectedRealTokens !== null;
-  const connectedAllowance = connectedKnown ? summary.connectedRealTokens! : null;
-  const connectedRemaining = connectedKnown
-    ? (summary.connectedRemaining ?? summary.connectedRealTokens!)
+  // Show the public documented free-tier allowance again (the catalog headline),
+  // not only the connected numeric subset: keyless/unlimited connected providers
+  // have no countable row and used to collapse this card to 0. Local usage stays
+  // honest — remaining is the catalog allowance minus this month's recorded usage.
+  const availableRemaining = summary?.remaining ?? null;
+  const availableUsed = summary?.usedThisMonth ?? null;
+  const availableValue = summary
+    ? availableRemaining !== null
+      ? availableRemaining
+      : summary.realTokens
     : null;
-  const connectedUsed =
-    connectedKnown && connectedAllowance !== null && connectedRemaining !== null
-      ? Math.max(0, connectedAllowance - connectedRemaining)
-      : null;
-  const noConnectedProviders = connectedKnown && (summary.connectedProviders?.length ?? 0) === 0;
-  const availableRemaining = connectedKnown ? connectedRemaining : (summary?.remaining ?? null);
-  const availableUsed = connectedKnown ? connectedUsed : (summary?.usedThisMonth ?? null);
-  const availableTotal = connectedKnown
-    ? connectedAllowance
-    : summary
-      ? availableRemaining !== null && availableUsed !== null
-        ? availableRemaining + availableUsed
-        : summary.realTokens
-      : null;
-  const availableValue = connectedKnown
-    ? connectedRemaining
-    : summary
-      ? (availableRemaining ?? summary.realTokens)
-      : null;
+  const availableTotal = summary
+    ? availableUsed !== null && availableValue !== null
+      ? Math.max(summary.realTokens, availableValue + availableUsed)
+      : summary.realTokens
+    : null;
   const availablePercent =
-    !noConnectedProviders &&
-    summary &&
-    availableTotal !== null &&
-    availableTotal > 0 &&
-    availableValue !== null
+    summary && availableTotal !== null && availableTotal > 0 && availableValue !== null
       ? Math.min(100, Math.max(0, (availableValue / availableTotal) * 100))
       : null;
+  const unlimitedProviderCount = summary?.uncappedProviders?.length ?? null;
+  const connectedUnlimitedCount = summary?.connectedUnlimitedProviders?.length ?? null;
 
   return (
     <section
@@ -191,17 +180,15 @@ export default function HomeTokenStatsCards() {
             <div className="text-xs font-semibold text-text-main">{t("tokenStatsAvailable")}</div>
             <div className="text-2xs leading-4 text-text-muted">
               {summary
-                ? noConnectedProviders
-                  ? t("tokenStatsAvailableNoProviders")
-                  : availableRemaining !== null &&
-                      availableUsed !== null &&
-                      availableTotal !== null &&
-                      availableTotal > 0
-                    ? t("tokenStatsAvailableRemaining", {
-                        used: formatKernelTokens(availableUsed),
-                        total: formatKernelTokens(availableTotal),
-                      })
-                    : t("tokenStatsAvailableMonthly")
+                ? availableRemaining !== null &&
+                  availableUsed !== null &&
+                  availableTotal !== null &&
+                  availableTotal > 0
+                  ? t("tokenStatsAvailableRemaining", {
+                      used: formatKernelTokens(availableUsed),
+                      total: formatKernelTokens(availableTotal),
+                    })
+                  : t("tokenStatsAvailableMonthly")
                 : summaryLoading
                   ? t("tokenStatsLoading")
                   : t("tokenStatsAvailableFailed")}
@@ -217,8 +204,17 @@ export default function HomeTokenStatsCards() {
             </span>
           </GradientText>
           {summary ? (
-            <span className="text-2xs leading-4 text-text-muted">
+            <span
+              className="text-2xs leading-4 text-text-muted"
+              data-testid="token-stats-allowance-note"
+            >
               {t("tokenStatsAvailableNote")}
+              {unlimitedProviderCount !== null
+                ? ` · ${t("tokenStatsUnlimitedProviders", { count: unlimitedProviderCount })}`
+                : ""}
+              {connectedUnlimitedCount !== null && connectedUnlimitedCount > 0
+                ? ` · ${t("tokenStatsConnectedUnlimitedProviders", { count: connectedUnlimitedCount })}`
+                : ""}
             </span>
           ) : null}
         </div>

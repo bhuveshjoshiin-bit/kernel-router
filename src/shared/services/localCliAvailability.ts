@@ -2,14 +2,17 @@
  * Host-availability checks for local-CLI no-auth providers (#18753).
  *
  * `/v1/models` must not advertise `auggie` / `zcode` models when their binary
- * cannot be resolved on the machine running the server. Only these two have a
- * detector; every other `isLocalCli` provider (devin-cli-agentic,
- * codex-app-server) stays fail-open because the CLI may run elsewhere.
+ * cannot be resolved on the machine running the server, and must not advertise
+ * `devin-cli-agentic` when its required isolated bridge home is not configured
+ * (requests would fail every time with a local 503). `codex-app-server` and any
+ * future local-CLI provider without a detector stay fail-open because the CLI
+ * may run elsewhere.
  *
  * Mirrors bin/cli/utils/localCliAvailability.mjs and the executors' own
  * discovery order (open-sse/executors/auggie.ts resolveAuggieBin(),
- * zcode.ts defaultCommand()). Results are cached for a short TTL so the
- * catalog build does no sync fs on every request.
+ * zcode.ts defaultCommand(), devin-cli-agentic.ts buildDevinChildEnv()).
+ * Results are cached for a short TTL so the catalog build does no sync fs on
+ * every request.
  */
 
 import { existsSync, statSync } from "node:fs";
@@ -22,7 +25,21 @@ type Ctx = { env: NodeJS.ProcessEnv; platform: string; homedir: string };
 const GATED_PROVIDERS: Record<string, { alias: string; detect: (ctx: Ctx) => boolean }> = {
   auggie: { alias: "aug", detect: detectAuggie },
   zcode: { alias: "zc", detect: detectZcode },
+  "devin-cli-agentic": { alias: "dva", detect: detectDevinAgentic },
 };
+
+/**
+ * The Devin agentic executor refuses every request unless DEVIN_AGENTIC_HOME is
+ * an absolute path inside its bridge sandbox (same rule as
+ * open-sse/executors/devin-cli-agentic.ts:isIsolatedDevinHome).
+ */
+function detectDevinAgentic({ env }: Ctx): boolean {
+  const home = String(env.DEVIN_AGENTIC_HOME || "").trim();
+  if (!home) return false;
+  const normalized = home.replace(/\\/g, "/");
+  if (!path.isAbsolute(normalized)) return false;
+  return normalized === "/home/bridge" || normalized.includes("/.sandbox/");
+}
 
 const CACHE_TTL_MS = 60_000;
 
@@ -98,9 +115,14 @@ function detectAuggie(ctx: Ctx): boolean {
   return findExecutable("auggie", ctx.env, ctx.platform) !== null;
 }
 
-/** Ids of the local-CLI providers this module can check (the rest stay fail-open). */
+/**
+ * Ids of the local-CLI providers whose availability is a binary check on this
+ * host. `devin-cli-agentic` is reported by getUnavailableLocalCliProviderKeys too
+ * (catalog hiding), but its auto-routing readiness also requires the separate
+ * login probe in noAuthAutoRoutingReadiness, so it is not in this binary list.
+ */
 export function getBinaryGatedLocalCliProviderIds(): string[] {
-  return Object.keys(GATED_PROVIDERS);
+  return Object.keys(GATED_PROVIDERS).filter((id) => id !== "devin-cli-agentic");
 }
 
 let cache: { at: number; keys: Set<string> } | null = null;

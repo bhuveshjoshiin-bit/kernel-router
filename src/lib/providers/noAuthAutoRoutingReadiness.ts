@@ -30,7 +30,9 @@ import { peekDevinAgenticAuthStatus } from "./devinAgenticAuthStatus";
 export async function registerNoAuthAutoRoutingReadiness(): Promise<void> {
   registerNoAuthReadiness(
     "devin-cli-agentic",
-    () => peekDevinAgenticAuthStatus() === "authenticated"
+    () =>
+      peekDevinAgenticAuthStatus() === "authenticated" &&
+      !getUnavailableLocalCliProviderKeys().has("devin-cli-agentic")
   );
   for (const providerId of getBinaryGatedLocalCliProviderIds()) {
     registerNoAuthReadiness(

@@ -79,6 +79,11 @@ import { ensureCursorAutoCatalogEntry } from "@/lib/providerModels/cursorAutoCat
 import { mergeCustomModelMetadata } from "@/lib/providers/modelMetadataPrecedence";
 import { getOpenRouterCatalog } from "@/lib/catalog/openrouterCatalog";
 import {
+  getOpencodeCatalog,
+  isOpencodeCatalogFresh,
+  readOpencodeCatalogCache,
+} from "@/lib/providers/opencodeCatalog";
+import {
   getConnectionExcludedModels,
   hasEligibleConnectionForModel,
 } from "@/domain/connectionModelRules";
@@ -1330,6 +1335,16 @@ async function prepareCatalogBuild(
     providerIdToAlias
   );
 
+  // The local opencode-server has no DB connection row; its live catalog is cached
+  // under DATA_DIR/cache by the boot bootstrap and provider model discovery. Use that
+  // snapshot for listing, kick a bounded background refresh when stale, and suppress
+  // the pinned registry rows it covers so the catalog never duplicates an id.
+  const opencodeCatalog = readOpencodeCatalogCache();
+  if (opencodeCatalog && !isOpencodeCatalogFresh(opencodeCatalog)) {
+    void getOpencodeCatalog({ timeoutMs: 4_000 }).catch(() => {});
+  }
+  const opencodeCatalogIds = new Set((opencodeCatalog?.models ?? []).map((model) => model.id));
+
   // Add provider models (chat)
   for (const [alias, providerModels] of Object.entries(PROVIDER_MODELS)) {
     await maybeYieldCatalogBuild();
@@ -1357,6 +1372,9 @@ async function prepareCatalogBuild(
 
     for (const model of providerModels) {
       await maybeYieldCatalogBuild();
+      if (canonicalProviderId === "opencode-server" && opencodeCatalogIds.has(model.id)) {
+        continue;
+      }
       // Synced models replace static base entries they COVER, but they do not
       // carry aliases registered for provider-specific reasoning variants, and
       // static models the synced list does NOT cover must be preserved (the
@@ -1458,6 +1476,47 @@ async function prepareCatalogBuild(
           ...thinkingCapabilities,
         });
       }
+    }
+  }
+
+  // Injected opencode-server rows from the cached live catalog snapshot. The provider
+  // has no connection row; NOAUTH_PROVIDERS keeps its `ocs` alias active unless blocked.
+  // Pinned registry rows not present live above stay available.
+  if (
+    opencodeCatalog &&
+    opencodeCatalog.models.length > 0 &&
+    !isNoAuthProviderBlocked(blockedProviders, "opencode-server", "ocs") &&
+    !blockedProviders.has("ocs") &&
+    !blockedProviders.has("opencode-server") &&
+    (includeAlias || noAuthAliasOnly("opencode-server", "ocs"))
+  ) {
+    for (const model of opencodeCatalog.models) {
+      await maybeYieldCatalogBuild();
+      if (isModelHiddenBulk("ocs", model.id, "opencode-server")) continue;
+      if (isExcludedByProviderConnections("opencode-server", model.id)) continue;
+      if (shouldHidePaid("opencode-server", model.id, undefined, model.isFree)) continue;
+      if (shouldHideByExposure("opencode-server", model.id)) continue;
+      const rowId = `ocs/${model.id}`;
+      if (models.some((existing) => existing.id === rowId)) continue;
+      models.push({
+        id: rowId,
+        object: "model",
+        created: timestamp,
+        owned_by: "opencode-server",
+        permission: [],
+        root: model.id,
+        parent: null,
+        ...(model.name ? { name: model.name } : {}),
+        ...(model.contextLength > 0 ? { context_length: model.contextLength } : {}),
+        ...(model.outputLimit > 0 ? { max_output_tokens: model.outputLimit } : {}),
+        ...(model.isFree ? { is_free: true } : {}),
+        capabilities: {
+          vision: model.image,
+          reasoning: model.reasoning,
+          tools: model.toolCalling,
+          tool_calling: model.toolCalling,
+        },
+      });
     }
   }
 
