@@ -15,6 +15,7 @@ import { getEmbeddingProvider } from "@omniroute/open-sse/config/embeddingRegist
 import { isCompatibleFreeImportProvider } from "@/shared/utils/freeModels";
 import { hasPayloadFreeEvidence, hasPayloadPaidEvidence } from "@/shared/utils/payloadFreeEvidence";
 import { isOpenAICompatibleProvider } from "@/shared/constants/providers";
+import { enrichWithModelsDevCompatibility, enrichWithRegistryCompatibility } from "./modelCompatibility";
 
 type JsonRecord = Record<string, unknown>;
 
@@ -99,6 +100,10 @@ function getDiscoveredModelVision(record: JsonRecord, providerId?: string): bool
     if (modalities.success) return modalitiesIncludeImage(modalities.data);
     if (typeof record.supportsVision === "boolean") return record.supportsVision;
   }
+  // An explicit upstream declaration (including `false`) is authoritative over
+  // the compatibility enrichers; detection alone still only reports positive
+  // evidence so existing snapshots without a flag do not churn.
+  if (typeof record.supportsVision === "boolean") return record.supportsVision;
   return detectVisionInput(record) ? true : undefined;
 }
 
@@ -659,13 +664,22 @@ export function normalizeDiscoveredModels(
     // Only non-chat modalities are stamped on the synced row. Chat models keep the
     // tip's exact shape (no `modelType`/`supportedInputTypes` defaults) so the
     // import-mode diff stays stable and existing catalog snapshots do not churn.
-    const modelType = modality.isEmbedding
-      ? "embedding"
-      : modality.isRerank
-        ? "rerank"
-        : modality.isImage
-          ? "image"
-          : undefined;
+    const declaredModelType =
+      record.modelType === "chat" ||
+      record.modelType === "embedding" ||
+      record.modelType === "image" ||
+      record.modelType === "rerank"
+        ? record.modelType
+        : undefined;
+    const modelType =
+      declaredModelType ??
+      (modality.isEmbedding
+        ? "embedding"
+        : modality.isRerank
+          ? "rerank"
+          : modality.isImage
+            ? "image"
+            : undefined);
     const inputModalities = declaredInputModalities(record, providerId);
     const explicitInputTypes = inputModalities !== undefined;
 
@@ -807,7 +821,7 @@ export function normalizeDiscoveredModels(
         record.tier.trim().toLowerCase() === "paid");
     const isFree = !explicitlyPaid && hasPayloadFreeEvidence({ ...record, id });
 
-    deduped.set(id, {
+    const normalizedModel: SyncedAvailableModel = enrichWithRegistryCompatibility(providerId, {
       id,
       name,
       source: "imported",
@@ -873,6 +887,7 @@ export function normalizeDiscoveredModels(
         : {}),
       ...(modelType ? { modelType } : {}),
     });
+    deduped.set(id, normalizedModel);
   }
 
   return Array.from(deduped.values());
@@ -901,7 +916,10 @@ export async function persistDiscoveredModels(
   connectionId: string,
   models: unknown
 ): Promise<SyncedAvailableModel[]> {
-  const normalized = prepareDiscoveredModels(providerId, models);
+  const normalized = enrichWithModelsDevCompatibility(
+    providerId,
+    prepareDiscoveredModels(providerId, models)
+  );
   await replaceSyncedAvailableModelsForConnection(providerId, connectionId, normalized);
   return normalized;
 }
@@ -916,7 +934,10 @@ export async function persistNonEmptyDiscoveredModels(
   connectionId: string,
   models: unknown
 ): Promise<SyncedAvailableModel[]> {
-  const normalized = prepareDiscoveredModels(providerId, models);
+  const normalized = enrichWithModelsDevCompatibility(
+    providerId,
+    prepareDiscoveredModels(providerId, models)
+  );
   if (normalized.length === 0) return normalized;
   await replaceSyncedAvailableModelsForConnection(providerId, connectionId, normalized);
   return normalized;

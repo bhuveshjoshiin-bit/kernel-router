@@ -306,6 +306,15 @@ export function useModelImportHandlers({
             ...(typeof model.supportsVision === "boolean"
               ? { supportsVision: model.supportsVision }
               : {}),
+            ...(typeof model.supportsTools === "boolean"
+              ? { supportsTools: model.supportsTools }
+              : {}),
+            ...(typeof model.supportsThinking === "boolean"
+              ? { supportsThinking: model.supportsThinking }
+              : {}),
+            ...(Array.isArray(model.supportedThinkingEfforts)
+              ? { supportedThinkingEfforts: model.supportedThinkingEfforts }
+              : {}),
             ...(typeof model.dimensions === "number" && model.dimensions > 0
               ? { dimensions: model.dimensions }
               : {}),
@@ -313,6 +322,9 @@ export function useModelImportHandlers({
               ? { supportedInputTypes: model.supportedInputTypes }
               : {}),
             ...(typeof model.modelType === "string" ? { modelType: model.modelType } : {}),
+            ...(typeof model.contextWindow === "number" && model.contextWindow > 0
+              ? { contextWindow: model.contextWindow }
+              : {}),
             ...(typeof model.inputTokenLimit === "number" &&
             Number.isInteger(model.inputTokenLimit) &&
             model.inputTokenLimit > 0

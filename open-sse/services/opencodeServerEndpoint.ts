@@ -8,6 +8,21 @@ import type { OpencodeServerSettings } from "./opencodeServerSettings.ts";
 export const DEFAULT_OPENCODE_SERVER_URL = "http://127.0.0.1:4096";
 
 /**
+ * Basic auth headers for a password-protected local opencode server. The CLI
+ * reads OPENCODE_SERVER_PASSWORD (or the legacy OPENCODE_PASSWORD); when set,
+ * every route — including `/global/health` — answers 401 without it.
+ */
+export function getOpencodeAuthHeaders(
+  env: Record<string, string | undefined> = process.env
+): Record<string, string> {
+  const password = String(env.OPENCODE_SERVER_PASSWORD || env.OPENCODE_PASSWORD || "").trim();
+  if (!password) return {};
+  return {
+    Authorization: `Basic ${Buffer.from(`opencode:${password}`).toString("base64")}`,
+  };
+}
+
+/**
  * `apiMajor` is the server API generation. The executor speaks the v1 API
  * (`/session`, `/config/providers`, `/event`); opencode 2.x moved every route under
  * `/api/` behind Basic auth and serves its web app's index.html on the legacy
@@ -40,6 +55,7 @@ function apiMajorOf(version: unknown): 1 | 2 {
  */
 async function answersV2Api(baseUrl: string, timeoutMs: number): Promise<boolean> {
   const response = await fetch(`${baseUrl}/api/provider`, {
+    headers: getOpencodeAuthHeaders(),
     signal: AbortSignal.timeout(timeoutMs),
   });
   await response.body?.cancel().catch(() => {});
@@ -56,6 +72,7 @@ export async function probeOpencodeServerHealth(
 ): Promise<OpencodeServerHealth | null> {
   try {
     const response = await fetch(`${baseUrl}/global/health`, {
+      headers: getOpencodeAuthHeaders(),
       signal: AbortSignal.timeout(timeoutMs),
     });
     if (response.ok && isJsonResponse(response)) {

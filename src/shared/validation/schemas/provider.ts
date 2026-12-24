@@ -347,6 +347,10 @@ export const providerModelMutationSchema = z.object({
   // the same flag flows through `getCustomVisionCapabilityFields()` in the /v1/models
   // catalog. `null` clears a manual override back to the id-based heuristic.
   supportsVision: z.boolean().nullable().optional(),
+  supportsTools: z.boolean().nullable().optional(),
+  supportsThinking: z.boolean().nullable().optional(),
+  supportedThinkingEfforts: z.array(z.string()).optional(),
+  contextWindow: z.number().int().positive().optional(),
   // #18739: per-node thinking-replay contract persisted on the modelCompatOverrides
   // entry (see open-sse/translator/helpers/thinkingReplayMode.ts). `null` unsets it
   // back to the default provider-derived handling.

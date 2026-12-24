@@ -19,6 +19,7 @@ import {
   type CatalogPayload,
 } from "@omniroute/open-sse/services/opencodeServerWire.ts";
 import {
+  getOpencodeAuthHeaders,
   resolveOpencodeServerUrl,
 } from "@omniroute/open-sse/services/opencodeServerEndpoint.ts";
 import { readOpencodeServerSettings } from "@omniroute/open-sse/services/opencodeServerSettings.ts";
@@ -187,7 +188,7 @@ export async function fetchOpencodeCatalog(options: {
   const signal = options.signal ? AbortSignal.any([options.signal, timeout]) : timeout;
   const response = await fetch(`${base}/config/providers`, {
     method: "GET",
-    headers: { accept: "application/json" },
+    headers: { accept: "application/json", ...getOpencodeAuthHeaders() },
     signal,
   });
   if (!response.ok) {

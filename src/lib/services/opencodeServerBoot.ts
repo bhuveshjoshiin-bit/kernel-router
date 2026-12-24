@@ -66,7 +66,7 @@ export async function bootstrapOpencodeServerAtBoot(
   let freebuffCatalogModels = 0;
   if (running) {
     try {
-      const snapshot = await getOpencodeCatalog({ force: true, timeoutMs: 8_000 });
+      const snapshot = await getOpencodeCatalog({ force: true, timeoutMs: 15_000 });
       catalogModels = snapshot?.models.length ?? 0;
       if (catalogModels > 0) {
         log.log(

@@ -7,6 +7,7 @@ import {
   type OpencodePart,
 } from "../services/opencodeServerEventBus.ts";
 import {
+  getOpencodeAuthHeaders,
   probeOpencodeServerHealth,
   resolveOpencodeServerUrl,
   type OpencodeServerHealth,
@@ -186,7 +187,7 @@ async function serverJson<T>(path: string, options: ServerJsonOptions = {}): Pro
   const signal = options.signal ? AbortSignal.any([options.signal, timeout]) : timeout;
   const response = await fetch(serverBaseUrl() + path, {
     method: options.method || "GET",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", ...getOpencodeAuthHeaders() },
     body: options.body === undefined ? undefined : JSON.stringify(options.body),
     signal,
   });

@@ -227,6 +227,10 @@ export async function addCustomModel(
     supportedInputTypes?: string[];
     modelType?: "chat" | "embedding" | "image" | "rerank";
     endpointCapabilitySource?: "declared" | "inferred" | "defaulted" | "operator";
+    supportsTools?: boolean;
+    supportsThinking?: boolean;
+    supportedThinkingEfforts?: string[];
+    contextWindow?: number;
   }
 ) {
   const db = getDbInstance();
@@ -264,6 +268,18 @@ export async function addCustomModel(
       ? { supportedInputTypes: extraMeta.supportedInputTypes }
       : {}),
     ...(typeof extraMeta?.modelType === "string" ? { modelType: extraMeta.modelType } : {}),
+    ...(typeof extraMeta?.supportsTools === "boolean"
+      ? { supportsTools: extraMeta.supportsTools }
+      : {}),
+    ...(typeof extraMeta?.supportsThinking === "boolean"
+      ? { supportsThinking: extraMeta.supportsThinking }
+      : {}),
+    ...(Array.isArray(extraMeta?.supportedThinkingEfforts)
+      ? { supportedThinkingEfforts: extraMeta.supportedThinkingEfforts }
+      : {}),
+    ...(typeof extraMeta?.contextWindow === "number" && extraMeta.contextWindow > 0
+      ? { contextWindow: extraMeta.contextWindow }
+      : {}),
   };
   models.push(model);
   db.prepare(

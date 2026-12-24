@@ -35,6 +35,19 @@ test("a record with only max_tokens does not treat the output cap as the window"
     "claude"
   );
 
+  // Compatibility auto-enrichment fills the registry's known 1M window; it must
+  // never come from the 128K output cap.
+  assert.equal(model.inputTokenLimit, 1_000_000);
+  assert.notEqual(model.inputTokenLimit, 128000);
+  assert.equal(model.outputTokenLimit, 128000);
+});
+
+test("an unknown model with only max_tokens keeps the window unknown", () => {
+  const [model] = normalizeDiscoveredModels(
+    [{ id: "claude-unregistered-test-model", max_tokens: 128000 }],
+    "claude"
+  );
+
   assert.equal(model.inputTokenLimit, undefined);
   assert.equal(model.outputTokenLimit, 128000);
 });

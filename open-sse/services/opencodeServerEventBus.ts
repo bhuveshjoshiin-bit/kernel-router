@@ -1,4 +1,5 @@
 // Shared /event connection of the opencode server.
+import { getOpencodeAuthHeaders } from "./opencodeServerEndpoint.ts";
 
 const EVENT_IDLE_CLOSE_MS = 30_000;
 
@@ -159,7 +160,7 @@ export class OpencodeEventBus {
     while (generation === this.generation && this.listeners.size > 0) {
       try {
         const response = await fetch(`${this.getBaseUrl()}/event`, {
-          headers: { accept: "text/event-stream" },
+          headers: { accept: "text/event-stream", ...getOpencodeAuthHeaders() },
           signal,
         });
         if (!response.ok || !response.body) throw new Error(`event stream HTTP ${response.status}`);

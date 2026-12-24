@@ -17,6 +17,7 @@ import {
   usesManagedAvailableModels,
 } from "@/lib/providerModels/managedAvailableModels";
 import { normalizeDiscoveredModels } from "@/lib/providerModels/modelDiscovery";
+import { enrichWithModelsDevCompatibility } from "@/lib/providerModels/modelCompatibility";
 import {
   ANTIGRAVITY_MODEL_ALIASES,
   ANTIGRAVITY_REVERSE_MODEL_ALIASES,
@@ -45,6 +46,8 @@ export type ManagedImportedModel = {
   targetFormat?: string;
   upstreamProtocol?: string;
   supportedEndpoints?: string[];
+  endpointCapabilitySource?: "declared" | "inferred" | "defaulted" | "operator";
+  supportedFormats?: string[];
   supportedThinkingEfforts?: string[];
   defaultThinkingEffort?: string;
   inputTokenLimit?: number;
@@ -56,6 +59,11 @@ export type ManagedImportedModel = {
   alwaysThinking?: boolean;
   supportsTools?: boolean;
   supportsVideo?: boolean;
+  supportsVision?: boolean;
+  isFree?: boolean;
+  dimensions?: number;
+  supportedInputTypes?: string[];
+  modelType?: "chat" | "embedding" | "image" | "rerank";
 };
 
 function toNonEmptyString(value: unknown): string | null {
@@ -78,6 +86,19 @@ function copyImportedModelMetadata(target: ManagedImportedModel, model: JsonReco
   if (Array.isArray(model.supportedEndpoints) && model.supportedEndpoints.length > 0) {
     target.supportedEndpoints = model.supportedEndpoints as string[];
   }
+  if (
+    model.endpointCapabilitySource === "declared" ||
+    model.endpointCapabilitySource === "inferred" ||
+    model.endpointCapabilitySource === "defaulted" ||
+    model.endpointCapabilitySource === "operator"
+  ) {
+    target.endpointCapabilitySource = model.endpointCapabilitySource;
+  }
+  if (Array.isArray(model.supportedFormats) && model.supportedFormats.length > 0) {
+    target.supportedFormats = (model.supportedFormats as unknown[]).filter(
+      (format): format is string => typeof format === "string" && format.length > 0
+    );
+  }
   if (Array.isArray(model.supportedThinkingEfforts) && model.supportedThinkingEfforts.length > 0) {
     target.supportedThinkingEfforts = model.supportedThinkingEfforts as string[];
   }
@@ -99,6 +120,24 @@ function copyImportedModelMetadata(target: ManagedImportedModel, model: JsonReco
   if (model.alwaysThinking === true) target.alwaysThinking = true;
   if (typeof model.supportsTools === "boolean") target.supportsTools = model.supportsTools;
   if (typeof model.supportsVideo === "boolean") target.supportsVideo = model.supportsVideo;
+  if (typeof model.supportsVision === "boolean") target.supportsVision = model.supportsVision;
+  if (typeof model.isFree === "boolean") target.isFree = model.isFree;
+  if (typeof model.dimensions === "number" && model.dimensions > 0) {
+    target.dimensions = model.dimensions;
+  }
+  if (Array.isArray(model.supportedInputTypes) && model.supportedInputTypes.length > 0) {
+    target.supportedInputTypes = (model.supportedInputTypes as unknown[]).filter(
+      (input): input is string => typeof input === "string" && input.length > 0
+    );
+  }
+  if (
+    model.modelType === "chat" ||
+    model.modelType === "embedding" ||
+    model.modelType === "image" ||
+    model.modelType === "rerank"
+  ) {
+    target.modelType = model.modelType;
+  }
 }
 
 function normalizeImportedModel(model: JsonRecord): ManagedImportedModel {
@@ -125,16 +164,7 @@ function normalizeImportedModels(
  * syncs keep it because it declares only non-chat endpoints.
  */
 function normalizeImportedNonChatModel(model: SyncedAvailableModel): JsonRecord {
-  const row: JsonRecord = { ...normalizeImportedModel({ ...model }) };
-  if (model.endpointCapabilitySource) row.endpointCapabilitySource = model.endpointCapabilitySource;
-  if (model.modelType) row.modelType = model.modelType;
-  if (typeof model.dimensions === "number" && model.dimensions > 0) {
-    row.dimensions = model.dimensions;
-  }
-  if (Array.isArray(model.supportedInputTypes) && model.supportedInputTypes.length > 0) {
-    row.supportedInputTypes = model.supportedInputTypes;
-  }
-  return row;
+  return { ...normalizeImportedModel({ ...model }) };
 }
 
 function isImportedSource(source: unknown): boolean {
@@ -166,6 +196,21 @@ function copyComparableModelMetadata(target: JsonRecord, model: JsonRecord): voi
   if (model.alwaysThinking === true) target.alwaysThinking = true;
   if (typeof model.supportsTools === "boolean") target.supportsTools = model.supportsTools;
   if (typeof model.supportsVideo === "boolean") target.supportsVideo = model.supportsVideo;
+  if (typeof model.supportsVision === "boolean") target.supportsVision = model.supportsVision;
+  if (typeof model.isFree === "boolean") target.isFree = model.isFree;
+  if (typeof model.dimensions === "number" && model.dimensions > 0) {
+    target.dimensions = model.dimensions;
+  }
+  if (Array.isArray(model.supportedInputTypes)) {
+    target.supportedInputTypes = model.supportedInputTypes;
+  }
+  if (typeof model.modelType === "string") target.modelType = model.modelType;
+  if (typeof model.endpointCapabilitySource === "string") {
+    target.endpointCapabilitySource = model.endpointCapabilitySource;
+  }
+  if (Array.isArray(model.supportedFormats)) {
+    target.supportedFormats = model.supportedFormats;
+  }
 }
 
 function toComparableManagedModel(model: JsonRecord | undefined): JsonRecord | null {
@@ -288,7 +333,10 @@ export async function importManagedModels({
   const previousSyncedAvailableModels =
     previousSyncedAvailableModelsInput ??
     (await getSyncedAvailableModelsForConnection(providerId, connectionId));
-  const normalizedDiscoveredModels = normalizeDiscoveredModels(fetchedModels, providerId);
+  const normalizedDiscoveredModels = enrichWithModelsDevCompatibility(
+    providerId,
+    normalizeDiscoveredModels(fetchedModels, providerId)
+  );
   // Gemini 3.5 Flash elimination (ddf1bb760, carried from #11259): antigravity/
   // agy discovery is restricted to each family's discoverable ids BEFORE any
   // chat-selection filtering.
@@ -397,6 +445,8 @@ export async function importManagedModels({
       targetFormat?: string;
       upstreamProtocol?: string;
       supportedEndpoints?: string[];
+      endpointCapabilitySource?: "declared" | "inferred" | "defaulted" | "operator";
+      supportedFormats?: string[];
       supportedThinkingEfforts?: string[];
       defaultThinkingEffort?: string;
       inputTokenLimit?: number;
@@ -408,6 +458,11 @@ export async function importManagedModels({
       alwaysThinking?: boolean;
       supportsTools?: boolean;
       supportsVideo?: boolean;
+      supportsVision?: boolean;
+      isFree?: boolean;
+      dimensions?: number;
+      supportedInputTypes?: string[];
+      modelType?: "chat" | "embedding" | "image" | "rerank";
     }>,
     { allowEmpty: true }
   )) as JsonRecord[];

@@ -128,6 +128,7 @@ import {
   persistNonEmptyDiscoveredModels,
   prepareDiscoveredModels,
 } from "@/lib/providerModels/modelDiscovery";
+import { enrichModelsWithCompatibility } from "@/lib/providerModels/modelCompatibility";
 import { selectModelsForImport } from "@/shared/utils/freeModels";
 import { buildProviderModelsUrl, getDiscoveryClientVersionOptions } from "./discoveryClientVersion";
 import { shouldKeepStoredCodexCatalog } from "./codexDegradedGuard";
@@ -220,7 +221,13 @@ function prepareModelDiscoveryPreview(provider: string, models: unknown, provide
     candidates,
     Boolean(asRecord(providerData).importFreeModelsOnly)
   );
-  return { models: prepareDiscoveredModels(provider, eligibleModels), freeFilterEmpty };
+  return {
+    models: enrichModelsWithCompatibility(
+      provider,
+      prepareDiscoveredModels(provider, eligibleModels)
+    ),
+    freeFilterEmpty,
+  };
 }
 
 function getConfiguredModelsPath(providerData: unknown): string | null {

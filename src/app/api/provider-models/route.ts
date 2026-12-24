@@ -400,6 +400,10 @@ export async function POST(request) {
       max_output_tokens: maxOutputTokens,
       // #1904: manual vision-capability override set in the add-model form.
       supportsVision,
+      supportsTools,
+      supportsThinking,
+      supportedThinkingEfforts,
+      contextWindow,
       // #9820: optional video-generation job preset (job/poll path).
       generationConfig,
       isFree,
@@ -446,6 +450,10 @@ export async function POST(request) {
         ...(Array.isArray(supportedInputTypes) ? { supportedInputTypes } : {}),
         ...(typeof modelType === "string" ? { modelType } : {}),
         ...(endpointCapabilitySource ? { endpointCapabilitySource } : {}),
+        ...(typeof supportsTools === "boolean" ? { supportsTools } : {}),
+        ...(typeof supportsThinking === "boolean" ? { supportsThinking } : {}),
+        ...(Array.isArray(supportedThinkingEfforts) ? { supportedThinkingEfforts } : {}),
+        ...(typeof contextWindow === "number" ? { contextWindow } : {}),
       }
     );
 
