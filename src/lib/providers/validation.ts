@@ -1,4 +1,8 @@
 import { getCodeBuddyApiKey } from "@omniroute/open-sse/executors/codebuddy/credentials.ts";
+import {
+  FREEBUFF_SESSION_TOKEN_MESSAGE,
+  FREEBUFF_SESSION_TOKEN_RE,
+} from "@omniroute/open-sse/executors/freebuff.ts";
 import { probeCodeBuddyApiKey } from "@omniroute/open-sse/services/usage/codebuddyConfig.ts";
 import { getEmbeddingProvider } from "@omniroute/open-sse/config/embeddingRegistry.ts";
 import { getRegistryEntry } from "@omniroute/open-sse/config/providerRegistry.ts";
@@ -184,40 +188,26 @@ export { validateWebCookieProvider, bytezValidationResultFromStatus };
 // They are re-exported above to preserve the historical public surface.
 
 export async function validateFreebuffProvider({ apiKey }: { apiKey: string }) {
-  if (!apiKey) {
-    return { valid: false, error: "Freebuff Auth Token required", unsupported: false };
-  }
-  try {
-    const res = await fetch("https://www.codebuff.com/api/v1/freebuff/session", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-        "User-Agent": "codebuff/0.1.0 (darwin-arm64)",
-        "x-freebuff-model": "deepseek/deepseek-v4-flash",
-      },
-      body: JSON.stringify({}),
-      signal: AbortSignal.timeout(15000),
-    });
-    // Direct fetch (not the shared transport): record it explicitly.
-    await recordValidationResponse("https://www.codebuff.com/api/v1/freebuff/session", res);
-
-    if (res.ok || res.status === 409) {
-      return { valid: true, error: null };
-    }
-    if (res.status === 401 || res.status === 403) {
-      return { valid: false, error: "Invalid or expired Freebuff Auth Token", unsupported: false };
-    }
-    const errText = await res.text().catch(() => "");
+  const key = typeof apiKey === "string" ? apiKey.trim() : "";
+  if (!key) {
     return {
       valid: false,
-      error: `Freebuff validation returned ${res.status}: ${errText.slice(0, 100)}`,
+      error: "Freebuff Developer API key required. Create one at https://freebuff.com/account/api.",
       unsupported: false,
     };
-  } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : String(err);
-    return { valid: false, error: `Freebuff validation network error: ${msg}`, unsupported: false };
   }
+  if (FREEBUFF_SESSION_TOKEN_RE.test(key)) {
+    return {
+      valid: false,
+      error: FREEBUFF_SESSION_TOKEN_MESSAGE,
+      unsupported: false,
+    };
+  }
+  // The official paid API has no side-effect-free key metadata endpoint: GET
+  // /models is public and answers 200 for any credential. Validate locally
+  // (present + not a CLI/Desktop session token) and never probe a session,
+  // which would allocate an official client session or trigger enforcement.
+  return { valid: true, error: null };
 }
 
 async function validateMartllmProvider({ apiKey }: { apiKey: string }) {

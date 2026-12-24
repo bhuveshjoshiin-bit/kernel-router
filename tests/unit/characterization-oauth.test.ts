@@ -155,7 +155,6 @@ test("OAuth provider registry: ids and flow types", () => {
     "inf-code": "authorization_code",
     renderhour: "authorization_code_pkce",
     "codebuddy-cn": "device_code",
-    freebuff: "device_code",
     "codebuddy-intl": "device_code",
     workbuddy: "device_code",
     zed: "import_token",

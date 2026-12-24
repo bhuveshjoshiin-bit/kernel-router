@@ -72,7 +72,6 @@ const DEVICE_CODE_PROVIDERS = new Set([
   "kilocode",
   "megabrain",
   "codebuddy-cn",
-  "freebuff",
   "codebuddy-intl",
   "ghe-copilot",
   "grok-cli",

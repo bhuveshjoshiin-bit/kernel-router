@@ -99,7 +99,6 @@ const EXPECTED_PROVIDER_KEYS = [
   "inf-code",
   "renderhour",
   "codebuddy-cn",
-  "freebuff",
   "codebuddy-intl",
   "workbuddy",
   "zed",
@@ -146,7 +145,6 @@ const EXPECTED_CONFIG_BY_PROVIDER = {
   "inf-code": INF_CODE_CONFIG,
   renderhour: RENDERHOUR_CONFIG,
   "codebuddy-cn": CODEBUDDY_CN_CONFIG,
-  freebuff: FREEBUFF_CONFIG,
   "codebuddy-intl": CODEBUDDY_INTL_CONFIG,
   workbuddy: WORKBUDDY_CONFIG,
   zed: ZED_CONFIG,
@@ -521,8 +519,7 @@ test("device and import-token providers expose the flow-specific fields expected
     "megabrain",
     "workbuddy",
     "muse-code",
-    "freebuff",
-  ];
+    ];
 
   for (const providerId of deviceProviders) {
     const provider = PROVIDERS[providerId];

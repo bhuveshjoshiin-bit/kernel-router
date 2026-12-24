@@ -249,7 +249,7 @@ export default function AddApiKeyModal({
         : isQoder
           ? t("qoderPatPlaceholder")
           : isFreebuff
-            ? "Enter Freebuff / Codebuff Auth Token (e.g. 038fcdf9-...)"
+            ? "Enter Freebuff Developer API key (freebuff.com/account/api)"
             : apiKeyOptional
               ? t("optional")
               : undefined;
@@ -264,7 +264,7 @@ export default function AddApiKeyModal({
       : isQoder
         ? t("qoderPatHint")
         : isFreebuff
-          ? "Freebuff uses the auth token from `freebuff login` (or use the Sign in button for the browser login)."
+          ? "Use a prepaid Developer API key from https://freebuff.com/account/api. Freebuff CLI/Desktop session tokens (UUIDs) are refused locally and never sent upstream."
           : isWebSessionCredential
             ? getWebSessionCredentialHint(t, webSessionCredential, providerDisplayName, false)
             : isLocalSelfHostedProvider

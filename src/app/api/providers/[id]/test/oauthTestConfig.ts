@@ -427,10 +427,9 @@ export const OAUTH_TEST_CONFIG: Record<string, OAuthTestConfigEntry> = {
     checkExpiry: true,
   },
   freebuff: {
-    // Freebuff login yields a long-lived Codebuff session token with no refresh
-    // grant or advertised expiry. Validate presence only — the upstream session
-    // probe (/api/v1/freebuff/session) allocates a session, so it is not a
-    // side-effect-free test; real connectivity is proven by chat requests.
+    // Legacy Freebuff connections may still carry a CLI/Desktop session token.
+    // Validate presence/expiry only: session tokens are refused locally by the
+    // executor and never probed upstream (that flow is official-client-only).
     checkExpiry: true,
     refreshable: false,
   },

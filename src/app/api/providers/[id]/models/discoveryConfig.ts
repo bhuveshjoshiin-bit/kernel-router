@@ -19,6 +19,26 @@ const inferbaseAutoModel = z.object({ id: z.literal(INFERBASE_AUTO_MODEL) });
  * OpenAI-compatible `/v1/models` endpoint, or `undefined` when the
  * registry entry has no `modelsUrl`.
  */
+function parseFreebuffPaidModels(data: unknown): unknown[] {
+  return parseRegistryModelsResponse(data).flatMap((value) => {
+    const row = asRecord(value);
+    const id = typeof row.id === "string" ? row.id.trim() : "";
+    if (!id) return [];
+    const capabilities = asRecord(row.capabilities);
+    return [
+      {
+        ...row,
+        id,
+        name: typeof row.name === "string" && row.name ? row.name : id,
+        owned_by: "freebuff",
+        ...(typeof capabilities.toolCalls === "boolean"
+          ? { supportsTools: capabilities.toolCalls }
+          : {}),
+      },
+    ];
+  });
+}
+
 export function deriveConfigFromRegistryModelsUrl(
   provider: string
 ): ProviderModelsConfigEntry | undefined {
@@ -38,6 +58,9 @@ export function deriveConfigFromRegistryModelsUrl(
     }
     let parseResponse = parseRegistryModelsResponse;
     if (entry.id === "cheaperinference") parseResponse = parseCheaperInferenceModels;
+    // Freebuff's official paid catalog publishes per-model capabilities
+    // (chat/streaming/toolCalls) and no token limits.
+    if (entry.id === "freebuff") parseResponse = parseFreebuffPaidModels;
     // Inferbase lists paid and pinned models upstream, while the executor exposes Auto.
     if (entry.id === "inferbase") {
       parseResponse = (data) =>

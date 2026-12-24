@@ -33,7 +33,7 @@ const FIVE_TIER: Array<[string, string]> = [
   ["agentrouter", "claude-opus-5"],
   ["blackbox", "claude-fable-5"],
   ["cline", "anthropic/claude-opus-4.8"],
-  ["freebuff", "anthropic/claude-fable-5"],
+  ["freebuff", "claude-fable-5"],
   ["kie", "claude-fable-5"],
   ["kiro", "claude-sonnet-5"],
   ["orcarouter", "anthropic/claude-opus-4.8"],

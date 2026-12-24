@@ -1,7 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { FreebuffExecutor } from "../../open-sse/executors/freebuff.ts";
+import {
+  FreebuffExecutor,
+  clearFreebuffCatalogCache,
+  FREEBUFF_CATALOG_URL,
+  FREEBUFF_COMPLETIONS_URL,
+  FREEBUFF_SESSION_TOKEN_MESSAGE,
+} from "../../open-sse/executors/freebuff.ts";
 import type { ExecuteInput } from "../../open-sse/executors/base.ts";
 import { freebuffProvider } from "../../open-sse/config/providers/registry/freebuff/index.ts";
 import { APIKEY_PROVIDERS_GATEWAYS } from "../../src/shared/constants/providers/apikey/gateways.ts";
@@ -9,15 +15,49 @@ import { OAUTH_PROVIDERS } from "../../src/shared/constants/providers/oauth.ts";
 import { supportsDualAuthProvider } from "../../src/shared/constants/providers.ts";
 import { validateFreebuffProvider } from "../../src/lib/providers/validation.ts";
 
+type FetchCall = { url: string; method: string; headers: Record<string, string>; body: string };
+
+function stubFetch(handler: (call: FetchCall) => Response) {
+  const originalFetch = globalThis.fetch;
+  const calls: FetchCall[] = [];
+  globalThis.fetch = (async (input: RequestInfo | URL, init: RequestInit = {}) => {
+    const headers: Record<string, string> = {};
+    new Headers((init.headers as HeadersInit) || undefined).forEach((value, key) => {
+      headers[key.toLowerCase()] = value;
+    });
+    const call: FetchCall = {
+      url: String(input instanceof Request ? input.url : input),
+      method: String(init.method || "GET").toUpperCase(),
+      headers,
+      body: typeof init.body === "string" ? init.body : "",
+    };
+    calls.push(call);
+    return handler(call);
+  }) as typeof fetch;
+  return {
+    calls,
+    restore: () => {
+      globalThis.fetch = originalFetch;
+      clearFreebuffCatalogCache();
+    },
+  };
+}
+
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json" },
+  });
+
 test("FreebuffExecutor: constructor initializes provider name correctly", () => {
   const executor = new FreebuffExecutor();
   assert.equal(executor.getProvider(), "freebuff");
 });
 
-test("FreebuffExecutor: returns 401 response when credentials are missing", async () => {
+test("FreebuffExecutor: returns 401 when credentials are missing", async () => {
   const executor = new FreebuffExecutor();
   const res = await executor.execute({
-    model: "deepseek/deepseek-v4-flash",
+    model: "deepseek-v4-flash",
     body: { messages: [{ role: "user", content: "hello" }] },
     stream: false,
     credentials: { apiKey: "" },
@@ -25,97 +65,211 @@ test("FreebuffExecutor: returns 401 response when credentials are missing", asyn
 
   assert.equal(res.response.status, 401);
   const data = (await res.response.json()) as { error: { message: string } };
-  assert.match(data.error.message, /Freebuff Auth Token required/i);
+  assert.match(data.error.message, /Developer API key required/i);
 });
 
-test("FreebuffExecutor: chat completions carry the current SDK User-Agent and gzip recovery header", async () => {
-  const originalFetch = globalThis.fetch;
-  const calls: Array<{ url: string; headers: Record<string, string> }> = [];
-  globalThis.fetch = (async (input: RequestInfo | URL, init: RequestInit = {}) => {
-    const url = String(input instanceof Request ? input.url : input);
-    const headers: Record<string, string> = {};
-    new Headers((init.headers as HeadersInit) || undefined).forEach((value, key) => {
-      headers[key.toLowerCase()] = value;
-    });
-    calls.push({ url, headers });
-    if (url.endsWith("/freebuff/session")) {
-      return new Response(JSON.stringify({ instanceId: "inst-1" }), {
-        status: 200,
-        headers: { "content-type": "application/json" },
-      });
-    }
-    if (url.endsWith("/agent-runs")) {
-      return new Response(JSON.stringify({ runId: "run-1" }), {
-        status: 200,
-        headers: { "content-type": "application/json" },
-      });
-    }
-    if (url.endsWith("/chat/completions") && headers["x-freebuff-sse-gzip-recovery"] !== "1") {
-      return new Response(
-        JSON.stringify({
-          error: "freebuff_update_required",
-          message: "This version of Freebuff is out of date.",
-        }),
-        { status: 410, headers: { "content-type": "application/json" } }
-      );
-    }
-    return new Response("{}", { status: 200, headers: { "content-type": "application/json" } });
-  }) as typeof fetch;
+test("FreebuffExecutor: refuses a CLI/Desktop UUID session token locally without any request", async () => {
+  const stub = stubFetch(() => {
+    throw new Error("session tokens must never reach the upstream");
+  });
   try {
     const executor = new FreebuffExecutor();
     const { response } = await executor.execute({
-      model: "deepseek/deepseek-v4-flash",
+      model: "deepseek-v4-flash",
       body: { messages: [{ role: "user", content: "hello" }] },
       stream: false,
-      credentials: { apiKey: "fb-token" },
+      credentials: { accessToken: "038fcdf9-1234-4abc-8def-0123456789ab" },
     } as unknown as ExecuteInput);
-    assert.equal(response.status, 200);
-    const completion = calls.find((call) => call.url.endsWith("/chat/completions"));
-    assert.ok(completion, "chat completion must be dispatched");
-    assert.equal(
-      completion.headers["user-agent"],
-      "ai-sdk/openai-compatible/0.0.0-test/codebuff ai-sdk/provider-utils/3.0.25 runtime/browser"
-    );
-    assert.equal(completion.headers["x-freebuff-sse-gzip-recovery"], "1");
+    assert.equal(response.status, 401);
+    const data = (await response.json()) as { error: { message: string; code: string } };
+    assert.equal(data.error.code, "freebuff_session_token");
+    assert.equal(data.error.message, FREEBUFF_SESSION_TOKEN_MESSAGE);
+    assert.match(data.error.message, /freebuff\.com\/account\/api/);
+    assert.equal(stub.calls.length, 0);
   } finally {
-    globalThis.fetch = originalFetch;
+    stub.restore();
   }
 });
 
-test("freebuffProvider: registry entry has valid structure and catalog", () => {
+test("FreebuffExecutor: uses the official paid Developer API with truthful headers", async () => {
+  const stub = stubFetch(() =>
+    json({
+      id: "chatcmpl-1",
+      object: "chat.completion",
+      created: 1,
+      model: "deepseek-v4-flash",
+      choices: [{ index: 0, message: { role: "assistant", content: "hello" } }],
+    })
+  );
+  try {
+    const executor = new FreebuffExecutor();
+    const { response } = await executor.execute({
+      model: "deepseek-v4-flash",
+      body: { messages: [{ role: "user", content: "hello" }] },
+      stream: false,
+      credentials: { apiKey: "fb_live_developer_key" },
+    } as unknown as ExecuteInput);
+    assert.equal(response.status, 200);
+    assert.equal(stub.calls.length, 1);
+    const [call] = stub.calls;
+    assert.equal(call.url, FREEBUFF_COMPLETIONS_URL);
+    assert.equal(call.method, "POST");
+    assert.equal(call.headers.authorization, "Bearer fb_live_developer_key");
+    assert.equal(call.headers["x-freebuff-sse-gzip-recovery"], undefined);
+    assert.equal(call.headers["x-freebuff-instance-id"], undefined);
+    assert.equal(call.headers["x-codebuff-run-id"], undefined);
+    const body = JSON.parse(call.body);
+    assert.equal(body.model, "deepseek-v4-flash");
+    assert.equal(body.stream, false);
+    assert.equal(body.codebuff_metadata, undefined);
+    assert.deepEqual(body.messages, [{ role: "user", content: "hello" }]);
+  } finally {
+    stub.restore();
+  }
+});
+
+test("FreebuffExecutor: replays a non-streaming catalog model as SSE when stream is requested", async () => {
+  const stub = stubFetch((call) => {
+    if (call.url === FREEBUFF_CATALOG_URL) {
+      return json({
+        object: "list",
+        data: [
+          {
+            id: "deepseek-v4-flash",
+            capabilities: { chat: true, streaming: false, toolCalls: false },
+          },
+        ],
+      });
+    }
+    return json({
+      id: "chatcmpl-stream-replay",
+      object: "chat.completion",
+      created: 1,
+      model: "deepseek-v4-flash",
+      choices: [
+        {
+          index: 0,
+          message: { role: "assistant", content: "replayed hello" },
+          finish_reason: "stop",
+        },
+      ],
+      usage: { prompt_tokens: 1, completion_tokens: 2, total_tokens: 3 },
+    });
+  });
+  try {
+    const executor = new FreebuffExecutor();
+    const { response } = await executor.execute({
+      model: "deepseek-v4-flash",
+      body: {
+        messages: [{ role: "user", content: "hello" }],
+        stream_options: { include_usage: true },
+      },
+      stream: true,
+      credentials: { apiKey: "fb_live_developer_key" },
+    } as unknown as ExecuteInput);
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get("content-type") || "", /text\/event-stream/);
+    const sse = await response.text();
+    assert.match(sse, /"content":"replayed hello"/);
+    assert.match(sse, /data: \[DONE\]/);
+    const completion = stub.calls.find((call) => call.url === FREEBUFF_COMPLETIONS_URL);
+    assert.ok(completion);
+    const body = JSON.parse(completion.body);
+    assert.equal(body.stream, false);
+    assert.equal(body.stream_options, undefined);
+  } finally {
+    stub.restore();
+  }
+});
+
+test("FreebuffExecutor: keeps upstream streaming for a catalog streaming model", async () => {
+  const stub = stubFetch((call) => {
+    if (call.url === FREEBUFF_CATALOG_URL) {
+      return json({
+        data: [
+          {
+            id: "deepseek-v4.1-flash",
+            capabilities: { chat: true, streaming: true, toolCalls: true },
+          },
+        ],
+      });
+    }
+    return new Response('data: {"choices":[{"delta":{"content":"live"}}]}\n\ndata: [DONE]\n\n', {
+      status: 200,
+      headers: { "content-type": "text/event-stream" },
+    });
+  });
+  try {
+    const executor = new FreebuffExecutor();
+    const { response } = await executor.execute({
+      model: "deepseek-v4.1-flash",
+      body: { messages: [{ role: "user", content: "hello" }] },
+      stream: true,
+      credentials: { apiKey: "fb_live_developer_key" },
+    } as unknown as ExecuteInput);
+    assert.equal(response.status, 200);
+    assert.match(await response.text(), /"content":"live"/);
+    const completion = stub.calls.find((call) => call.url === FREEBUFF_COMPLETIONS_URL);
+    assert.ok(completion);
+    assert.equal(JSON.parse(completion.body).stream, true);
+  } finally {
+    stub.restore();
+  }
+});
+
+test("freebuffProvider: registry points at the official paid Developer API catalog", () => {
   assert.equal(freebuffProvider.id, "freebuff");
   assert.equal(freebuffProvider.format, "openai");
   assert.equal(freebuffProvider.executor, "freebuff");
-  assert.equal(freebuffProvider.baseUrl, "https://www.codebuff.com/api/v1");
+  assert.equal(freebuffProvider.baseUrl, "https://freebuff.com/api/v1/paid");
+  assert.equal(freebuffProvider.modelsUrl, "https://freebuff.com/api/v1/paid/models");
   assert.ok(Array.isArray(freebuffProvider.models));
   assert.ok(freebuffProvider.models.length >= 8);
-
-  const flash = freebuffProvider.models.find((m) => m.id === "deepseek/deepseek-v4-flash");
-  assert.ok(flash, "deepseek/deepseek-v4-flash must exist in freebuff models");
-  assert.equal(flash?.supportsReasoning, true);
-
-  const minimax = freebuffProvider.models.find((m) => m.id === "minimax/minimax-m3");
-  assert.ok(minimax, "minimax/minimax-m3 must exist in freebuff models");
-  assert.equal(minimax?.supportsVision, true);
-});
-
-test("OAUTH_PROVIDERS: freebuff is a dual-auth card (browser login + pasted token)", () => {
-  const fb = OAUTH_PROVIDERS.freebuff;
-  assert.ok(fb, "freebuff must be in OAUTH_PROVIDERS");
-  assert.equal(fb.id, "freebuff");
-  assert.equal(fb.name, "Freebuff");
-  assert.equal(fb.color, "#10B981");
-  assert.equal(fb.hasFree, true);
-  assert.equal(supportsDualAuthProvider("freebuff"), true);
+  assert.ok(
+    freebuffProvider.models.some((m) => m.id === "deepseek-v4.1-flash" && m.toolCalling === true)
+  );
   assert.equal(
-    (APIKEY_PROVIDERS_GATEWAYS as Record<string, unknown>).freebuff,
-    undefined,
-    "freebuff must live in exactly one catalog"
+    freebuffProvider.models.some((m) => m.id.includes("/")),
+    false,
+    "paid catalog ids are unprefixed"
   );
 });
 
-test("validateFreebuffProvider: returns invalid when apiKey is empty", async () => {
-  const res = await validateFreebuffProvider({ apiKey: "" });
-  assert.equal(res.valid, false);
-  assert.match(res.error || "", /Freebuff Auth Token required/i);
+test("freebuff is an API-key-only provider with the official-client risk notice", async () => {
+  const gateway = (APIKEY_PROVIDERS_GATEWAYS as Record<string, Record<string, unknown>>).freebuff;
+  assert.ok(gateway, "freebuff must exist in the API-key gateways catalog");
+  assert.equal(gateway.subscriptionRisk, true);
+  assert.equal(gateway.riskNoticeVariant, "official-client-only");
+  assert.ok(
+    (OAUTH_PROVIDERS as Record<string, unknown>).freebuff === undefined,
+    "freebuff must not be an OAuth card"
+  );
+  assert.equal(supportsDualAuthProvider("freebuff"), false);
+});
+
+test("validateFreebuffProvider: local checks reject empty and UUID tokens without network", async () => {
+  const originalFetch = globalThis.fetch;
+  let fetched = false;
+  globalThis.fetch = (async () => {
+    fetched = true;
+    throw new Error("must not be called");
+  }) as typeof fetch;
+  try {
+    const empty = await validateFreebuffProvider({ apiKey: "" });
+    assert.equal(empty.valid, false);
+    assert.match(empty.error || "", /Developer API key required/i);
+
+    const uuid = await validateFreebuffProvider({
+      apiKey: "038fcdf9-1234-4abc-8def-0123456789ab",
+    });
+    assert.equal(uuid.valid, false);
+    assert.equal(uuid.error, FREEBUFF_SESSION_TOKEN_MESSAGE);
+    assert.equal(fetched, false);
+
+    const developerKey = await validateFreebuffProvider({ apiKey: "fb_live_developer_key" });
+    assert.deepEqual(developerKey, { valid: true, error: null });
+    assert.equal(fetched, false);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });

@@ -6,6 +6,30 @@ import { onomeoGateway } from "./onomeo";
 import { unificallyGateway } from "./unifically";
 /** APIKEY provider catalog — gateways family. Pure data; merged by apikey/index.ts via spread. */
 export const APIKEY_PROVIDERS_GATEWAYS = {
+  // Freebuff — Official paid Developer API (https://freebuff.com/api/v1/paid).
+  // CLI/Desktop session tokens (UUIDs) are refused locally by the executor and
+  // validator: the free tier is official-client-only and proxies are strikeable.
+  freebuff: {
+    id: "freebuff",
+    serviceKinds: ["llm"],
+    alias: "freebuff",
+    name: "Freebuff",
+    icon: "terminal",
+    color: "#10B981",
+    textIcon: "FB",
+    website: "https://freebuff.com",
+    // #15058: the upstream restricts free mode to official clients; only the
+    // paid Developer API is the sanctioned path for a proxy.
+    subscriptionRisk: true,
+    riskNoticeVariant: "official-client-only",
+    passthroughModels: true,
+    notice: {
+      apiKeyUrl: "https://freebuff.com/account/api",
+      text: "Developer API key",
+    },
+    apiHint:
+      "Create a Developer API key at https://freebuff.com/account/api (prepaid credits required), then paste it here. Freebuff CLI/Desktop session tokens (UUIDs) are refused locally and never sent upstream.",
+  },
   ...ainetcafeGateway,
   ...evrenGateway,
   ...cheapaimodelGateway,

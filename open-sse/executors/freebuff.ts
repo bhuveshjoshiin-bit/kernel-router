@@ -1,31 +1,200 @@
-import { randomInt } from "node:crypto";
-
 import { BaseExecutor, type ExecuteInput } from "./base.ts";
 import { PROVIDERS } from "../config/constants.ts";
 
-const MODEL_TO_AGENT: Record<string, string> = {
-  "deepseek/deepseek-v4-flash": "base2-free-deepseek-flash",
-  "deepseek/deepseek-v4-pro": "base2-free-deepseek",
-  "openai/gpt-5.6-luna": "base2-free-luna",
-  "minimax/minimax-m3": "base2-free-minimax-m3",
-  "mimo/mimo-v2.5": "base2-free-mimo",
-  "z-ai/glm-5.2": "base2-free-glm",
-  "crof/kimi-k3-eco": "base2-free-kimi-k3-eco",
-  "anthropic/claude-fable-5": "base2-free-fable",
-  "meta/muse-spark-1.2-contributor": "base2-free-muse-spark",
-};
+export const FREEBUFF_API_BASE = "https://freebuff.com/api/v1/paid";
+export const FREEBUFF_CATALOG_URL = `${FREEBUFF_API_BASE}/models`;
+export const FREEBUFF_COMPLETIONS_URL = `${FREEBUFF_API_BASE}/chat/completions`;
 
-const FREEBUFF_CHAT_USER_AGENT =
-  "ai-sdk/openai-compatible/0.0.0-test/codebuff ai-sdk/provider-utils/3.0.25 runtime/browser";
-const FREEBUFF_SSE_GZIP_RECOVERY_HEADER = "x-freebuff-sse-gzip-recovery";
+/**
+ * A Freebuff CLI/Desktop session token is a UUID. Freebuff only accepts those
+ * credentials in its own interactive apps and treats third-party use as a
+ * strikeable violation, so it must never be sent upstream by a proxy.
+ */
+export const FREEBUFF_SESSION_TOKEN_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-function generateClientSessionId(): string {
-  const alphabet = "0123456789abcdefghijklmnopqrstuvwxyz";
-  let out = "";
-  for (let i = 0; i < 13; i++) {
-    out += alphabet[randomInt(alphabet.length)];
+export const FREEBUFF_SESSION_TOKEN_MESSAGE =
+  "This is a Freebuff session token (CLI/Desktop sign-in), not a Developer API key. " +
+  "Freebuff has no supported way for another program to use that free tier. " +
+  "Create a Developer API key at https://freebuff.com/account/api and replace this connection.";
+
+const FREEBUFF_API_KEY_REQUIRED_MESSAGE =
+  "Freebuff Developer API key required. Create one at https://freebuff.com/account/api.";
+
+type FreebuffCatalogRow = { id: string; streaming: boolean; toolCalls: boolean };
+
+const CATALOG_TTL_MS = 5 * 60 * 1000;
+const catalogCache: {
+  rows: Map<string, FreebuffCatalogRow> | null;
+  loadedAt: number;
+  inflight: Promise<Map<string, FreebuffCatalogRow>> | null;
+} = { rows: null, loadedAt: 0, inflight: null };
+
+/** Warm the public paid catalog at boot; never throws and returns the row count. */
+export async function prefetchFreebuffCatalog(signal?: AbortSignal): Promise<number> {
+  try {
+    return (await loadCatalog(signal)).size;
+  } catch {
+    return 0;
   }
-  return out;
+}
+
+export function clearFreebuffCatalogCache(): void {
+  catalogCache.rows = null;
+  catalogCache.loadedAt = 0;
+  catalogCache.inflight = null;
+}
+
+function parseCatalog(payload: unknown): Map<string, FreebuffCatalogRow> {
+  const rows = new Map<string, FreebuffCatalogRow>();
+  const items =
+    payload && typeof payload === "object" && Array.isArray((payload as { data?: unknown }).data)
+      ? ((payload as { data: unknown[] }).data as unknown[])
+      : [];
+  for (const value of items) {
+    if (!value || typeof value !== "object") continue;
+    const row = value as {
+      id?: unknown;
+      capabilities?: { streaming?: unknown; toolCalls?: unknown } | unknown;
+    };
+    const id = typeof row.id === "string" ? row.id.trim() : "";
+    if (!id) continue;
+    const capabilities =
+      row.capabilities && typeof row.capabilities === "object"
+        ? (row.capabilities as { streaming?: unknown; toolCalls?: unknown })
+        : {};
+    rows.set(id, {
+      id,
+      streaming: capabilities.streaming === true,
+      toolCalls: capabilities.toolCalls === true,
+    });
+  }
+  return rows;
+}
+
+async function loadCatalog(signal?: AbortSignal): Promise<Map<string, FreebuffCatalogRow>> {
+  const now = Date.now();
+  if (catalogCache.rows && now - catalogCache.loadedAt < CATALOG_TTL_MS) {
+    return catalogCache.rows;
+  }
+  if (catalogCache.inflight) return catalogCache.inflight;
+  const requestSignal = signal ? AbortSignal.any([signal, AbortSignal.timeout(8000)]) : AbortSignal.timeout(8000);
+  catalogCache.inflight = fetch(FREEBUFF_CATALOG_URL, {
+    method: "GET",
+    headers: { Accept: "application/json" },
+    signal: requestSignal,
+  })
+    .then(async (response) => {
+      if (!response.ok) {
+        await response.body?.cancel().catch(() => {});
+        throw new Error(`Freebuff catalog request failed (${response.status})`);
+      }
+      const rows = parseCatalog(await response.json());
+      catalogCache.rows = rows;
+      catalogCache.loadedAt = Date.now();
+      return rows;
+    })
+    .finally(() => {
+      catalogCache.inflight = null;
+    });
+  return catalogCache.inflight;
+}
+
+function jsonError(status: number, message: string, type = "authentication_error", code?: string) {
+  return new Response(
+    JSON.stringify({ error: { message, type, ...(code ? { code } : {}) } }),
+    { status, headers: { "Content-Type": "application/json" } }
+  );
+}
+
+function buildCompletionSse(completion: Record<string, unknown>): Response | null {
+  if (!Array.isArray(completion.choices)) return null;
+  const choices = completion.choices as Array<Record<string, unknown>>;
+  const chunks: Array<Record<string, unknown>> = [];
+  for (const choice of choices) {
+    const index = typeof choice.index === "number" ? choice.index : 0;
+    const message =
+      choice.message && typeof choice.message === "object"
+        ? (choice.message as Record<string, unknown>)
+        : {};
+    const delta: Record<string, unknown> = { role: "assistant" };
+    if (typeof message.content === "string" && message.content.length > 0) {
+      delta.content = message.content;
+    }
+    if (typeof message.reasoning_content === "string" && message.reasoning_content.length > 0) {
+      delta.reasoning_content = message.reasoning_content;
+    }
+    if (Array.isArray(message.tool_calls) && message.tool_calls.length > 0) {
+      delta.tool_calls = message.tool_calls.map((call, callIndex) => {
+        const record =
+          call && typeof call === "object" ? (call as Record<string, unknown>) : {};
+        const fn =
+          record.function && typeof record.function === "object"
+            ? (record.function as Record<string, unknown>)
+            : {};
+        return {
+          index: callIndex,
+          id: record.id,
+          type: "function",
+          function: { name: fn.name, arguments: fn.arguments ?? "" },
+        };
+      });
+    }
+    chunks.push({ choices: [{ index, delta, finish_reason: null }] });
+    chunks.push({
+      choices: [
+        {
+          index,
+          delta: {},
+          finish_reason:
+            typeof choice.finish_reason === "string" && choice.finish_reason
+              ? choice.finish_reason
+              : "stop",
+        },
+      ],
+    });
+  }
+  const finishChunk = chunks[chunks.length - 1];
+  if (finishChunk && completion.usage) finishChunk.usage = completion.usage;
+
+  const events = chunks.map(
+    (chunk) =>
+      `data: ${JSON.stringify({
+        id: completion.id,
+        object: "chat.completion.chunk",
+        created: completion.created,
+        model: completion.model,
+        ...chunk,
+      })}\n\n`
+  );
+  return new Response(`${events.join("")}data: [DONE]\n\n`, {
+    status: 200,
+    headers: { "content-type": "text/event-stream", "cache-control": "no-cache" },
+  });
+}
+
+async function replayJsonCompletionAsSse(response: Response): Promise<Response> {
+  const text = await response.text();
+  let completion: Record<string, unknown> | null = null;
+  try {
+    const parsed: unknown = JSON.parse(text);
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      completion = parsed as Record<string, unknown>;
+    }
+  } catch {
+    // fall through and return the original body unchanged
+  }
+  if (completion) {
+    const sse = buildCompletionSse(completion);
+    if (sse) return sse;
+  }
+  return new Response(text, {
+    status: response.status,
+    statusText: response.statusText,
+    headers: {
+      "content-type": response.headers.get("content-type") ?? "application/json",
+    },
+  });
 }
 
 export class FreebuffExecutor extends BaseExecutor {
@@ -35,170 +204,60 @@ export class FreebuffExecutor extends BaseExecutor {
 
   override async execute(input: ExecuteInput) {
     const { model, body, stream, credentials, signal } = input;
-    const token = credentials?.apiKey || credentials?.accessToken || "";
+    const token = String(credentials?.apiKey || credentials?.accessToken || "").trim();
     const payload =
       body && typeof body === "object" && !Array.isArray(body)
         ? (body as Record<string, unknown>)
         : {};
 
-    if (!token) {
+    if (!token) return { response: jsonError(401, FREEBUFF_API_KEY_REQUIRED_MESSAGE) };
+    if (FREEBUFF_SESSION_TOKEN_RE.test(token)) {
       return {
-        response: new Response(
-          JSON.stringify({
-            error: { message: "Freebuff Auth Token required", type: "authentication_error" },
-          }),
-          { status: 401, headers: { "Content-Type": "application/json" } }
+        response: jsonError(
+          401,
+          FREEBUFF_SESSION_TOKEN_MESSAGE,
+          "authentication_error",
+          "freebuff_session_token"
         ),
       };
     }
 
     const requestedModel =
       typeof model === "string"
-        ? model.replace(/^freebuff\//, "")
-        : model || "deepseek/deepseek-v4-flash";
-    const agentId = MODEL_TO_AGENT[requestedModel] || "base2-free";
+        ? model.replace(/^freebuff\//, "") || "deepseek-v4-flash"
+        : "deepseek-v4-flash";
 
-    const authHeaders = {
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
-      "User-Agent": "codebuff/0.1.0 (darwin-arm64)",
-    };
-
-    let instanceId = "";
-    let runId = "";
-
-    // 1. Session acquisition
-    try {
-      const sessionRes = await fetch("https://www.codebuff.com/api/v1/freebuff/session", {
-        method: "POST",
-        headers: {
-          ...authHeaders,
-          "x-freebuff-model": requestedModel,
-        },
-        body: JSON.stringify({}),
-        signal,
-      });
-      if (sessionRes.ok) {
-        const data = (await sessionRes.json()) as { instanceId?: string };
-        instanceId = data.instanceId || "";
-      } else {
-        const errText = await sessionRes.text();
-        return {
-          response: new Response(
-            JSON.stringify({
-              error: {
-                message: `Freebuff session failed (${sessionRes.status}): ${errText}`,
-                type: "upstream_error",
-              },
-            }),
-            { status: sessionRes.status, headers: { "Content-Type": "application/json" } }
-          ),
-        };
+    let rewriteStreamToJson = false;
+    if (stream === true) {
+      try {
+        const catalog = await loadCatalog(signal);
+        const row = catalog.get(requestedModel);
+        if (row && !row.streaming) rewriteStreamToJson = true;
+      } catch {
+        // A catalog outage must not block inference; try the proxy stream as requested.
       }
-    } catch (e: unknown) {
-      const msg = e instanceof Error ? e.message : String(e);
-      return {
-        response: new Response(
-          JSON.stringify({
-            error: { message: `Freebuff session network error: ${msg}`, type: "upstream_error" },
-          }),
-          { status: 502, headers: { "Content-Type": "application/json" } }
-        ),
-      };
     }
 
-    // 2. Start agent run
-    try {
-      const runRes = await fetch("https://www.codebuff.com/api/v1/agent-runs", {
-        method: "POST",
-        headers: authHeaders,
-        body: JSON.stringify({ action: "START", agentId }),
-        signal,
-      });
-      if (runRes.ok) {
-        const runData = (await runRes.json()) as { runId?: string };
-        runId = runData.runId || "";
-      }
-    } catch {}
-
-    // 3. Prepare Chat Payload & Buffy System Prompt
-    const incomingMessages: Array<Record<string, unknown>> = Array.isArray(payload.messages)
-      ? payload.messages.filter(
-          (message): message is Record<string, unknown> =>
-            !!message && typeof message === "object" && !Array.isArray(message)
-        )
-      : [];
-    const firstMessage = incomingMessages[0];
-    const hasBuffyPrompt =
-      incomingMessages.length > 0 &&
-      firstMessage?.role === "system" &&
-      typeof firstMessage.content === "string" &&
-      firstMessage.content.trim().startsWith("You are Buffy");
-
-    if (!hasBuffyPrompt) {
-      incomingMessages.unshift({
-        role: "system",
-        content: "You are Buffy, the strategic coding assistant.",
-      });
+    let upstreamBody = { ...payload, model: requestedModel, stream: stream !== false };
+    if (rewriteStreamToJson) {
+      const { stream_options: _streamOptions, ...rest } = upstreamBody;
+      upstreamBody = { ...rest, stream: false };
     }
 
-    const clientSessionId = generateClientSessionId();
-    const existingMetadata =
-      payload.codebuff_metadata &&
-      typeof payload.codebuff_metadata === "object" &&
-      !Array.isArray(payload.codebuff_metadata)
-        ? (payload.codebuff_metadata as Record<string, unknown>)
-        : {};
-    const upstreamBody = {
-      ...payload,
-      model: requestedModel,
-      messages: incomingMessages,
-      stream: stream !== false,
-      codebuff_metadata: {
-        run_id: runId,
-        cost_mode: "free",
-        client_id: clientSessionId,
-        freebuff_instance_id: instanceId,
-        ...existingMetadata,
-      },
-    };
-
-    const completionHeaders = {
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
-      "User-Agent": FREEBUFF_CHAT_USER_AGENT,
-      Accept: "application/json, text/event-stream",
-      [FREEBUFF_SSE_GZIP_RECOVERY_HEADER]: "1",
-      "x-freebuff-instance-id": instanceId,
-      ...(runId ? { "x-codebuff-run-id": runId } : {}),
-      "x-codebuff-agent-id": agentId,
-    };
-
-    // 4. Chat Completion
-    const completionUrl = "https://www.codebuff.com/api/v1/chat/completions";
-    const response = await fetch(completionUrl, {
+    const response = await fetch(FREEBUFF_COMPLETIONS_URL, {
       method: "POST",
-      headers: completionHeaders,
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+        Accept: "application/json, text/event-stream",
+      },
       body: JSON.stringify(upstreamBody),
       signal,
     });
 
-    // 5. Finish agent run (background)
-    if (runId) {
-      void fetch("https://www.codebuff.com/api/v1/agent-runs", {
-        method: "POST",
-        headers: authHeaders,
-        body: JSON.stringify({
-          action: "FINISH",
-          runId,
-          status: "completed",
-          totalSteps: 1,
-          directCredits: 0,
-          totalCredits: 0,
-        }),
-      }).catch(() => {});
+    if (rewriteStreamToJson && response.ok) {
+      return { response: await replayJsonCompletionAsSse(response) };
     }
-
     return { response };
   }
 }
