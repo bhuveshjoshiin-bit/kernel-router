@@ -238,10 +238,14 @@ export class FreebuffExecutor extends BaseExecutor {
       }
     }
 
-    let upstreamBody = { ...payload, model: requestedModel, stream: stream !== false };
+    let upstreamBody: Record<string, unknown> = {
+      ...(payload as Record<string, unknown>),
+      model: requestedModel,
+      stream: stream !== false,
+    };
     if (rewriteStreamToJson) {
-      const { stream_options: _streamOptions, ...rest } = upstreamBody;
-      upstreamBody = { ...rest, stream: false };
+      upstreamBody = { ...upstreamBody, stream: false };
+      delete upstreamBody.stream_options;
     }
 
     const response = await fetch(FREEBUFF_COMPLETIONS_URL, {
